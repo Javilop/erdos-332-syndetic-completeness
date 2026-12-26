@@ -1,0 +1,47 @@
+# Recurring differences and sparse sets · Erdős 332
+
+We give a necessary and sufficient condition for the recurring differences of a set of natural numbers to have bounded gaps. We also prove a sharp obstruction to criteria of lower descriptive complexity, even for sets with uniformly sparse intervals.
+
+[Formal Conjectures, pinned target](https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean#L30-L58) leaves the sufficient condition to the solver and requires human judgment of its mathematical value. The definitions and the question signature in [Criterion.lean](Criterion.lean) match that target. The placeholder is replaced by a specific predicate and its implication is proved. The independent sufficient-condition variant later in that source is outside the scope of this development.
+
+## The criterion
+
+For a fixed difference d in ℤ, count the ordered pairs of elements of A with first entry minus second entry equal to d. Write D(A) for the differences having infinitely many witnesses. Our theorem [natural_iff](Results.lean) says that D(A) has bounded gaps exactly when
+
+> There is an M such that for every tail cutoff N and every n ≥ 0 one can find a < b in A with N ≤ a and n ≤ b − a ≤ n + M.
+
+Each test uses just two positive membership checks. The same M works in all tails. The formal signed version uses the half-open interval [z,z+M) and a positive M. We prove both versions and account for their different endpoints. For a fixed finite window, if every difference in it had only finitely many witnesses, the union of the witness sets would be finite. A sufficiently late tail would then miss the entire window.
+
+## Why the quantifier level matters
+
+Subsets of the naturals are represented by their Boolean characteristic sequences in Cantor space. SigmaThree means a countable union of countable intersections of open sets. PiThree is its dual under complements. All completeness assertions here use continuous preimages on Cantor space.
+
+* [Criterion.lean](Criterion.lean) and [Borel.lean](Borel.lean) prove the upper bound and Σ⁰₃-completeness. The reducing map for an arbitrary such union records the first prefix certifying each finite conjunction of open tests. One column is infinite exactly when its entire conjunction holds. This step is proved inside Lean.
+* [Pairs.lean](Pairs.lean) and [Reduction.lean](Reduction.lean) use disjoint pairs. At index (m,n,r), with r ≤ n, the distance is 2^m times (r+1). Both points read the same input bit (m,n). Cantor pairing orders the slots. Padding and gaps are fixed independently of the bits. No fixed nonzero distance can recur across different slots because the gaps grow. Within a slot a fixed distance bounds m. If every column is finite, this leaves only finitely many witnesses to that distance. An infinite column m realizes every nonzero signed multiple of 2^m infinitely often.
+* [Diagonal.lean](Diagonal.lean) proves strictness directly by coding all open tests by cylinders and evaluating a code on itself. This gives a Σ⁰₃ set outside Π⁰₃ and rules out any Π⁰₃ sufficient condition covering every set whose recurring differences contain qℤ for some integer q ≥ 1.
+* [Sparse.lean](Sparse.lean) and [Results.lean](Results.lean) prove the strengthened reduction. For any nondecreasing unbounded budget g from ℕ to ℕ, the same continuous map can have every output A satisfy |A ∩ [0,N]| ≤ g(N) for every N. This restriction is closed. Upper Banach density is zero, witnessed by the uniform estimate |A ∩ [z,z+N)| ≤ 2(t + ⌊N/t⌋ + 1) for every t ≥ 1. No Π⁰₃ test can separate the two promises even on this sparse range.
+
+In the positive case D(A) contains 2^m ℤ, including zero. In the negative case D(A) is contained in {0}. An infinite set always has infinitely many diagonal pairs. In the negative case there are no nonzero recurring differences. Zero may remain.
+
+The complexity result concerns the entire family of inputs. It does not rule out simple sufficient conditions on smaller classes or a different characterization of the same Borel rank.
+
+## Reproduction
+
+Use Python 3.10+, Lean 4.36.0, Git, Lake and the Mathlib cache tools. The public workflow pins the Linux Lean binary digest and uses read-only repository permissions.
+
+```sh
+python3 -Bu verify.py --sources-only
+python3 -Bu verify.py
+```
+
+The first command checks the inventory and the included text reference offline. The second compares that text to its pinned public revision, retrieves the pinned Mathlib tree and its dependencies, loads their library cache, and builds the eight local modules from source in a fresh directory. It compares all 31 axiom reports, tests altered targets, and runs `leanchecker --fresh -v Audit332`. The reference under `reference/` is inert text and is never imported. Its open questions are deliberately left as in the original.
+
+For an offline proof run use `python3 -Bu verify.py --local-cache DIR`. DIR must contain a complete marker file named `complete`, the identical `revisions.txt`, and the eight corresponding prebuilt library directories, each of which is a Lean import root. The command trusts that dependency cache and rebuilds every local proof in a new directory. No online check is made in this mode. Lake's additional Cli dependency is pinned by the online path and does not occur in the local proof imports.
+
+## Credit and scope
+
+Javi Lopez coordinated this work. The research notes prepared with Claude introduced the proposed criterion and sparse pair reduction. OpenAI Codex (Astra) wrote and tested this Lean development, including the first-prefix construction, signed formulations, quantitative sparse bounds and diagonal argument. The prefix implementation adapts the method from [the earlier work on #338](https://github.com/Javilop/erdos-338-restricted-order/blob/main/Column.lean).
+
+A related construction is Igor Protasov's [Combinatorial Derivation, §§3 and 5](https://arxiv.org/abs/1210.0696). In ℤ, the group derivative is the recurring-difference set. Section 5.1 builds a preimage of a prescribed symmetric set containing zero. Our proof needs a continuous family of outputs with prescribed sparsity and two alternative promises. For related classifications of other size properties see [The descriptive look at the size of subsets of groups](https://arxiv.org/abs/1703.00174). No priority or external verdict is implied.
+
+The two shared definitions, question signature and reference text are from Formal Conjectures, copyright 2025 The Formal Conjectures Authors, under the [Apache 2.0 license](LICENSE-Formal-Conjectures.txt).
