@@ -70,10 +70,6 @@ theorem tails_iff (A : Set ℕ) : UniformTails A ↔ HasBoundedGaps (D_A A) := b
     obtain ⟨a,b,ha,hb,ha',hb',he⟩ := (mem_iff A d).mp hd N
     exact ⟨a,b,ha,hb,ha',hb',by omega,by omega⟩
 
-def erdos_332.answer := UniformTails
-
-theorem erdos_332 (A : Set ℕ) : erdos_332.answer A → HasBoundedGaps (D_A A) :=
-  (tails_iff A).mp
 
 abbrev Tape := ℕ → Bool
 abbrev MatrixBits := ℕ × ℕ → Bool

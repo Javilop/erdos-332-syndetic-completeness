@@ -1,0 +1,505 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Recurring differences on two power branches},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Two power branches}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{D}
+\newcommand{\gap}{m}
+\newcommand{\rf}[1]{\textcolor{teal}{\texttt{\small #1}}}
+\newcommand{\File}[1]{\texttt{\small #1}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\codex}{Astra (OpenAI Codex)}
+\DeclareMathOperator{\im}{im}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Recurring differences on two power branches\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 27 December 2026\\[2pt]
+{\small Mathematical development, drafting and Lean proofs by \codex}
+\end{center}
+
+\begin{abstract}
+Let $k\ge3$ be an integer. In the union of the $k$th powers with
+$\floor{(un)^k}$, a single real parameter can encode a prescribed
+recurrence spectrum closed under multiplication by $k$th powers. An
+explicit parameter gives optimal gap two outside three earlier sufficient
+conditions. Even on a compact family with a common asymptotic minimum of
+the associated binary forms, the bounded-gap property is
+$\Sigma^0_3$-complete. A second continuous transformation preserves the
+exact optimal constant of any input set, including infinity.
+\end{abstract}
+
+\section{An elementary construction}
+Use $\N=\{0,1,\ldots\}$ and write
+\[
+ P_k(u)=\{m^k:m\in\N\}\cup\{\floor{(un)^k}:n\in\N\},\qquad
+ T_u(m,n)=(un)^k-m^k.
+\]
+Let $D(A)$ denote the set of signed differences of elements of $A$ having
+infinitely many representations. Let $m(A)$ be the least positive
+integer $C$ such that each $[z,z+C)$, $z\in\Z$, meets $D(A)$, or infinity
+if no such $C$ exists. The main question of Erd\H{o}s problem 332 asks
+for sufficient conditions making $m(A)$ finite \cite{fc}.
+
+\begin{theorem}[Realization]\label{t:code}
+Fix $k\ge3$. For every sequence $1\le d_i\le i+1$ of integers we construct
+$u=u(d)>1$ continuously with $u^k$ irrational. Write $R(d)$ for the labels
+occurring infinitely often. Then
+\begin{equation}\label{eq:hull}
+ D(P_k(u))=\{0\}\cup\{\pm t^k a:t\in\N,\ t\ge1,\ a\in R(d)\}.
+\end{equation}
+The map to the characteristic word of $P_k(u)$ is also continuous.
+Furthermore
+\begin{equation}\label{eq:lim}
+ \lim_{N\to\infty}\ \inf_{m,n\ge N}|T_u(m,n)|=\min R(d),
+ \qquad \min\varnothing=\infty .
+\end{equation}
+\end{theorem}
+
+Every subset of the positive integers can be $R(d)$ in \eqref{eq:hull}. Schedule each desired label infinitely often,
+printing $i+1$ on unused slots or when the label is too large.
+
+\mh{Rational intervals}
+At step $i$ let $p/q<r/s$ be the current endpoints with $rq-ps=1$.
+Start at
+\[
+ q=64+k,\qquad p=q+1,\qquad r=q,\qquad s=q-1 .
+\]
+Write $d=d_i$ within this step. Set
+\[
+ c=kp^{k-1},\qquad a=\floor{c/(qd)}-2,
+ \qquad (p',q')=a(p,q)+(r,s),\quad (r',s')=(p',q')-(p,q).
+\]
+These are nested adjacent fractions. In particular $r'q'-p's'=1$.
+At every step $p\ge q\ge k$, $0<s\le q$ and $q\ge64(i+1)^3$.
+Indeed $c\ge3q^2$ and $64d\le q$ give $a\ge126$ and $q'\ge64q$,
+which continues the induction. Directly from the floor and $s\le q$,
+\begin{equation}\label{eq:step}
+ q'd<c\le(q'+3q)d,\qquad q^2+(q+k)d\le q'd.
+\end{equation}
+For the latter use $q'd\ge3q^2-3qd$ and $k\le q$. The nested intervals
+have lengths $1/(qs)$ tending uniformly to zero. Their common point $u$
+is continuous in the product topology on the labels, since the first $i$
+labels already determine the interval at step $i$.
+
+
+\mh{Rounding from one side}
+Write $e=uq-p$ and $U=(uq)^k-p^k$. Determinants with the two
+\emph{next} endpoints give
+\[
+ 1/q'\le e\le 1/(q'-q).
+\]
+Since $p\ge1$ we have $(p+e)^{k-1}-p^{k-1}\le U$. Estimating the
+derivative at the endpoints gives $ce\le U\le(c+kU)e$. Thus
+\[
+ d<U\le \frac{c}{q'-q-k},\qquad
+ 0<U-d\le \frac{(4q+k)d}{q'-q-k}
+             \le\frac{5d^2}{q}<\frac1{i+1}.
+\]
+We used $q'-q-k\ge q^2/d$ from \eqref{eq:step}.
+Restore the subscript $i$ and use a positive integer $t$. Whenever
+$t^k\le i+1$ we obtain
+\begin{equation}\label{eq:round}
+ 0<T_u(tp_i,tq_i)-t^k d_i<1,\qquad
+ \floor{(utq_i)^k}=(tp_i)^k+t^kd_i .
+\end{equation}
+In particular $u^k$ is irrational. A denominator $t$ would make
+$(utq_i)^k$ integral at every sufficiently large stage. For each fixed
+output index $b$ the membership test uses only $n\le b$ on the second
+branch. The term $n=0$ is fixed, and the other floors are locally
+constant at our parameters. This proves continuity for the output word.
+
+\mh{Excluding other approximants}
+Suppose $|\floor{(un)^k}-m^k|\le B$ for a fixed integer $B\ge1$.
+For $n\ge1$ the power difference factors to give
+\[
+             |un-m|n^2\le |T_u(m,n)|\le B+1 ,
+\]
+using $(un)^{k-1}\ge n^2$. For large $n$ choose $j$ maximal with
+$q_j\le n$. Use $i=j$ if $q_{j+1}\ge3n$, and $i=j+1$ otherwise.
+Then $i\to\infty$ with $n$, $q_i\le3n$ and $q_{i+1}-q_i\ge2n$.
+Consequently for $n>6(B+1)$,
+\[
+ |m q_i-n p_i|
+ \le q_i|m-un|+n|u q_i-p_i|
+ \le \frac{3(B+1)}n+\frac12<1 .
+\]
+This integer vanishes. Coprimality gives $(m,n)=t(p_i,q_i)$.
+Since $U_i>d_i\ge1$, the floored difference is at least $t^k$,
+so $t^k\le B$. Equation~\eqref{eq:round} now applies.
+
+\mh{Conclusion of Theorem~\ref{t:code}}
+Each branch has successive gaps tending to infinity. Any fixed
+nonzero recurring difference therefore uses the two different branches
+infinitely often with both indices arbitrarily large. Along these pairs
+$t$ and $d_i$ are bounded, so some combination repeats infinitely often.
+Conversely every fixed dilation of a returning label is realized by
+\eqref{eq:round}. This proves \eqref{eq:hull}. The same argument for
+bounded real discrepancies, increasing $B$ by one for rounding, shows
+that their finite limits along $m,n\to\infty$ are precisely the positive
+integers in \eqref{eq:hull}. They are approached from above. In particular
+\eqref{eq:lim} holds and, for finite minimum $a$, eventually all
+$|T_u(m,n)|>a$. \hfill$\square$
+
+
+\section{An explicit parameter with best constant two}
+
+We first use the upper bound without having to classify any recurrent
+distance. Here is the criterion from the companion paper \cite{alt}.
+If $A$ has pairs
+$x_0<y_0<x_1<y_1<\cdots$ with unbounded widths $w_i=y_i-x_i$,
+infinitely many $w_i\le C$ and $w_{i+1}\le w_i+C$, then $m(A)\le C$.
+Indeed after each low return the first crossing of any fixed height $b\ge0$
+hits $(b,b+C]$, including a return already above $b$. Some value in the
+window repeats infinitely often. Symmetry and zero complete the argument.
+
+Let $\tau(j)$ be the distance to the nearest square and take
+\[
+ d_i=1+2\tau(\floor{i/2}),\quad u=u(d),\qquad
+ x_i=p_i^k,\quad y_i=\floor{(u q_i)^k}.
+\]
+The labels are admissible since $\tau(j)\le j$. They are unbounded,
+return to one, and change by at most two per step. The estimate
+\eqref{eq:round} at $t=1$ gives $y_i=x_i+d_i$. Moreover $p_{i+1}\ge2p_i$
+and $d_i\le q_i\le p_i$, so the pairs interlace as required. This alone
+gives the upper bound.
+
+\begin{proposition}\label{p:wave}
+For this $u$, $m(P_k(u))=2$. There are infinitely many translates of
+$P_k(u)$ with pairwise finite intersection.
+\end{proposition}
+\begin{proof}
+Every returning label is odd. By \eqref{eq:hull} the $2$-adic valuation
+of every nonzero recurring difference is divisible by $k$. Thus $2$ is
+missing, giving sharpness. For $i<j$ the shifts
+\begin{equation}\label{eq:shifts}
+                 F_i=2^{ki+1}
+\end{equation}
+satisfy $v_2(F_j-F_i)=ki+1$, so $F_j-F_i$ is missing. This is equivalent
+to finite intersection of the two translates.
+\end{proof}
+
+\mh{Why other sufficient hypotheses miss these examples}
+The following exclusions work for \emph{every} $u\ge1$ and every subset
+of $P_k(u)$. First, triples of distinct points of bounded diameter cannot
+occur arbitrarily late. Two points would lie on the same branch, whose
+gaps tend to infinity. Thus no increasing subsequence with infinitely
+many bounded successive gaps admits bounded upward changes on \emph{all}
+its successive gaps \cite{earlier}.
+
+Second, an interval $[z,z+J^3)$, $J\ge1$ integral, holds at most $2J$
+points. Increasing an index by $J$ increases either branch by at least
+$J^3$, including after rounding. This gives zero upper Banach density. An
+arithmetic progression of $L$ steps of size $h$ approximated within fixed
+error $E$ has distinct witnesses for $h>2E$. Thus
+\[
+ L+1\le 2\bigl(1+(Lh+2E)^{1/3}\bigr),\qquad L=O(\sqrt h).
+\]
+In each of the two progression alternatives in \cite{fc}, overlap
+at least $\delta gpq$ with fixed $g,\delta>0$ would force the slower
+progression of step $h=gp$ ($p\le q$) to have $L\ge\delta q$ for
+arbitrarily large $p$. This includes the shifted-hull alternative since
+the largest circular gap among a fixed number of residues is bounded
+below by the reciprocal of that number. This contradicts the estimate.
+Finally \eqref{eq:shifts} rules out a finite packing bound
+\cite{report} for the particular parameter of Proposition~\ref{p:wave}.
+
+
+\section{A hard family with a common minimum}
+
+Use the product topologies on binary sequences and matrices. By
+$\Sigma^0_3$ we mean a countable union of countable intersections of open
+sets. Completeness below uses continuous reductions from Cantor space.
+
+\begin{theorem}\label{t:level}
+For each $k\ge3$ there is one compact $K\subset(1,\infty)$ of Hausdorff
+dimension zero with all the following properties. For every $u\in K$
+the number $u^k$ is irrational, $|T_u(m,n)|>1$ eventually as both indices
+grow, and the limit in \eqref{eq:lim} is one. Every $t^k$, $t\in\N$, recurs in
+$P_k(u)$, and the shifts \eqref{eq:shifts} give pairwise finite translate
+intersections. Nevertheless
+\[
+           \{u\in K:m(P_k(u))<\infty\}
+           \quad\text{is }\Sigma^0_3\text{-complete}.
+\]
+\end{theorem}
+
+\begin{proof}
+For a binary matrix $x$ call $l$ active if $x(l,n)=1$ for infinitely many
+$n$. Write $Q_l=2^{kl}$. Use every even slot $i$ for label one. Assign odd
+slots bijectively to triples $(l,n,r)\in\N^3$ by a fixed enumeration. Put
+\[
+ d_i=\begin{cases}
+ Q_l(2r+1)&\text{if }x(l,n)=1,\ r\le n,\ Q_l(2r+1)\le i+1,\\
+ i+1&\text{otherwise.}
+ \end{cases}
+\]
+This is continuous. The labels returning infinitely often are precisely
+one together with all $Q_l(2r+1)$ for active $l$. Indeed the fallback is
+injective, each fixed $(l,n)$ is used only finitely often, and the valuation
+and odd part specify $l,r$. Conversely for fixed $l,r$ infinitely many
+hits eventually pass both restrictions.
+
+Take $K$ to be the image of the compact matrix space under $x\mapsto u(d)$.
+Theorem~\ref{t:code} and the valuation argument give all the uniform
+arithmetic assertions. The map need not be injective. For the dimension
+claim, the step estimate gives
+\[
+ q'\ge 3q^2/(i+1)-3q\ge q^{5/3},\qquad q\ge64(i+1)^3 .
+\]
+At depth $i$ the family is covered by at most $i!$ intervals of length
+at most $1/q_i\le (64+k)^{-(5/3)^i}$. Their total cost for every
+positive dimension tends to zero.
+
+With no active index, the positive recurring set consists of the $k$th
+powers alone, with gaps tending to infinity. Otherwise for the least active
+index $l$ we claim
+\begin{equation}\label{eq:threshold}
+                      m(P_k(u))=2Q_l .
+\end{equation}
+All odd multiples of $Q=Q_l$ recur, giving the upper bound. Between
+$(4Q)^k+Q$ and $(4Q)^k+3Q$ there is no $k$th power. All other candidates
+are multiples of $Q$, leaving only the midpoint in the open interval.
+Its valuation is $kl+1$, impossible. This proves sharpness.
+
+For completeness, write a given $\Sigma^0_3$ set as
+$\bigcup_l\bigcap_j U_{lj}$ with $U_{lj}$ open. On input $a$ put a one
+at $(l,\langle s,t\rangle)$ if $t$ is the \emph{first} length for which
+the cylinder of the length-$t$ prefix of $a$ lies in every $U_{lj}$,
+$j\le s$. Here $\langle\, ,\,\rangle$ is a bijection $\N^2\to\N$.
+This bit depends only on that prefix. Index $l$ is active exactly when
+$a\in\bigcap_j U_{lj}$. This standard matrix test \cite{banks} and
+\eqref{eq:threshold} prove hardness.
+
+For the upper bound on characteristic words one can use
+\begin{equation}\label{eq:top}
+ \exists C\ge1\quad\forall z\in\Z,\ N\in\N\quad
+ \exists a,b\in A\cap[N,\infty):\quad z\le a-b<z+C .
+\end{equation}
+Each inner test is open. The equivalence follows by finite pigeonhole
+and the fact that a fixed difference has only finitely many pairs
+meeting a given finite prefix. The map to characteristic words is
+continuous on $K$ by irrationality, completing the proof.
+\end{proof}
+
+
+\section{Preserving the optimum of an arbitrary input}
+
+The critical family of Theorem~\ref{t:level} has a fixed minimum and
+varying gap constants. We next use \emph{different} labels so that the
+minimum itself records the answer.
+
+\begin{theorem}\label{t:normal}
+For each $k\ge3$ there is a continuous map $A\mapsto u_A>1$ from
+characteristic words, with $u_A^k$ irrational and $A\mapsto P_k(u_A)$
+continuous, such that
+\begin{align*}
+ D(P_k(u_A))&=\{0\}\cup\{z\in\Z:|z|\ge m(A)\},\\
+ m(P_k(u_A))&=m(A)
+ =\lim_{N\to\infty}\ \inf_{m,n\ge N}|(u_A n)^k-m^k|.
+\end{align*}
+For $m(A)=\infty$ the displayed ray is empty and the real discrepancies
+escape every bounded interval.
+\end{theorem}
+\begin{proof}
+Use a sequence of positive integer scores $s_y$ depending only on the
+input bits through $y$ with $\liminf_y s_y=m(A)$. The one-pass theorem
+of \cite{alt} allows an arbitrarily slowly growing memory budget. A
+simpler prefix construction also suffices here. For $1\le C\le y+1$
+measure the largest $r\le y+1$ for which the prefix through $y$ already
+witnesses \eqref{eq:top} at this $C$ for all $|z|<r$ and $N<r$.
+Allow zero, and set the measure to zero before the test starts.
+For each fixed $C$ it is nondecreasing and unbounded exactly when
+$m(A)\le C$. Report the smallest $C$ whose measure has just increased,
+defaulting to $y+2$. This gives the required lower limit.
+
+Choose a bijective pairing $i=\langle j,y\rangle\ge\max(j,y)$.
+Set $d_i=j+1$ if $s_y\le j+1$, and $d_i=i+1$ otherwise.
+This uses only bits through $i$ and gives admissible labels. As before
+the fallback contributes at most once to any particular label. Thus $a\ge1$
+recurs exactly when $m(A)\le a$. The positive ray is unchanged by taking
+its closure under multiplication by positive $k$th powers.
+Theorem~\ref{t:code} gives both asserted identities, since the longest
+gap in the signed ray with zero adjoined is the distance from zero
+to its first positive point when that point exists.
+\end{proof}
+
+This transformation reduces the test $m(A)\le C$, for any $C\ge1$, to
+the single recurrence question $C\in D(P_k(u_A))$ using the same output
+for all $C$. Recurrence itself is an infinite test. The transformation
+encodes information from the input, so it does not yield a finite
+decision procedure. In the finite case the output admits no infinite
+family of translates with pairwise finite intersection.
+
+
+\section{A consequence for Diophantine approximation}
+
+For any $u\ge1$ put $c(u)=ku^{k-1}$. Let $S_u\subset[0,\infty)$ be the set
+of finite subsequential limits, as $n\to\infty$, of
+\[
+                        V_n=n^{k-1}\|nu\|,
+\]
+where $\|\cdot\|$ denotes distance to the nearest integer. Call a subset
+of the half-line relatively dense if every point is within a common finite
+distance of the subset.
+
+\begin{theorem}\label{t:spectrum}
+For every $u\ge1$, $S_u$ is relatively dense exactly when
+$m(P_k(u))<\infty$. This property is $\Sigma^0_3$-complete on the
+parameter half-line and even on the compact set of Theorem~\ref{t:level}.
+For all parameters coded in Theorem~\ref{t:code} we have the exact identity
+\[
+                   c(u)S_u=D(P_k(u))\cap(0,\infty).
+\]
+\end{theorem}
+\begin{proof}
+Whenever $|T_u(m,n)|$ stays bounded for $n\to\infty$, the estimate in
+Section~1 forces $m$ to be the nearest integer to $un$ eventually.
+For the nearest integer, whether or not the discrepancies are bounded,
+the mean value theorem gives
+\[
+                       |T_u(m,n)|=(c(u)+o(1))V_n .
+\]
+Thus the finite limit set of the absolute discrepancies is $c(u)S_u$.
+In particular the exact identity on the coded family follows from the
+proof of Theorem~\ref{t:code}.
+
+In general $D(P_k(u))\cap[0,\infty)$ and $\{0\}\cup c(u)S_u$ are at
+Hausdorff distance at most one. For a fixed positive recurrence take
+late cross pairs as before. The absolute real discrepancies are bounded,
+so pass to a convergent subsequence. Conversely along a finite limit the
+absolute differences after rounding are bounded integers, so pass to a
+constant subsequence. Rounding costs at most one in the limit. The adjoined
+zero handles coincidences. Symmetry, rescaling and bounded perturbation now
+give the equivalence. Adding a singleton cannot make a set of unbounded
+gaps relatively dense on the half-line.
+
+The lower bound follows from Theorem~\ref{t:level}. For the upper bound
+on the entire half-line use the test
+\[
+ \exists M\in\N\quad\forall j,N\in\N\quad
+ \exists n\ge\max(1,N):\quad |n^{k-1}\|nu\|-j|<M .
+\]
+Indeed relative density gives this with slack, and the reverse direction
+takes limit points in each fixed bounded window, then allows distance
+one to the integer grid. The strict inner tests are open in $u$.
+\end{proof}
+
+\mh{Where the critical exponent enters}
+For irrational $u$, let $\mu(u)$ be the supremum of exponents $\lambda$
+such that $|u-m/n|<n^{-\lambda}$ for arbitrarily large $n$. If $\mu(u)<k$,
+then $V_n\to\infty$, so only zero recurs. If $\mu(u)>k$, there are
+arbitrarily late pairs with $0<|T_u(m,n)|\to0$. On a subsequence take
+a fixed sign $\sigma$ of $T_u(m,n)$. For any positive integer $b$ let
+$t$ be the nearest integer to
+\[
+               \left(\frac{b+\sigma/2}{|T_u(m,n)|}\right)^{1/k}.
+\]
+It tends to infinity, so $T_u(tm,tn)\to\sigma b+1/2$. Flooring now gives
+the recurring difference $\sigma b$ and reflection gives its opposite.
+Thus $D(P_k(u))=\Z$. For rational $u$ a nonzero $|un-m|$ is bounded below,
+so again only zero recurs.
+
+Every parameter from Theorem~\ref{t:code} has $\mu(u)=k$.
+The eventual lower cut excludes $\mu(u)>k$. Conversely
+\[
+  0<u-p_i/q_i\le (d_i+1)q_i^{-k}
+\]
+by factoring $U_i$, and $d_i\le i+1$ while $q_i$ grows at least
+exponentially. This gives every smaller exponent. On $K$ we have
+$\liminf V_n=1/c(u)$. It is the \emph{unnormalized} minimum in
+\eqref{eq:lim} that is common to all these parameters.
+
+
+\section{Scope, comparison and verification}
+Isolated pairs can already realize arbitrary symmetric difference
+sets containing zero \cite{report}. Our restriction is to two power
+branches with a single real parameter. We have deliberately chosen that
+parameter. Neither the construction nor the critical exponent computes
+the answer for an arbitrary real of exponent $k$.
+
+There is a substantial literature on prescribing approximation orders
+\cite{exact}, accumulation sets of normalized errors \cite{dh}, the
+quadratic setting \cite{psz} and descriptive complexity of irrationality
+type \cite{banks}. We use an elementary determinant estimate to prescribe
+all the finite limits in this construction, including their side of
+approach. We make no priority claim for tuning the approximation exponent
+or the minimum alone. The key distinction in Theorem~\ref{t:level} is
+complexity \emph{within} one level of the absolute form minimum and
+one exponent, with a common infinite obstruction to packing. Theorem
+\ref{t:normal} instead embeds the unrestricted optimal constant.
+
+\mh{Lean and paper}
+The repository includes \File{PowerExclude.lean} for the determinant
+step and \File{PowerWave.lean} and \File{PowerSeparation.lean} for
+Proposition~\ref{p:wave} and its exclusions. The realization is
+\rf{Power.realize}. The compact reduction is
+\rf{Power.critical\_complete} with the sharp threshold in
+\rf{Power.threshold}. The upper bound follows from the formalized
+word test and continuity. \File{PowerNormal.lean} uses the one-pass
+score, and \File{PowerMinimum.lean} expresses real minima using eventual
+strict lower cuts and arbitrarily late approaches. The dimension estimate,
+the general limit-set discussion and Section~5 are paper arguments.
+The code uses $\beta$ for $u$.
+
+\mh{Credit}
+Javi Lopez coordinated the work. \codex{} developed the mathematics,
+wrote the Lean proofs and drafted the text. Other Codex sessions
+checked the argument and literature. This is not independent human
+verification.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{fc}
+Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}.
+\bibitem{alt}
+J.~Lopez, \emph{Alternate gaps and recurring differences}, companion note
+in the same repository (2026).
+\bibitem{earlier}
+J.~Lopez,
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/tree/a0f4047b7fef3976de205362b9b085ea607e6676}
+{Earlier bounded-rise criterion and comparison proofs}, 2026.
+\bibitem{report}
+Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/332}{Working report on problem 332},
+Sections 2--4 (2026).
+\bibitem{banks}
+W.~Banks, A.~Harcharras and D.~Lecomte,
+\href{https://arxiv.org/abs/2307.05965}{Descriptive properties of the type
+of an irrational number}, arXiv:2307.05965, Lemma 4.2.
+\bibitem{exact}
+Y.~Bugeaud and C.~G.~Moreira,
+\href{https://irma.math.unistra.fr/~bugeaud/travaux/Exactter1.pdf}
+{Sets of exact approximation order by rational numbers III}.
+\bibitem{dh}
+K.~Dhanda and A.~Haynes,
+\href{https://arxiv.org/abs/2310.00173}{Accumulation points of normalized
+approximations}, arXiv:2310.00173.
+\bibitem{psz}
+E.~Pelantov\'a, \v{S}.~Starosta and M.~Znojil,
+\href{https://arxiv.org/abs/1510.02407}{Markov constant and quantum
+instabilities}, arXiv:1510.02407.
+\end{thebibliography}
+\end{document}

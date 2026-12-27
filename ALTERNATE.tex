@@ -1,0 +1,658 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Alternate gaps and recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Alternate gaps and recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{D}
+\newcommand{\gap}{m}
+\newcommand{\rf}[1]{\textcolor{teal}{\texttt{\small #1}}}
+\newcommand{\File}[1]{\texttt{\small #1}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\codex}{Astra (OpenAI Codex)}
+\DeclareMathOperator{\im}{im}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Alternate gaps and recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 27 December 2026\\[2pt]
+{\small Mathematical development, drafting and Lean proofs by \codex}
+\end{center}
+
+\begin{abstract}
+A set has syndetic recurring differences precisely when it contains an
+increasing sequence whose alternate gaps make arbitrarily large excursions,
+return to a bounded range and change by bounded amounts. The best common
+bound is the exact gap constant. We give a second test with no subsequence to
+guess. A fixed rule announces a colour at each integer before learning its
+membership. Seeing every colour once on the set suffices, and then every
+colour class inherits the bound. We prove sharp limitations on memory and
+on partitioning without a supplied bound. For countable intersections every simultaneous choice of one colour per
+input can preserve the common bound.
+\end{abstract}
+
+\section{An intrinsic condition}
+We take $\N=\{0,1,\ldots\}$. For $A\subseteq\N$, let $D(A)$ consist of
+the integers with infinitely many representations as $a-b$ with $a,b\in A$.
+Write $\gap(A)$ for the least positive integer $C$ such that $[z,z+C)$ meets
+$D(A)$ for every $z\in\Z$, and put $\gap(A)=\infty$ if there is none.
+All window bounds in this note are positive integers. Thus $\gap(A)=1$ means $D(A)=\Z$. For an infinite input zero recurs. Finite inputs have $D(A)=\varnothing$. If the positive recurring distances are $d_1<d_2<\cdots$, the constant includes the first gap $d_1$ from zero as well as all $d_{i+1}-d_i$.
+
+Erd\H{o}s and Graham \cite[p.~50]{eg} ask how far the positive density
+condition can be weakened, also for finite intersections. The main question
+in Formal Conjectures \cite{fc} asks for a sufficient condition on $A$.
+The following test uses just the order and gaps of a sequence in $A$.
+
+\begin{theorem}[Alternate gaps]\label{t:main}
+For every $A\subseteq\N$ and every integer $C\ge1$, $\gap(A)\le C$ if and
+only if $A$ contains an increasing sequence
+\[
+ x_0<y_0<x_1<y_1<\cdots
+\]
+whose widths $w_i=y_i-x_i$ satisfy
+\begin{equation}\label{eq:walk}
+ |w_{i+1}-w_i|\le C\quad(i\ge0),\qquad
+ \liminf_i w_i\le C,\qquad
+ \sup_i w_i=\infty .
+\end{equation}
+The intervening gaps $x_{i+1}-y_i$ are free. They may even be required to
+exceed any prescribed sequence. In the sufficient direction it is enough
+to bound the upward changes $w_{i+1}-w_i$.
+\end{theorem}
+
+\begin{proof}
+Fix $b\ge0$. At an arbitrarily late return, $w_i\le C$. If $w_i>b$ it
+belongs to $(b,b+C]$. Otherwise follow the walk to the first value above
+$b$. Such a value exists because every tail is unbounded, and the step
+bound puts it in $(b,b+C]$. By finite pigeonhole some width in that
+interval occurs infinitely often. The pairs are disjoint, so it belongs
+to $D(A)$. Reflection and the diagonal give the signed assertion.
+
+Conversely, from $v_{-1}=0$ choose successively
+\[
+ v_j\in D(A)\cap(v_{j-1},v_{j-1}+C]\qquad(j\ge0).
+\]
+Walk up and down this ladder, starting at its first rung and walking one
+rung farther on every trip. For example set $w_i=v_{\tau(i)}$, where
+$\tau(i)$ is the distance from $i$ to the nearest square. It vanishes on
+squares, reaches $n$ between $n^2$ and $(n+1)^2$, and changes by at most
+one. Each prescribed width has pairs arbitrarily far to the right.
+Take the next one after all previous endpoints and any desired buffer.
+\end{proof}
+\newpage
+
+
+\mh{A lossless formula}
+Among increasing sequences with unbounded alternate widths, minimize
+\[
+ \max\left\{\liminf_i w_i,\ \limsup_i(w_{i+1}-w_i)\right\}.
+\]
+The result is $\gap(A)$, with the minimum of an empty family taken as
+infinity. Finite upper bounds on these integer limits permit
+discarding a finite prefix to obtain the one-sided test. The theorem
+supplies a minimizing sequence whenever the answer is finite.
+
+\mh{Why the requirements matter}
+One set tests all four. Let $S=\{n^2,n^2+1:n\ge0\}$. Late distinct
+two-point blocks are separated by gaps tending to infinity, so
+$D(S)=\{-1,0,1\}$. Choose $x_i=(2i+1)^2$.
+Widths $4i+3$ omit the returns. Widths $1$ omit the high values.
+Alternating these choices omits the step bound. Reusing the pairs of
+width $4j+3$ at $j=\tau(i)$ satisfies all the width tests but loses order
+and distinctness.
+Each relaxation would admit $S$ with $C=4$.
+
+\section{A rule with no witness to guess}\label{s:rule}
+A colour rule is \emph{strictly causal} if its announcement at $n$ depends
+only on the bits $\mathbf1_A(i)$ for $i<n$. Announce a colour even at an
+integer that will turn out to be absent.
+\begin{theorem}[Testing by partition]\label{t:paint}
+For each $C\ge1$ a fixed strictly causal rule with colours $\N$ has the
+following property on every $A$.
+\begin{itemize}
+\item If $\gap(A)>C$, the announcements eventually become constant.
+\item If $\gap(A)\le C$, each colour class $A_j$ has $\gap(A_j)\le C$.
+\end{itemize}
+Consequently it is necessary and sufficient that each colour occur even
+once on $A$. At the least successful $C$, every $B$ between a single
+$A_j$ and $A$ has $\gap(B)=\gap(A)$.
+\end{theorem}
+
+\mh{Rule}
+Use levels $r=0,1,\ldots$ and a fixed list $c(r)$ in which every colour
+recurs. For instance list pairs $(i,j)$ in successive square shells
+$\max(i,j)=s$ and use the first coordinate. A level has one row of $r+1$
+pairs. Start each row at width $w=0$. Announce $c(r)$ before reading the
+next bit. On reading a new point $y$ of $A$, take the narrowest pair
+$(x,y)$ of unused points in the current row with
+\[
+                         w<y-x\le w+C .
+\]
+If one exists, replace $w$ by $y-x$ and discard all points read so far
+from further pairing. If the row is complete, advance one level and reset
+the width. Otherwise remain at this level. A point failing as right endpoint remains available as a future left endpoint.
+The Lean rule imposes an initial delay until $n\ge\max(C,r+1)$ at each
+level, discarding unpaired positions during a delay. This never obstructs
+the late pairs in the proof.
+
+\begin{proof}
+If $\gap(A)\le C$, at every waiting width $w$ some recurring difference
+in $(w,w+C]$ supplies a pair beyond the current cutoff. Hence the next
+success comes in finite time, even if an earlier pair of an accidental
+width is taken instead. Inductively all levels finish.
+
+If levels tend to infinity, each colour receives arbitrarily late complete
+rows of unbounded length. For any $b\ge0$ a row longer than $b$ increases
+from zero through $(b,b+C]$. The same pigeonhole argument as before gives
+the bound within that colour. Conversely a stalled row fixes the
+announcements and permits only finitely many colours. Monotonicity under
+inclusion gives the claim about $B$.
+\end{proof}
+
+The finite-pattern version asks, for every $r$, for $r$ disjoint ordered
+rows of length $r$ in $A$. Each row begins beyond the last point used by
+the preceding row. Other elements can be skipped. Each row starts at
+virtual width zero and takes strictly positive steps at most $C$. The
+preceding proofs also show that arbitrarily large such squares suffice.
+The row need not be found at a prescribed position.
+
+
+\section{Intersections and the memory threshold}
+\begin{theorem}[Synchronization]\label{t:sync}
+Let $A_0,A_1,\ldots$ be arbitrary subsets of $\N$. Fix any prescribed
+$g:\N\to\N$. The set $\bigcap_{i\ge0}D(A_i)$ meets every signed window
+of length $C\ge1$ precisely when one can perform the following construction.
+
+At stage $n$ lay down $n+1$ pairs, one from each $A_0,\ldots,A_n$, all
+of one positive width $w_n$. Lay them in this order after all previous
+pairs. Leave a gap greater than $g(n)$ after each pair of this stage,
+including its last one. The widths must satisfy \eqref{eq:walk}.
+\end{theorem}
+\begin{proof}
+A ladder chosen in the intersection lifts one pair at a time since each
+stage has only finitely many requests. Conversely the crossing argument
+gives one width occurring at unboundedly many stages in each prescribed
+positive window. Every fixed input participates in all sufficiently late
+stages. This same width therefore occurs infinitely often in each input.
+\end{proof}
+Finite families are included by repetition. The condition really does
+require synchronization. For instance, take isolated pairs with widths
+cycling through all positive even integers, each infinitely often, and
+in a second set do the same for all positive odd integers. Let the gaps
+between blocks grow to infinity in each set. Both constants are two.
+The common recurring set is just the diagonal.
+
+
+\begin{corollary}[Every choice of colours, simultaneously]\label{t:sim}
+Fix $C\ge1$. There is a single rule colouring each $A_i$ in countably
+many colours, using at time $n$ only finitely many membership bits of
+the family at positions strictly below $n$. If $\bigcap_i D(A_i)$ meets
+every window of length $C$, so does
+\[
+                        \bigcap_i D(A_{i,c_i})
+                \qquad\text{for every }(c_i)_{i\ge0}\in\N^\N ,
+\]
+where $A_{i,j}$ is the part of $A_i$ coloured $j$. For the least such
+$C$ the common optimum is preserved in every choice.
+\end{corollary}
+\begin{proof}
+Enumerate all nonempty finite tuples of naturals once. For a tuple of
+length $r$, announce its entries in inputs $0,\ldots,r-1$ and zero
+elsewhere for a whole row of $r$ increases starting at $w=0$.
+
+For one increase run all candidates $w<d\le w+C$ in parallel. Each
+scans for a fresh pair of width $d$ first in input zero, then in input
+one beyond the last point used by this candidate, and so on through
+$r-1$. Take the first candidate to finish, breaking ties by least width.
+Put $w=d$ and discard all seen positions before restarting. A common
+recurring candidate always finishes in finite time unless beaten.
+Hence every row finishes, and the next announcements depend only on
+strictly earlier data.
+
+Fix any infinite tuple. Its prefix rows have arbitrarily large length
+arbitrarily late. For each fixed $b\ge0$ they eventually cross $(b,b+C]$.
+Some width in that window occurs in infinitely many of these rows, hence
+arbitrarily late in every chosen part. Symmetry and zero finish the proof.
+Optimality follows by inclusion.
+\end{proof}
+The rule sees the family jointly. It need not make independent decisions
+on the inputs.
+
+\begin{theorem}[One pass]\label{t:read}
+Let $b(n)$ be any nonnegative integer budget tending to infinity. There is
+a one-pass rule on the membership bits, with integer outputs $s_n$, such
+that
+\[
+                         \liminf_n s_n=\gap(A)
+\]
+in the extended natural numbers. With a nondecreasing external budget,
+$O((b(n)+1)^3)$ bits of state suffice. The budget can grow arbitrarily
+slowly.
+\end{theorem}
+\begin{proof}
+Run the test of Section~\ref{s:rule} for each $C\ge1$. At step $n$ pause
+a copy if $C>b(n)$ or $r+1>b(n)$. On a pause discard its unpaired suffix,
+retain its counters and skip the current bit. Every fixed waiting state
+eventually has enough budget forever, so the proof by induction on successes
+is unchanged. Completed rows in a progressing copy still give the converse.
+
+Report the least $C$ completing a row at $n$, defaulting to $b(n)+1$.
+For any $L$ the score is at most $L$ infinitely often precisely when
+one of the finitely many copies $C\le L$ completes infinitely many rows.
+This gives the assertion including infinity. No finite prefix decides
+the answer on arbitrary inputs. It has both a finite extension and a
+cofinite extension.
+
+Given a current width $w$, only the last $w+C$ unused bits can help.
+A success empties this buffer, so a widening window never calls for a
+discarded bit. For nondecreasing $b$, at most $b(n)$ copies have started.
+Each needs three counters bounded respectively by $b(n),b(n),b(n)C$
+and a bit buffer of length at most $(b(n)+1)C$. Summing gives the stated
+space in a tabulation. The clock itself is supplied to the rule.
+\end{proof}
+
+\subsection{No bounded memory, even with arbitrary advice}
+The lower bound allows every time-dependent transition table and
+unbounded natural-valued outputs. Its conclusion concerns the recurrence
+profile of observations from one common machine. An observer who receives
+the entire time-stamped output sequence could simply read back the input.
+
+\begin{theorem}\label{t:lower}
+Fix a finite state set $S$, an initial state and transitions
+$s_{n+1}=T_n(s_n,a_n)$ on bits. For each $e\in\N$ choose any Boolean
+test $P_e(n,s_n,a_n)$. There are two input supports $A,B$ on which
+exactly the same tests succeed infinitely often, yet
+\[
+                \Z\setminus D(A)\ \text{is finite},\qquad D(B)=\{0\}.
+\]
+Both supports may have zero upper Banach density and count at most $g(N)$
+in $[0,N]$ for every $N$, for any preassigned unbounded nondecreasing
+$g:\N\to\N$. In particular no such machine can decide finiteness of
+$\gap$ by whether its numerical output has finite liminf.
+\end{theorem}
+
+\begin{proof}
+Write $Z(a,b)$ for the map on states produced by zeros on $[a,b)$. Its
+rank is its image size. Factorization shows that the rank of an interval
+is at most that of any subinterval. Take the largest $r$ such that
+arbitrarily long, arbitrarily late intervals have rank at least $r$.
+There exists $R$ such that intervals of length at least $R$ starting
+after $R$ have rank at most $r$. We can therefore find arbitrarily late
+and long $[a,b)$ in which every subinterval of length at least $R$ has
+rank $r$. In particular
+\[
+ \im Z(p,y)=\im Z(a,y)\quad(a\le p,\ p+R\le y\le b),
+\]
+by containment and equality of cardinalities.
+
+Construct blocks indexed by $j\ge0$. Prescribe $c_j>R$, listing each such
+distance infinitely often. Starting at the previous block end $l$, take
+one of the intervals above with $a\ge l+j+1$ and $g(a)\ge2j+2$. The new
+block is $[l,b)$. For candidates $a+c_j\le y<b$ record three items.
+\begin{enumerate}
+\item The zero-prefix map $Z(a,y)$.
+\item The exit map for a one at $y$ followed by zeros through $b-1$.
+\item For every possible state at $y$ and every $e<j$, whether this
+same suffix gives any hit of $P_e$.
+\end{enumerate}
+There are at most $|S|^{2|S|}2^{j|S|}$ records. Make the interval long
+enough to find two candidates $y<z$, at least $j+1$ apart, with the same
+record. Put $x=y-c_j$. Use ones only at $x,y$ in the short version of the
+block and at $x,z$ in the delayed version.
+
+The state just before $y$ is in $\im Z(x+1,y)=\im Z(a,y)$.
+Since $Z(a,z)=Z(a,y)$, the additional zeros up to $z$ fix every state in
+that image. The states entering the second ones coincide. Items 2 and 3
+give equal exit states and preservation of each short-block hit of index
+below $j$ in the delayed block. The starts of every subsequent block
+therefore agree for all mixtures.
+
+Take $B$ always delayed. Choose a set of blocks on which to switch to
+short for $A$. Meet every requested distance infinitely often and keep
+infinitely many witness blocks unswitched for every test recurring on $B$.
+This is possible by listing the two countable families of infinite block
+sets with repetitions and reserving a fresh later member for each request.
+Every recurring test on $B$ is retained. Every recurring test on $A$ also
+recurs on $B$ by the hit guarantee for $j>e$. All distances above $R$
+recur on $A$, whereas both the within-block and between-block gaps on $B$
+tend to infinity. The imposed count bound holds at each first one. After
+omitting the first $t$ blocks, any interval of length $t$ contains at most
+two points of either input, proving zero upper Banach density.
+
+For a natural-valued output $o(n,s,a)$, use the tests $o(n,s,a)\le e$. The
+recurrence profiles then determine identical liminfs. On paper the same holds for real values by using all rational strict upper cuts. The infimum of the recurrent cuts is the extended lower limit.
+\end{proof}
+
+
+\section{Partitioning without a supplied bound}
+The rule of Theorem~\ref{t:paint} uses a proposed $C$. Here is an exact
+price for dispensing with it. An announcement with anticipation $h$ at
+position $n$ may depend on bits through $n+h(n)$ inclusive. The public
+schedule $h:\N\to\N$ need not be monotone.
+
+\begin{theorem}\label{t:split}
+There exists a single rule of anticipation $h$ partitioning every $A$
+with $\gap(A)<\infty$ into two parts with finite constants if and only
+if $h(n)\to\infty$. In the positive direction one may form countably many
+disjoint subsets $B_c\subseteq A$ with $D(B_c)=D(A)$ even on inputs
+of infinite constant. Their union may have zero upper Banach density.
+Giving leftovers to one colour gives a partition preserving each
+recurring set, without asserting sparsity of that enlarged class.
+\end{theorem}
+
+\begin{proof}
+Suppose first $h(u)\le L$ for arbitrarily large $u$. Put left endpoints
+at such positions $u_i$ with $u_{i+1}\ge u_i+L+3i+2$. Having fixed the
+prefix, query the colour at $u_i$ with a one there, zeros through $u_i+L$ and a cofinite tail.
+Place its partner beyond the visible part, at width
+\[
+ w_i=\begin{cases}
+ L+1+c(r_i)&\text{for a red left endpoint},\\
+ L+1+r_i+c(i)&\text{for a blue left endpoint},
+ \end{cases}
+\]
+where $r_i$ counts earlier red left endpoints and $c(i)$ is the recurring
+list above with $c(i)\le i$. The decision at $u_i$ is final.
+The bound $w_i\le L+1+2i$ leaves an interblock gap greater than $i$.
+Thus every positive recurring distance must arise in infinitely many
+whole blocks.
+
+If red left endpoints occur infinitely often, the red counts just before
+them run through every natural number. Every width above $L$ recurs, but
+blue left endpoints have widths tending to infinity. Blue has no positive
+recurring difference. If red left endpoints stop, $r_i$ stabilizes at
+some $R$. Every width above $L+R$ then recurs, while red can no longer
+contain whole late blocks. Both inputs to this dichotomy have cofinite
+$D(A)$, and the construction allows the same sparsity bounds as in
+Theorem~\ref{t:lower} by moving left endpoints sufficiently far out.
+
+Now assume $h(n)\to\infty$. List requests $(c_i,d_i)$ in $\N^2$ with
+every pair occurring infinitely often. Set $H_i=\sum_{j=0}^i(d_j+j+2)$.
+For a first construction take a nondecreasing divergent allowance
+$g\le h$. For request $i$, take the least $x$ with both $x,x+d_i\in A$,
+$H_i\le g(x)$, and $[x,x+d_i]$ at distance greater than $i$ from every
+earlier chosen interval. If there is none leave this request empty.
+Give the endpoints to colour $c_i$. A zero width gives a singleton.
+Every request for a recurring distance succeeds since earlier intervals
+are finite in number. This proves equality of the recurring sets in all
+colours by inclusion and symmetry, including the diagonal. After removing
+the first $t$ requests, an interval of length $t$ meets at most one chosen
+interval. The union has zero upper Banach density.
+
+To see why failure of a request needs no oracle, truncate the search
+for request $i$ at starts $\le T$. Its outcome up to this cutoff depends
+only on bits through $T+H_i$. Indeed, an earlier request $j<i$ can interfere
+only at starts at most $T+d_i+i$, and $d_i+i+H_j\le H_i$. Induction
+proves the claim. For output at $n$ only requests with $H_i\le g(n)$
+need inspection, so the truncated finite search suffices. Choosing
+$g(n)=\min_{j\ge n}\min\{h(j),b(j)\}$ also enforces any fixed divergent
+count budget $b$ for the union, since $2(i+1)\le H_i$.
+
+For an effective rule with the given anticipation alone, use at $x$ the
+largest $t\le x$ such that $h(x+j)\ge t$ for every $0\le j\le t$.
+This allowance tends to infinity. Monotonicity is now unnecessary since
+if $n$ is a chosen endpoint then $n-x\le d_i\le H_i\le t$, so
+$H_i\le h(n)$. The same truncated search inspects finitely many values
+of the public schedule and reads input bits only through $n+h(n)$.
+\end{proof}
+
+
+\section{Selecting the actual endpoints}
+Colouring and selecting a witness are different tasks. In the latter the
+output bits mark exactly $x_0,y_0,x_1,y_1,\ldots$ in order. Even when
+$C$ is supplied, irrevocably marking the left endpoint is expensive.
+
+\begin{theorem}\label{t:sel}
+Fix $C\ge1$. A single rule with anticipation $h$ can mark a witness of
+\eqref{eq:walk} on every input of constant at most $C$ if and only if
+$h(n)\to\infty$. Without a supplied bound there is no continuous selector
+of such witnesses for \emph{some} finite bound, even on the subspace of
+inputs with cofinite $D(A)$.
+\end{theorem}
+\begin{proof}
+For step $i$ let $d=\tau(i)+C$. Scan unused left endpoints $x$ and take
+the first pair in lexicographic order for which
+\[
+  \tau(i)<y-x\le d,\qquad
+  x+d\le j+h(j)\quad(x\le j\le x+d).
+\]
+The second test is automatic for all sufficiently late $x$. The first
+test has arbitrarily late pairs. Thus every search ends on the promise.
+The intervals of possible widths have length $C$ in integers and their
+starts change by at most one. Consecutive choices differ by at most $C$.
+The zeros and peaks of $\tau$ give the rest of \eqref{eq:walk}.
+For the output through $n$ only candidate starts $x\le n$ need inspection.
+If their second test passes, $x+d\le n+h(n)$, whether $n$ is inside the
+inspected interval or beyond it. This proves the anticipation claim,
+even for the entire output prefix.
+
+Conversely, suppose $h(u)\le K$ arbitrarily late. Use isolated pairs with
+left endpoints at such positions, every positive integer scheduled
+infinitely often as width, and gaps tending to infinity. Choose each
+new start beyond the last visible input position of every earlier point
+of the set. Here $D(A)=\Z$. Any successful walk has arbitrarily late
+first crossings above $K+2C$ after small returns. At a crossing the
+selected width is at most $K+3C$, so late enough it must be a whole
+input pair. At its left endpoint $x$ the preceding width $w$ exceeds
+$K+C$. Erase all input points in $(x+K,x+w+C]$. This finite edit preserves
+$D(A)$ and all marks at or before $x$. Indeed earlier input points cannot
+see the edit and absent points cannot be marked. The selected left endpoint
+now lacks any permitted partner. The contradiction applies even to
+anticipation bounding just the current output bit.
+
+Finally give both input and output their product topologies. Suppose a
+continuous selector succeeds everywhere on the cofinite promise. Freeze
+a finite prefix forcing a first complete marked pair. At stage $j$ let
+$N$ exceed all frozen positions. Provisionally continue with isolated pairs
+whose gaps, including the boundary gap, exceed $N+j$, scheduling each width
+above $N+j$ infinitely often. This continuation is still in the promise.
+The last marked pair wholly inside the prefix has width less than $N$,
+whereas the first pair reaching outside has width greater than $N+j$.
+There is a jump exceeding $j$. By relative continuity freeze a sufficiently
+long prefix preserving this output, then append a pair with the next
+prescribed positive width. Schedule all positive widths infinitely often
+in the appended pairs. The limit has $D(A)=\Z$ and preserves the unbounded
+jumps, contradicting success at any finite bound.
+\end{proof}
+
+
+\section{An application and its limits}
+AfwAllah \cite[Section~4]{af} already exhibits separated odd-width pairs
+with the spectrum and packing obstruction below. We use this example to
+illustrate a family where the upper bound follows from upward steps before
+computing the recurring set. Let $(w_i)$ be \emph{any} sequence of positive
+odd integers with $w_0=1$, $w_{i+1}\le w_i+2$, infinitely many returns to
+one and no upper bound. Take any $x_0\ge0$ and
+\[
+  x_{i+1}-x_i\ge (i+3)^2,\qquad
+  A=\bigcup_{i\ge0}\{x_i,x_i+w_i\}.
+\]
+For example, $x_i=(i+3)^3$ and $w_i=1+2\tau(i)$ work. The downward
+moves and the placements of the blocks need no other regularity.
+
+\begin{proposition}\label{p:app}
+Every such $A$ has $\gap(A)=2$. Its upper Banach density is zero.
+It fails finite translate packing and neither of the two progression
+hypotheses of the pinned Formal Conjectures variant holds. No infinite
+subsequence with recurrent small gaps admits bounded upward jumps on
+\emph{all} successive gaps.
+\end{proposition}
+\begin{proof}
+We have $w_i\le1+2i$, so the distance to the next block tends to infinity.
+Theorem~\ref{t:main} gives $\gap(A)\le2$. Only within-block distances
+can recur. Thus $2\notin D(A)$, giving equality. Distinct even translates
+have finite intersection. A late small gap of any subsequence must lie
+within one block. Its next gap reaches a later block, proving the last
+assertion.
+
+An interval of length $H$ can meet $O(1+H^{1/3})$ blocks, uniformly in
+its start. Apart from the first intersected block, all subsequent starts
+lie in the interval, and the sum of any $l$ consecutive spacings is at least
+$\sum_{j=1}^l j^2$. This gives the density assertion. If a progression of
+$L$ steps of size $d$ is approximated within fixed error $E$, its witnesses
+are distinct once $d>2E$. Hence $L+1=O(1+(Ld+2E)^{1/3})$, so $L/d\to0$
+as $d\to\infty$.
+
+For clarity, the comparison test \cite{hhkk,fc} uses two progressions at
+steps $gp,gq$ with fixed $g>0$ and $p,q\to\infty$. Both alternatives
+require infinitely often an overlap of at least $\delta gpq$ with $\delta>0$
+fixed, possibly after shifting one hull. In the circular-gap alternative
+the largest gap of $H_0$ residues on a circle of circumference one is at
+least $1/H_0$, giving such a $\delta$. The slower progression, say of step
+$gp$ with $p\le q$, then has length at least $\delta q$ in steps, a
+contradiction.
+\end{proof}
+
+All positive odd widths in fact recur, by crossing. Thus $D(A)$ consists
+of zero and the odd integers. Run the strictly causal rule with $C=2$.
+Every class, and every subset of $A$ containing one class, has this
+\emph{entire} recurring set. Indeed losing any positive odd $d$ would
+leave $d,d+1$ both missing. The output need no longer have a prescribed
+two-point block at each index.
+
+\mh{Two pure power branches}
+The companion proof \cite{power} gives an arithmetic application without
+adding a separate shift to each value of a polynomial. For every $k\ge3$
+it constructs a single real $u\ge1$ with $u^k$ irrational such that
+\[
+  P_k(u)=\{n^k:n\ge0\}\cup\{\floor{(un)^k}:n\ge0\}
+\]
+has constant two and all the exclusions of Proposition~\ref{p:app}.
+The upper bound follows from explicit endpoints and Theorem~\ref{t:main}
+before computing the full recurring set. The same two-branch model also
+realizes the full descriptive complexity of the unrestricted question,
+even with a common infinite obstruction to translate packing. This last
+claim uses a different family of coefficients. Its construction codes
+inputs deliberately. It does not purport to decide arbitrary given reals.
+
+\newpage
+\section{Scope and comparison}
+Infinite-difference sets and positive density are classical
+\cite{st}. In group terminology $D(A)$ is the combinatorial derivative
+\cite{pro}. The identity $D(A+F)=D(A)+F-F$ for finite nonempty $F$ gives
+a familiar equivalent test by finite thickening. Arbitrary symmetric
+targets containing zero can be realized by well-separated pairs.
+In particular upper Banach density zero by itself cannot decide the
+question \cite{epad}. No priority for those facts is intended.
+
+The existence of a pair of some allowed width in every late tail is
+also a direct compactness reformulation. Our earlier window test
+\cite{ours} and the deficit equivalence of AfwAllah \cite{af} should be
+distinguished from his separate sufficient criteria. For example, his
+near-full occupancy hypothesis on long translates of subset-sum patterns
+would force recurrent triples, by fixing three points of one finite prefix
+and using the same translate-count argument as for two. Proposition
+\ref{p:app} excludes such triples. His few-exceptions test yields a
+uniform packing bound, also excluded here. The anonymous paper \cite{anon} classifies restricted digits and already
+characterizes arbitrary intersections by local approximation in Theorem~9.1.
+Its Theorem~2.1 selects pieces of given finite covers under pattern
+assumptions. Our causal rules construct their own countably many classes.
+For overlapping progressions see \cite{hhkk}.
+
+The point of the alternate-gap test is a single sequence with local
+constraints and no requested list of distances. The deterministic version
+dispenses with guessing the sequence. It simultaneously produces a
+partition, with the exact constants and limitations above. It cannot
+lower the descriptive complexity of the unrestricted property. The latter
+is $\Sigma^0_3$-complete under continuous reductions in the characteristic
+word topology \cite{ours}. The finite-state obstruction is stronger than
+a bound for a fixed finite collection of acceptance tests. It permits
+arbitrary decoding of countably many recurrence answers with an external
+clock, extending the usual advice setting \cite{advice}.
+
+We propose Theorem~\ref{t:main} together with Theorems~\ref{t:paint}
+and~\ref{t:sync} as an answer to the bounded-gap question. Its adequacy is
+a matter for judgment. We do not address every density optimization or
+weaker conclusion on the same page of \cite{eg}.
+
+\mh{What to check first}
+For a short route, compare the input-only hypothesis in Theorem~\ref{t:main}
+with its expanded signed statement in \File{AuditCore332.lean}. Read the two
+directions of the colour test in Section~\ref{s:rule} and check the
+implication for every individual colour. The alternative positive and
+negative statements are in \File{Online332.lean}. The synchronized pairs of Theorem~\ref{t:sync} are in \File{Sync332.lean}. The companion power example
+requires only the forward crossing argument for its upper bound.
+
+\mh{Verification and credit}
+Javi Lopez coordinated the investigation. \codex{} developed the
+mathematics in this note, wrote the proofs in Lean and prepared the text.
+Other Codex sessions tested arguments and looked for precedents. Prior
+work on the original window equivalence involved Claude. There has been no
+independent human certification of this note. The public source files
+\File{Answer332.lean} and \File{AuditCore332.lean} give the main question
+and an expanded statement. The larger audit includes the partition,
+selection, intersection and memory results. Corollary~\ref{t:sim} is a paper consequence. The space estimate is an
+implementation count from the proved support bounds. The illustrative
+two-point class above is proved here on paper. Its two-power counterpart
+is formalized.
+
+
+\newpage
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{eg}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc}
+Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question and
+separate progression variant.
+\bibitem{st}
+C.~L.~Stewart and R.~Tijdeman,
+\href{https://doi.org/10.4153/CJM-1979-085-6}{On infinite-difference sets},
+Canadian Journal of Mathematics 31 (1979), 897--910.
+\bibitem{pro}
+I.~V.~Protasov,
+\href{https://arxiv.org/abs/1210.0696}{Combinatorial Derivation},
+arXiv:1210.0696 (2012).
+\bibitem{hhkk}
+W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/pdf/2611.00782v1}
+{Recurring differences from overlapping arithmetic progressions},
+Hexagon 2611.00782v1 (2026).
+\bibitem{af}
+F.~AfwAllah, \href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}
+{A Sidon packing criterion for recurrent differences}, revision \texttt{e89eb71}, Sections 1--6 (2026).
+\bibitem{anon}
+Anonymous, \href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion
+theorem for sparse sets}, v1, 25 December 2026, Sections 2, 6--7 and 9.
+\bibitem{advice}
+G.~Dou\'eneau-Tabot,
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2018.122}{On the Complexity
+of Infinite Advice Strings}, ICALP 2018, Definition 16.
+\bibitem{epad}
+Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/332}{Working report on problem 332},
+Sections 2--4 (2026).
+\bibitem{ours}
+J.~Lopez, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/tree/a0f4047b7fef3976de205362b9b085ea607e6676}
+{Recurring differences and sparse sets}, prior Lean development and
+\href{https://erdosproblemaday.com/submission/fpe3zm}{review record}, 2026.
+\bibitem{power}
+J.~Lopez, \emph{Recurring differences on two power branches}, companion
+note in the same repository (2026).
+\end{thebibliography}
+\end{document}

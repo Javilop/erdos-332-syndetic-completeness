@@ -1,8 +1,28 @@
-# Recurring differences and sparse sets · Erdős 332
+# Alternate gaps and recurring differences · Erdős 332
 
-We give a necessary and sufficient condition for the recurring differences of a set of natural numbers to have bounded gaps. We also prove a sharp obstruction to criteria of lower descriptive complexity, even for sets with uniformly sparse intervals.
+[Main paper (9 pages)](ALTERNATE.pdf) · [Two power branches (6 pages)](POWERS.pdf) · [Short Lean statement](Answer332.lean) · [Expanded version](AuditCore332.lean) · [Full checks](Audit332.lean)
 
-[Formal Conjectures, pinned target](https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean#L30-L58) leaves the sufficient condition to the solver and requires human judgment of its mathematical value. The definitions and the question signature in [Criterion.lean](Criterion.lean) match that target. The placeholder is replaced by a specific predicate and its implication is proved. We use the [separate progression criterion](https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean#L63-L148) for comparison. Its previously solved implication is credited in the [Palomar entry linked there](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000060&version=1).
+**Proposed answer for arbitrary subsets of the natural numbers.** Let D(A) be the integers with infinitely many representations as a difference of two members of A. Fix any positive integer C. Then D(A) meets every half-open interval of length C starting at an integer if and only if A has a subsequence
+
+> x₀ < y₀ < x₁ < y₁ < … whose alternate gaps wᵢ = yᵢ − xᵢ are unbounded,
+> return infinitely often to [1,C], and satisfy |wᵢ₊₁ − wᵢ| ≤ C.
+
+The intervening gaps are free. The same constant works both ways. The sufficiency proof needs only the upward step bound. Start at a late return and cross a prescribed height. Some width in the next C positions recurs infinitely often. For necessity, walk up and down a ladder of recurrent widths and realize each step beyond all earlier endpoints. [Four tests of weakened hypotheses](Checks332.lean) use one common input.
+
+**A way to use the result without guessing the sequence.** The [colour rule](Colour332.lean) announces a colour at each index before reading its membership bit. On every input, seeing every colour even once on A is equivalent to the bound C. Whenever this happens every colour class inherits that bound. At the optimum, any subset containing one class inherits the optimum. The algorithm and proof are on page 2 of the main paper.
+
+| Further result | Where to check |
+| --- | --- |
+| Common widths for countably many sets with prescribed buffers | [Sync332](Sync332.lean), main paper §3 |
+| Best gap as a one-pass lower limit, with arbitrarily slowly growing memory and a finite-state obstruction even with a clock | [Stream332](Stream332.lean), [ClockBarrier332](ClockBarrier332.lean), main paper §3 |
+| Exact look-ahead threshold for partitioning without C and for marking actual pairs with C | [Dichotomy332](Dichotomy332.lean), [Effective332](Effective332.lean), [SelectMain332](SelectMain332.lean), §§4–5 |
+| For every k ≥ 3 one explicit u with optimal constant two on the union of k-th powers and the floors of (un)ᵏ, outside three earlier hypotheses | [PowerWave](PowerWave.lean), [PowerSeparation](PowerSeparation.lean), companion §§1–2 |
+| Full complexity inside a compact family with a common asymptotic minimum and a common infinite packing obstruction | [PowerCritical](PowerCritical.lean), companion §3 |
+| Separate continuous transformation preserving every optimal constant, including infinity | [PowerNormal](PowerNormal.lean), [PowerMinimum](PowerMinimum.lean), companion §4 |
+
+The papers mark which consequences are on paper, including simultaneous colouring of countable families, the Hausdorff dimension estimate and the normalized accumulation-set application. No claim is made to solve the separate density optimization on page 50 of Erdős and Graham. See the main paper, §7, for comparison with the work of Fahd AfwAllah, the anonymous note on structural sufficient conditions, and earlier criteria.
+
+[Formal Conjectures, pinned target](https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean#L30-L58) leaves the sufficient condition to the solver and requires human judgment of its mathematical value. [Criterion.lean](Criterion.lean) copies the definitions. [Answer332.lean](Answer332.lean) provides the answer and matches the theorem signature. Earlier revisions used the finite-window test described below. We use the [separate progression criterion](https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean#L63-L148) for comparison. Its previously solved implication is credited in the [Palomar entry linked there](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000060&version=1).
 
 ## A sufficient condition on successive gaps
 
@@ -32,7 +52,7 @@ increase by at most three and return to values at most two.
   The first two translation parameters differ by 68, a missing difference.
 * Both alternatives of the pinned progression test fail.
 
-For a quick check, read [the expanded statements](Audit332.lean#L79-L129)
+For a quick check, read [the expanded statements](Audit332.lean#L92-L137)
 and [the two window bounds](Window332.lean#L34-L59). The main comparison
 is [double_separation](Double332.lean). It uses
 [the progression estimate](SEPARATION.md) for the **undisplaced** set,
@@ -40,7 +60,7 @@ whose recurring differences are all of ℤ. Moving each point by zero or one
 preserves the exclusion of that criterion. The examples with prescribed
 counting function in [FREQUENCY.md](FREQUENCY.md) use separate schedules.
 
-## The criterion
+## Earlier finite-window equivalence
 
 For a fixed difference d in ℤ, count the ordered pairs of elements of A with first entry minus second entry equal to d. Write D(A) for the differences having infinitely many witnesses. Our theorem [natural_iff](Results.lean) says that D(A) has bounded gaps exactly when
 
@@ -63,26 +83,23 @@ The complexity result concerns the entire family of inputs. It does not rule out
 
 ## Reproduction
 
-Use Python 3.10+, Lean 4.36.0, Git, Lake and the Mathlib cache tools. The public workflow pins the Linux Lean binary digest and uses read-only repository permissions.
+Use Python 3.10+, Lean 4.36.0, Git, Lake and the Mathlib cache tools. The public workflow pins the Linux Lean binary digest and uses read-only repository permissions. Run from the checkout root. Choose the short or full route. Each rebuilds all local modules on its route sequentially with one Lean thread and a new working directory.
 
-```sh
-python3 -Bu verify.py --sources-only
-python3 -Bu verify.py
-```
+| Command | Scope |
+| --- | --- |
+| `python3 -Bu verify.py --sources-only` | Offline inventory and statement controls only, no compilation |
+| `python3 -Bu verify.py --core` | Main question, exact constant and counterexamples. Six modules, 13 axiom reports, six altered targets and fresh kernel replay of AuditCore332 |
+| `python3 -Bu verify.py` | Full public check, including the short statements. 83 modules, 170 reports in Audit332, 24 altered targets in the two audits combined and fresh kernel replay of Audit332 |
 
-The first command checks the inventory and the included text reference offline. The second compares that text to its pinned public revision, retrieves the pinned Mathlib tree and its dependencies, loads their library cache, and builds the 28 local modules from source in a fresh directory. It compares all 76 axiom reports, rejects ten altered targets, and runs `leanchecker --fresh -v Audit332`. The reference under `reference/` is inert text and is never imported. Its open questions are deliberately left as in the original.
+Each online proof command downloads the pinned reference and compares it byte for byte, fetches the pinned Mathlib source tree and dependencies and retrieves library caches for its imports. The reference under `reference/` is inert text and is never imported. Its open questions are deliberately left as in the original. The inventory, two definitions, theorem signature and comparison predicate are checked even on the short route.
 
-The source checks compare the full progression test with its pinned definition
-and reject four changes to the reference statements. Two of the Lean controls
-strengthen the window bound to one and assert recurrence of 68. Lean also proves
-the negations of both changed conclusions. See
-[the explicit counterexample](Window332.lean#L47-L59).
+The final replay uses `leanchecker --fresh -v` on the named root and all transitive dependencies. The source checks reject four changes to reference statements. A failed altered-target test means the displayed proof no longer type-checks at the altered statement. To see the mathematics behind particular controls read [the square-block obstruction](Checks332.lean) and [the explicit failure of the unit bound and recurrence of 68](Window332.lean#L47-L59).
 
-For an offline proof run use `python3 -Bu verify.py --local-cache DIR`. DIR must contain a complete marker file named `complete`, the identical `revisions.txt`, and the eight corresponding prebuilt library directories, each of which is a Lean import root. The command trusts that dependency cache and rebuilds every local proof in a new directory. No online check is made in this mode. Lake's additional Cli dependency is pinned by the online path and does not occur in the local proof imports.
+For offline proof runs append `--local-cache DIR` to either proof command. DIR must contain a marker file named `complete`, the identical `revisions.txt`, and the eight corresponding prebuilt library directories, each of which is a Lean import root. The command trusts that dependency cache and rebuilds every local proof on the chosen route. No online check is made in this mode. Lake's additional Cli dependency is pinned by the online path and does not occur in the local proof imports.
 
 ## Credit and scope
 
-Javi Lopez coordinated this work. The research notes prepared with Claude introduced the proposed criterion and sparse pair reduction. OpenAI Codex (Astra) wrote and tested this Lean development, including the first-prefix construction, signed formulations, quantitative sparse bounds and diagonal argument. Codex also developed and formalized the successive-gap threshold, the counting and harmonic refinements, the progression estimate and the displacement construction. The prefix implementation adapts the method from [the earlier work on #338](https://github.com/Javilop/erdos-338-restricted-order/blob/main/Column.lean).
+Javi Lopez coordinated this work. The research notes prepared with Claude introduced the earlier finite-window test and sparse pair reduction. OpenAI Codex (Astra) wrote and tested this Lean development, including the first-prefix construction, signed formulations, quantitative sparse bounds and diagonal argument. Codex also developed and formalized the successive-gap threshold, the counting and harmonic refinements, the progression estimate and the displacement construction. Codex developed the new alternate-gap criterion, the colouring, selection, common-width and streaming theorems, the power constructions and both papers. Parallel Codex sessions tested the proofs and checked related work. The prefix implementation adapts the method from [the earlier work on #338](https://github.com/Javilop/erdos-338-restricted-order/blob/main/Column.lean).
 
 A related construction is Igor Protasov's [Combinatorial Derivation, §§3 and 5](https://arxiv.org/abs/1210.0696). In ℤ, the group derivative is the recurring-difference set. Section 5.1 builds a preimage of a prescribed symmetric set containing zero. Our proof needs a continuous family of outputs with prescribed sparsity and two alternative promises. For related classifications of other size properties see [The descriptive look at the size of subsets of groups](https://arxiv.org/abs/1703.00174). No priority or external verdict is implied.
 

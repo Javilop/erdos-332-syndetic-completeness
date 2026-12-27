@@ -17,13 +17,24 @@ MODULES = """
 Criterion Pairs Reduction Borel Diagonal Sparse Results Rise332 Ramp332 Copies332 Thin332
 Threshold332 Scheduled332 Frequency332 Harmonic332 Local332 Newton332 Blocks332
 Separation332 Certificate332 Reference332 Exclusion332 Witness332 Lacunary332 Transfer332
-Double332 Window332 Audit332
+Double332 Window332 Staircase332 Excursions332 Answer332 Checks332 AuditCore332 Greedy332
+Recover332 Stream332 ClockMove332 ClockBlock332 ClockPlan332 ClockThin332 ClockSparse332
+ClockBarrier332 ClockVsStair332 Online332 SlotBounds332 Adversary332 Obstruction332
+Thinning332 ThinBounds332 Replay332 SharpSplit332 Dichotomy332 Effective332 PowerBase
+PowerInterface PowerNode PowerInterval PowerEstimate PowerRounding PowerExclude PowerCross
+PowerCrossContinuity PowerLabels PowerLabelsSharp PowerContinuity PowerComplete PowerWave
+PowerDensity PowerAP PowerSeparation PowerNormal Colour332 Sync332 PowerMinimum
+PowerCritical SelectBase332 SelectPairs332 SelectContinuous332 SelectLower332
+SelectUpper332 SelectFinite332 SelectMain332 AuditSelect332 Audit332
+""".split()
+CORE = """
+Criterion Staircase332 Excursions332 Answer332 Checks332 AuditCore332
 """.split()
 REPORTS = """
 mem_iff tails_iff erdos_332 window_open upper continuous_output recurrent_slot
 finite_columns multiples gaps_of_multiples reduction continuous_reduction sigma_locus
-pulse_continuous pulse_frequent universal sigma_complete sigma_diagonal strict no_separator
-no_simple_sufficient not_pi_locus output_interval_bound output_banachZero
+pulse_continuous pulse_frequent universal sigma_complete sigma_diagonal strict
+no_separator no_simple_sufficient not_pi_locus output_interval_bound output_banachZero
 exists_sparse_padding natural_iff zero_mem many_of_source budget_closed sparse_universal
 sparse_barrier Rise.necessary Rise.sufficient Rise.iff_returns Rise.erdos_332_rise
 Rise.ramp_holes Rise.holes_persist Rise.copies_sparse Rise.unbounded_counterexample
@@ -34,12 +45,43 @@ Rise.Separation.local_third Rise.Separation.near_square Rise.Separation.short_ap
 Rise.Separation.certificate_lower Rise.Separation.concrete_witness
 Rise.Separation.circular_lower Rise.Separation.no_overlap Rise.Separation.excluded
 Rise.Separation.separated Rise.Packing.Near.range Rise.Packing.Near.unique
-Rise.Packing.bits_zero Rise.Packing.bits_le Rise.Packing.shifts_avoid Rise.Packing.lacunary
-Rise.Packing.moved_mono Rise.Packing.moved_control Rise.Packing.moved_returns
-Rise.Packing.moved_unbounded Rise.Packing.inside Rise.Packing.recurring_iff
-Rise.Packing.packing Rise.Packing.arbitrary_packing Rise.Packing.moved_syndetic
-Rise.Packing.double_separation Rise.Packing.window_three Rise.Packing.finite_intersection
-Rise.Packing.missing_68 Rise.Packing.no_unit_window
+Rise.Packing.bits_zero Rise.Packing.bits_le Rise.Packing.shifts_avoid
+Rise.Packing.lacunary Rise.Packing.moved_mono Rise.Packing.moved_control
+Rise.Packing.moved_returns Rise.Packing.moved_unbounded Rise.Packing.inside
+Rise.Packing.recurring_iff Rise.Packing.packing Rise.Packing.arbitrary_packing
+Rise.Packing.moved_syndetic Rise.Packing.double_separation Rise.Packing.window_three
+Rise.Packing.finite_intersection Rise.Packing.missing_68 Rise.Packing.no_unit_window
+necessity sharp_answer Staircase.excursions_of_bound Staircase.of_rising_pairs
+Staircase.excursions_iff Staircase.erdos_332_excursions Tests.obstruction
+Tests.drop_returns Tests.drop_unbounded Tests.drop_steps Tests.drop_order
+Staircase.erdos_332_iff Staircase.squares_iff Staircase.accepts_iff Staircase.recover
+Staircase.optimum Staircase.diverges Staircase.stream_accepts Staircase.bounded_stream
+Staircase.score_eq_stream Staircase.stream_recover Clock.indistinguishable
+Clock.no_decoder Clock.no_muller Clock.same_liminf Clock.no_liminf_decision
+Clock.no_liminf_optimum Clock.no_sparse_match Online.online_partition
+Online.sharp_partition Online.general Online.optimal_subsets
+Thinning.arbitrary_anticipation Thinning.readBit_spec Anticipation.obstruction
+Anticipation.known Anticipation.universal_iff Anticipation.sharp_threshold
+Anticipation.machine_reads Anticipation.machine_parts Anticipation.effective_iff
+Power.encoded Power.continuous_beta Power.non_integral Power.realize Power.spec
+Power.threshold Power.always_present Power.avoids Power.power_complete Power.via_endpoints
+Power.wave_bound Power.wave_sharp Power.cube_count Power.power_banach Power.late_triples
+Power.outside_rise Power.outside_progression Power.wave_avoids Power.separated_wave
+Normal.exact_ray Normal.single_query Normal.preserve Normal.normal_form restore blind
+paint_bound inherits causal_iff one_pass Sync.synchronized_iff Sync.erdos_332_countable
+Power.near_label Power.lower_of_no_smaller Power.near_iff Normal.form_iff
+Normal.exact_minimum Normal.escape Rise.Separation.excluded_of_short
+Select.fixed_threshold Select.pointwise_iff Select.sparse_iff Select.flexible_iff
+Select.selects_iff Select.Scan.readAt_spec Select.Scan.run_correct Select.Scan.run_iff
+Select.Scan.run_selects_iff Select.continuous_counterexample Select.no_continuous_selector
+Select.unknown_cofinite Select.unknown_gap Power.uniformly_critical
+Power.critical_complete
+""".split()
+CORE_REPORTS = """
+mem_iff erdos_332 necessity sharp_answer Staircase.excursions_of_bound
+Staircase.of_rising_pairs Staircase.excursions_iff Staircase.erdos_332_excursions
+Tests.obstruction Tests.drop_returns Tests.drop_unbounded Tests.drop_steps
+Tests.drop_order
 """.split()
 FCSHA = "dcfa7ca3db5d975578c930a07ceb4fe03eaa857f"
 URL = f"https://raw.githubusercontent.com/google-deepmind/formal-conjectures/{FCSHA}/FormalConjectures/ErdosProblems/332.lean"
@@ -73,7 +115,7 @@ def manifest():
         recorded.add(name)
     require(recorded == {m + ".lean" for m in MODULES} | {"verify.py", "lean-toolchain",
             "revisions.txt", "README.md", "RISE.md", "FREQUENCY.md", "SEPARATION.md", "PACKING.md", "LICENSE-Formal-Conjectures.txt", ".github/workflows/verify.yml",
-            "reference/332.lean.txt"}, "Inventory mismatch")
+            "reference/332.lean.txt", "ALTERNATE.pdf", "ALTERNATE.tex", "POWERS.pdf", "POWERS.tex"}, "Inventory mismatch")
 
 def check_ref(text, fc):
     for token in ("noncomputable def D_A ", "def HasBoundedGaps "):
@@ -83,7 +125,7 @@ def check_ref(text, fc):
     sig = "theorem erdos_332 (A : Set ℕ) : erdos_332.answer A → HasBoundedGaps (D_A A) :="
     require(sig in fc and sig in text, "Formal Conjectures signature mismatch")
 
-def sources(online):
+def sources(online, core=False):
     manifest()
     ref = (ROOT / "reference/332.lean.txt").read_bytes()
     require(digest(ref) == FC_HASH, "Bad reference")
@@ -107,7 +149,9 @@ def sources(online):
     require(test_matches(copied), "Progression test differs")
     altered = copied.replace("circularGap v B.q H ≤","circularGap v B.q H <")
     require(not test_matches(altered), "Altered progression test accepted")
-    criterion = (ROOT / "Criterion.lean").read_text()
+    criterion = (ROOT / "Criterion.lean").read_text() + "\n" + (ROOT / "Answer332.lean").read_text()
+    require("def erdos_332.answer (A : Set ℕ) : Prop :=\n  ∃ C : ℕ, Excursions A C\n" in criterion,
+            "The answer predicate has changed")
     check_ref(criterion, fc)
     for a,b in [("Set.Infinite", "Set.Finite"), ("s < z", "s ≤ z"), ("A → HasBounded", "A ↔ HasBounded")]:
         try:
@@ -117,15 +161,17 @@ def sources(online):
         raise RuntimeError("Bad statement accepted " + a)
     imports = set()
     graph = {}
+    wanted = CORE if core else MODULES
     for mod in MODULES:
         src = (ROOT / (mod + ".lean")).read_text()
         code = re.sub(r"--[^\n]*", "", re.sub(r"/-.*?-/", "", src, flags=re.S))
-        require(not re.search(r"\b(?:sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by|extern)\b",code), mod)
+        require(not re.search(r"\b(?:sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by|extern|run_cmd|opaque)\b",code), mod)
         deps = re.findall(r"^import ([\w.]+)$",code,re.M)
         graph[mod] = set()
         for d in deps:
             if d.startswith("Mathlib."):
-                imports.add(d)
+                if mod in wanted:
+                    imports.add(d)
             else:
                 require(d in MODULES[:MODULES.index(mod)], "Unlisted dependency " + d)
                 graph[mod].add(d)
@@ -134,6 +180,11 @@ def sources(online):
         if m in used:
             used.update(graph[m])
     require(used == set(MODULES), "Disconnected proof")
+    short = {"AuditCore332"}
+    for m in reversed(MODULES):
+        if m in short:
+            short.update(graph[m])
+    require(short == set(CORE), "Wrong dependency set in short test")
     print("PASS inventory, pinned reference, two verbatim definitions, full progression test, target, four changed reference tests")
     return sorted(imports)
 
@@ -183,62 +234,98 @@ def libraries(work,modules,local):
         require(not run(root,"git","status","--porcelain","--untracked-files=no"),"Dependency changed")
     return [p / ".lake/build/lib/lean" for p in dirs]
 
-def reports_ok(t):
-    expect = [f"'Erdos332.{name}' depends on axioms: [propext, Classical.choice, Quot.sound]" for name in REPORTS]
-    # This arithmetic lemma does not use choice. Preserve its exact shorter list.
-    k = REPORTS.index("gaps_of_multiples")
-    expect[k] = expect[k].replace("Classical.choice, ", "")
+# These controls deliberately mutate one type at a time. They test the bridge.
+# Failure to type-check is not in general a proof that a replacement is false.
+SHORT_CHANGES = [
+    ("∀ N, ∃ i ≥ N, y i ≤ x i + C", "True"),
+    ("∀ B, ∃ i, x i + B < y i", "True"),
+    ("y i < x (i+1)", "True"),
+    ("d < z + (C:ℤ)", "d ≤ z + (C:ℤ)"),
+    ("¬ HasBoundedGaps (D_A {a", "HasBoundedGaps (D_A {a"),
+    ("(∀ i, y (i+1) + x i ≤ x (i+1) + y i + C ∧\n            y i + x (i+1) ≤ x i + y (i+1) + C) ∧", "True ∧"),
+]
+FULL_CHANGES = [
+    ("a < b", "a ≤ b"),
+    ("n + M", "n + 2*M"),
+    ("x (m,n) = true", "x (m,n) = false"),
+    ("⊆ {0}", "= ∅"),
+    ("f (a (i+1) - a i)", "f (a (i+1) - a i + 1)"),
+    ("ncard * g N", "ncard * (g N + 1)"),
+    ("¬ Reference.sufficientCondition", "Reference.sufficientCondition"),
+    ("¬ Separation.Reference.sufficientCondition", "Separation.Reference.sufficientCondition"),
+    ("d < z+3 := window_three z", "d < z+1 := window_three z"),
+    ("(68 : ℤ) ∉ D_A", "(68 : ℤ) ∈ D_A"),
+    ("∀ v, ∃ n ∈ A, paint C A n = v) ↔", "∃ v, ∃ n ∈ A, paint C A n = v) ↔"),
+    ("g n ≤ C) ↔ Excursions A C", "g n < C) ↔ Excursions A C"),
+    ("Sync.Walk w C ∧ Sync.Positions A w g x", "Sync.Walk w (C+1) ∧ Sync.Positions A w g x"),
+    ("¬ Bound (Power.family k u) 1", "Bound (Power.family k u) 1"),
+    ("< C + ε) ↔", "≤ C + ε) ↔"),
+    ("h a v)) = D_A (ones a)", "h a v)) = ∅"),
+    ("j ≤ n+h n, a j = b j","j < n+h n, a j = b j"),
+    ("¬ ∃ f : Select.Domain","∃ f : Select.Domain"),
+]
+
+def reports_ok(t,names):
+    expect = []
+    for name in names:
+        axioms = "propext, Classical.choice, Quot.sound"
+        if name in {"gaps_of_multiples","Tests.drop_unbounded","Anticipation.machine_reads"}:
+            axioms = "propext, Quot.sound"
+        expect.append(f"'Erdos332.{name}' depends on axioms: [{axioms}]")
     return t.strip().splitlines() == expect
 
-def proof(wd,libs):
+def mutate(wd,mod,lit):
+    raw = (wd/(mod+".lean")).read_text().split("#print axioms",1)[0]
+    for i,(before,after) in enumerate(lit,1):
+        require(raw.count(before)==1, "Changed target missing or ambiguous")
+        (wd/"Altered.lean").write_text(raw.replace(before,after))
+        test=sp.run([*FLAGS,"Altered.lean"],cwd=wd,text=True,stdout=sp.PIPE,stderr=sp.STDOUT)
+        app = mod == "Audit332" and i in (3,6)
+        diagnostic = "error: Application type mismatch" if app else "error: Type mismatch"
+        if test.returncode!=1 or test.stdout.count("error:")!=1 or diagnostic not in test.stdout:
+            print(test.stdout)
+            raise RuntimeError("Unexpected control result " + mod + " " + str(i))
+        print("PASS altered target",mod,i,repr(before),"->",repr(after),"rejected by type mismatch")
+
+def proof(wd,libs,core):
     wd.mkdir()
     os.environ["LEAN_PATH"] = os.pathsep.join(map(str,[wd,*libs]))
-    for mod in MODULES:
+    jobs = CORE if core else MODULES
+    print("Sequential compilation of",len(jobs),"modules")
+    for mod in jobs:
         shutil.copyfile(ROOT/(mod+".lean"),wd/(mod+".lean"))
+        start = time.monotonic()
         result = sp.run([*FLAGS,"-o",mod+".olean",mod+".lean"],cwd=wd,stdout=sp.PIPE,stderr=sp.STDOUT,text=True)
         if result.stdout:
             print(result.stdout)
         require(not result.returncode, "Build error in " + mod)
-        print("PASS source", mod)
-    require(reports_ok(result.stdout) and not reports_ok("") and not reports_ok(result.stdout.replace("propext","sorryAx",1)),
-            "Axiom audit failure")
-    print("PASS",len(REPORTS),"axiom reports plus two negative controls")
-    raw = (wd/"Audit332.lean").read_text()
-    # The last two targets are false for this same set. Window332 proves
-    # their negations (no_unit_window and missing_68) before these tests run.
-    for i,(before,after) in enumerate([("a < b","a ≤ b"),("n + M","n + 2*M"),
-            ("x (m,n) = true","x (m,n) = false"), ("⊆ {0}","= ∅"),
-            ("f (a (i+1) - a i)","f (a (i+1) - a i + 1)"),
-            ("ncard * g N","ncard * (g N + 1)"),
-            ("¬ Reference.sufficientCondition", "Reference.sufficientCondition"),
-            ("¬ Separation.Reference.sufficientCondition", "Separation.Reference.sufficientCondition"),
-            ("d < z+3 := window_three z", "d < z+1 := window_three z"),
-            ("(68 : ℤ) ∉ D_A", "(68 : ℤ) ∈ D_A")],1):
-        require(raw.count(before)==1, "Control has multiple or missing occurrences")
-        case = ("import Results\n" + raw.split("import Results\n",1)[1].split("#print axioms",1)[0]).replace(before,after)
-        (wd/"Altered.lean").write_text(case)
-        test=sp.run([*FLAGS,"Altered.lean"],cwd=wd,text=True,stdout=sp.PIPE,stderr=sp.STDOUT)
-        diagnostic = "error: Application type mismatch" if i in (3,6) else "error: Type mismatch"
-        if test.returncode!=1 or test.stdout.count("error:")!=1 or diagnostic not in test.stdout:
-            print(test.stdout)
-            raise RuntimeError("Unexpected control result " + str(i))
-        print("PASS altered target",i,repr(before),"->",repr(after),"rejected by type mismatch")
-    sp.run(["leanchecker","--fresh","-v","Audit332"],cwd=wd,check=True)
-    print("PASS kernel replay of Audit332 and its transitive dependencies")
+        print("PASS source", mod, round(time.monotonic()-start,1), "s")
+        if mod in ("Audit332","AuditCore332"):
+            names = REPORTS if mod == "Audit332" else CORE_REPORTS
+            require(reports_ok(result.stdout,names) and not reports_ok("",names)
+                    and not reports_ok(result.stdout.replace("propext","sorryAx",1),names),
+                    "Axiom audit failure " + mod)
+            print("PASS",len(names),"axiom reports plus two negative controls at",mod)
+    mutate(wd,"AuditCore332",SHORT_CHANGES)
+    if not core:
+        mutate(wd,"Audit332",FULL_CHANGES)
+    sp.run(["leanchecker","--fresh","-v",jobs[-1]],cwd=wd,check=True)
+    print("PASS kernel replay of",jobs[-1],"and its transitive dependencies")
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--local-cache", type=Path, help="Prebuilt offline cache layout described in README")
     parser.add_argument("--sources-only",action="store_true",help="Offline source and reference controls only")
+    parser.add_argument("--core", action="store_true", help="Only the main iff, its exact bound and counterexamples")
     opt=parser.parse_args()
-    modules=sources(not opt.local_cache and not opt.sources_only)
+    modules=sources(not opt.local_cache and not opt.sources_only, opt.core)
     if opt.sources_only:
         return
     os.environ.update(LEAN_NUM_THREADS="1", OMP_NUM_THREADS="1")
     require("611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9" in run(ROOT,"lean","--version"),"Wrong Lean")
     with TemporaryDirectory(prefix="proof332-") as tmp:
         work=Path(tmp)
-        proof(work/"fresh",libraries(work,modules,opt.local_cache))
+        proof(work/"fresh",libraries(work,modules,opt.local_cache),opt.core)
 
 if __name__=="__main__":
     main()

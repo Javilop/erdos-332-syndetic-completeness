@@ -70,7 +70,15 @@ private lemma width {g K p L : ℤ} {δ : ℝ} (hk : 0 < K) (hp : 0 < p)
   rw [mul_assoc] at h₁
   exact_mod_cast h₁.trans h₂
 
-lemma no_overlap {g C : ℤ} {B : ℕ → Block} (h : regularModels exampleSet g C B)
+/-- No sequence of long approximate progressions with lengths at least a
+fixed fraction of their step can occur as the step tends to infinity. -/
+def Short (A : Set ℕ) : Prop :=
+  ∀ C K : ℤ, 0 ≤ C → 0 < K →
+    ∃ M : ℤ, ∀ (d L z : ℤ), M ≤ d → 0 ≤ L →
+      (∀ i : ℤ, 0 ≤ i → i ≤ L → ∃ a : ℕ, a ∈ A ∧ |(a : ℤ)-(z+d*i)| ≤ C) →
+      K*L < d
+
+lemma no_overlap_of_short {A : Set ℕ} (hA : Short A) {g C : ℤ} {B : ℕ → Block} (h : regularModels A g C B)
     {δ : ℝ} (hδ : 0 < δ) (r : ℕ → ℤ) :
     ¬ ∃ᶠ n in atTop, δ ≤ hullOverlap g (B n) (r n) / ((g : ℝ) * (B n).p * (B n).q) := by
   obtain ⟨hg,hc,hp,hq,_,hl,hr,htp,htq,_,ha⟩ := h
@@ -81,7 +89,7 @@ lemma no_overlap {g C : ℤ} {B : ℕ → Block} (h : regularModels exampleSet g
     have : K = 0 := by omega
     rw [this, Nat.cast_zero,zero_mul] at hks
     exact (by exact_mod_cast hg : (0:ℝ) < g).asymm hks
-  obtain ⟨M,hM⟩ := short_int C K hc hk
+  obtain ⟨M,hM⟩ := hA C K hc hk
   intro hf
   obtain ⟨n,h₀,h₁,h₂⟩ := (hf.and_eventually
     ((htp.eventually (eventually_ge_atTop M)).and (htq.eventually (eventually_ge_atTop M)))).exists
@@ -104,13 +112,21 @@ lemma no_overlap {g C : ℤ} {B : ℕ → Block} (h : regularModels exampleSet g
     exact (not_le_of_gt ht) (width hk (hq n) (by exact_mod_cast hks.le)
       ((mul_le_mul_of_nonneg_left (by exact_mod_cast h : ((B n).q:ℝ) ≤ (B n).p) hδ.le).trans hR))
 
-theorem excluded : ¬ sufficientCondition exampleSet := by
+theorem excluded_of_short {A : Set ℕ} (hA : Short A) : ¬ sufficientCondition A := by
   rintro ⟨g,C,B,hm,(⟨_,δ,hδ,h⟩|⟨H,hH,h⟩)⟩
-  · exact no_overlap hm hδ (fun _ => 0) (h.mono fun _ hi => hi.1)
-  · apply no_overlap hm (one_div_pos.mpr (by exact_mod_cast hH : (0:ℝ)<H))
+  · exact no_overlap_of_short hA hm hδ (fun _ => 0) (h.mono fun _ hi => hi.1)
+  · apply no_overlap_of_short hA hm (one_div_pos.mpr (by exact_mod_cast hH : (0:ℝ)<H))
       (fun i => residue g (B i))
     apply h.mono
     rintro n ⟨v,_,hv⟩
     exact (circular_lower hH v _ (hm.2.2.2.1 n)).trans hv
+
+lemma no_overlap {g C : ℤ} {B : ℕ → Block} (h : regularModels exampleSet g C B)
+    {δ : ℝ} (hδ : 0 < δ) (r : ℕ → ℤ) :
+    ¬ ∃ᶠ n in atTop, δ ≤ hullOverlap g (B n) (r n) / ((g : ℝ) * (B n).p * (B n).q) :=
+  no_overlap_of_short short_int h hδ r
+
+theorem excluded : ¬ sufficientCondition exampleSet :=
+  excluded_of_short short_int
 
 end Erdos332.Rise.Separation
