@@ -4,6 +4,21 @@ We give a necessary and sufficient condition for the recurring differences of a 
 
 [Formal Conjectures, pinned target](https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean#L30-L58) leaves the sufficient condition to the solver and requires human judgment of its mathematical value. The definitions and the question signature in [Criterion.lean](Criterion.lean) match that target. The placeholder is replaced by a specific predicate and its implication is proved. The independent sufficient-condition variant later in that source is outside the scope of this development.
 
+## A sufficient condition on successive gaps
+
+[The sharp threshold for gap increases](RISE.md) gives a separate structural answer.
+If upward jumps of successive gaps are bounded, D(A) is syndetic exactly when some
+bounded gap recurs. For every unbounded nondecreasing control on those jumps,
+there is a counterexample of zero upper Banach density. See
+[Threshold332.lean](Threshold332.lean) for the quantified statements.
+
+[The counting and divergence refinement](FREQUENCY.md) shows that the same threshold
+persists when the positive terms have divergent reciprocal sum and the eventual
+count up to N exceeds N/g(N), for any fixed nondecreasing unbounded g. The
+counterexamples still have upper Banach density zero. There is also a positive
+example, with upward jumps at most one, unbounded gaps and D(A) = ℤ.
+See [Harmonic332.lean](Harmonic332.lean).
+
 ## The criterion
 
 For a fixed difference d in ℤ, count the ordered pairs of elements of A with first entry minus second entry equal to d. Write D(A) for the differences having infinitely many witnesses. Our theorem [natural_iff](Results.lean) says that D(A) has bounded gaps exactly when
@@ -34,13 +49,13 @@ python3 -Bu verify.py --sources-only
 python3 -Bu verify.py
 ```
 
-The first command checks the inventory and the included text reference offline. The second compares that text to its pinned public revision, retrieves the pinned Mathlib tree and its dependencies, loads their library cache, and builds the eight local modules from source in a fresh directory. It compares all 31 axiom reports, tests altered targets, and runs `leanchecker --fresh -v Audit332`. The reference under `reference/` is inert text and is never imported. Its open questions are deliberately left as in the original.
+The first command checks the inventory and the included text reference offline. The second compares that text to its pinned public revision, retrieves the pinned Mathlib tree and its dependencies, loads their library cache, and builds the sixteen local modules from source in a fresh directory. It compares all 47 axiom reports, rejects six altered targets, and runs `leanchecker --fresh -v Audit332`. The reference under `reference/` is inert text and is never imported. Its open questions are deliberately left as in the original.
 
 For an offline proof run use `python3 -Bu verify.py --local-cache DIR`. DIR must contain a complete marker file named `complete`, the identical `revisions.txt`, and the eight corresponding prebuilt library directories, each of which is a Lean import root. The command trusts that dependency cache and rebuilds every local proof in a new directory. No online check is made in this mode. Lake's additional Cli dependency is pinned by the online path and does not occur in the local proof imports.
 
 ## Credit and scope
 
-Javi Lopez coordinated this work. The research notes prepared with Claude introduced the proposed criterion and sparse pair reduction. OpenAI Codex (Astra) wrote and tested this Lean development, including the first-prefix construction, signed formulations, quantitative sparse bounds and diagonal argument. The prefix implementation adapts the method from [the earlier work on #338](https://github.com/Javilop/erdos-338-restricted-order/blob/main/Column.lean).
+Javi Lopez coordinated this work. The research notes prepared with Claude introduced the proposed criterion and sparse pair reduction. OpenAI Codex (Astra) wrote and tested this Lean development, including the first-prefix construction, signed formulations, quantitative sparse bounds and diagonal argument. Codex also developed the successive-gap extension and formalized its sharpness proof. The prefix implementation adapts the method from [the earlier work on #338](https://github.com/Javilop/erdos-338-restricted-order/blob/main/Column.lean).
 
 A related construction is Igor Protasov's [Combinatorial Derivation, §§3 and 5](https://arxiv.org/abs/1210.0696). In ℤ, the group derivative is the recurring-difference set. Section 5.1 builds a preimage of a prescribed symmetric set containing zero. Our proof needs a continuous family of outputs with prescribed sparsity and two alternative promises. For related classifications of other size properties see [The descriptive look at the size of subsets of groups](https://arxiv.org/abs/1703.00174). No priority or external verdict is implied.
 

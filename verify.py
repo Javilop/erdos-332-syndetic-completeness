@@ -13,8 +13,8 @@ import time
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
-MODULES = "Criterion Pairs Reduction Borel Diagonal Sparse Results Audit332".split()
-REPORTS = "mem_iff tails_iff erdos_332 window_open upper continuous_output recurrent_slot finite_columns multiples gaps_of_multiples reduction continuous_reduction sigma_locus pulse_continuous pulse_frequent universal sigma_complete sigma_diagonal strict no_separator no_simple_sufficient not_pi_locus output_interval_bound output_banachZero exists_sparse_padding natural_iff zero_mem many_of_source budget_closed sparse_universal sparse_barrier".split()
+MODULES = "Criterion Pairs Reduction Borel Diagonal Sparse Results Rise332 Ramp332 Copies332 Thin332 Threshold332 Scheduled332 Frequency332 Harmonic332 Audit332".split()
+REPORTS = "mem_iff tails_iff erdos_332 window_open upper continuous_output recurrent_slot finite_columns multiples gaps_of_multiples reduction continuous_reduction sigma_locus pulse_continuous pulse_frequent universal sigma_complete sigma_diagonal strict no_separator no_simple_sufficient not_pi_locus output_interval_bound output_banachZero exists_sparse_padding natural_iff zero_mem many_of_source budget_closed sparse_universal sparse_barrier Rise.necessary Rise.sufficient Rise.iff_returns Rise.erdos_332_rise Rise.ramp_holes Rise.holes_persist Rise.copies_sparse Rise.unbounded_counterexample Rise.threshold Rise.positive_example Rise.Scheduled.holes Rise.Scheduled.sparse Rise.Scheduled.counterexample Rise.Scheduled.frequent_counterexample Rise.Scheduled.frequent_threshold Rise.Scheduled.frequent_positive".split()
 FCSHA = "dcfa7ca3db5d975578c930a07ceb4fe03eaa857f"
 URL = f"https://raw.githubusercontent.com/google-deepmind/formal-conjectures/{FCSHA}/FormalConjectures/ErdosProblems/332.lean"
 FC_HASH = "e94aecc3ce051a3caba3e50a1d4496932d2b791b6ac295302daa9d5756f7ea2a"
@@ -46,7 +46,7 @@ def manifest():
                 digest(p.read_bytes()) == h and name not in recorded, name)
         recorded.add(name)
     require(recorded == {m + ".lean" for m in MODULES} | {"verify.py", "lean-toolchain",
-            "revisions.txt", "README.md", "LICENSE-Formal-Conjectures.txt", ".github/workflows/verify.yml",
+            "revisions.txt", "README.md", "RISE.md", "FREQUENCY.md", "LICENSE-Formal-Conjectures.txt", ".github/workflows/verify.yml",
             "reference/332.lean.txt"}, "Inventory mismatch")
 
 def check_ref(text, fc):
@@ -165,12 +165,13 @@ def proof(wd,libs):
     print("PASS",len(REPORTS),"axiom reports plus two negative controls")
     raw = (wd/"Audit332.lean").read_text()
     for i,(before,after) in enumerate([("a < b","a ≤ b"),("n + M","n + 2*M"),
-            ("x (m,n) = true","x (m,n) = false"), ("⊆ {0}","= ∅")],1):
+            ("x (m,n) = true","x (m,n) = false"), ("⊆ {0}","= ∅"), ("f (a (i+1) - a i)","f (a (i+1) - a i + 1)"),
+            ("ncard * g N","ncard * (g N + 1)")],1):
         require(raw.count(before)==1, "Control has multiple or missing occurrences")
         case = ("import Results\n" + raw.split("import Results\n",1)[1].split("#print axioms",1)[0]).replace(before,after)
         (wd/"Altered.lean").write_text(case)
         test=sp.run([*FLAGS,"Altered.lean"],cwd=wd,text=True,stdout=sp.PIPE,stderr=sp.STDOUT)
-        diagnostic = "error: Application type mismatch" if i == 3 else "error: Type mismatch"
+        diagnostic = "error: Application type mismatch" if i in (3,6) else "error: Type mismatch"
         if test.returncode!=1 or test.stdout.count("error:")!=1 or diagnostic not in test.stdout:
             print(test.stdout)
             raise RuntimeError("Unexpected control result " + str(i))
