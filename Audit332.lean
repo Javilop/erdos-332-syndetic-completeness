@@ -1,6 +1,8 @@
 import Results
 import Threshold332
 import Harmonic332
+import Witness332
+import Window332
 
 /-! Independent public statement checks. The right hand sides below are
 spelled out without the private witness, address or window machinery. -/
@@ -74,6 +76,59 @@ example {f g : ℕ → ℕ} (hf : Monotone f) (hu : ∀ M, ∃ n, M ≤ f n)
 
 end Erdos332.Rise.Scheduled
 
+namespace Erdos332.Rise.Separation
+
+open Set
+
+example :
+    ∃ a : ℕ → ℕ, StrictMono a ∧
+      (∀ j, a (j+2) - a (j+1) ≤ a (j+1) - a j + 1) ∧
+      (∃ K, ∀ N, ∃ i ≥ N, a (i+1) - a i ≤ K) ∧
+      (∀ K : ℕ, ∃ L, ∀ N ≥ L, ∀ z : ℕ, K * (range a ∩ Ico z (z+N)).ncard ≤ N) ∧
+      (∀ M, ∃ i, M ≤ a (i+1) - a i) ∧ D_A (range a) = univ ∧
+      riseCondition (range a) ∧ ¬ Reference.sufficientCondition (range a) :=
+  separated
+
+end Erdos332.Rise.Separation
+
+namespace Erdos332.Rise.Packing
+open Set (range)
+set_option autoImplicit false
+
+example :
+    ∃ F : ℕ → ℕ, StrictMono F ∧ F 0 = 0 ∧ (∀ j, F j + 3 ≤ F (j+1)) ∧
+      ∃ e : ℕ → ℕ, e 0 = 0 ∧ (∀ i, e i ≤ 1) ∧
+      (∀ m n, m < n → ∀ i j, i < j → tri n + e n + F i ≠ tri m + e m + F j) :=
+  ⟨shifts,shifts_mono,rfl,shifts_step,bits,bits_zero,bits_le,shifts_avoid⟩
+
+example :
+    ∃ a : ℕ → ℕ, StrictMono a ∧
+      (∀ i, a (i+2) - a (i+1) ≤ a (i+1) - a i + 3) ∧
+      (∃ K : ℕ, ∀ N, ∃ i ≥ N, a (i+1) - a i ≤ K) ∧
+      (∀ K : ℕ, ∃ L, ∀ N ≥ L, ∀ z, K * (range a ∩ Set.Ico z (z+N)).ncard ≤ N) ∧
+      (∀ K : ℕ, ∃ i, K ≤ a (i+1) - a i) ∧
+      (∃ M : ℕ, M > 0 ∧ ∀ z : ℤ, ∃ s ∈ D_A (range a), z ≤ s ∧ s < z + (M : ℤ)) ∧
+      riseCondition (range a) ∧ ¬ Separation.Reference.sufficientCondition (range a) ∧
+      ∃ F : ℕ → ℤ, StrictMono F ∧ ∀ i j, i ≠ j →
+        F i - F j ∉ D_A (range a) :=
+  double_separation
+
+example (K : ℕ) :
+    ∃ S : Finset ℤ, S.card = K ∧
+      ∀ f ∈ S, ∀ g ∈ S, f ≠ g → f-g ∉ D_A (range moved) :=
+  arbitrary_packing K
+
+example {i j : ℕ} (h : i ≠ j) :
+    ({z : ℤ | ∃ a ∈ range moved, (a : ℤ) = z + translations i} ∩
+      {z : ℤ | ∃ a ∈ range moved, (a : ℤ) = z + translations j}).Finite :=
+  finite_intersection h
+
+example (z : ℤ) : ∃ d ∈ D_A (range moved), z ≤ d ∧ d < z+3 := window_three z
+
+example : (68 : ℤ) ∉ D_A (range moved) := missing_68
+
+end Erdos332.Rise.Packing
+
 #print axioms Erdos332.mem_iff
 #print axioms Erdos332.tails_iff
 #print axioms Erdos332.erdos_332
@@ -123,3 +178,34 @@ end Erdos332.Rise.Scheduled
 #print axioms Erdos332.Rise.Scheduled.frequent_counterexample
 #print axioms Erdos332.Rise.Scheduled.frequent_threshold
 #print axioms Erdos332.Rise.Scheduled.frequent_positive
+
+#print axioms Erdos332.Rise.Separation.local_third
+#print axioms Erdos332.Rise.Separation.near_square
+#print axioms Erdos332.Rise.Separation.short_ap
+#print axioms Erdos332.Rise.Separation.certificate_lower
+#print axioms Erdos332.Rise.Separation.concrete_witness
+#print axioms Erdos332.Rise.Separation.circular_lower
+#print axioms Erdos332.Rise.Separation.no_overlap
+#print axioms Erdos332.Rise.Separation.excluded
+#print axioms Erdos332.Rise.Separation.separated
+
+#print axioms Erdos332.Rise.Packing.Near.range
+#print axioms Erdos332.Rise.Packing.Near.unique
+#print axioms Erdos332.Rise.Packing.bits_zero
+#print axioms Erdos332.Rise.Packing.bits_le
+#print axioms Erdos332.Rise.Packing.shifts_avoid
+#print axioms Erdos332.Rise.Packing.lacunary
+#print axioms Erdos332.Rise.Packing.moved_mono
+#print axioms Erdos332.Rise.Packing.moved_control
+#print axioms Erdos332.Rise.Packing.moved_returns
+#print axioms Erdos332.Rise.Packing.moved_unbounded
+#print axioms Erdos332.Rise.Packing.inside
+#print axioms Erdos332.Rise.Packing.recurring_iff
+#print axioms Erdos332.Rise.Packing.packing
+#print axioms Erdos332.Rise.Packing.arbitrary_packing
+#print axioms Erdos332.Rise.Packing.moved_syndetic
+#print axioms Erdos332.Rise.Packing.double_separation
+#print axioms Erdos332.Rise.Packing.window_three
+#print axioms Erdos332.Rise.Packing.finite_intersection
+#print axioms Erdos332.Rise.Packing.missing_68
+#print axioms Erdos332.Rise.Packing.no_unit_window

@@ -2,7 +2,7 @@
 
 We give a necessary and sufficient condition for the recurring differences of a set of natural numbers to have bounded gaps. We also prove a sharp obstruction to criteria of lower descriptive complexity, even for sets with uniformly sparse intervals.
 
-[Formal Conjectures, pinned target](https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean#L30-L58) leaves the sufficient condition to the solver and requires human judgment of its mathematical value. The definitions and the question signature in [Criterion.lean](Criterion.lean) match that target. The placeholder is replaced by a specific predicate and its implication is proved. The independent sufficient-condition variant later in that source is outside the scope of this development.
+[Formal Conjectures, pinned target](https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean#L30-L58) leaves the sufficient condition to the solver and requires human judgment of its mathematical value. The definitions and the question signature in [Criterion.lean](Criterion.lean) match that target. The placeholder is replaced by a specific predicate and its implication is proved. We use the [separate progression criterion](https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean#L63-L148) for comparison. Its previously solved implication is credited in the [Palomar entry linked there](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000060&version=1).
 
 ## A sufficient condition on successive gaps
 
@@ -18,6 +18,27 @@ count up to N exceeds N/g(N), for any fixed nondecreasing unbounded g. The
 counterexamples still have upper Banach density zero. There is also a positive
 example, with upward jumps at most one, unbounded gaps and D(A) = ℤ.
 See [Harmonic332.lean](Harmonic332.lean).
+
+## What the gap condition detects
+
+[The displaced triangular blocks](PACKING.md) give one set A outside both the
+progression criterion and the packing hypothesis of the
+[Erdős Problem a Day report, §4, (16)–(17)](https://erdosproblemaday.com/report/332).
+A has zero upper Banach density. Its consecutive gaps are unbounded,
+increase by at most three and return to values at most two.
+
+* Every three consecutive integers contain a recurring difference.
+* Infinitely many translates of A have pairwise finite intersections.
+  The first two translation parameters differ by 68, a missing difference.
+* Both alternatives of the pinned progression test fail.
+
+For a quick check, read [the expanded statements](Audit332.lean#L79-L129)
+and [the two window bounds](Window332.lean#L34-L59). The main comparison
+is [double_separation](Double332.lean). It uses
+[the progression estimate](SEPARATION.md) for the **undisplaced** set,
+whose recurring differences are all of ℤ. Moving each point by zero or one
+preserves the exclusion of that criterion. The examples with prescribed
+counting function in [FREQUENCY.md](FREQUENCY.md) use separate schedules.
 
 ## The criterion
 
@@ -49,14 +70,20 @@ python3 -Bu verify.py --sources-only
 python3 -Bu verify.py
 ```
 
-The first command checks the inventory and the included text reference offline. The second compares that text to its pinned public revision, retrieves the pinned Mathlib tree and its dependencies, loads their library cache, and builds the sixteen local modules from source in a fresh directory. It compares all 47 axiom reports, rejects six altered targets, and runs `leanchecker --fresh -v Audit332`. The reference under `reference/` is inert text and is never imported. Its open questions are deliberately left as in the original.
+The first command checks the inventory and the included text reference offline. The second compares that text to its pinned public revision, retrieves the pinned Mathlib tree and its dependencies, loads their library cache, and builds the 28 local modules from source in a fresh directory. It compares all 76 axiom reports, rejects ten altered targets, and runs `leanchecker --fresh -v Audit332`. The reference under `reference/` is inert text and is never imported. Its open questions are deliberately left as in the original.
+
+The source checks compare the full progression test with its pinned definition
+and reject four changes to the reference statements. Two of the Lean controls
+strengthen the window bound to one and assert recurrence of 68. Lean also proves
+the negations of both changed conclusions. See
+[the explicit counterexample](Window332.lean#L47-L59).
 
 For an offline proof run use `python3 -Bu verify.py --local-cache DIR`. DIR must contain a complete marker file named `complete`, the identical `revisions.txt`, and the eight corresponding prebuilt library directories, each of which is a Lean import root. The command trusts that dependency cache and rebuilds every local proof in a new directory. No online check is made in this mode. Lake's additional Cli dependency is pinned by the online path and does not occur in the local proof imports.
 
 ## Credit and scope
 
-Javi Lopez coordinated this work. The research notes prepared with Claude introduced the proposed criterion and sparse pair reduction. OpenAI Codex (Astra) wrote and tested this Lean development, including the first-prefix construction, signed formulations, quantitative sparse bounds and diagonal argument. Codex also developed the successive-gap extension and formalized its sharpness proof. The prefix implementation adapts the method from [the earlier work on #338](https://github.com/Javilop/erdos-338-restricted-order/blob/main/Column.lean).
+Javi Lopez coordinated this work. The research notes prepared with Claude introduced the proposed criterion and sparse pair reduction. OpenAI Codex (Astra) wrote and tested this Lean development, including the first-prefix construction, signed formulations, quantitative sparse bounds and diagonal argument. Codex also developed and formalized the successive-gap threshold, the counting and harmonic refinements, the progression estimate and the displacement construction. The prefix implementation adapts the method from [the earlier work on #338](https://github.com/Javilop/erdos-338-restricted-order/blob/main/Column.lean).
 
 A related construction is Igor Protasov's [Combinatorial Derivation, §§3 and 5](https://arxiv.org/abs/1210.0696). In ℤ, the group derivative is the recurring-difference set. Section 5.1 builds a preimage of a prescribed symmetric set containing zero. Our proof needs a continuous family of outputs with prescribed sparsity and two alternative promises. For related classifications of other size properties see [The descriptive look at the size of subsets of groups](https://arxiv.org/abs/1703.00174). No priority or external verdict is implied.
 
-The two shared definitions, question signature and reference text are from Formal Conjectures, copyright 2025 The Formal Conjectures Authors, under the [Apache 2.0 license](LICENSE-Formal-Conjectures.txt).
+The shared definitions including the progression test, question signature and reference text are from Formal Conjectures, copyright 2025 The Formal Conjectures Authors, under the [Apache 2.0 license](LICENSE-Formal-Conjectures.txt).
