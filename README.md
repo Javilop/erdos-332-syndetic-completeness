@@ -2,9 +2,11 @@
 
 [Main paper (9 pages)](ALTERNATE.pdf) · [Two power branches (6 pages)](POWERS.pdf) · [Short Lean statement](Answer332.lean) · [Expanded version](AuditCore332.lean) · [Full checks](Audit332.lean)
 
+**Sharp entry tests.** [Two sparse lists](automatic/SPLIT.pdf) give an optimal gap of six when each side allows one consecutive omission. Neither colour of a two-colouring need have bounded gaps in its recurring differences. [A ternary list](automatic/SHARP.pdf) gives the best gap for every deletion allowance [in Lean](automatic/CantorAudit.lean). [Formulas and proof scope](automatic/README.md#two-lists-with-independent-deletions).
+
 **Bounded runs of deletions.** [How far can deletion move recurring differences?](automatic/RUNS.pdf) gives a sharp growth law for arbitrary selections from automatic sets and an obstruction even at 99.9% retention. [An entry test with bound 727](automatic/README.md#allowing-bounded-runs-of-deletions) · [Lean proof of the cell transfer](automatic/CellWindow.lean).
 
-**New sufficient conditions on the input.** [Four notes and a short verification](automatic/README.md) give a fixed finite-pattern test strictly weaker than positive upper Banach density, two occupancy tests proved in Lean, and two algorithms on digit automata. [Thinning](automatic/THINNING.pdf) · [A sharp gap of five](automatic/ODD.pdf) · [Dense partners](automatic/AUTOMATIC.pdf). These are independent of the exact equivalence below.
+**New sufficient conditions on the input.** [Six notes and their verification](automatic/README.md) give a fixed finite-pattern test strictly weaker than positive upper Banach density, two occupancy tests proved in Lean, and two algorithms on digit automata. [Thinning](automatic/THINNING.pdf) · [A sharp gap of five](automatic/ODD.pdf) · [Dense partners](automatic/AUTOMATIC.pdf). These are independent of the exact equivalence below.
 
 **Proposed answer for arbitrary subsets of the natural numbers.** Let D(A) be the integers with infinitely many representations as a difference of two members of A. Fix any positive integer C. Then D(A) meets every half-open interval of length C starting at an integer if and only if A has a subsequence
 

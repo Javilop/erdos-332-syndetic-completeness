@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two sparse lists and a sharp recurring gap},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Two sparse lists and a sharp recurring gap}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{\mathcal U}
+\newcommand{\vd}{v_2}
+\newcommand{\f}[1]{\lfloor #1\rfloor}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\sq}[1]{\left\lvert#1\right\rvert}
+\newcommand{\rel}{\underline{\rho}}
+\newcommand{\rup}{\overline{\rho}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\al}{\mathcal A}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\diam}{\operatorname{diam}}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\fs}{\operatorname{FS}}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Two sparse lists and a sharp recurring gap}\\[5pt]
+{\large An entry condition that can fail in each of two colours}\\[10pt]
+Javi Lopez \qquad 28 December 2026
+\end{center}
+
+\begin{abstract}
+We give an entry condition on $A$ sufficient for bounded gaps
+between its infinitely recurring differences. Test membership on
+opposite sides of a single centre, using the Moser--de Bruijn list
+and its double. When at most one successive entry may be missed
+on either side, the exact worst gap is six. We find it for all
+pairs of run lengths. Even the extremal examples have zero upper
+Banach density and admit a two-colouring such that neither colour
+has syndetic recurring differences. This separates the test from
+all criteria forcing a successful colour in every finite partition.
+\end{abstract}
+
+\section{An entry test for Erd\H{o}s problem 332}
+
+Write $D(A)$ for the integers with infinitely many representations
+as $a-b$ with $a,b\in A\subseteq\N=\{0,1,\ldots\}$. Let $m(A)$ be
+the least $w\ge1$ such that every $w$ consecutive integers meet
+$D(A)$, or $\infty$ if there is no such $w$. We study the question
+in \cite[p.~50]{eg} for one input at a time.
+
+Write $i$ in binary and read the same digits in base four to get
+$x_i$. Set $y_i=2x_i$. These are the classical Moser--de Bruijn
+list \cite{moser,bruijn} and its double. For fixed $k,l\ge1$ use
+the following condition $Q(k,l)$.
+\begin{quote}
+For every $L$ one can choose an integer $t\ge0$ so that $A$ meets
+each $k$ consecutive entries of the first list below and each $l$
+consecutive entries of the second.
+\[
+ \begin{array}{llllll}
+ t+x_0,&t+x_1,&t+x_2,&\ldots,&t+x_{L-1}\\
+ t-y_0,&t-y_1,&t-y_2,&\ldots,&t-y_{L-1}
+ \end{array}
+\]
+\end{quote}
+Negative entries never belong to $A$. One may use different centres
+and different choices at every length.
+
+\begin{theorem}\label{both}
+For $c=x_{k-1}$ and $d=y_{l-1}$,
+\[
+           \max_{A\ \mathrm{satisfying}\ Q(k,l)} m(A)
+           =1+c+d+\max(c,d).
+\]
+The maximum is attained even if we require $A$ to have zero upper
+Banach density and to be a disjoint union of two sets $A_0,A_1$
+with $m(A_0)=m(A_1)=\infty$.
+\end{theorem}
+
+For $k=l=2$ the test asks for one point of every two consecutive
+list entries on each side. The two lists start at $t$ and continue
+at offsets $1,4,5,16,\dots$ and $-2,-8,-10,-32,\dots$. The theorem
+gives $1+1+2+2=6$. The case $k=l=1$ gives $D(A)=\Z$.
+
+\paragraph{A boundary for adjoining another input.}
+The test guarantees bounded gaps in the \emph{common} recurring
+differences of $A$ and $4\N$ precisely when $k=l=1$. Thus even
+the first relaxation on either side can lose this conclusion for
+one fixed periodic partner. We prove this below.
+
+\newpage
+\section{The upper bound}
+
+A \emph{selection} of a list will mean the indices of its chosen
+entries. The next step uses only the indices on one side at a time.
+Distances on the decreasing side are measured outwards from $t$.
+
+\begin{lemma}\label{link}
+Let $u_i=x_i$ or $u_i=2x_i$, take $s\ge1$ and put $a=u_{s-1}$.
+Let $h$ be the least power of two at least $s$. In a prefix of
+length divisible by $h$, select at least one of every $s$ consecutive
+terms. Each $i$ has a selected index $p$ with $|u_p-u_i|\le a$.
+For any two consecutive indices $i,i+1$ one may choose such
+representatives $p,p'$ so that
+\[
+          (u_{p'}-u_{i+1})-(u_p-u_i)\le a.
+\]
+\end{lemma}
+\begin{proof}
+For $s=1$ select the indices themselves. Otherwise, each aligned
+cell of $h$ indices is a translate of the first. Its span is
+$U=u_{h-1}$ and its last $s$ terms are the reflection of its first
+$s$. Every point of the left half is within $a$ of every one of
+the first $s$ positions since $s>h/2$. For the right half use the
+last $s$. This also gives a common representative for two indices
+in the same half. The two middle positions are within $a$ of
+\emph{every} position of the cell since
+$U-u_{h/2-1}=u_{h/2}\le a$.
+
+At a boundary between cells take the last selection on the left
+and the first on the right. With $p_0$ final and $p_1$ initial
+omissions the two errors are $-u_{p_0}$ and $u_{p_1}$.
+We have $p_0+p_1\le s-1$. Binary carrying only increases the
+weighted value, so $u_{p_0}+u_{p_1}\le u_{p_0+p_1}\le a$.
+\end{proof}
+
+Every $n\ge0$ has a unique representation $x_i+y_j$. Split the
+binary expansion of $n$ into bits in even and odd positions.
+At the increment $n\to n+1$, one of the indices increases by
+exactly one. Indeed the parity of the first zero bit picks the
+index in which an ordinary binary increment occurs.
+
+Choose a long prefix in $Q(k,l)$, of length divisible by both cell
+sizes. For each desired $n=x_i+y_j$, take all sums of two chosen
+representatives within $c$ of $x_i$ and $d$ of $y_j$. These sums
+are differences of members of $A$ and lie within $c+d$ of $n$.
+One can go from the least to the greatest sum in two upward steps
+of size at most $2\max(c,d)$, changing one representative at a time.
+Write $b_n,B_n$ for these extremes. If $i$ increases by one, choose
+the two $x$ representatives by Lemma~\ref{link} and the two $y$
+representatives arbitrarily. The change in the sum of errors is
+at most $c+2d$. If $j$ increases by one the bound is $2c+d$.
+As $b_{n+1}$ and $B_n$ improve these choices, we have
+\[
+        b_{n+1}-B_n\le 1+\max(c+2d,2c+d)=:w.
+\]
+
+Fix a window $[z,z+w-1]$ with $z\ge0$. Use $n=0$ through
+$n=z+c+d$, taking $L$ large enough to include the finitely many
+indices involved. Start at $b_0\le c+d<w$. End at a value at least
+$z$. Downward steps are harmless and all upward steps are at most
+$w$, so the first value at least $z$ is in the window.
+
+The last $l$
+entries on the negative side force $t\ge y_{L-l}$ when $L\ge l$.
+Thus for a fixed traversal both endpoints of every pair used can
+be made arbitrarily large. Some difference in the finite window
+recurs. Reflection and zero handle all remaining windows.
+
+\newpage
+\section{An empty interval of the required length}
+
+We first work about a single centre, with infinitely long lists.
+Choose $H=2^R\ge2\max(k,l)$ so large that, on putting
+\[
+           W=4^R,\qquad T=x_{H-1}=(W-1)/3,
+\]
+we have $T>c+d$. Group each list into cells of $H$ indices
+starting with cell 0. In unsigned coordinates the cells have forms
+\[
+   X_i=W x_i+\{x_a:0\le a<H\},\qquad
+   Y_j=W y_j+\{y_b:0\le b<H\}.
+\]
+Their spans are $T$ and $2T$. Retain all entries except for the
+cuts specified below. A left or right cut of size $k-1$ on $X_i$
+moves the corresponding endpoint in by $c$, by bit complementation.
+A cut of size $l-1$ on $Y_j$ costs $d$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Case & Cut first entries of & Cut last entries of\\
+\midrule
+$d\ge c$ & $Y_2$ & $X_0,\ Y_2$\\
+$c>d$ & $X_4$ & $X_5,\ Y_0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each cut has the size just specified for its list. Both lists
+retain their 0. No cut meets one across a cell boundary and no
+cell disappears. Thus every run requirement holds.
+
+\paragraph{Cross differences.}
+A difference from the right to the left is a sum in unsigned
+coordinates. All sums from $X_i,Y_j$ belong to the interval
+$[qW,(q+1)W-1]$, where $q=x_i+y_j$. Each $q$ has just one
+pair of cells. Here are the last and first attainable sums in two
+successive intervals, after the cuts.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Case & $(i,j)$ & Last sum & $(i',j')$ & First sum \\
+\midrule
+$d\ge c$ & $(0,2)$ & $9W-1-c-d$ & $(1,2)$ & $9W+d$\\
+$c>d$ & $(5,0)$ & $18W-1-c-d$ & $(4,1)$ & $18W+c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two rows use $q=8,9$ and $q=17,18$ respectively. Both
+endpoints occur and their separation is $1+c+d+\max(c,d)$.
+
+\paragraph{Same-side differences.}
+Before the cuts these differences lie within $2T$ of some $Wz$
+where $z$ is a difference of two $x_i$ or twice such a difference.
+Neither 9 nor 18 is such a $z$. A difference of two $x_i$ has
+base-four digits in $\{-1,0,1\}$. This rules out 18 modulo four,
+and 9 would require a units digit 1 followed by an expansion of
+2. Doubling also misses both numbers. Thus each same-side
+difference is at distance at least $W-2T=T+1$ from the relevant
+centre $9W$ or $18W$. This excludes the entire open interval in
+the table. The other cross orientation is nonpositive.
+
+\paragraph{The periodic partner.}
+Here is another choice of retained lists for the same construction
+of separated blocks in \S4. If $k\ge2$ keep the odd indices of $X$
+and all of $Y$. If $k=1$ and $l\ge2$ keep all of $X$ and the odd
+indices of $Y$. These choices meet the run requirements. In the
+first case cross sums are odd. In the second they are 2 or 3 modulo
+four, since $x_i$ is 0 or 1 modulo four. Count the centre on the
+full side. All remaining differences are same-side differences,
+which miss intervals of radius $T$ about $9W$ at arbitrarily large
+scales by the preceding calculation. Since $D(4\N)=4\Z$, this
+proves the asserted failure. For $k=l=1$ use Theorem~\ref{both}.
+
+\newpage
+\section{Recurrence and separation}
+
+Let $X',Y'$ be the retained unsigned values. For $r=1,2,\ldots$
+form a finite block by using the first $rH$ indices of each
+original list, with the indicated cuts. Place the right list at
+$t_r+X'$ and the left at $t_r-Y'$ on those indices, choosing $t_r$
+so the entire block lies in $\N$ and the distance from its convex
+hull to all earlier blocks exceeds $r$, to their right. Let $A$ be
+the union of these blocks.
+
+Each finite prefix is witnessed in every sufficiently long block,
+so $Q(k,l)$ holds. Each difference within the infinite pattern
+$X'\cup(-Y')$ recurs. Conversely a fixed difference can come from
+distinct blocks only finitely often. Thus
+\[
+   D(A)=\bigl(X'\cup(-Y')\bigr)-\bigl(X'\cup(-Y')\bigr).
+\]
+In particular the preceding gap survives, with both endpoints.
+This proves sharpness. The same block argument applies verbatim
+to the two choices for the periodic partner in \S3.
+
+\paragraph{The two colours.}
+For the extremal construction, colour by side, assigning the common centre to the right.
+The recurring differences of the right colour are contained in
+the differences of the full $x$ list. The latter miss every open
+interval $(T,4^R-T)$, with $T=(4^R-1)/3$ and now $R$ arbitrary,
+by considering the highest nonzero signed digit. The left colour
+misses the doubled intervals. Both have unbounded gaps.
+
+\paragraph{Uniform sparsity.}
+Any interval of $4^a$ consecutive integers meets at most two
+aligned intervals of that length in the unsigned coordinates of
+either side of one block. Each aligned interval contains at most
+$2^a$ list values, by the low digits. Outside a finite initial
+part such an interval can meet at most one block. Subdividing a
+long interval into these shorter ones gives upper Banach density
+at most $4\cdot 2^{-a}$, for every $a$.
+
+\paragraph{Scope.}
+Theorem~\ref{both} gives a sufficient condition for arbitrary sets.
+It is not a characterization. The two colours show that even
+$Q(1,1)$ need not imply the hypotheses of the extensible-pattern
+criterion in \cite[Theorem 2.1]{anon}, which guarantees a successful
+colour under any finite colouring. The elementary decomposition
+into two lists is classical. Our focus is the sharp effect of
+independent deletions and the loss of the colouring conclusion.
+This is a written proof. The accompanying finite checks illustrate
+it. Javi Lopez directed this work, prepared with OpenAI Codex.
+
+\begingroup\small
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{moser} L. Moser, \emph{An application of generating series},
+Math. Mag. 35 (1962), 37--38.
+\bibitem{bruijn} N. G. de Bruijn, \emph{Some direct decompositions of
+the set of integers}, Math. Comp. 18 (1964), 537--546.
+\bibitem{anon} Anonymous,
+\href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{\emph{Structural sufficient conditions for Erd\H{o}s problem 332 and
+a deletion theorem for sparse sets}}, v1, 25 December 2026.
+\bibitem{eg} P. Erd\H{o}s and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de L'Enseignement Math\'ematique 28 (1980), printed p.~50.
+\end{thebibliography}
+\endgroup
+\end{document}

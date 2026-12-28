@@ -1,0 +1,501 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact gaps after bounded runs of deletions},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Separated weights and recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{\mathcal U}
+\newcommand{\vd}{v_2}
+\newcommand{\f}[1]{\lfloor #1\rfloor}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\sq}[1]{\left\lvert#1\right\rvert}
+\newcommand{\rel}{\underline{\rho}}
+\newcommand{\rup}{\overline{\rho}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\al}{\mathcal A}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\diam}{\operatorname{diam}}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\fs}{\operatorname{FS}}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Exact gaps after bounded runs of deletions}\\[5pt]
+{\large An entry test for recurring differences in Erd\H{o}s problem 332}\\[10pt]
+Javi Lopez \qquad 28 December 2026
+\end{center}
+
+\begin{abstract}
+Let $E$ list the sums of distinct powers of three, starting at $e_0=0$.
+Retain at least one member of every $k$ consecutive entries.
+The worst gap between infinitely recurring differences is exactly
+$1+3e_{k-1}$. A periodic rule on the indices attains the bound.
+We give a sharp extension to variable weights, including examples
+in which the growth exponent does not exist. The upper bound
+requires only that each finite prefix pass a membership test after
+a translation. A factor of two in the growth of the weights marks a
+sharp boundary for the converse to a simple sufficient condition.
+\end{abstract}
+
+\section{The question and a test using only entries}
+
+Take $\N=\{0,1,\ldots\}$. For $A\subseteq\N$, let $D(A)$ be the set
+of $a-b$ with infinitely many representations by $(a,b)\in A^2$.
+Write $m(A)$ for the least positive integer $L$ such that every
+$L$ consecutive integers meet $D(A)$, or $\infty$ if none exists.
+Erd\H{o}s and Graham \cite[p.~50]{eg} ask for sufficient conditions
+for $m(A)<\infty$. We give a condition for a single arbitrary input $A$.
+
+Write $n=\sum_i b_i(n)2^i$ in binary. Replace the powers of two by
+positive integer weights $w_i$ and put
+\[
+ e_n=\sum_i b_i(n)w_i,\qquad
+ S_j=\sum_{i<j} w_i,\qquad E=\fs(w)=\{e_n:n\ge0\}.
+\]
+Assume that $w_j>S_j$ for every $j$, so the $e_n$ increase strictly.
+The weights are called superincreasing. Given $k\ge1$, use the following test.
+\begin{quote}
+For every $L\ge k$ there is some $t\ge0$ such that every run of $k$
+consecutive entries in $t+e_0,\ldots,t+e_{L-1}$ contains a point of $A$.
+\end{quote}
+We call this $P(w,k)$. The shifts are integers and may depend on $L$.
+There need be no infinite translate or consistent choice of points.
+
+\begin{theorem}\label{simple}
+Suppose $w_{j+1}\ge 2w_j$ and
+$M=\sup_{j\ge0}(w_j-2S_j)<\infty$. Then $P(w,k)$ implies
+\[
+                 m(A)\le M+3e_{k-1}.
+\]
+If $w_j-2S_j=M$ for four consecutive indices arbitrarily far out,
+this is the exact worst value, attained by a subset of $E$ itself.
+Without assuming finiteness of $M$, one has $m(E)=M$.
+\end{theorem}
+
+For $w_j=3^j$ we have $M=1$. The integers in $E$ have only $0$ and $1$
+in ternary. For $k=1,2,3,4,5$ the exact bounds are $1,4,10,13,28$.
+For instance, retaining one in every three forces a recurring difference
+in every ten consecutive integers, and nine would fail. For $k=2^r$ the
+answer is $(3^{r+1}-1)/2$.
+
+\newpage
+\section{What the unthinned list determines}
+
+For the upper bound we use AfwAllah's signed interval test \cite{af},
+related to Brown's completeness criterion \cite{brown}.
+It helps separate the role of the weights from that of the deletions.
+
+\begin{lemma}\label{base}
+For superincreasing $w$ one has $m(E)\le M$, with equality under
+$w_{i+1}\ge2w_i$. Here $M$ can be infinite.
+\end{lemma}
+\begin{proof}
+Every difference of two entries recurs, by adding the same unused
+high weight to both. The differences are exactly the finite sums
+with coefficients in $\{-1,0,1\}$. For the first $j$ weights they
+range from $-S_j$ to $S_j$. At the next step take three copies
+shifted by $-w_j,0,w_j$. Inside each copy the previous gap bound
+holds. Between adjacent convex hulls the endpoint distance, if
+positive, is $w_j-2S_j$. Thus induction gives the upper bound.
+
+Under doubling, $\lambda_j=w_j-S_j$ is nondecreasing. Any positive
+difference whose largest changing bit is $j$ is at least $\lambda_j$.
+For each $n$ a positive difference is therefore at most $S_n$ or
+at least $\lambda_n$. Both endpoints occur, including zero when
+$n=0$. Hence $m(E)\ge w_n-2S_n$ for every $n$.
+\end{proof}
+
+In particular the test for the full list under doubling needs only
+$e_{2^j}$ and $e_{2^j-1}$ at each scale. These are $w_j$ and $S_j$.
+For an arbitrary set passing $P(w,k)$, the following theorem
+allows weights which do not double.
+
+\begin{theorem}\label{full}
+Suppose $w_j>S_j$, $M<\infty$ and $P(w,k)$ holds. Define
+\begin{equation}\label{penalty}
+ c=e_{k-1},\qquad
+ B=c+\max_{a+b=k-1,\ a,b\in\N}(2e_a+e_b).
+\end{equation}
+Then $m(A)\le M+B$. If $w_j=2S_j+M$ for all sufficiently large $j$,
+the bound is attained by a subset of $E$ satisfying $P(w,k)$ with
+$t=0$ for every prefix.
+\end{theorem}
+
+One has $3c\le B\le4c$, by taking $a=k-1$ for the lower bound.
+Under doubling, converting binary carries can only increase the
+weighted value, so $e_{a+b}\ge e_a+e_b$. Then $B=3c$. Section~5
+will prove the assertion about four consecutive indices in
+Theorem~\ref{simple}. Section~6 explains why doubling matters.
+
+The exact maximum in \eqref{penalty} can be computed from the first
+$k$ entries. Only $\lceil\log_2 k\rceil$ weights are needed for them.
+The value of $M$ also has to be known or bounded. Our earlier
+automatic-set estimate \cite{runs} gives a growth rate up to constants
+for the ternary example. It supplies neither this constant nor a test
+for the nonautomatic lists in Section~7.
+
+\newpage
+\section{How to pass from one difference to the next}
+
+Use $h=2^r$ with $r$ least such that $2^r\ge k$, and put $S=S_r$.
+For $k=1$ we have $S=c=0$. Otherwise $k-1\ge2^{r-1}$ gives
+\[
+       c\le S<2w_{r-1}\le2c.
+\]
+Partition a finite prefix into full cells of $h$ consecutive entries.
+Cell $i$ consists, up to the common translation, of
+\[
+ X_i+e_0,\ldots,X_i+e_{h-1},\qquad
+ X_i=e_{ih}=\sum_{\ell\ge0} b_\ell(i)w_{r+\ell}.
+\]
+Write $l_i$ and $p_i$ for the numbers of entries missed before the
+first and after the last selected point in this cell. Then
+\begin{equation}\label{edge}
+ 0\le l_i,p_i\le k-1,\qquad p_i+l_{i+1}\le k-1.
+\end{equation}
+Complementing the low $r$ bits gives $e_{h-1-j}=S-e_j$.
+With $f_i=e_{l_i}$ and $g_i=e_{p_i}$ the two selected endpoints
+in the cell are $X_i+f_i$ and $X_i+S-g_i$, plus the common shift.
+We have $f_i,g_i\le c$ and $f_i+g_i\le S$.
+
+For a pair of cells $(j,i)$ with centre $z=X_j-X_i$, the differences
+formed by their two endpoints extend from
+\[
+            z-S+f_j+g_i \quad\text{to}\quad z+S-g_j-f_i.
+\]
+One can go from the minimum to the maximum in two nonnegative
+steps of size at most $S$, first changing the point in cell $j$ and
+then the point in cell $i$.
+
+\begin{lemma}\label{cross}
+Let $z_0=0,z_1,\ldots,z_Q$ be centres of pairs of cells with
+$z_{q+1}-z_q\le M+2S$. Suppose that at each transition one can
+choose a pair $(j,i)$ for $z_q$ and a pair $(v,u)$ for $z_{q+1}$
+such that
+\begin{equation}\label{charge}
+             g_j+f_i+f_v+g_u\le B.
+\end{equation}
+Then each integer $t$ with $0\le t\le z_Q-2S$ has a difference
+of selected endpoints in $[t,t+M+B)$.
+\end{lemma}
+\begin{proof}
+Start with the diagonal pair giving zero. If $[t,t+M+B)$ is missed,
+then $t>0$. At centre zero the diagonal maximum must be below $t$,
+since neither step can jump the interval. At any centre the minimum
+for any pair exceeds the maximum for any other pair by at most
+$4c-2S\le 2c$. Thus once one maximum is below $t$, every minimum
+and then every maximum there is below $t$.
+
+By \eqref{charge} the new minimum is at most $M+B$ above the old
+maximum. Consequently every maximum at the next centre is below
+$t$ as well. This contradicts the final centre, whose endpoint
+differences are all at least $z_Q-S$. Only upward steps needed
+a bound.
+\end{proof}
+
+\newpage
+\section{Two pairs of cells at a carry}
+
+For $q\ge0$ use balanced ternary digits $d_i(q)\in\{-1,0,1\}$, so
+$q=\sum_i d_i(q)3^i$. Choose the residue modulo three and iterate on
+the quotient after subtracting the digit. This gives existence and
+uniqueness. Set
+\[
+             z_q=\sum_i d_i(q)w_{r+i}.
+\]
+Each $z_q$ is the difference of two cell bases. Use binary digits
+$(1,0)$ where $d_i=1$, $(0,1)$ where $d_i=-1$, and equal digits
+elsewhere. When $q$ is incremented, let $\ell$ be the number of
+trailing digits equal to $1$, starting at the units place.
+They all become $-1$. Digit $\ell$ increases by one. Hence
+\[
+ z_{q+1}-z_q=w_{r+\ell}-2(S_{r+\ell}-S_r)\le M+2S.
+\]
+We give the details proving \eqref{charge}. Retain the same choice
+of higher bits throughout the transition, using zeroes in both
+indices whenever the digit above $\ell$ vanishes. In the display
+$P$ and $N$ denote the two higher parts, both multiples of $2^{\ell+1}$,
+and $b=2^\ell$. Each pair is written with the minuend first.
+\[
+\begin{array}{c@{\quad}l@{\qquad}l}
+\toprule
+ d_\ell(q)&\text{pairs at }q&\text{pairs at }q+1\\
+\midrule
+ 0 &(P+b-1,N)&(P+b,N+b-1)\\
+   &(P+2b-1,N+b)&\\[2pt]
+-1 &(P+b-1,N+b)&(P,N+b-1)\\
+   &&(P+b,N+2b-1)\\
+\bottomrule
+\end{array}
+\]
+
+In the first case the single pair $(v,u)$ on the right has losses
+$f_v+g_u$ at its minimum. The left alternatives give a maximum
+with loss at most $c+\min(g_{v-1},f_{u+1})$.
+Put $a=\max(l_v,p_u)$. By \eqref{edge} the total loss is at most
+\[
+                   2e_a+c+e_{k-1-a}\le B.
+\]
+In the second case the single pair $(j,i)$ on the left has
+losses $g_j+f_i$ at its maximum. The right alternatives give a
+minimum with loss at most $c+\min(f_{j+1},g_{i-1})$. Now take
+$a=\max(p_j,l_i)$ and use the same estimate.
+This proves \eqref{charge}, including $\ell=0$.
+
+\paragraph{Recurrence.}
+For a desired $t\ge0$ choose $Q=3^j$ with $z_Q=w_{r+j}\ge t+2S$.
+Only finitely many cells are needed. Add a common high binary bit
+to all their indices, beyond all bits used, so every point exceeds
+a prescribed cutoff. The bases acquire the same extra weight.
+Apply $P(w,k)$ to a prefix containing these full cells and their
+intervening entries. Lemma~\ref{cross} gives a difference in the
+window with both points beyond the cutoff. The window is finite,
+so some difference recurs. For a window strictly to the left of zero
+apply reflection, and a window containing zero meets $D(A)$ since
+$A$ is infinite. This proves the upper bound in Theorem~\ref{full}.
+
+\newpage
+\section{A periodic selection attaining the bound}
+
+First suppose $w_j=2S_j+M$ for all $j\ge R$, taking $R$ large enough
+that $H=2^R\ge2k$. Write $T=S_R$ and $W=w_R=2T+M$. The weights
+starting at $R$ are then $W,3W,9W,\ldots$. Use cells of size $H$
+and take $a,b$ attaining \eqref{penalty}. For each cell with index
+$i$, delete the indicated numbers of initial and final entries,
+keeping all others.
+\[
+\begin{array}{c|rrrrrrrr}
+ i\bmod 8&0&1&2&3&4&5&6&7\\
+ \midrule
+ l_i&0&0&k-1&b&0&a&0&0\\
+ p_i&0&0&a&0&b&k-1&0&0
+\end{array}
+\]
+Every cell remains nonempty and \eqref{edge} holds, since $a+b=k-1$.
+This selection $A\subseteq E$ therefore passes $P(w,k)$.
+
+Differences of bases are multiples of $W$. Their balanced ternary
+digits after dividing by $W$ are the differences of the two binary
+index words. For $6=9-3$, the only pairs of low residues in the
+order (subtrahend, minuend) are $2\to4$ and $3\to5$. For
+$7=9-3+1$ the only one is $2\to5$. Thus at base difference $6W$
+the largest possible difference is $6W+T-c-e_b$, and at $7W$ the
+smallest is $7W-T+2e_a$. Each is attained infinitely often by using
+equal higher bits. Other multiples cannot contribute inside that
+gap, as the radius $T$ intervals about the multiples are disjoint.
+The resulting gap has size
+\[
+             W-2T+c+e_b+2e_a=M+B.
+\]
+This completes the proof of Theorem~\ref{full}.
+
+\paragraph{Four indices suffice under doubling.}
+Take $R$ with $H\ge2k$ and $w_j-2S_j=M$ at $j=R,\ldots,R+3$.
+The corresponding weights are $W,3W,9W,27W$.
+Any positive difference with highest changing bit at or beyond
+$R+3$ is at least $w_{R+3}-S_{R+3}=14W-T$ by monotonicity of
+$\lambda_j$. With higher bits equal the preceding low-residue
+calculation still applies. This proves Theorem~\ref{simple}.
+
+\paragraph{The distinction between the two formulas.}
+For $w=(3,4,17,51,153,\ldots)$ with the indicated geometric tail,
+$M=3$. Take $k=3$. Here $c=4$, and $a=b=1$ gives $B=4+2\cdot3+3=13$.
+With $H=8$ the consecutive recurring differences above are $323$
+and $339$. Their gap is $16$, exceeding $M+3c=15$.
+
+\newpage
+\section{A sharp boundary for the converse}
+
+The sufficient condition $M<\infty$ makes no demand on the
+representations of a difference. The converse in Lemma~\ref{base}
+cannot use any fixed ratio strictly below two, even on very sparse
+lists. The following construction also shows what a change of one
+unit in some weights can do beyond that boundary.
+
+\begin{proposition}\label{counter}
+For every $1<\rho<2$ there are two superincreasing sequences $w,v$
+with successive ratios at least $\rho$ and with $0\le w_i-v_i\le1$.
+For both, the supremum of the defects is infinite and the finite
+sum set has zero upper Banach density. Yet
+\[
+           m(\fs(w))=\infty,\qquad D(\fs(v))=\Z.
+\]
+Their successive ratios can have lower limit two.
+\end{proposition}
+\begin{proof}
+Use blocks $j=1,2,\ldots$ and integers $s_j\ge2$ tending to infinity
+with $2-2^{1-s_j}\ge\rho$. If the old sum of weights is $U$ and
+there are $n$ old weights, choose an integer $T>4^{n+2}(U+1)$.
+Append to $w$ the block
+\[
+         T,\ 2T,\ldots,2^{s_j-1}T,\quad U+(2^{s_j}-1)T+1.
+\]
+For $v$ decrease the first entry of each block except block one by
+one and keep all other entries unchanged.
+
+The last entry in block $j$ exceeds the sum of all preceding entries
+by $1$ in $w$ and by $j$ in $v$. All earlier entries of the block
+also exceed their preceding sums, as their excess in $w$ is $T-U$.
+The ratio at the last step is at least $2-2^{1-s_j}$, all other
+ratios are at least two, and the step $T$ to $2T$ gives the asserted
+lower limit for $w$. The corresponding ratio tends to two for $v$.
+The start of each new block gives unbounded defects.
+Subtracting the sum of all preceding $v$ terms from the last term
+of the block realizes $j$. Every such difference recurs.
+
+For $w$, a positive difference with largest changing bit $i$ has form
+\[
+           \lambda_i+\sum_{p<i} c_p w_p,\qquad c_p\in\{0,1,2\}.
+\]
+At the start of the displayed block there is a gap
+$(2U+1,T-U)$. Indeed a difference using only older terms is at most
+$U$. From the displayed block onward each $\lambda_i$ is either
+at least $T-U$ or equal to $1$. In the latter case, to stay below
+$T-U$ all nonzero $c_p$ must refer to older terms.
+
+Finally, for either sequence, the blocks of $2^m$ consecutive entries
+aligned at multiples of $2^m$ have span $S_m$, with $S_m$ computed
+for that sequence. These blocks are ordered and disjoint. An interval
+of $S_m+1$ integers meets at most two of them. At $m=n+1$ just
+after each new first weight, $2^{m+1}/(S_m+1)$ tends to zero.
+Partitioning long intervals into pieces of these lengths proves zero
+upper Banach density.
+\end{proof}
+\newpage
+\section{An example with two growth exponents}
+
+Start at $w_0=1$. Alternate long stretches of the two rules
+\[
+           w_j=2w_{j-1} \qquad\text{and}\qquad w_j=2S_j+1.
+\]
+Let the lengths be $2^{2^s}$ in stretch $s=1,2,\ldots$.
+Both rules give doubling and preserve $M=1$. Every stretch of
+the second kind has at least four consecutive maximal defects.
+The exact worst value $F(k)$ of $m(A)$ for $P(w,k)$ therefore satisfies
+\[
+             F(2^r)=1+3S_r .
+\]
+The ratio $\log S_r/r$ tends to $\log 2$ at the ends of the first
+kind of stretch and $\log 3$ at the ends of the second kind. Indeed
+$2^r\le 2S_r+1\le 3^r$. In a stretch of $d$ doublings after $w_{m-1}$,
+$S_{m+d}=S_m+(2^{d+1}-2)w_{m-1}$, with
+$S_m/2<w_{m-1}\le S_m$. In a stretch of the second kind $2S_m+1$
+is multiplied by $3^d$. Each length dominates the sum of all earlier
+lengths. Thus the optimal power on the dyadic subsequence has lower
+limit $1$ and upper limit $\log_2 3$.
+
+The full list $E$ has zero upper Banach density by the interval count
+in Proposition~\ref{counter} along the second subsequence. It cannot
+be automatic in any integer base. In fact $|E\cap[0,S_r]|=2^r$,
+so $\log|E\cap[0,x]|/\log x$ has two distinct subsequential limits.
+For an infinite automatic set this limit exists. To see it, count
+canonical accepted words of length at most $n$ in a trimmed finite
+automaton. The largest spectral radius $\eta\ge1$ of its strongly
+connected components gives an upper bound polynomial in $n$ times
+$\eta^n$ by matrix powers. Inside a component attaining $\eta$, the
+total number of paths of length $n$ is at least $\eta^n$ by the
+spectral radius bound for a matrix norm. Fix a most frequent pair
+of endpoints, and prepend and append bounded paths to make its
+paths accepting. Determinism gives distinct words. This proves an
+exponential rate $\eta$ for cumulative counts, and comparison with
+consecutive powers of the base gives the asserted limit.
+
+\newpage
+\section{Relation to the existing criteria}
+
+The defect bound for the full list and its interval proof occur in
+AfwAllah \cite[Theorem 5]{af}. His theorem even allows several
+inputs with occupancy tending to one. He also gives the example
+of powers of three, a counterexample for occupancy bounded away
+from one, and failure when the coefficient two on the preceding
+sum is increased. Lemma~\ref{base} records that upper bound for
+full lists, together with the pointwise lower bound under doubling.
+Proposition~\ref{counter} concerns a different factor of two, namely
+the lower bound on $w_{j+1}/w_j$ in the converse.
+
+There is also a qualitative route from the pattern theorem of
+\cite[Theorem 2.1]{anon} to syndeticity under our hypothesis.
+Take the class of finite sets that have a nonnegative translate into
+$E$. For any such placement choose an index $j$ above its support.
+The differences formed from weights starting at $j$ are syndetic,
+by the upper-bound argument of Lemma~\ref{base} with bound
+$M+2S_j$. Each positive such difference extends the placement to
+two copies by adding the corresponding two tail sums. Thus the
+class is extensible in the sense of that paper.
+
+Moreover $P(w,k)$ gives capture. In a translated copy of a nonempty
+finite pattern $F$ inside $E$, at least $|F|/h$ cells of size $h$ are
+used. Move the placement arbitrarily far by a high bit, then apply
+the entry test to a long enough prefix. Each of the used cells
+contains a selected point. Choose one pattern entry and one selected
+point there. Pigeonholing their two low indices fixes a common
+displacement in at least $|F|/h^3$ cells. Thus a single arbitrarily
+late translation puts at least that many entries of $F$ in $A$.
+
+The point here is the exact worst window, the optimal selections
+and the sensitivity of the converse. In particular we do not claim
+priority for qualitative syndeticity under a capture condition.
+
+\paragraph{Scope and verification.}
+We study one input at a time. For $w_j=3^j$ Lean proves the entire
+upper and lower statement at every $k$, including the optimal rule
+for the width and an extremal subset. The expanded declaration is
+\texttt{Erdos332.CantorAudit.main}. Lean also proves the full-list
+criterion at every positive width and the conditional passage across
+centres in Lemma~\ref{cross}. The variable-weight deletion theorem
+and the remaining examples are written proofs. Javi Lopez directed
+this work, prepared with OpenAI Codex.
+
+\begingroup\small
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{af} F. AfwAllah,
+\href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}
+{\emph{A Sidon packing criterion for recurrent differences}}, 21 December 2026.
+\bibitem{anon} Anonymous,
+\href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{\emph{Structural sufficient conditions for Erd\H{o}s problem 332 and
+a deletion theorem for sparse sets}}, v1, 25 December 2026.
+\bibitem{brown} J. L. Brown, Jr.,
+\href{https://doi.org/10.2307/2311150}{\emph{Note on complete sequences
+of integers}}, Amer. Math. Monthly 68 (1961), 557--560.
+\bibitem{eg} P. Erd\H{o}s and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de L'Enseignement Math\'ematique 28 (1980), printed p.~50.
+\bibitem{runs} J. Lopez,
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/a1f633932df67eccab5ad34fa9ffafd6a9537e32/automatic/RUNS.pdf}
+{\emph{How far can deletion move recurring differences?}},
+28 December 2026, Theorems 1 and 5.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -21,6 +21,31 @@ For each input A, suppose there is a constant K such that for every nonempty fin
 * [Theorem 1 and §§2–7](THINNING.pdf) decide whether **all** automatic subsets of positive relative density of a given automatic set have syndetic recurring differences. There is no bound on the number of states of those subsets. The same test applies with upper or lower relative density, using the same base. Arbitrary thinnings behave differently. At zero upper density one can keep at least 1−ε of every prefix and still lose arbitrarily long intervals even against the original set.
 * [TeX](THINNING.tex) · [Finite test](thinning.py). Call `classify(base, graph, final)` on an infinite language of canonical digit words. Each row of the partial deterministic graph is a dictionary from digits to next states, starting at state zero. The result gives the decision and the individual tests on marked tuples. Section 7 explains how one connector digit can reverse the decision.
 
+## Two lists with independent deletions
+
+[Proof in four pages](SPLIT.pdf) · [TeX](SPLIT.tex) · [Examples and finite checks](sharp.py)
+
+Read the binary digits of i in base four to get x(i) = 0, 1, 4, 5, 16, … and put y(i) = 2x(i). Use positive integers k and l. In each finite prefix of the lists
+
+```text
+t + x(i)     and     t − y(i)
+```
+
+ask for a common centre t ≥ 0 such that A hits every k consecutive entries on the right and every l on the left. The centre may change with the prefix. This test on individual entries gives the following **best possible** width for a window guaranteed to hit the recurring differences.
+
+> 1 + c + d + max(c, d), where c = x(k−1) and d = y(l−1).
+
+For k = l = 2 the width is six. Even the extremal examples can have zero upper Banach density and a partition into two colours **neither** of which has syndetic recurring differences. Thus this sufficient condition can apply beyond any hypothesis forcing a successful colour in every finite colouring, including the extensible-pattern theorem cited in §4. Requiring bounded gaps even after intersection with 4ℤ gives an exact boundary. Only k = l = 1 guarantees it. This is a written proof.
+
+## A sharp formula in Lean for a single list
+
+[Paper](SHARP.pdf) · [TeX](SHARP.tex) · [Expanded Lean statements](CantorAudit.lean) · [Exact width](CantorExact.lean)
+
+Read the binary digits of i in base three to get e(i) = 0, 1, 3, 4, 9, … . For each finite prefix suppose one translate meets A at least once in every k consecutive list positions. Again the translate and choices may change with the prefix. For all k ≥ 1 the best universal width is **1 + 3e(k−1)**. At k = 3 it is ten. The condition makes sense for arbitrary A, without assuming that A is automatic.
+
+* Lean proves both directions of this universal width formula, with an extremal subset of the list. See `Erdos332.CantorAudit.main`, `extremal` and the proofs for [digits](CantorDigits.lean), [upper](CantorUpper.lean) and [lower](CantorLower.lean) bounds.
+* [Brown332](Brown332.lean) proves the full-list criterion under doubling. [Carry332](Carry332.lean) proves the conditional transfer across centres. The general deletion theorem for variable weights, the sharp boundary for the converse and the examples in §§5–7 are written proofs. Section 8 identifies prior qualitative implications and the quantitative advance.
+
 ## Allowing bounded runs of deletions
 
 [Paper](RUNS.pdf) · [TeX](RUNS.tex) · [Lean transfer lemma](CellWindow.lean) · [Calculate a bound](runs.py)
@@ -93,9 +118,10 @@ python3 -uIB automatic/replay.py --checks-only
 python3 -uIB automatic/replay.py
 ```
 
-The first command runs the Python checks without downloads. The second includes them and rebuilds just five Lean modules in a fresh directory, using the pinned toolchain and dependencies in the [root instructions](../README.md). With an existing pinned cache, append `--local-cache /path/to/cache`. The two commands are alternatives. The separate `digit-notes` job runs the second command on GitHub.
+The first command runs the Python checks without downloads. The second includes them and rebuilds thirteen Lean modules (including the shared Criterion) in a fresh directory, using the pinned toolchain and dependencies in the [root instructions](../README.md). With an existing pinned cache, append `--local-cache /path/to/cache`. The two commands are alternatives. The separate `digit-notes` job runs the second command on GitHub.
 
-* [Replay](replay.py) checks the inventory, the same base definitions used in the original repository, 53 axiom reports, eight deliberately corrupted or missing reports and nine changes of theorem targets. It finishes with `leanchecker --fresh` on the audit and cell modules.
+* [Replay](replay.py) checks the inventory, the same base definitions used in the original repository, 105 axiom reports, 22 deliberately corrupted or missing reports and 17 changes of theorem targets. It finishes with `leanchecker --fresh` on DigitAudit, CellWindow and CantorAudit.
+* [Exact examples](sharp.py) checks 1,224 periodic constructions, 39,648 selections, 65,536 bit decompositions, 1,405 legal masks and 64 sharp two-list examples.
 * [Runs](runs.py) tests 297 capacity values against the formulae in Section 6, five failing single branches and 2,343,432 translated-window inequalities.
 * [Residues](check332.py) compares tests on 1,053 machines and 16,848 residue cases. [Density](density332.py) checks rational multipliers, periodic sets, partner pairs and valuation windows.
 * [Carry tests](cross_check.py) and [independent component tests](independent.py) compare implementations, including 3,072 small automata. [Obstructions](obstruction.py) checks the order and packing example in §8 of the thinning paper.
@@ -107,4 +133,4 @@ For the PDFs, run `tectonic --untrusted` on each source in this directory. The [
 
 Javi Lopez coordinated this work. OpenAI Codex (Astra) developed the arguments, drafted the papers and wrote and tested the programs and formal proofs. Separate Codex sessions checked the arguments. Earlier results and the methods used from them are cited in the papers. These are proposed results for the [question](https://erdosproblemaday.com/problem/332). Acceptance is a matter of mathematical judgment.
 
-The four papers and their TeX sources are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Formal Conjectures reference material](../LICENSE-Formal-Conjectures.txt) retains its own terms.
+The six papers and their TeX sources are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Formal Conjectures reference material](../LICENSE-Formal-Conjectures.txt) retains its own terms.

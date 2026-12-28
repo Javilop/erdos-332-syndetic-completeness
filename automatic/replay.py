@@ -1,4 +1,4 @@
-"""Short verification for the four digit notes. Standard library only."""
+"""Short verification for the six digit notes. Standard library only."""
 import argparse
 import importlib.util
 import os
@@ -30,14 +30,19 @@ MUTATIONS = [
 
 def audit_report(out, module, source):
     prefix, size = {"Odd": ("Odd", 36), "Canopy": ("Lifts", 7),
-                    "DigitAudit": ("DigitAudit", 8), "CellWindow": ("CellWindow", 2)}[module]
-    names = re.findall(r"^#print axioms (\w+)$", source, re.M)
+                    "DigitAudit": ("DigitAudit", 8), "CellWindow": ("CellWindow", 2),
+                    "Carry332": ("Carry", 13), "Brown332": ("Brown", 6),
+                    "CantorDigits": ("Cantor", 11), "CantorLower": ("Cantor", 6),
+                    "CantorUpper": ("Cantor", 9), "CantorExact": ("Cantor", 3),
+                    "CantorAudit": ("CantorAudit", 4)}[module]
+    names = re.findall(r"^#print axioms ([\w.]+)$", source, re.M)
     require(len(set(names)) == len(names) == size, "report count")
     heads = out.strip().splitlines()
     if len(heads) != size:
         return False
     for line, name in zip(heads, names):
-        start = "'Erdos332." + prefix + "." + name + "' "
+        priv = "_private."+module+".0." if "private theorem "+name+" " in source else ""
+        start = "'" + priv + "Erdos332." + prefix + "." + name + "' "
         if not line.startswith(start):
             return False
         t = line[len(start):]
@@ -73,7 +78,7 @@ def run():
     require(__debug__, "use Python without optimization")
     sources()
     for module in ("check332", "density332", "thinning", "cross_check",
-                   "independent", "obstruction", "check_odd", "runs"):
+                   "independent", "obstruction", "check_odd", "runs", "sharp"):
         sp.run([sys.executable, "-B", module+".py"], cwd=HERE, check=True)
     if args.checks_only:
         return
@@ -87,7 +92,9 @@ def run():
         wd = base/"fresh"
         wd.mkdir()
         os.environ["LEAN_PATH"] = os.pathsep.join(map(str, [wd, *libs]))
-        for name in ["Criterion", "Canopy", "Odd", "DigitAudit", "CellWindow"]:
+        for name in ["Criterion", "Canopy", "Odd", "DigitAudit", "CellWindow",
+                     "Brown332", "Carry332", "CantorDefs", "CantorDigits", "CantorUpper",
+                     "CantorLower", "CantorExact", "CantorAudit"]:
             file = name+".lean"
             shutil.copyfile((PARENT if name == "Criterion" else HERE)/file, wd/file)
             body = (wd/file).read_text()
@@ -95,11 +102,11 @@ def run():
                        text=True, stdout=sp.PIPE, stderr=sp.STDOUT)
             print(t.stdout)
             require(t.returncode == 0, "source " + name)
-            if name != "Criterion":
+            if name not in ("Criterion", "CantorDefs"):
                 require(audit_report(t.stdout, name, body)
                         and not audit_report(t.stdout.replace("propext", "sorryAx", 1), name, body)
                         and not audit_report("", name, body), name + " reports")
-        print("PASS 53 standard axiom reports and eight report controls")
+        print("PASS 105 standard axiom reports and 22 report controls")
         raw = (wd/"DigitAudit.lean").read_text().split("#print axioms", 1)[0]
         for old, new in MUTATIONS:
             require(raw.count(old) == 1, "control ambiguous " + old)
@@ -127,7 +134,26 @@ def run():
                 print(t.stdout)
                 raise ValueError("unexpected transfer control")
         print("PASS transfer statement, width reduced by one rejected")
-        for module in ["DigitAudit", "CellWindow"]:
+        raw = (wd/"CantorAudit.lean").read_text().split("#print axioms", 1)[0]
+        changes = [("1 + 3 * f (k-1)", "3 * f (k-1)"),
+                   ("f (k-1)", "f k"),
+                   ("t + f j ∈ A", "t + f (j+1) ∈ A"),
+                   ("j < n + k ∧ t", "j ≤ n + k ∧ t"),
+                   ("Set.Infinite {p", "Set.Finite {p"),
+                   ("B ⊆ Set.range e", "Set.range e ⊆ B"),
+                   ("¬ Width B (3", "¬ Width B (1 + 3"),
+                   ("w n ≤ 2 *", "w n ≤ 3 *")]
+        for old, new in changes:
+            require(raw.count(old) == 1, "control ambiguous " + old)
+            (wd/"ChangedCantor.lean").write_text(raw.replace(old, new))
+            t = sp.run([*common.FLAGS, "ChangedCantor.lean"], cwd=wd,
+                       text=True, stdout=sp.PIPE, stderr=sp.STDOUT)
+            if t.returncode != 1 or not re.search(
+                    r"error: (?:Application type mismatch|Type mismatch)", t.stdout):
+                print(t.stdout)
+                raise ValueError("unexpected control result for " + old)
+            print("PASS type mismatch for", old, "->", new)
+        for module in ["DigitAudit", "CellWindow", "CantorAudit"]:
             sp.run(["leanchecker", "--fresh", "-v", module], cwd=wd, check=True)
         print("PASS fresh kernel replay")
 
