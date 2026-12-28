@@ -1,4 +1,4 @@
-"""Short verification for the three digit notes. Standard library only."""
+"""Short verification for the four digit notes. Standard library only."""
 import argparse
 import importlib.util
 import os
@@ -30,7 +30,7 @@ MUTATIONS = [
 
 def audit_report(out, module, source):
     prefix, size = {"Odd": ("Odd", 36), "Canopy": ("Lifts", 7),
-                    "DigitAudit": ("DigitAudit", 8)}[module]
+                    "DigitAudit": ("DigitAudit", 8), "CellWindow": ("CellWindow", 2)}[module]
     names = re.findall(r"^#print axioms (\w+)$", source, re.M)
     require(len(set(names)) == len(names) == size, "report count")
     heads = out.strip().splitlines()
@@ -73,7 +73,7 @@ def run():
     require(__debug__, "use Python without optimization")
     sources()
     for module in ("check332", "density332", "thinning", "cross_check",
-                   "independent", "obstruction", "check_odd"):
+                   "independent", "obstruction", "check_odd", "runs"):
         sp.run([sys.executable, "-B", module+".py"], cwd=HERE, check=True)
     if args.checks_only:
         return
@@ -87,7 +87,7 @@ def run():
         wd = base/"fresh"
         wd.mkdir()
         os.environ["LEAN_PATH"] = os.pathsep.join(map(str, [wd, *libs]))
-        for name in ["Criterion", "Canopy", "Odd", "DigitAudit"]:
+        for name in ["Criterion", "Canopy", "Odd", "DigitAudit", "CellWindow"]:
             file = name+".lean"
             shutil.copyfile((PARENT if name == "Criterion" else HERE)/file, wd/file)
             body = (wd/file).read_text()
@@ -99,7 +99,7 @@ def run():
                 require(audit_report(t.stdout, name, body)
                         and not audit_report(t.stdout.replace("propext", "sorryAx", 1), name, body)
                         and not audit_report("", name, body), name + " reports")
-        print("PASS 51 standard axiom reports and six report controls")
+        print("PASS 53 standard axiom reports and eight report controls")
         raw = (wd/"DigitAudit.lean").read_text().split("#print axioms", 1)[0]
         for old, new in MUTATIONS:
             require(raw.count(old) == 1, "control ambiguous " + old)
@@ -111,7 +111,24 @@ def run():
                 print(t.stdout)
                 raise ValueError("unexpected control result for " + old)
             print("PASS type mismatch for", old, "->", new)
-        sp.run(["leanchecker", "--fresh", "-v", "DigitAudit"], cwd=wd, check=True)
+        # Reuse the public theorem, first with its exact statement and then
+        # requesting a window shorter by one. Only the latter should fail.
+        src = (wd/"CellWindow.lean").read_text()
+        target = src.split("theorem transfer ", 1)[1].split(" := by", 1)[0]
+        require(target.count("(C + 2) * M - 2") == 2, "transfer target")
+        for shorten in (False, True):
+            statement = target.replace("(C + 2) * M - 2", "(C + 2) * M - 3") if shorten else target
+            stub = ("import CellWindow\nopen Erdos332 Erdos332.CellWindow\n"
+                    "example " + statement + " := transfer hC hM hG h\n")
+            (wd/"TransferCheck.lean").write_text(stub)
+            t = sp.run([*common.FLAGS, "TransferCheck.lean"], cwd=wd,
+                       text=True, stdout=sp.PIPE, stderr=sp.STDOUT)
+            if t.returncode != int(shorten) or (shorten and "Type mismatch" not in t.stdout):
+                print(t.stdout)
+                raise ValueError("unexpected transfer control")
+        print("PASS transfer statement, width reduced by one rejected")
+        for module in ["DigitAudit", "CellWindow"]:
+            sp.run(["leanchecker", "--fresh", "-v", module], cwd=wd, check=True)
         print("PASS fresh kernel replay")
 
 

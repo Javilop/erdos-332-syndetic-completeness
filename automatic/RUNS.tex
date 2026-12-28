@@ -1,0 +1,573 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={How far can deletion move recurring differences?},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Bounded runs of deletions}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{\mathcal U}
+\newcommand{\vd}{v_2}
+\newcommand{\f}[1]{\lfloor #1\rfloor}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\sq}[1]{\left\lvert#1\right\rvert}
+\newcommand{\rel}{\underline{\rho}}
+\newcommand{\rup}{\overline{\rho}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\al}{\mathcal A}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\diam}{\operatorname{diam}}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}How far can deletion move\\[3pt]recurring differences?}\\[8pt]
+{\large Sharp bounds for arbitrary selections from automatic sets}\\[10pt]
+Javi Lopez \qquad 28 December 2026
+\end{center}
+
+\begin{abstract}
+Let $E$ be an automatic set of integers whose infinitely recurring
+differences have bounded gaps. Keep at least one of every $k$ consecutive
+terms of $E$, making the choices arbitrarily. We prove that the gaps
+remain bounded. Their largest possible size, up to factors depending only
+on the given automaton, is
+$(k/(\log k)^a)^{1/\delta}$ as $k\to\infty$.
+Both parameters are computable, and $\delta$ can be strictly smaller
+than the exponent governing the number of elements of $E$.
+One example gives the power $\log_2 3$ with a logarithmic correction.
+Another gives arbitrarily large powers. The upper bound applies also
+when only finite patterns occur, with an independent translation
+and new choices at every length. For zero upper Banach density,
+allowing the run length to grow arbitrarily slowly can destroy the
+conclusion even if every prefix loses at most one part in a thousand.
+\end{abstract}
+
+\section{An entry condition for Erd\H{o}s problem 332}
+
+Write $\N=\{0,1,\dots\}$. For $A\subseteq\N$ put
+\[
+ D(A)=\{d\in\Z:x-y=d\text{ for infinitely many pairs }(x,y)\in A^2\}.
+\]
+Let $m(A)$ be the least positive integer $C$ such that every $C$
+consecutive integers meet $D(A)$, with $m(A)=\infty$ if none exists.
+Erd\H{o}s and Graham asked for conditions on $A$ giving $m(A)<\infty$
+\cite{eg}. For example, form a list $e_1<e_2<\cdots$ of the
+nonnegative integers whose ternary expansion contains at most one $2$.
+Here is a condition involving only individual entries.
+\begin{quote}
+For some fixed $k\ge1$ and every $L\ge k$, there exists an integer
+$t\ge0$ such that every run of $k$ consecutive terms of
+$t+e_1,\dots,t+e_L$ contains a member of $A$.
+\end{quote}
+Then $m(A)$ is finite. The largest possible $m(A)$ under this condition
+has order $(k/\log k)^{\log_2 3}$ as $k\to\infty$. The list itself
+has zero upper Banach density. The conclusion can fail if the only requirement is to retain even
+$99.9\%$ of every prefix.
+
+More generally, let $E=\{e_1<e_2<\cdots\}$ be an infinite $b$-automatic
+set, recognized by a finite automaton reading base-$b$ digits from most
+significant to least, $b\ge2$. Call $B\subseteq E$ a $k$-selection
+if it meets each string of $k$ successive terms in the list. Write
+\[
+ W_E(k)=\sup_{B\text{ a }k\text{-selection}}m(B),\qquad
+ W_E^*(k)=\sup_{A\text{ satisfying the translated condition above for }E}m(A).
+\]
+In particular $W_E(k)\le W_E^*(k)$. No finite-state assumption is
+made on $A$ or $B$.
+
+\begin{theorem}\label{main}
+If $m(E)<\infty$, then for all $k\ge1$ both suprema are finite.
+One can compute a real algebraic number $1<\rho\le b$ and an integer
+$a\ge0$ from the automaton such that, with $\delta=\log_b\rho$,
+\begin{equation}\label{law}
+ W_E(k)\ \asymp_E\ W_E^*(k)\
+ \asymp_E\ \left(\frac{k}{(\log(2k))^a}\right)^{1/\delta}.
+\end{equation}
+One can also decide whether $m(E)<\infty$. If $m(E)=\infty$ then
+both suprema are infinite for every $k$.
+\end{theorem}
+
+The implicit constants do not depend on $k$ or the selection.
+For a particular $k$ the proof gives a finite algorithm returning a
+valid upper bound. In the case $m(E)=\infty$ take the whole list.
+
+\paragraph{Related conditions.}
+Howe, Huffman, Kohlmeyer and Kruer \cite{hhkk} give conditions using
+progressions and a bounded displacement principle. The anonymous
+paper \cite{anon} treats finite covers, density in sparse models,
+digit constructions and deletion. Our companion paper \cite{thin}
+tests \emph{automatic} selections of positive relative density.
+It also shows that if $E$ has zero upper density, an unrestricted
+subset may retain a fraction $1-\varepsilon$ in every prefix while
+its differences against $E$ miss arbitrarily long intervals.
+Thus for the ternary list even this high retention rate cannot
+replace the bounded run condition. Conversely, selecting just every
+$k$th term suffices here. The present proof uses the same aligned
+blocks as the negative result of \cite{thin}, with a different use
+of their small residue sets. We address a sufficient-condition
+question and a sharp extremal problem for a class of generators.
+There is no assertion of a general classification of arbitrary inputs.
+
+\section{The scale that matters}\label{scale}
+
+Ignore leading zeros in a deterministic complete recognizer, adding
+an initial state if necessary, with acceptance of the empty word
+chosen to agree with membership of zero. Discard unreachable states.
+Write $Q$ for the remaining state set, $q=\abs Q$, and $u(j)$ for
+the state reached on the integer $j$. For $n\ge0$ let $M=b^n$.
+The occupied positions in cell $j$ are
+\[
+ T_j(n)=\{0\le i<M:jM+i\in E\}.
+\]
+This set depends only on $u(j)$, since the low $n$ digits are a
+zero-padded word. Write $H_v(n)$ for the number of accepted words
+of length $n$ starting from $v$. Define
+\[
+ G_n(k)=\{j:\abs{T_j(n)}\ge k\},\qquad
+ s(k)=\min\{n\ge0:m(G_n(k))<\infty\}.
+\]
+We will show that $s(k)$ exists whenever $m(E)<\infty$.
+
+The next lemma extends the width $3M-2$ and the sharpness example
+of \cite[Theorem 3 and Proposition 4]{odd} to arbitrary index width.
+The growth law and the threshold for deletion will use the upper bound.
+\begin{lemma}[Transferring occupied cells]\label{transfer}
+Suppose $G\subseteq\N$ has $m(G)\le C$. Let $M\ge1$ be an integer.
+For every $L>0$, suppose that some common translate by $t\ge0$ of
+the cells $[jM,(j+1)M)$, $j\in G$, $j<L$, meets $A$ in each cell.
+Then
+\[
+ m(A)\le (C+2)M-2 .
+\]
+This bound is best possible for every pair of positive integers $C,M$.
+\end{lemma}
+\begin{proof}
+Given $z\in\Z$, put $w=\lceil(z+M-1)/M\rceil$ and choose
+$d\in D(G)\cap[w,w+C)$. Realize $d=i-j$ in $G$ with both
+indices arbitrarily high, and use $L=1+\max(i,j)$. Two selected entries
+of $A$ have difference between $Md-(M-1)$ and $Md+(M-1)$, inclusive.
+This lies in $[z,z+(C+2)M-2)$ because $Mw\le z+2M-2$.
+Both entries can be forced arbitrarily high. Some difference in this
+fixed finite interval therefore recurs infinitely often.
+
+For sharpness let $G$ consist of successive disjoint pairs, with distances
+$C,2C,3C,\ldots$ each repeated infinitely often, in any such order.
+Separate successive pairs by gaps tending to infinity. Thus $D(G)=C\Z$.
+Choose one point of $A$ in each indexed cell. For pairs at distance $C$
+choose the two inner endpoints of the integer cells, and for all other
+pairs choose the two outer endpoints. No cross-pair difference can recur.
+The first two positive recurring differences of $A$ are
+$CM-(M-1)$ and $2CM+(M-1)$, with gap $(C+2)M-2$.
+\end{proof}
+
+For $G=G_n(k)$ the translated condition supplies the hypothesis of
+Lemma~\ref{transfer}. Indeed take a prefix containing all entries in
+all cells below $L$, enlarging it to at least $k$ terms. Each cell of
+$G$ contains $k$ consecutive terms.
+The possible sets $G_n(k)$ are among the at most $2^q$ sets
+$P_S=\{j:u(j)\in S\}$ for $S\subseteq Q$. Thus all their
+\emph{finite} values of $m$ have a common bound $C_E$. In particular
+\begin{equation}\label{ub}
+ W_E^*(k)\le (C_E+2)b^{s(k)}-2
+\end{equation}
+whenever the scale exists.
+
+For use below, let
+\[
+ R(n)=\max_{S\subseteq Q:\ m(P_S)<\infty}\ \min_{v\in S}H_v(n).
+\]
+The full state set is eligible, the empty set is not.
+Since $G_n(k)=P_{\{v:H_v(n)\ge k\}}$, the inequality $R(n)\ge k$
+is equivalent to $m(G_n(k))<\infty$. Also $R(n)$ is nondecreasing.
+Indeed the parent indices $\lfloor j/b\rfloor$ of $j\in G_n(k)$
+belong to $G_{n+1}(k)$. If $d$ recurs among child indices, some
+integer at distance at most one from $d/b$ recurs among parents, by finite fibres
+and pigeonholing. Hence bounded gaps pass to the parents.
+
+\section{Upper and lower bounds at the first successful scale}
+
+Assume $c=m(E)<\infty$. Call cells with at least $k$ terms rich and
+the others light. Write
+\[
+ d^*(E)=\limsup_{L\to\infty}\ \sup_{x\in\N}
+              \frac{\abs{E\cap[x,x+L)}}{L}.
+\]
+We prove $R(n)\gg_E \lambda^n$ for some $\lambda>1$, so that
+$s(k)$ exists. We also prove $W_E(k)\gg_E b^{s(k)}$.
+
+\paragraph{Positive upper Banach density.}
+If $d^*(E)=\alpha>0$, then $d^*(G_n(k))>0$ whenever
+$(k-1)/M<\alpha$. Otherwise on every long interval the rich cells
+contribute $o(L)$ points for fixed $M$, the light cells at most
+$(k-1)L/M$, up to two end cells. This contradicts the definition of
+$\alpha$. A set $X$ of positive upper Banach density has $m(X)<\infty$.
+Indeed choose translates of $X$ with pairwise finite intersection,
+greedily starting with $X$. On intervals attaining the upper density
+asymptotically, any finite subfamily has total density at most one,
+since the shifts are fixed and the overlaps finite. The process stops.
+Every further translate meets one of the chosen translates infinitely
+often, so finitely many translates of $D(X)$ cover $\Z$.
+
+Consequently $R(n)\asymp_E b^n$ and $b^{s(k)}\asymp_E k$.
+For the lower bound select the first element and at each step take
+the next element at distance at least $k$ from the last selected one.
+At most $k-1$ elements were skipped, and $1,\dots,k-1$ are absent
+from the differences. Thus $W_E(k)\ge k$.
+
+\paragraph{Zero upper Banach density.}
+A state is live if a final state can be reached from it, allowing an
+empty continuation. Let $U_r$ be the base-$b$ words of length $r$
+leading from some reachable state to a live state. Then
+\begin{equation}\label{entropy}
+ \abs{U_r}\le K\eta^r\qquad (r\ge0),\qquad 1<\eta<b.
+\end{equation}
+Indeed, from every live state there must be a word leading to a dead
+state. Otherwise choose a prefix reaching an exceptional state.
+Every extension of this prefix by $r$ digits can be followed by an
+accepting continuation of length at most $q$. For at least
+$b^r/(q+1)$ extensions this length is the same, say $i$. They give
+distinct points in one cell of length $b^{r+i}$, contradicting
+$d^*(E)=0$ as $r$ tends to infinity. Thus from each state at least one
+of the $b^q$ words of length $q$ leads to a dead state, by taking a
+shortest path and padding. Dead states stay dead. Splitting into blocks
+of $q$ digits proves \eqref{entropy}, for instance by counting at most
+$q(b^q-1)^{\lfloor r/q\rfloor}b^{r\bmod q}$ words.
+
+Put $F_n=\bigcup_j T_j(n)$, the set of residues of $E$ modulo $M$.
+Its words belong to $U_n$. More importantly, for every $r\le n$
+its elements have their leading $r$ digits in $U_r$, so $F_n$ lies in
+at most $\abs{U_r}$ aligned intervals of length $b^{n-r}$.
+
+\begin{lemma}\label{count}
+If $2q(k-1)\abs{F_n}<\lfloor M/c\rfloor$, then $m(G_n(k))\le2$.
+\end{lemma}
+\begin{proof}
+The union of residue sets in all light cells has size at most $q(k-1)$,
+since the cells have at most $q$ distinct sets of occupied positions.
+Differences involving a light endpoint therefore use at most
+$2q(k-1)\abs{F_n}$ residues modulo $M$. For every integer $j$ the
+interval $[jM,(j+1)M)$ contains at least $\lfloor M/c\rfloor$
+members of $D(E)$, all distinct modulo $M$. One of these differences
+can only use rich endpoints. Its recurring realizations give infinitely
+many cell pairs, since each cell is finite. The index difference is
+$j$ or $j+1$, so at least one of these two recurs in $G_n(k)$.
+\end{proof}
+
+By \eqref{entropy}, the lemma applies for all sufficiently large $n$
+and $k\le c_0(b/\eta)^n$ with some fixed $c_0>0$. This gives the
+required exponential lower bound on $R(n)$.
+
+\begin{proposition}[A selection producing a large gap]\label{sharp}
+For zero upper Banach density and finite $m(E)$,
+$W_E(k)\gg_E b^{s(k)}$.
+\end{proposition}
+\begin{proof}
+Fix $r$ so large that $4q\abs{U_r}<b^r$. We may take
+$n=s(k)-1\ge r$, as otherwise the assertion follows from $W_E(k)\ge1$.
+Set $M=b^n$. Retain all terms in rich cells, and the first term of
+each nonempty light cell. This is a $k$-selection $B$. Each omitted
+run is a final segment of a single nonempty light cell, with empty
+cells contributing no terms.
+
+Since $m(G_n(k))=\infty$, some $j,j+1$ both fail to recur among
+rich indices. In $[jM,(j+1)M)$ there can be no difference recurring
+via rich--rich pairs, by the index argument of Lemma~\ref{count}.
+A retained light endpoint has at most $q$ possible residues, one first
+position per nonempty light pattern. Thus all remaining differences lie
+modulo $M$ in at most $2q$ translates of $F_n$ or $-F_n$.
+
+Partition the residue circle into $b^r$ consecutive aligned intervals
+of length $b^{n-r}$. A translate of either sign of one such interval
+meets at most two of them. Hence all these translates together meet
+at most $4q\abs{U_r}<b^r$ intervals. An entire interval of length
+$b^{n-r}$ in $[jM,(j+1)M)$ misses $D(B)$. This proves the claim,
+since $b^{n-r}=b^{-1-r}b^{s(k)}$.
+\end{proof}
+
+The use of leading digits at a fixed depth is essential to this
+estimate. Knowing only that a vanishing fraction of residues is
+occupied need not give a gap of size proportional to the modulus.
+
+\section{Computing the exponent and the logarithmic factor}
+
+We detail the finite procedure to distinguish tests on the generator
+from any assumption on differences of the unknown selection.
+
+\paragraph{Step 1.} For each of the finitely many $S\subseteq Q$ decide
+whether $m(P_S)<\infty$. For $d\ge0$ the test for recurrence is
+\[
+  \forall T\ \exists x>T\quad x\in P_S,\quad x+d\in P_S .
+\]
+An existential quantifier for a positive width $C$, followed by
+$\forall t\ge0\ \exists d\in[t,t+C)$ satisfying this test,
+decides finiteness. Symmetry and recurrence of zero for infinite
+sets justify restricting to nonnegative starting points. The empty
+and finite cases fail this test. These are first-order questions
+for base-$b$ recognizable predicates and addition \cite{crs}.
+For clarity, read tuples padded by leading zeros. Addition has a
+finite carry automaton read backwards, hence also an automaton read
+forwards. Boolean operations and projection implement the logical
+operations, allowing extra leading zeros for longer quantified
+witnesses before removing padding. Emptiness is a finite reachability
+test. For the successful $S$, test successive widths to obtain the
+least one. Choosing $S$ to be the final states tests $E$ itself.
+
+\paragraph{Step 2.} Let $T_{uv}$ count the digits taking $u$ to $v$,
+and let $f$ be the indicator column of final states. Then
+$H_v(n)=(T^nf)_v$. For any $k$ with $m(E)<\infty$, successive
+matrix-vector multiplications and the fixed table of Step~1 find
+$s(k)$ and the bound \eqref{ub}. There is no need to test the
+possibly noncomputable input $A$ for recurrence.
+
+\paragraph{Step 3.} To get a closed asymptotic formula, take a common
+multiple $p$ of the periods of all cyclic strongly connected components
+of $T$. In $T^p$ every cyclic diagonal block in component order is
+primitive. For each state $v$, the sequence $H_v(pt)$ is eventually
+zero or has order
+\[
+ t^{a_v}\sigma_v^t,\qquad \sigma_v\ge1,\quad a_v\in\N .
+\]
+Here $\sigma_v$ is the largest spectral radius of a cyclic block on
+a path in $T^p$ from $v$ to a final state, and $a_v+1$ is the largest
+number of blocks of this radius on any one such path. Without a cyclic
+block there are no arbitrarily long paths.
+
+Indeed, fix the component path and the connecting edges. In each
+primitive block, the number of internal walks of length $j$ with
+specified endpoints is comparable to the radius to the power $j$
+for all sufficiently large $j$, by Perron--Frobenius. After division
+by the largest exponential on the path, the sums for smaller radii
+are bounded by geometric series. Splitting the remaining length among
+$h$ maximal blocks gives $O(t^{h-1})$ choices. Fix feasible lengths
+in the smaller blocks and require sufficiently long walks in the
+maximal blocks for the matching lower bound. Acyclic singletons
+contribute no waiting time. There are finitely many paths in the
+component graph and finitely many choices of edges between blocks.
+
+Take the minima and maximum defining $R$ in lexicographic order
+of $(\sigma_v,a_v)$, placing eventual zero first. This gives
+$R(pt)\asymp_E t^a\sigma^t$ with $\sigma>1$ by Section~3.
+The radii are real algebraic and comparisons are effective.
+Monotonicity between consecutive multiples of $p$ gives
+\[
+ R(n)\asymp_E n^a\rho^n\quad(n\ge1),\qquad \rho=\sigma^{1/p}\le b .
+\]
+Since $s(k)$ is the first index with $R(n)\ge k$, we have
+$s(k)\asymp_E\log k$ as $k\to\infty$, and comparison at $s(k)$
+and $s(k)-1$ gives $\rho^{s(k)}\asymp_E k/(\log k)^a$.
+Now \eqref{ub} and the matching lower bounds prove Theorem~\ref{main}.
+
+\section{How slowly may the allowed run length grow?}
+
+The next result makes the distinction from a relative density
+condition sharp even for a fixed sparse generator. We number the
+terms starting at one.
+
+\begin{theorem}\label{threshold}
+Let $E$ be an infinite $b$-automatic set with $d^*(E)=0$.
+Let $h:\{1,2,\ldots\}\to\{1,2,\ldots\}$ tend to infinity as slowly
+as desired. For every $0<\varepsilon<1$ there is $B\subseteq E$ with
+the following properties.
+\begin{enumerate}
+\item For each $i$, some term of $e_i,\ldots,e_{i+h(i)-1}$ belongs to $B$.
+\item At least $(1-\varepsilon)N$ of the first $N$ terms belong to
+$B$, for every $N$.
+\item $B-E$ misses arbitrarily long intervals of positive integers.
+In particular $m(B)=\infty$.
+\end{enumerate}
+Consequently if $m(E)<\infty$ and $h$ is nondecreasing, boundedness
+of $h$ is necessary and sufficient for all selections satisfying
+the first condition to have $m(B)<\infty$, even if the second
+condition is imposed as well.
+\end{theorem}
+\begin{proof}
+We refine the aligned-block deletion proof of \cite[Section 5]{thin}.
+The extra point is to control the longest run of deletions by all
+stages together. Set $\epsilon_j=\varepsilon 2^{-j}$ for $j\ge1$.
+Choose strictly increasing $n_j$ with $P_j=b^{n_j}$ so large that
+\[
+ q j\abs{F_{n_j}}/P_j<\epsilon_j/2 ,
+\]
+using \eqref{entropy}. In the residue circle modulo $P_j$ consider
+\[
+ V_s=F_{n_j}+s+\{0,\dots,j-1\}.
+\]
+For uniform $s$ each position is marked with probability at most
+$j\abs{F_{n_j}}/P_j$. The expected sum, over the at most $q$
+distinct nonempty cell patterns $T$ at this scale, of
+$\abs{T\cap V_s}/\abs T$ is less than $\epsilon_j/2$. Fix $s_j$
+making every one of these fractions at most $\epsilon_j/2$.
+
+Choose strictly increasing integer indices $I_j>2P_j$ such that
+\[
+ I_j\ge 2P_j/\epsilon_j,\qquad
+ h(i)\ge 2P_j\quad\text{for all }i\ge I_j-2P_j .
+\]
+At stage $j$ delete from the original list all terms with index at
+least $I_j$ and residue in $V_{s_j}$. Take the union of deletions.
+For a prefix ending at $e_N$ with $N\ge I_j$, the complete cells cost
+at most $\epsilon_j N/2$ terms and the final incomplete cell costs
+at most $P_j\le\epsilon_jN/2$. Shorter prefixes lose nothing at this
+stage. Summing proves the second claim. For every large integer
+$t\equiv s_j\bmod P_j$ with $t>e_{I_j}$, every element of
+$E$ in $E+t+\{0,\ldots,j-1\}$ is deleted. This gives the third claim.
+
+Suppose all terms from index $i$ to $l=i+h(i)-1$ were deleted.
+Take the largest $j$ with $I_j\le l$, which must exist. Since
+$P_u\mid P_j$ for $u\le j$, every complete $P_j$-cell splits into
+complete $P_u$-cells. The union of the first $j$ stages therefore
+deletes at most $\sum_{u\le j}\epsilon_u/2<1$ of the terms in
+\emph{each} nonempty $P_j$-cell, even if the cutoffs are ignored.
+Our deleted interval of indices can meet at most two nonempty
+$P_j$-cells, since an intermediate one would be lost in full.
+In each it leaves at least one term outside the deleted interval. Thus $h(i)<2P_j$.
+But $i\ge I_j-2P_j$ and hence $h(i)\ge2P_j$, a contradiction.
+For bounded $h$ use Theorem~\ref{main} with $k=\sup h$.
+\end{proof}
+
+The proof gives a version without a finite automaton. Suppose there
+are unbounded moduli $P$ in a divisibility chain for which the
+product of the number of different occupied-position patterns in
+aligned $P$-cells and the number of occupied residues modulo $P$
+is $o(P)$. Then Theorem~\ref{threshold} still holds. Indeed use
+that product in the marking step, and for bounded $h$ apply
+Lemma~\ref{count} with the number of patterns replacing $q$ at
+one sufficiently large modulus, then Lemma~\ref{transfer}.
+No uniformity of the pattern count is needed in this version.
+
+\section{Examples}
+
+\paragraph{One exceptional ternary digit.}
+Let $E$ be the ternary list of Section~1. The integers with no
+$2$ have all integers as recurring differences. Write the desired
+difference in balanced ternary using digits $-1,0,1$, obtained by
+successive centered remainders. Put the positive and negative digits
+on opposite sides and add a common power of three above the digits
+on both sides, in infinitely many ways.
+For every prefix with no $2$ the number of allowed extensions is
+\[
+ H(n)=2^n+n2^{n-1}.
+\]
+No prefix admits more. Thus $R(n)=H(n)$, including $R(0)=1$.
+Any interval of length $3^n$ meets at most two such cells, each
+with at most $H(n)$ points, proving zero upper Banach density by
+comparison with adjacent powers. Formula \eqref{law} gives the
+logarithmic correction stated earlier.
+For example $k=100$ needs only $n=5$, since $H(4)=48$ and
+$H(5)=112$. The indices with no $2$ have width one, so
+Lemma~\ref{transfer} gives $m(A)\le 3\cdot243-2=727$.
+The same reasoning allowing at most $a$ occurrences of $2$
+gives $R(n)=\sum_{j=0}^{\min(a,n)}\binom nj2^{n-j}$ for any fixed
+integer $a\ge0$. Every nonnegative logarithmic multiplicity occurs.
+
+\paragraph{Complementary alphabets.}
+Fix $2\le u\le v$, $b=uv$, and digit sets
+\[
+ X=\{0,\ldots,u-1\},\qquad Y=\{0,u,\ldots,(v-1)u\}.
+\]
+Take $E$ with canonical base-$b$ words $1(X^*\cup Y^*)$. Here
+$Y-X$ comprises the consecutive integers from $1-u$ to $b-u$.
+Every positive integer is a finite sum of powers of $b$ with
+coefficients in this interval. At each step choose its unique
+remainder in the interval. The new quotient is nonnegative and
+strictly smaller, since $u<b$. Realize the coefficients by the
+two alphabets. Pad by equal zeros and prepend a common $1$ to
+obtain infinitely many pairs. Thus $D(E)=\Z$.
+
+Each prefix in $E$ has at least $u^n$ continuations. For any
+threshold strictly above $u^n$, only prefixes in $1Y^*$ and possibly
+zero can qualify. We check that $m(1Y^*)=\infty$, interpreting
+the language as integers. A fixed recurring difference must be
+realized infinitely often at equal lengths, since numbers with
+a leading $1$ and $t$ further digits lie in $[b^t,2b^t)$.
+After division by $u$ the coefficients of every such difference
+are bounded in absolute value by $v-1$. Put
+$L_j=(v-1)(b^j-1)/(b-1)$. The contribution of the low $j$ digits
+has absolute value at most $L_j$ and all higher digits give a
+multiple of $b^j$. The gaps $(L_j,b^j-L_j)$ grow without bound
+because $b\ge2v$. Adding zero does not change recurrence.
+
+It follows that $R(n)=u^n$. Thus both worst-case widths have order
+$k^{\log_u b}$, whereas the count of $E$ below $b^{n+1}$ has order
+$v^n$. With $u=2$ and $v$ large the exponent of $k$ is unbounded.
+The single branch $1Y^*$ has that same order of growth and
+unbounded recurring gaps even before deletion. Both branches
+together still have zero upper Banach density, by the cell count
+$O(v^n)$ for length $b^n$.
+
+\paragraph{The automatic assumption has content.}
+For a general set, take pairs at distances $1,2,\ldots$, each
+distance used infinitely often, with successive pairs separated by
+gaps tending to infinity. The whole set has all recurring differences.
+Selecting the first element in each pair is a $2$-selection with
+only zero recurring. This is the basic sparse realization mechanism
+discussed in \cite{epad}. It also explains why the generator cannot be
+arbitrary in Theorem~\ref{main}.
+
+\paragraph{Verification and attribution.}
+The Lean file \texttt{CellWindow.lean} proves the upper bound in
+Lemma~\ref{transfer}, using the recurring-difference definition in
+\texttt{Criterion.lean}. The sharpness construction, the automaton
+arguments, spectral analysis and deletion theorem are paper proofs.
+The finite checks accompanying this note illustrate the arguments.
+They are unnecessary for any mathematical conclusion.
+Javi Lopez directed this work, prepared with OpenAI Codex.
+No independent human review is claimed.
+
+\begingroup\small
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{anon} Anonymous,
+\href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{\emph{Structural sufficient conditions for Erd\H{o}s problem 332 and
+a deletion theorem for sparse sets}}, v1, 25 December 2026.
+\bibitem{crs} \'E. Charlier, N. Rampersad and J. Shallit,
+\href{https://arxiv.org/abs/1102.3698}{\emph{Enumeration and decidable
+properties of automatic sequences}}, arXiv:1102.3698.
+\bibitem{eg} P. Erd\H{o}s and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de L'Enseignement Math\'ematique 28 (1980), printed p.~50.
+\bibitem{epad} Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/332}{\emph{A sharp upper-Banach-density
+boundary}}, working report on problem 332, 28 July 2026.
+\bibitem{hhkk} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer.
+\href{https://hexagonmath.org/pdf/2611.00782v1}{\emph{Recurring differences
+from overlapping arithmetic progressions}}, Hexagon 2611.00782v1.
+\bibitem{odd} J. Lopez,
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/63c9d5a241226288e8c4fab3e0a23babd691f2f5/automatic/ODD.pdf}
+{\emph{A progression-free set with recurring differences in every five
+consecutive integers}}, 28 December 2026.
+\bibitem{thin} J. Lopez,
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/63c9d5a241226288e8c4fab3e0a23babd691f2f5/automatic/THINNING.pdf}
+{\emph{Recurring differences after thinning an automatic set}},
+28 December 2026, Theorem~1 and Section~5.
+\end{thebibliography}
+\endgroup
+\end{document}

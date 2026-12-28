@@ -21,6 +21,23 @@ For each input A, suppose there is a constant K such that for every nonempty fin
 * [Theorem 1 and §§2–7](THINNING.pdf) decide whether **all** automatic subsets of positive relative density of a given automatic set have syndetic recurring differences. There is no bound on the number of states of those subsets. The same test applies with upper or lower relative density, using the same base. Arbitrary thinnings behave differently. At zero upper density one can keep at least 1−ε of every prefix and still lose arbitrarily long intervals even against the original set.
 * [TeX](THINNING.tex) · [Finite test](thinning.py). Call `classify(base, graph, final)` on an infinite language of canonical digit words. Each row of the partial deterministic graph is a dictionary from digits to next states, starting at state zero. The result gives the decision and the individual tests on marked tuples. Section 7 explains how one connector digit can reverse the decision.
 
+## Allowing bounded runs of deletions
+
+[Paper](RUNS.pdf) · [TeX](RUNS.tex) · [Lean transfer lemma](CellWindow.lean) · [Calculate a bound](runs.py)
+
+List the nonnegative integers having at most one 2 in base three. Suppose for each finite prefix, one translate of it contains an entry of A in every 100 consecutive list positions. Then every **727 consecutive integers** contain a recurring difference of A. The translate and the choices may change with the prefix. This test on A uses no differences.
+
+Theorem 1 computes the order of the worst gap for any automatic generator whose recurring differences have bounded gaps. The selections may be arbitrary. Theorem 5 proves a sharp distinction for automatic generators of zero upper Banach density. As soon as the permitted run length tends to infinity, gaps can become unbounded even with 99.9% retention in every prefix. These are paper proofs. Lean proves the upper bound in Lemma 2 for arbitrary translated cells.
+
+Run from this directory, with the input format below.
+
+```sh
+python3 -B runs.py one-two.json 100
+python3 -B runs.py parity.json 25
+```
+
+The first command returns scale 5, cell size 243, capacity 112, index width 1 and bound 727. The second returns 12,286 as an upper bound. Each input machine is treated separately. The program finds the first successful scale by counting continuations and testing recurring gaps of the corresponding sets of prefixes. It returns `null` for the bound if the full set already has unbounded gaps. The asymptotic exponents in Section 4 are derived in the paper. The program computes the bound for a specified positive integer k.
+
 ## Two sufficient conditions checked in Lean
 
 [Occupancy and successive refinements](ODD.pdf) · [TeX](ODD.tex) · [Eight statements](DigitAudit.lean) · [First proof](Odd.lean) · [Second proof](Canopy.lean)
@@ -76,9 +93,10 @@ python3 -uIB automatic/replay.py --checks-only
 python3 -uIB automatic/replay.py
 ```
 
-The first command runs the Python checks without downloads. The second includes them and rebuilds just four Lean modules in a fresh directory, using the pinned toolchain and dependencies in the [root instructions](../README.md). With an existing pinned cache, append `--local-cache /path/to/cache`. The two commands are alternatives. The separate `digit-notes` job runs the second command on GitHub.
+The first command runs the Python checks without downloads. The second includes them and rebuilds just five Lean modules in a fresh directory, using the pinned toolchain and dependencies in the [root instructions](../README.md). With an existing pinned cache, append `--local-cache /path/to/cache`. The two commands are alternatives. The separate `digit-notes` job runs the second command on GitHub.
 
-* [Replay](replay.py) checks the inventory, the same base definitions used in the original repository, 51 axiom reports, six deliberately corrupted or missing reports and eight changes of theorem targets. It finishes with `leanchecker --fresh` on the audit module.
+* [Replay](replay.py) checks the inventory, the same base definitions used in the original repository, 53 axiom reports, eight deliberately corrupted or missing reports and nine changes of theorem targets. It finishes with `leanchecker --fresh` on the audit and cell modules.
+* [Runs](runs.py) tests 297 capacity values against the formulae in Section 6, five failing single branches and 2,343,432 translated-window inequalities.
 * [Residues](check332.py) compares tests on 1,053 machines and 16,848 residue cases. [Density](density332.py) checks rational multipliers, periodic sets, partner pairs and valuation windows.
 * [Carry tests](cross_check.py) and [independent component tests](independent.py) compare implementations, including 3,072 small automata. [Obstructions](obstruction.py) checks the order and packing example in §8 of the thinning paper.
 * [Odd example](check_odd.py) compares 65,536 positive differences, checks seven pairs of close cells in the sharpness construction and samples the translated-difference argument.
@@ -89,4 +107,4 @@ For the PDFs, run `tectonic --untrusted` on each source in this directory. The [
 
 Javi Lopez coordinated this work. OpenAI Codex (Astra) developed the arguments, drafted the papers and wrote and tested the programs and formal proofs. Separate Codex sessions checked the arguments. Earlier results and the methods used from them are cited in the papers. These are proposed results for the [question](https://erdosproblemaday.com/problem/332). Acceptance is a matter of mathematical judgment.
 
-The three papers and their TeX sources are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Formal Conjectures reference material](../LICENSE-Formal-Conjectures.txt) retains its own terms.
+The four papers and their TeX sources are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Formal Conjectures reference material](../LICENSE-Formal-Conjectures.txt) retains its own terms.
