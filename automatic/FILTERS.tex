@@ -1,0 +1,475 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Recurring differences through rotations and residue classes},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Recurring differences through rotations}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{\mathcal U}
+\newcommand{\vd}{v_2}
+\newcommand{\f}[1]{\lfloor #1\rfloor}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\sq}[1]{\left\lvert#1\right\rvert}
+\newcommand{\rel}{\underline{\rho}}
+\newcommand{\rup}{\overline{\rho}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\al}{\mathcal A}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\diam}{\operatorname{diam}}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\fs}{\operatorname{FS}}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Recurring differences through rotations}\\[5pt]
+{\large A finite criterion and two sharp laws for residue classes}\\[9pt]
+Javi Lopez \qquad 28 December 2026
+\end{center}
+
+\begin{abstract}
+A two-list test on individual entries of a set guarantees gaps at
+most six between its recurring differences. We characterize all
+open rotation conditions that preserve bounded gaps for every
+input passing the test. Only a finite cyclic quotient of order a
+power of two matters. Every nonempty open condition works for a
+connected rotation. For arithmetic progressions the dividing line
+is odd modulus. We also compute the largest possible gaps among
+frequently attained residues. The answer changes if we keep only
+positive differences. The proofs use the classical Moser--de Bruijn
+list, a strict majority argument and small finite certificates.
+\end{abstract}
+
+\section{An entry condition and an extra constraint}
+Write $D(A)$ for those $d\in\Z$ with infinitely many representations
+as $a-b$, $a,b\in A\subseteq\N=\{0,1,\ldots\}$. In the question of
+Erd\H{o}s and Graham \cite[p.~50]{eg}, a set has bounded gaps
+if it meets every interval of some fixed length on the specified line or half-line. Consider the following sufficient test \cite{split}. Write $i$ in binary and read those digits in base four
+to get $x_i=0,1,4,5,16,\dots$ \cite{moser,bruijn}.
+\begin{quote}
+\textbf{Test Q.} For every $L$ there is an integer $t\ge0$ such that
+$A$ hits at least one of every two consecutive entries in each of
+the lists
+\[
+           (t+x_i)_{0\le i<L},\qquad (t-2x_i)_{0\le i<L}.
+\]
+\end{quote}
+The centre is common to the two lists but may vary with $L$.
+A negative entry never counts as a hit. For any input passing Q,
+each six consecutive integers meet $D(A)$. Section 2 gives a short
+proof and a periodic example attaining six.
+
+For $\alpha$ in a finite-dimensional torus, let
+$G=\overline{\Z\alpha}$ and take $U\subseteq G$ relatively open.
+Which conditions $d\alpha\in U$ preserve bounded gaps in the
+\emph{positive} recurring differences, uniformly over inputs?
+This includes restricting $d$ to a list of residues modulo any $m$.
+Theorem~\ref{rot} gives a finite test on the components touched by
+$U$, with no regularity assumption on $A$.
+
+\begin{corollary}\label{odd}
+Fix $m\ge1$ and any $r$. Every $A$ passing Q has bounded gaps in
+$\{d>0:d\in D(A),\ d\equiv r\bmod m\}$ if and only if $m$ is odd.
+For odd $m$, every $2\cdot4^m-1$ consecutive positive integers
+contain such a difference.
+\end{corollary}
+In particular the common recurring differences with $m\N$ are
+always syndetic precisely for odd $m$. In the negative case there
+are counterexamples of zero upper Banach density.
+
+\newpage
+\section{Transferring the test and attaining six}
+
+Call a selection of indices admissible if it meets every adjacent
+pair. Given Q, pass along $L\to\infty$ to a subsequence on which the
+hit indicators stabilize at every fixed index, for both lists. The
+centres go to infinity since $t\ge 2x_{L-2}$ for $L\ge2$.
+Hence we have admissible selections $I,J$ with
+\[
+   B=X'\cup Y',\qquad X'=\{x_i:i\in I\},\quad
+   Y'=\{-2x_j:j\in J\},\qquad B-B\subseteq D(A).
+\]
+Every fixed pair recurs along the subsequence. Conversely, for
+\emph{any} two admissible selections, translate the union on the first
+$n$ indices of each side into $\N$, to the right of all previous
+blocks with a gap greater than $n$. The union $A$ of the blocks
+passes Q and has $D(A)=B-B$. Each fixed distance crosses only
+finitely many blocks. The two sides need not agree on the choice
+of their common centre, since taking the union only adds hits.
+
+These examples have zero upper Banach density. An interval of
+length $4^a$ meets at most two aligned cells of that length per
+side of a block in its own coordinates, each containing at most
+$2^a$ entries. After a finite initial segment the interval can meet
+only one block. Partition longer intervals and then let $a\to\infty$.
+Also the same-side differences together miss arbitrarily long
+intervals. They are differences of two $x_i$ or their doubles.
+With $W=4^a$ and $T=(W-1)/3$, each is within $2T$ of $Wz$ for
+some $z$ of the same form. But 9 is neither a signed base-four
+integer with digits $0,\pm1$ nor twice one. The units digit would
+have to be 1, leaving 2. Thus the closed interval
+$[9W-T,9W+T]$ is missed by both sides.
+
+\paragraph{The width-six proof.}
+Every $n\ge0$ is uniquely $x_i+2x_j$ by splitting even and odd bit
+positions. At $n+1$ one of the indices increases by exactly one,
+according to the parity of the first zero bit. The two pairs of
+indices $2i,2i+1$ and $2j,2j+1$ give a retained sum in
+$[4n,4n+3]$. A six-point window on $\N$ contains an aligned
+four-point cell unless it starts at $4n+1$. If it missed in that
+case, the only retained sums in the two cells would be $4n$ and
+$4n+7$. On the side whose index increases by one, two consecutive
+indices would then be omitted. This proves the bound, using symmetry
+and zero for windows crossing or below zero.
+
+\paragraph{A periodic example.}
+Take all integers in $\N$ in the following classes modulo 1024.
+\[
+\begin{gathered}
+ 1,5,17,21,65,69,81,85,257,261,273,277,321,325,337,341,342,\\
+ 350,352,376,382,470,478,502,510,854,862,886,894,896,984,990,1014,1022.
+\end{gathered}
+\]
+Use high multiples of 1024 as centres. The tests on indices repeat
+every 32 positions and pass, including the wraparound pair. No two
+residues differ by 110 through 114 modulo 1024. The residues 109
+and 115 occur. This proves sharpness even for periodic sets.
+
+\newpage
+\section{The rotation criterion}
+
+The component group of $G$ is finite cyclic, generated by the
+image of $\alpha$. Indeed a closed subgroup of a torus is a compact
+Lie group, so its open identity component has finite index.
+Let $q$ be the largest power of two dividing this index and put
+$H=\overline{\Z q\alpha}=qG$. Multiplication by any positive
+integer maps the connected torus $G^0$ onto itself. Thus $H$ has
+an odd number of components, and the cosets of $H$ in $G$ are
+$r\alpha+H$, indexed by $r\in\Z/q\Z$. Set
+\[
+             S=\{r:(r\alpha+H)\cap U\ne\varnothing\}.
+\]
+A pair $R,L$ of subsets of $\Z/q\Z$ is admissible if, for every
+$i\ge0$, it satisfies
+\[
+ R\cap\{x_i,x_{i+1}\}\ne\varnothing,\qquad
+ L\cap\{-2x_i,-2x_{i+1}\}\ne\varnothing\pmod q .
+\]
+This test has period $P=2^b$ in $i$, where $4^b\ge q$. Use a full
+period including the edge $P-1,P$.
+
+\begin{theorem}\label{rot}
+Every $A$ passing Q has bounded gaps in
+$\{d>0:d\in D(A),\,d\alpha\in U\}$ if and only if
+\[
+                 (R-L)\cap S\ne\varnothing
+       \qquad\text{for every admissible }R,L.
+\]
+When this holds, a gap bound depends only on the rotation and $U$.
+The two-sided version requires the test for both $S$ and $-S$.
+\end{theorem}
+
+For failure use two variables per residue to record its membership
+on each side. Each adjacent pair requires one positive two-literal
+clause. For $r-l\in S$, forbid choosing both the right residue $r$
+and the left residue $l$. Satisfiability is exactly failure of the
+test. Thus, given $q$ and $S$, the decision is a finite 2-SAT problem.
+We do not assume one can compute connected components from arbitrary
+real numbers supplied by approximations.
+
+\paragraph{Necessity.}
+Select precisely the indices with residues in the indicated sets on
+their respective sides. Use the separated blocks in \S2. All positive
+cross differences come from $X'-Y'$ and miss the condition if the
+test fails. The other differences have arbitrarily large common gaps.
+Negating $d$ gives the assertion for the negative half-line.
+
+\paragraph{First consequences.}
+If $q=1$, every nonempty $U$ works. In particular every translate
+of an open box visited by a connected rotation works. If $q>1$,
+no open set confined to one parity class works. Choose $R$ to
+consist of the opposite parity and $L$ of the even residues.
+Indeed $x_i\equiv i\bmod 2$. For $\alpha=1/m$ in the circle and
+$U=\{r/m\}$ this proves the dichotomy of Corollary~\ref{odd},
+subject to the sufficiency proof below.
+
+\newpage
+\section{Why only the dyadic quotient matters}
+
+\begin{lemma}\label{dense}
+If $\beta$ generates a dense subgroup of $H$, the finite sets
+$\{x_i\beta:0\le i<2^k\}$ become arbitrarily fine nets in $H$.
+\end{lemma}
+\begin{proof}
+For a torus character nontrivial on $H$, write its value at $\beta$
+as $\exp(2\pi i\theta)$. Its mean on the indicated list with
+multiplicities is
+\[
+           \prod_{j=0}^{k-1}\frac{1+\exp(2\pi i4^j\theta)}2 .
+\]
+This tends to zero. Otherwise the distances of $4^j\theta$ from
+integers tend to zero, since each factor must tend to one in modulus. Once they stay below $1/5$ they must
+quadruple at each step, hence eventually vanish. That would make
+the character trivial on $4^jH=H$ for some $j$, since $H$ has
+odd component count. The means of all characters therefore converge
+to their Haar integrals. Their linear span is dense in continuous
+functions by Stone--Weierstrass. Every nonempty open ball has
+positive Haar measure. A finite cover by smaller balls proves the
+claim.
+\end{proof}
+
+\paragraph{Sufficiency in Theorem~\ref{rot}.}
+Choose one point of $U$ per coset indexed by $S$ and $\delta>0$
+such that the radius-$2\delta$ balls about these points in $G$ lie
+in $U$. Use a translation-invariant metric. Choose $2^s>P$ with
+$4^s$ divisible by $q$. Both $4^s\alpha$ and $-2\cdot4^s\alpha$
+generate dense subgroups of $H$. Choose $k$ so Lemma~\ref{dense}
+gives nets of radius strictly less than $\delta$ for both of them.
+
+Take any aligned cell of $2^{s+k}$ indices on each side in \S2,
+with independent cell numbers. In each residue class thicken the
+phases of the retained values on that side by open $\delta$-balls
+\emph{within its coset}. Keep a residue if this union has normalized
+measure greater than half. The two sets of kept residues are
+admissible. Indeed each required edge has a representative $i,i+1$
+inside the first $2^s$ positions, including when $i=P-1$.
+At positions shifted by $2^s j$, $0\le j<2^k$, both phases in that
+edge have the same shift from the unshifted pair. These shifts form
+the net above. At least one endpoint is retained at each shift.
+Pulling the two open sets back by their respective unshifted phases
+gives a cover of $H$. If neither exceeded half, the two open sets
+would be disjoint, since nonempty open intersections have positive
+measure. Each would then be clopen of measure half, impossible
+with an odd number of components.
+
+By the test, two kept residues have difference in $S$. The
+difference of their two open sets fills the corresponding coset,
+by the strict majorities. Thus some actual cross difference has
+phase in $U$. With $W=4^{s+k}$, cell numbers $a,b$ give cross
+differences in $[Wn,W(n+1)-1]$ for $n=x_a+2x_b$. These intervals
+partition $\N$. Every $2W-1$ consecutive positive integers contain
+a full such interval at $n\ge1$. This proves sufficiency.
+
+\newpage
+\section{Arithmetic progressions and two kinds of residue gaps}
+
+\paragraph{The numerical bound for odd moduli.}
+For odd $m$ one can take cells of $2^m$ indices. Modulo $m$,
+$4x_j$, $0\le j<2^{m-1}$, fills the group. These are all subsums
+of $4,4^2,\ldots,4^{m-1}$. Each new weight generates the group
+and therefore enlarges every nonempty proper set of previous
+subsums by at least one. Each pair of low indices $2j,2j+1$ on
+the right gives a translate of $\{0,1\}$. Every translate occurs.
+On the left the same is true of $\{0,-2\}$. Thus the retained
+residues on each side cover at least half the group by counting
+and strictly more by oddness. Every aligned block of $4^m$
+differences therefore hits the required residue. This finishes
+Corollary~\ref{odd}, including $m=1$.
+
+\paragraph{Two residue sets.}
+Let $P_m(A)$ consist of the residues modulo $m$ containing
+\emph{infinitely many distinct positive integers} in $D(A)$.
+Write $S_m(A)=P_m(A)\cup(-P_m(A))$. For a nonempty residue set
+let its width be the least $w\ge1$ such that every $w$ consecutive
+residues meet it, cyclically. These widths describe which residues
+occur without imposing a bound on the waiting time in those
+residues.
+
+\begin{theorem}\label{widths}
+Over all $A$ passing Q the maximum widths are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$a=v_2(m)$ & $0$ & $1$ & $2$--$6$ & $7$ & $8$--$9$ & $\ge10$\\
+\midrule
+$P_m(A)$ &1&2&4&5&6&6\\
+$S_m(A)$ &1&2&4&4&4&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+The second row of widths is also the maximum ordinary recurring
+gap over sets passing Q with period $m$ (possibly a multiple of their least period).
+\end{theorem}
+
+\paragraph{Reduction.}
+In the selections of \S2 take the residues modulo $m$ that occur
+infinitely often on each side. The two sets meet all the required
+pairs modulo $m$. Indeed every pair occurs at arbitrarily late
+indices with the same residues. For a fixed $i,i+1$ choose $s$
+large with $2^s>i+1$ and $2^a\mid4^s$. Shifts of the indices by
+$2^s j$ shift the pair by $4^s x_j$ on the right or $-2\cdot4^s x_j$
+on the left. Modulo $m$ these shifts visit every multiple of $2^a$
+infinitely often. On dividing out $2^a$ this follows from the
+odd-modulus subsum argument using weights starting arbitrarily
+late.
+
+On each side keep a class modulo $2^a$ if more than half of its
+$m/2^a$ lifts occur infinitely often. This gives admissible $R,L$
+by the covering argument of \S4, now with counting measure. The next page makes the width test explicit.
+
+\newpage
+\section{Certificates for Theorem~\ref{widths}}
+
+Put $q=2^a$ and
+\[
+    C=(R-R)\cup(L-L)\cup(R-L),\qquad C^\pm=C\cup(-C).
+\]
+Every lift of $C$ lies in $P_m(A)$. For any prescribed lift the
+two majorities supply residues with that difference modulo $m$.
+On a single side one can fix one selected value and take the other
+arbitrarily far in the appropriate direction. For $R-L$ let the
+right value tend to infinity. These are differences of the pattern
+in \S2. Hence every lift of $C^\pm$ lies in $S_m(A)$.
+
+Conversely select by residues in any such $R,L$ using the separated
+blocks. Then positive differences project into $C$ modulo $q$ and
+signed differences into $C^\pm$. For the signed bound one may
+instead take the periodic set with allowed residues $R\cup L$
+modulo $q$, taking high multiples of $q$ as centres. Its recurring
+differences are exactly the lifts of $C^\pm$. Thus the two maxima
+are the worst cyclic widths of $C,C^\pm$ respectively. For periodic
+sets of period $m$ the ordinary gap equals the width of either
+residue set modulo $m$. Each worst width is nondecreasing along
+powers of two, by lifting both masks.
+
+\paragraph{Upper certificates.}
+Six always suffices, by applying the ordinary bound in \S2 infinitely
+often in the same interval of residues. At $q=1,2$ use the trivial
+bound $q$. The remaining upper checks in the following table use
+\texttt{intervals.json} and the short verifier \texttt{filters.py}.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$q$ & Test & Width & Edges & Most edges used at a start & Choices tested\\
+\midrule
+64 & $C$ & 4 & 16 & 4 & 436\\
+128 & $C$ & 5 & 24 & 3 & 714\\
+512 & $C^\pm$ & 4 & 48 & 5 & 3528\\
+\bottomrule
+\end{tabular}
+\end{center}
+List the adjacent residue pairs over a full period, adding $q$
+to each left label to distinguish the sides. Sort each pair, remove
+duplicates and sort the pairs lexicographically. Row $z$ in each
+table gives zero-based edge indices. Pick one endpoint from each
+listed edge in all possible ways. In every case the indicated
+difference set of the picked endpoints alone meets the window
+starting at $z$. This proves the bounds by inclusion. All 704 rows
+are checked. No search program is needed to trust the certificates.
+
+\paragraph{Lower certificates.}
+For $q=1,2,4$ take multiples of $q$. For $C^\pm$ at 1024 use
+the periodic example of \S2. For $C$ the following admissible
+masks miss $23$ through $26$ modulo 128 and $109$ through $113$
+modulo 256 respectively. The verifier checks the masks and gaps.
+\[
+\begin{array}{c|l|l}
+q&R&L\\\hline
+128&1,5,17,20,64,68,80,84,85 &86,88,96,118,126\\
+256&1,5,17,21,65,68,80,84,85 &86,94,118,126,128,216,222,246,254
+\end{array}
+\]
+This completes the proof of Theorem~\ref{widths}.
+
+\newpage
+\section{Several inputs and scope of verification}
+
+Here is a version of the criterion stated entirely on the entries
+of several inputs. Fix nonempty relatively open $V_1,\ldots,V_h$
+in $G$ and let $B_j=\{n\in\N:n\alpha\in V_j\}$. Different rotations
+may be put into a product before forming $G$. Set
+\[
+                        U=\bigcap_{j=1}^h(V_j-V_j).
+\]
+Use the set $S$ of \S3 for this $U$. Then the finite test of
+Theorem~\ref{rot} is necessary and sufficient for
+\[
+                  D(A)\cap\bigcap_{j=1}^h D(B_j)
+              \quad\text{to be syndetic for every $A$ passing Q}.
+\]
+Indeed $d\in D(B_j)$ if and only if $d\alpha\in V_j-V_j$.
+For sufficiency there is a nonempty open set of possible phases
+for the parameter $b$ in the equation $a=b+d$,
+namely $V_j\cap(V_j-d\alpha)$. Each orbit visits such an open set
+with bounded gaps since finitely many of its translates by integer
+multiples of $\alpha$ cover $G$. Necessity follows from a single
+representation. Here $U$ is symmetric, so the two tests coincide.
+
+In the sufficient direction one can freely add points to each
+$B_j$ and discard a set of upper natural density zero. The open
+intersection above provides a positive lower density of pairs at
+each fixed $d$. Removing a zero-density set and its translate
+cannot destroy all but finitely many of those pairs. In particular,
+if $G$ is connected, arbitrary nonempty open phase conditions on
+the partners work, and the inputs need not themselves be rotations.
+
+\paragraph{Relation to earlier results.}
+The two sides of the separated construction of \S2 can be coloured
+separately, assigning any shared centre to the right. Neither
+colour then has syndetic recurring differences. Thus the hypothesis
+Q can lie outside the extensible-pattern theorem of
+\cite[Theorem 2.1]{anon}. The example in \cite[Theorem 1]{oddpaper}
+has a stronger conclusion for one specific input, including
+intersection with any finite family of partners of positive upper Banach density. Our question is
+which extra tests work for \emph{every} input passing Q. Theorem
+\ref{rot} answers this for open rotation conditions. It does not
+classify all inputs of the original problem.
+
+\paragraph{Checks and credit.}
+Lean verifies the exact width six for Q and the periodic witness
+in \S2. The remaining arguments are written, with the finite
+certificates of \S6. Javi Lopez directed this work, prepared with
+OpenAI Codex.
+
+\begingroup\small
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{split} J. Lopez,
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/67f3199025d51e765ab658759b01f61f6432c255/automatic/SPLIT.pdf}
+{\emph{Two sparse lists and a sharp recurring gap}}, 28 December 2026.
+\bibitem{oddpaper} J. Lopez,
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/67f3199025d51e765ab658759b01f61f6432c255/automatic/ODD.pdf}
+{\emph{A progression-free set with recurring differences in every five
+consecutive integers}}, 28 December 2026.
+\bibitem{moser} L. Moser, \emph{An application of generating series},
+Math. Mag. 35 (1962), 37--38.
+\bibitem{bruijn} N. G. de Bruijn, \emph{Some direct decompositions of
+the set of integers}, Math. Comp. 18 (1964), 537--546.
+\bibitem{anon} Anonymous,
+\href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{\emph{Structural sufficient conditions for Erd\H{o}s problem 332 and
+a deletion theorem for sparse sets}}, v1, 25 December 2026.
+\bibitem{eg} P. Erd\H{o}s and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de L'Enseignement Math\'ematique 28 (1980), printed p.~50.
+\end{thebibliography}
+\endgroup
+\end{document}

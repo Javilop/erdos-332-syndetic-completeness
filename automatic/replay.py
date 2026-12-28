@@ -1,4 +1,4 @@
-"""Short verification for the six digit notes. Standard library only."""
+"""Short verification for the seven digit notes. Standard library only."""
 import argparse
 import importlib.util
 import os
@@ -34,7 +34,9 @@ def audit_report(out, module, source):
                     "Carry332": ("Carry", 13), "Brown332": ("Brown", 6),
                     "CantorDigits": ("Cantor", 11), "CantorLower": ("Cantor", 6),
                     "CantorUpper": ("Cantor", 9), "CantorExact": ("Cantor", 3),
-                    "CantorAudit": ("CantorAudit", 4)}[module]
+                    "CantorAudit": ("CantorAudit", 4),
+                    "SplitDefs": ("Split", 5), "SplitUpper": ("Split", 8),
+                    "SplitLower": ("Split", 8), "SplitAudit": ("SplitAudit", 3)}[module]
     names = re.findall(r"^#print axioms ([\w.]+)$", source, re.M)
     require(len(set(names)) == len(names) == size, "report count")
     heads = out.strip().splitlines()
@@ -78,7 +80,7 @@ def run():
     require(__debug__, "use Python without optimization")
     sources()
     for module in ("check332", "density332", "thinning", "cross_check",
-                   "independent", "obstruction", "check_odd", "runs", "sharp"):
+                   "independent", "obstruction", "check_odd", "runs", "sharp", "periodic_check", "filters"):
         sp.run([sys.executable, "-B", module+".py"], cwd=HERE, check=True)
     if args.checks_only:
         return
@@ -94,7 +96,8 @@ def run():
         os.environ["LEAN_PATH"] = os.pathsep.join(map(str, [wd, *libs]))
         for name in ["Criterion", "Canopy", "Odd", "DigitAudit", "CellWindow",
                      "Brown332", "Carry332", "CantorDefs", "CantorDigits", "CantorUpper",
-                     "CantorLower", "CantorExact", "CantorAudit"]:
+                     "CantorLower", "CantorExact", "CantorAudit",
+                     "SplitDefs", "SplitUpper", "SplitLower", "SplitAudit"]:
             file = name+".lean"
             shutil.copyfile((PARENT if name == "Criterion" else HERE)/file, wd/file)
             body = (wd/file).read_text()
@@ -106,7 +109,7 @@ def run():
                 require(audit_report(t.stdout, name, body)
                         and not audit_report(t.stdout.replace("propext", "sorryAx", 1), name, body)
                         and not audit_report("", name, body), name + " reports")
-        print("PASS 105 standard axiom reports and 22 report controls")
+        print("PASS 129 standard axiom reports and 30 report controls")
         raw = (wd/"DigitAudit.lean").read_text().split("#print axioms", 1)[0]
         for old, new in MUTATIONS:
             require(raw.count(old) == 1, "control ambiguous " + old)
@@ -153,7 +156,28 @@ def run():
                 print(t.stdout)
                 raise ValueError("unexpected control result for " + old)
             print("PASS type mismatch for", old, "->", new)
-        for module in ["DigitAudit", "CellWindow", "CantorAudit"]:
+        raw = (wd/"SplitAudit.lean").read_text()
+        sig = raw.split("theorem main ", 1)[1].split(" := by", 1)[0]
+        anchor = ("import SplitAudit\nopen Erdos332\nexample " + sig +
+                  " := SplitAudit.main f h0 he ho W\n")
+        changes = [("6 ≤ W", "5 ≤ W"),
+                   ("t + f i ∈ A", "t + f (i+2) ∈ A"),
+                   ("b + 2*f i = t", "b + 3*f i = t"),
+                   ("i + 2 ≤ L", "i + 3 ≤ L"),
+                   ("Set.Infinite {p", "Set.Finite {p"),
+                   ("p.2 ∈ A", "p.2 ∉ A"),
+                   ("d < z + W", "d ≤ z + W")]
+        for old, new in [("", ""), *changes]:
+            require(not old or anchor.count(old) == 1, "control ambiguous " + old)
+            (wd/"ChangedSplit.lean").write_text(anchor.replace(old, new))
+            t = sp.run([*common.FLAGS, "ChangedSplit.lean"], cwd=wd,
+                       text=True, stdout=sp.PIPE, stderr=sp.STDOUT)
+            if t.returncode != int(bool(old)) or (old and not re.search(
+                    r"error: (?:Application type mismatch|Type mismatch)", t.stdout)):
+                print(t.stdout)
+                raise ValueError("unexpected Split target " + old)
+        print("PASS Split exact type and seven rejected changes")
+        for module in ["DigitAudit", "CellWindow", "CantorAudit", "SplitAudit"]:
             sp.run(["leanchecker", "--fresh", "-v", module], cwd=wd, check=True)
         print("PASS fresh kernel replay")
 

@@ -21,6 +21,18 @@ For each input A, suppose there is a constant K such that for every nonempty fin
 * [Theorem 1 and §§2–7](THINNING.pdf) decide whether **all** automatic subsets of positive relative density of a given automatic set have syndetic recurring differences. There is no bound on the number of states of those subsets. The same test applies with upper or lower relative density, using the same base. Arbitrary thinnings behave differently. At zero upper density one can keep at least 1−ε of every prefix and still lose arbitrarily long intervals even against the original set.
 * [TeX](THINNING.tex) · [Finite test](thinning.py). Call `classify(base, graph, final)` on an infinite language of canonical digit words. Each row of the partial deterministic graph is a dictionary from digits to next states, starting at state zero. The result gives the decision and the individual tests on marked tuples. Section 7 explains how one connector digit can reverse the decision.
 
+## Rotation conditions and arithmetic progressions
+
+[Paper](FILTERS.pdf) · [TeX](FILTERS.tex) · [Lean statement](SplitAudit.lean) · [Periodic witness](periodic_check.py) · [Finite tests](filters.py) · [Window certificates](intervals.json)
+
+For k = l = 2 in the two-list condition below, which extra conditions on a positive recurring difference d preserve bounded gaps **for every passing input**?
+
+* For any fixed residue r modulo m, the condition d ≡ r mod m works exactly when m is odd. For example, every 127 consecutive positive integers then suffice for any prescribed residue modulo three.
+* For an open rotation condition, Theorem 2 gives a finite criterion. Its input consists only of a power of two q and the cosets S touched by the open set, as defined in §3. Given this data, run `from filters import works` in this directory and call `works(q,S)` for the positive half-line. Also check the negative of S for the two-sided question. No inference of connected components from approximate real numbers is assumed. The verifier compares the criterion with direct enumeration for all 278 choices of S at q = 1, 2, 4 and 8.
+* Section 7 covers common differences with any finite collection of open rotation sets. Theorem 4 gives the exact maximum cyclic gaps for both positive and signed differences occurring in infinitely many distinct values. The finite upper certificates use 4,678 endpoint choices across 704 windows. The checker also rejects two corrupted rows.
+
+The rotation and residue laws are written proofs. For the unfiltered problem Lean proves the **optimal width six** in [SplitAudit.main](SplitAudit.lean), with the hypothesis and conclusion expanded. The periodic witness in [SplitLower](SplitLower.lean) uses 34 residues modulo 1,024 and omits 110 through 114 in its differences. [SplitUpper](SplitUpper.lean) proves sufficiency without any periodicity assumption. [Definitions](SplitDefs.lean).
+
 ## Two lists with independent deletions
 
 [Proof in four pages](SPLIT.pdf) · [TeX](SPLIT.tex) · [Examples and finite checks](sharp.py)
@@ -35,7 +47,7 @@ ask for a common centre t ≥ 0 such that A hits every k consecutive entries on 
 
 > 1 + c + d + max(c, d), where c = x(k−1) and d = y(l−1).
 
-For k = l = 2 the width is six. Even the extremal examples can have zero upper Banach density and a partition into two colours **neither** of which has syndetic recurring differences. Thus this sufficient condition can apply beyond any hypothesis forcing a successful colour in every finite colouring, including the extensible-pattern theorem cited in §4. Requiring bounded gaps even after intersection with 4ℤ gives an exact boundary. Only k = l = 1 guarantees it. This is a written proof.
+For k = l = 2 the width is six. Even the extremal examples can have zero upper Banach density and a partition into two colours **neither** of which has syndetic recurring differences. Thus this sufficient condition can apply beyond any hypothesis forcing a successful colour in every finite colouring, including the extensible-pattern theorem cited in §4. Requiring bounded gaps even after intersection with 4ℤ gives an exact boundary. Only k = l = 1 guarantees it. The proof for arbitrary k and l is written. The case k = l = 2 now has a Lean proof above.
 
 ## A sharp formula in Lean for a single list
 
@@ -118,9 +130,9 @@ python3 -uIB automatic/replay.py --checks-only
 python3 -uIB automatic/replay.py
 ```
 
-The first command runs the Python checks without downloads. The second includes them and rebuilds thirteen Lean modules (including the shared Criterion) in a fresh directory, using the pinned toolchain and dependencies in the [root instructions](../README.md). With an existing pinned cache, append `--local-cache /path/to/cache`. The two commands are alternatives. The separate `digit-notes` job runs the second command on GitHub.
+The first command runs the Python checks without downloads. The second includes them and rebuilds seventeen Lean modules (including the shared Criterion) in a fresh directory, using the pinned toolchain and dependencies in the [root instructions](../README.md). With an existing pinned cache, append `--local-cache /path/to/cache`. The two commands are alternatives. The separate `digit-notes` job runs the second command on GitHub.
 
-* [Replay](replay.py) checks the inventory, the same base definitions used in the original repository, 105 axiom reports, 22 deliberately corrupted or missing reports and 17 changes of theorem targets. It finishes with `leanchecker --fresh` on DigitAudit, CellWindow and CantorAudit.
+* [Replay](replay.py) checks the inventory, the same base definitions used in the original repository, 129 axiom reports, 30 deliberately corrupted or missing reports and 24 changes of theorem targets. It finishes with `leanchecker --fresh` on DigitAudit, CellWindow, CantorAudit and SplitAudit.
 * [Exact examples](sharp.py) checks 1,224 periodic constructions, 39,648 selections, 65,536 bit decompositions, 1,405 legal masks and 64 sharp two-list examples.
 * [Runs](runs.py) tests 297 capacity values against the formulae in Section 6, five failing single branches and 2,343,432 translated-window inequalities.
 * [Residues](check332.py) compares tests on 1,053 machines and 16,848 residue cases. [Density](density332.py) checks rational multipliers, periodic sets, partner pairs and valuation windows.
@@ -133,4 +145,4 @@ For the PDFs, run `tectonic --untrusted` on each source in this directory. The [
 
 Javi Lopez coordinated this work. OpenAI Codex (Astra) developed the arguments, drafted the papers and wrote and tested the programs and formal proofs. Separate Codex sessions checked the arguments. Earlier results and the methods used from them are cited in the papers. These are proposed results for the [question](https://erdosproblemaday.com/problem/332). Acceptance is a matter of mathematical judgment.
 
-The six papers and their TeX sources are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Formal Conjectures reference material](../LICENSE-Formal-Conjectures.txt) retains its own terms.
+The seven papers and their TeX sources are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Formal Conjectures reference material](../LICENSE-Formal-Conjectures.txt) retains its own terms.
