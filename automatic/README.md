@@ -21,6 +21,16 @@ For each input A, suppose there is a constant K such that for every nonempty fin
 * [Theorem 1 and §§2–7](THINNING.pdf) decide whether **all** automatic subsets of positive relative density of a given automatic set have syndetic recurring differences. There is no bound on the number of states of those subsets. The same test applies with upper or lower relative density, using the same base. Arbitrary thinnings behave differently. At zero upper density one can keep at least 1−ε of every prefix and still lose arbitrarily long intervals even against the original set.
 * [TeX](THINNING.tex) · [Finite test](thinning.py). Call `classify(base, graph, final)` on an infinite language of canonical digit words. Each row of the partial deterministic graph is a dictionary from digits to next states, starting at state zero. The result gives the decision and the individual tests on marked tuples. Section 7 explains how one connector digit can reverse the decision.
 
+## A finite witness for common differences
+
+[Paper](MATCH.pdf) · [TeX](MATCH.tex) · [Verifier](match.py)
+
+Fix any finite family of uniformly recurrent binary sequences. For the two-list test with k = l = 2, **one common match for every pair of masks on a single finite prefix** is necessary and sufficient for all passing inputs A to have syndetic common recurring differences with the family. For instance, it suffices to find the spacings 3, 6 and 9 in each partner, even at unrelated positions. A counterexample on page 4 explains why infinitely many repetitions alone are insufficient.
+
+From this directory use `from match import witness` and `witness(3,[0,3,9],[7,13,16])`. Pass the mask length followed by lists of positions occupied in the partners. A positive answer certifies the conclusion assuming uniform recurrence. A negative answer only concerns the finite search given. The script compares the implication graph with exhaustive enumeration for all 66,064 sets of allowed cross sums at lengths 2, 3 and 4.
+
+For arbitrary partners, weight a spacing by the minimum upper Banach density of its starting points across the partners. If η is the best single-match threshold forced by finite prefixes and ρ the supremum of thresholds forced with bounded gaps uniformly over passing A, Theorem 2 gives **η² ≤ ρ ≤ η**. Every point in the region occurs even for one uniformly recurrent partner. These are written proofs using the rotation theorem below.
+
 ## Rotation conditions and arithmetic progressions
 
 [Paper](FILTERS.pdf) · [TeX](FILTERS.tex) · [Lean statement](SplitAudit.lean) · [Periodic witness](periodic_check.py) · [Finite tests](filters.py) · [Window certificates](intervals.json)
@@ -143,6 +153,6 @@ For the PDFs, run `tectonic --untrusted` on each source in this directory. The [
 
 ## Credit and limits
 
-Javi Lopez coordinated this work. OpenAI Codex (Astra) developed the arguments, drafted the papers and wrote and tested the programs and formal proofs. Separate Codex sessions checked the arguments. Earlier results and the methods used from them are cited in the papers. These are proposed results for the [question](https://erdosproblemaday.com/problem/332). Acceptance is a matter of mathematical judgment.
+Javi Lopez coordinated this work. OpenAI Codex (Astra) developed the arguments, drafted the papers and wrote and tested the programs and formal proofs. Additional Codex sessions checked selected arguments. Earlier results and the methods used from them are cited in the papers. These are proposed results for the [question](https://erdosproblemaday.com/problem/332). Acceptance is a matter of mathematical judgment.
 
-The seven papers and their TeX sources are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Formal Conjectures reference material](../LICENSE-Formal-Conjectures.txt) retains its own terms.
+The eight papers and their TeX sources are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Formal Conjectures reference material](../LICENSE-Formal-Conjectures.txt) retains its own terms.

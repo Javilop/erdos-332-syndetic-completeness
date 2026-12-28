@@ -1,4 +1,4 @@
-"""Short verification for the seven digit notes. Standard library only."""
+"""Short verification for the eight digit notes. Standard library only."""
 import argparse
 import importlib.util
 import os
@@ -80,7 +80,7 @@ def run():
     require(__debug__, "use Python without optimization")
     sources()
     for module in ("check332", "density332", "thinning", "cross_check",
-                   "independent", "obstruction", "check_odd", "runs", "sharp", "periodic_check", "filters"):
+                   "independent", "obstruction", "check_odd", "runs", "sharp", "periodic_check", "filters", "match"):
         sp.run([sys.executable, "-B", module+".py"], cwd=HERE, check=True)
     if args.checks_only:
         return

@@ -2,6 +2,8 @@
 
 [Main paper (9 pages)](ALTERNATE.pdf) · [Two power branches (6 pages)](POWERS.pdf) · [Short Lean statement](Answer332.lean) · [Expanded version](AuditCore332.lean) · [Full checks](Audit332.lean)
 
+**Common differences.** For uniformly recurrent partners [a finite witness](automatic/MATCH.pdf) characterizes when their common recurring differences with every input passing the two-list test (one omission allowed on each side) have bounded gaps. [Finite examples](automatic/match.py). The written proof also gives the exact range of single and repeated density thresholds.
+
 **Arithmetic progressions and rotations.** [The finite test](automatic/FILTERS.pdf) decides which open rotation conditions preserve bounded gaps of positive recurring differences for every set passing the two-list test with one consecutive omission allowed per side. Every fixed residue class works exactly for odd moduli. The rotation proof is written, with [checkable finite certificates](automatic/filters.py) for the residue gap table. Lean now proves [the optimal unfiltered width of six](automatic/SplitAudit.lean), attained even by a periodic set.
 
 **Sharp entry tests.** [Two sparse lists](automatic/SPLIT.pdf) give an optimal gap of six when each side allows one consecutive omission. Neither colour of a two-colouring need have bounded gaps in its recurring differences. [A ternary list](automatic/SHARP.pdf) gives the best gap for every deletion allowance [in Lean](automatic/CantorAudit.lean). [Formulas and proof scope](automatic/README.md#two-lists-with-independent-deletions).

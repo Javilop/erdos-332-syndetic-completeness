@@ -1,0 +1,454 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A finite witness for common recurring differences and residue classes},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}A finite witness for common recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{\mathcal U}
+\newcommand{\vd}{v_2}
+\newcommand{\f}[1]{\lfloor #1\rfloor}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\sq}[1]{\left\lvert#1\right\rvert}
+\newcommand{\rel}{\underline{\rho}}
+\newcommand{\rup}{\overline{\rho}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\al}{\mathcal A}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\diam}{\operatorname{diam}}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\fs}{\operatorname{FS}}
+\newtheorem{claim}[theorem]{Claim}
+\newtheorem{definition}[theorem]{Definition}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}A finite witness for common recurring differences}\\[6pt]
+{\large From one match to bounded gaps, with sharp density bounds}\\[9pt]
+Javi Lopez \qquad 28 December 2026
+\end{center}
+
+\begin{abstract}
+Fix a two-list condition on a set $A$ of nonnegative integers. For
+any finite family of uniformly recurrent binary sequences, we give
+an exact test for their recurring differences to have syndetic
+intersection with the recurring differences of \emph{every} such
+$A$. A positive answer has a finite witness in the sequences.
+The more general version uses upper Banach densities of pairs in
+arbitrary sets. We determine the full range of the two density
+parameters, even with a single uniformly recurrent partner.
+\end{abstract}
+
+\section{One match on a finite prefix}
+Write $\N=\{0,1,\ldots\}$ and let $D(A)\subseteq\Z$ consist of the
+differences with infinitely many representations by pairs from $A$.
+Syndetic means meeting every interval of some fixed length.
+Erd\H{o}s and Graham ask for sufficient conditions on $A$ for
+syndeticity of $D(A)$ \cite[p.~50]{eg}.
+
+Let $x_i$ be the binary digits of $i$ read in base four,
+starting $0,1,4,5,16,\dots$. The following condition from
+\cite{filters} implies that every six consecutive integers meet
+$D(A)$, with six best possible.
+\begin{quote}
+\textbf{Q.} For each $N$ there exists $t\in\N$ such that $A$ hits
+at least one of every two consecutive entries in each of the lists
+$(t+x_i)_{i<N}$ and $(t-2x_i)_{i<N}$. Negative entries never count.
+\end{quote}
+Call a subset of $[0,N)$ a mask if it meets every adjacent pair
+of indices. Say a set $B\subseteq\N$ is uniformly recurrent if each
+finite word appearing in its indicator sequence reappears with
+bounded gaps.
+
+\begin{theorem}\label{simple}
+Let $B_1,\ldots,B_h$ be uniformly recurrent, $1\le h<\infty$.
+The following are equivalent.
+\begin{enumerate}
+\item For every $A$ satisfying Q, the set
+$D(A)\cap D(B_1)\cap\cdots\cap D(B_h)$ is syndetic.
+\item For some $N\ge2$ and some finite initial segments of the
+$B_j$, every two masks $I,J$ on $[0,N)$ have a match: for some
+$i\in I$, $k\in J$, the number $x_i+2x_k$ occurs as a difference
+in \emph{each} of those segments. Zero is allowed.
+\end{enumerate}
+The gap bound in (1) can be taken independent of $A$.
+\end{theorem}
+
+For example, it suffices to find the three spacings $1,2,3$ in
+each partner, anywhere: take $N=2$. Even $3,6,9$ suffice instead.
+Take $N=3$. Each mask contains $\{1\}$ or $\{0,2\}$, so the four
+cases give matches $3,9,6,0$ respectively. This works even for
+$A$ of zero upper Banach density and partners of arbitrarily small
+positive density. The test gives a positive certificate, with no
+assertion of termination on failure.
+
+\newpage
+\section{The exact range of two parameters}
+
+For arbitrary $B_1,\ldots,B_h\subseteq\N$ use the weights
+\[
+  w(d)=\min_{1\le j\le h} d^*\big(B_j\cap(B_j-d)\big),
+  \qquad d^*(E)=\lim_{L\to\infty}\sup_{z\in\Z}
+       \frac{\abs{E\cap[z,z+L)}}{L}.
+\]
+The limit exists by subadditivity. A difference counts as frequent
+when the starting points of its representations have positive
+upper Banach density. Write
+\[
+ \eta=\sup_{N\ge2}\ \min_{I,J\ \mathrm{masks\ on}\ [0,N)}
+        \ \max_{i\in I,\ k\in J} w(x_i+2x_k).
+\]
+Thus $\eta$ measures the best single match that finite prefixes
+can force. For fixed $N$ and threshold $u$, a prefix score at most $u$
+is a 2-SAT question. Require at least one index per adjacent pair on each
+side and forbid simultaneously choosing $i,k$ when $w(x_i+2x_k)>u$.
+This presupposes the indicated comparisons. Theorem~\ref{simple}
+uses only occurrences in finite words instead.
+
+Let $\rho$ be the supremum of the $u\in[0,1]$ for which some fixed
+length suffices, for \emph{every} $A$ satisfying Q, to find in
+each integer interval of that length a $d\in D(A)$ with $w(d)\ge u$.
+
+\begin{theorem}\label{quant}
+The following are equivalent:
+\begin{enumerate}
+\item $\eta>0$.
+\item For every $A$ satisfying Q, the set of $d\in D(A)$ with
+$w(d)>0$ is syndetic.
+\item $\rho>0$.
+\end{enumerate}
+The exact set of possible pairs is
+\[
+                     0\le\eta\le1,\qquad \eta^2\le\rho\le\eta .
+\]
+Every such pair occurs already for a single uniformly recurrent $B$.
+\end{theorem}
+
+\paragraph{The upper bound and the obstruction at zero.}
+For $u>\eta$, on every prefix there are masks avoiding all matches
+of weight at least $u$. If $\eta=0$ we can instead avoid every
+positive weight. Take a subsequential limit on finite prefixes to
+obtain infinite masks $I,J$ with the same avoidance. Put
+\[
+        X=\{x_i:i\in I\},\qquad Y=\{-2x_k:k\in J\}.
+\]
+As in \cite[\S2]{filters}, make $A$ out of successively longer
+translated prefixes of $X\cup Y$, separating successive blocks by
+gaps tending to infinity. Then Q holds and $D(A)=(X\cup Y)-(X\cup Y)$.
+A fixed distance crosses only finitely many blocks, and every fixed
+pair repeats. The positive cross differences lie in $X-Y$ and the
+two same-side sets miss arbitrarily long common intervals. Indeed,
+for $W=4^s$, $T=(W-1)/3$, each such difference is within $2T$ of
+a multiple $zW$ with $z\ne9$: neither a signed base-four integer
+with digits $0,\pm1$ nor its double can be 9. Thus $[9W-T,9W+T]$
+is missed. This proves $\rho\le\eta$ and (2) implies (1).
+
+\newpage
+\section{Why one match suffices}
+
+We give the standard spectral argument underlying the almost Bohr
+theorem of F{\o}lner \cite{fol,fol2,bohr}, keeping the numerical
+bound. A Bohr neighbourhood of zero is the inverse image of an
+open neighbourhood of zero under $n\mapsto n\alpha$ in some
+finite-dimensional torus.
+
+\begin{lemma}\label{bohr}
+If $d^*(E)=p>0$ and $0\le u<p^2$, there is a Bohr neighbourhood
+$V$ of zero and a set $Z$ of upper Banach density zero such that
+$d^*(E\cap(E-n))>u$ for every $n\in V\setminus Z$.
+\end{lemma}
+\begin{proof}
+Take intervals $H$ of lengths tending to infinity with relative
+density of $E$ tending to $p$. On $\T=\R/\Z$, write
+$e(t)=\exp(2\pi it)$ and take a weak limit along a subsequence of
+\[
+               \frac1{|H|}\left|\sum_{j\in H\cap E} e(jt)\right|^2\,dt .
+\]
+The resulting positive measure $\mu$ has mass $p$ and Fourier
+coefficients $c(n)\le d^*(E\cap(E-n))$, by counting pairs. Its
+atom at zero has mass at least $p^2$. Indeed for fixed $M$, the
+integral of $|M^{-1}\sum_{l=0}^{M-1}e(lt)|^2$ against $\mu$ is the limit
+of the averages over $j\in H$ of
+$(M^{-1}\sum_{l=0}^{M-1}1_E(j+l))^2$, up to vanishing boundary errors.
+Apply Cauchy--Schwarz, then dominated convergence as $M\to\infty$.
+
+The atomic part thus has Fourier coefficient with real part greater
+than $p^2-\varepsilon$ on some Bohr neighbourhood of zero. Align
+the phases of a finite collection of atoms closely enough, leaving
+total atomic mass less than $\varepsilon/4$ outside that collection.
+For the atomless remainder $\nu$, the mean of
+$|\widehat\nu(n)|^2$ on any interval of length $L$ tends to zero
+uniformly in the starting point. Indeed it is bounded by the
+integral against $\nu\times\nu$ of
+$|L^{-1}\sum_{l=0}^{L-1}e(l(s-t))|$, which tends to zero off the diagonal.
+Thus the indices with $|\widehat\nu(n)|\ge\varepsilon$ have upper
+Banach density zero. Choose $2\varepsilon<p^2-u$.
+\end{proof}
+
+\paragraph{The lower bound.}
+Fix $0\le u<\eta^2$. Choose a finite prefix on which every pair of
+masks has a match $d$ with $w(d)>\sqrt u$. For each of these
+finitely many good $d$ apply Lemma~\ref{bohr} to
+$E=B_j\cap(B_j-d)$ for each $j$. For any $n$ we have
+$E\cap(E-n)\subseteq B_j\cap(B_j-d-n)$. Intersect the finitely
+many neighbourhoods to obtain $V$ and unite the exceptional sets after
+translating them by the corresponding $d$. Thus $w>u$ on the union
+of $d+V$ over all the good $d$, except for a set of upper Banach
+density zero.
+
+\newpage
+\section{From the rotation test to the original differences}
+
+Put the finitely many rotations in a product. The union just
+obtained is $\{n:n\alpha\in U\}$ for some relatively open $U$ in
+$G=\overline{\Z\alpha}$ containing $d\alpha$ for every good $d$.
+Recall the criterion of \cite[Theorem 2]{filters}. Let $q$ be the
+largest power of two dividing the number of connected components
+of $G$. Suppose for every $R,L\subseteq\Z/q\Z$ meeting respectively
+all the pairs
+\[
+     \{x_i,x_{i+1}\},\qquad \{-2x_i,-2x_{i+1}\} \pmod q
+\]
+there is an $r\in R-L$ with $(r\alpha+qG)\cap U\ne\varnothing$.
+Then for every $A$ passing Q the positive $n\in D(A)$ with
+$n\alpha\in U$ have bounded gaps, uniformly in $A$.
+
+Here the criterion holds. Pull $R,L$ back to the indices on the
+chosen prefix, using $x_i$ on the first side and $-2x_k$ on the
+second. Both preimages are masks. A good match $d=x_i+2x_k$ gives
+$r=d\bmod q$ as required.
+
+Deleting a fixed set of upper Banach density zero preserves the
+uniform gap bound up to enlargement. If the old bound is $M$,
+take a large multiple $H$ of $M$ such that fewer than $H/M$ points
+are deleted in any $H$ consecutive integers. Before deletion there
+are at least $H/M$ hits in that interval on the positive half-line.
+Apply symmetry of $D(A)$ and of $w$ to cover the negative side,
+enlarging the bound to $2H+1$ on $\Z$. This proves $\rho\ge\eta^2$.
+Clearly (3) implies (2) in Theorem~\ref{quant}.
+
+\paragraph{Uniformly recurrent partners.}
+For a uniformly recurrent sequence any one occurrence of two ones
+at a given spacing repeats with positive lower density, by applying
+uniform recurrence to the whole word between them, endpoints
+included. Thus $w(d)>0$ exactly on $\bigcap_j D(B_j)$. For a fixed
+prefix there are only finitely many pairs of masks. Positive weight
+for one match per pair is equivalent to being able to witness them
+all in finite words. This proves Theorem~\ref{simple}.
+
+\paragraph{Why mere repetition is different.}
+The same statement fails for unrestricted partners even if each finite
+match must recur infinitely often. Take a single $B$ built in blocks
+separated by increasing gaps. Alternate increasingly long intervals
+of even numbers with translates of $\{0,1,3\}$. Then
+$D(B)=2\Z\cup\{\pm1,\pm3\}$, so $N=2$ works for that weaker test.
+Use the separated construction of \S2 with all odd indices on the
+right and all indices on the left. The cross differences are odd,
+since $x_i\equiv i\pmod2$, and the same-side sets have unbounded
+common gaps. Thus $D(A)\cap D(B)$ is not syndetic.
+
+\newpage
+\section{Realizing the bounds: long repetitions with a spacer}
+
+It remains to realize every point of the region in
+Theorem~\ref{quant}. We use a symbolic rank-one construction.
+For background on such words and on rigidity see
+\cite{rank,rigid}. We include the details needed here.
+
+Start with $W_0=0$. Given $W_j$ of length $m=m_j$, set
+\[
+      R=4^{4m},\qquad W_{j+1}=W_j^{R}\,1\,W_j^{R},
+      \qquad m_{j+1}=2Rm+1 .
+\]
+In particular every $m_j$ is odd. Let $X$ be the compact space of
+two-sided binary strings all of whose finite words occur in the
+$W_j$, with left shift $T$. It is nonempty by taking limits at the
+centres of long words.
+
+\paragraph{Uniform frequencies.}
+For each fixed $j$, the longer words consist of copies of $W_j$
+with separators of length zero or one. Every word occurring in
+$W_j$ therefore occurs with bounded gaps in every string of $X$.
+For a fixed word of length $l$, its frequency in any segment of
+length $H\gg m\ge l$ differs from its frequency of internal starts
+in $W_j$ (count divided by $m$) by $O(l/m+m/H)$. Indeed one loses
+at most two end copies and $O(l)$ starts per join. Letting $H$
+and then $m$ grow shows uniform convergence of frequencies,
+hence unique ergodicity with a full-support probability $\mu$.
+
+\paragraph{Weak mixing.}
+There are no nonconstant eigenfunctions. Suppose
+$f\circ T=\lambda f$ and normalize $|f|=1$ almost everywhere by
+ergodicity. Approximate $f$ in $L^2(\mu)$ to error $\epsilon$ by a
+function of coordinates $[-l,l]$. For each of the shifts
+\[
+                          Rm/2,\qquad Rm+1
+\]
+the two coordinate windows agree on a set of measure at least
+$1/4$ for all large $j$. For the first shift use the first half of
+each run of $R$ copies. For the second, match the entire first run
+to the second. Trim $l$ positions at each end of the matched
+pieces. Counting in concatenated copies of $W_{j+1}$ gives the
+claimed lower bound. On this set the approximate functions agree,
+so for either shift $s$ we get $|\lambda^s-1|\le4\epsilon$.
+Consequently both powers tend to 1, forcing $\lambda=1$ by
+division after squaring the first. The space is nonatomic since
+both letters occur with positive frequency and a nontrivial
+ergodic finite orbit would have a nonconstant eigenfunction.
+
+\paragraph{Long simultaneous returns.}
+For $0\le k\le4^m$, a shift by $km$ preserves each fixed coordinate
+window except on a set of measure $O((k+1)/R+l/m)$, by the same
+run count. Approximation by finite windows gives
+\[
+  \sup_{0\le k\le 4^m}\mu(C\mathbin{\triangle}T^{-km}C)\to0
+                       \quad\text{for every measurable } C .
+\]
+
+\newpage
+\section{A single uniformly recurrent partner for each point}
+
+Choose $a,b\in(0,1]$. We will obtain
+\[
+                         \eta=ab,\qquad \rho=a^2b.
+\]
+There is an irrational $\theta\in(0,1)$ with
+$\|m_j\theta\|\le4^{-2m_j}$ for all large $j$, where the norm
+means distance to the nearest integer. Nest closed intervals of
+radii $4^{-2m_j}/m_j$ centred at rationals of denominator $m_j$,
+starting strictly inside $(0,1)$. The next mesh $1/m_{j+1}$ is
+small enough to fit a whole next interval. A rational limit would
+equal every sufficiently late centre, impossible since consecutive
+denominators are coprime.
+
+The product of $T$ with rotation by $\theta$ on the circle has
+the product of $\mu$ and Haar measure as its unique invariant
+probability. Indeed the marginals are forced. In any invariant
+joining the conditional expectation of a nonconstant circle
+character given $X$ would be an eigenfunction with its nontrivial
+eigenvalue, so it vanishes. This proves independence. The measure
+has full support, hence every orbit is dense.
+
+Take $C\subseteq X$ of measure $a$ and null boundary, and a circle
+interval $J$ of length $b$. Such a $C$ exists: embed the compact
+binary space into the real line by ordering its coordinates and
+using ternary digits $0,2$. Cut at a quantile of the nonatomic
+image measure. An orbit avoiding all shifts of the boundary of
+$C\times J$ exists by countable subadditivity. Take $B$ to be its
+nonnegative visits to the rectangle. Every word in this coding
+is realized on a nonempty open set of initial points and thus repeats
+syndetically by compactness. By unique ergodicity, visits to a
+continuity set have uniform frequencies on long intervals
+(approximate its indicator above and below by continuous functions).
+Thus
+\[
+ w(d)=c(d)\,|J\cap(J-d\theta)|,\qquad
+ c(d)=\mu(C\cap T^{-d}C).
+\]
+
+\paragraph{The finite score.}
+For $m=m_j$, the preceding simultaneous returns and the choice of
+$\theta$ give $w(km)\to ab$ uniformly over $0\le k\le4^m$.
+On a prefix of $2^m$ indices every pair of masks forces a multiple
+of $m$ among its cross sums below $4^m$. Indeed the pairs
+$2i,2i+1$ on the right give every translate of $\{0,1\}$ modulo $m$.
+The starts $4x_i$ are the subsums of $4,\dots,4^{m-1}$, which fill
+the group since each added generator enlarges any nonempty proper
+set of subsums. On the left one gets every translate of
+$\{0,-2\}$. By counting, each mask occupies a strict majority of
+the residues since $m$ is odd. A shared residue gives the required
+sum. Thus $\eta=ab$, using $w(d)\le ab$.
+
+\newpage
+\section{The syndetic score}
+
+For each $\epsilon>0$, outside a set of upper Banach density zero,
+\[
+                            |c(d)-a^2|<\epsilon.
+\]
+Indeed for $f=1_C-a$ the centred correlations are
+$\langle f\circ T^d,f\rangle$. Their squared moduli are the
+correlations of $f\otimes\bar f$ under $T\times T$. This product is ergodic by the
+weak mixing criterion (absence of nonconstant eigenfunctions).
+The mean ergodic theorem thus gives convergence of their averages
+to zero, uniformly in the initial index because translating the
+averaging interval just applies a unitary operator to the averaged
+vector.
+
+Hence $\rho\le a^2 b$. A larger threshold can hold only on a set
+of upper Banach density zero. Conversely, for $d\theta$ in any
+sufficiently small neighbourhood of zero the interval overlap is
+at least $b-\epsilon$. By the connected case of the rotation
+criterion in \S4, these $d$ in $D(A)$ are syndetic with a bound
+independent of $A$ satisfying Q. Delete the exceptional set as in
+\S4. This yields $\rho\ge(a^2-\epsilon)(b-\epsilon)$ for all
+sufficiently small $\epsilon>0$, proving the desired equality of
+suprema.
+
+Finally, given $0<\eta\le1$ and $\eta^2\le\rho\le\eta$, take
+$a=\rho/\eta$ and $b=\eta^2/\rho$. For $(0,0)$ take the empty set.
+This finishes the proof of Theorem~\ref{quant}. In particular
+the loss from a match of density near $\eta$ to syndetic matches
+of density near $\eta^2$ cannot in general be reduced.
+
+\paragraph{Scope and credit.}
+These are written proofs. The Lean files accompanying
+\cite{filters} check the optimal unfiltered width for Q. They
+do not establish the density bounds or the rotation theorem.
+The results give conditions for common differences with a whole
+class of sparse inputs, without claiming to classify every set
+in the original problem. Javi Lopez directed this work. OpenAI
+Codex developed and wrote the arguments.
+
+\begingroup\small
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{eg} P. Erd\H{o}s and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de L'Enseignement Math\'ematique 28 (1980), printed p.~50.
+\bibitem{filters} J. Lopez,
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/b7a5b078cb67c728a39f2b95931cf6ac37acb366/automatic/FILTERS.pdf}
+{\emph{Recurring differences through rotations}}, 28 December 2026.
+\bibitem{fol} E. F{\o}lner, \emph{Generalization of a theorem of
+Bogoli\`ouboff to topological abelian groups}, Math. Scand. 2 (1954), 5--18.
+\bibitem{fol2} E. F{\o}lner, \emph{Note on a generalization of a theorem of
+Bogoli\`ouboff to topological abelian groups}, Math. Scand. 2 (1954), 224--226.
+\bibitem{bohr} P.-Y. Bienvenu, J. T. Griesmer, A. N. Le and T. H. L\^e,
+\href{https://arxiv.org/abs/2603.11376}{\emph{Bohr sets in sumsets III:
+expanding difference sets and almost Bohr sets}}, Theorem 1.2.
+\bibitem{rank} S. Gao and C. Ziegler,
+\href{https://arxiv.org/abs/1806.11005}{\emph{Topological mixing properties of
+rank-one subshifts}}.
+\bibitem{rigid} V. Bergelson, A. del Junco, M. Lema\'nczyk and J. Rosenblatt,
+\href{https://arxiv.org/abs/1103.0905}{\emph{Rigidity and non-recurrence
+along sequences}}.
+\end{thebibliography}
+\endgroup
+\end{document}
