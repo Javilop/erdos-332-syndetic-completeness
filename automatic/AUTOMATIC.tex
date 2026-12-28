@@ -1,0 +1,833 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A finite test for adjoining dense sets to automatic sets},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Automatic sets and recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{\mathcal U}
+\newcommand{\vd}{v_2}
+\newcommand{\f}[1]{\lfloor #1\rfloor}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}A finite test for adjoining dense sets\\[3pt]
+to automatic sets\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 28 December 2026\\[2pt]
+{\small Mathematical development, drafting and computer checks by OpenAI Codex}
+\end{center}
+
+\begin{abstract}
+Given finitely many sets specified by digit automata in one base, we decide
+whether their common recurring differences have bounded gaps after adjoining
+\emph{any} finite family of sets of positive upper Banach density. The added
+sets may be entirely arbitrary. If the common positive differences have an
+$N$-state automaton in base $b$, a single periodic input suffices. We determine
+the least universal period for such automata and replace that large period
+by at most $N$ graphs on at most $N^2$ vertices each. For automatic inputs the smallest possible growth order is $\sqrt x$. A six-state input of
+this order passes, although its recurring differences contain
+no translate of a Bohr neighborhood. For unrestricted inputs we also determine
+which fixed partner densities suffice to test the universal assertion.
+\end{abstract}
+
+\section{A finite criterion on the input}
+
+Use $\N=\{0,1,\ldots\}$. Let $D(A)$ consist of the signed integers having
+infinitely many representations as a difference from $A\subseteq\N$.
+A set is syndetic if it meets every interval of some fixed integer length in
+its ambient $\Z$ or $\N$. Write $d^*$ for upper Banach density, the limsup
+as $L\to\infty$ of the largest occupied fraction of an interval of length $L$.
+
+Erd\H{o}s and Graham \cite[p.~50]{EG} ask how far one can weaken
+positive density in the bounded-gap theorem for finite intersections of
+recurring differences. Fix a nonempty finite family $A_1,\ldots,A_s$ and set
+\[
+ S=\{n>0:n\in D(A_i)\ \text{for all }i\}.
+\]
+We ask whether the specified inputs can replace positive-density inputs
+\emph{regardless of the remaining sets}. For any $S\subseteq\N_{>0}$ let
+$\E(S)$ mean that
+\begin{equation}\label{extension}
+ S\cap D(B_1)\cap\cdots\cap D(B_h)
+ \quad\text{is syndetic in }\N
+\end{equation}
+for every $h\ge0$ and all $B_j\subseteq\N$ with $d^*(B_j)>0$.
+The bound may depend on the added sets. For common recurring differences
+this is equivalent to the signed formulation by reflection. Acceptance
+below gives in particular a sufficient condition for the original
+bounded-gap question, including when $s=1$.
+
+A $b$-automatic set is recognized by a finite deterministic complete
+automaton reading base-$b$ digits from most significant to least significant,
+with arbitrary leading zeros. We take the initial state fixed by digit zero.
+
+
+\begin{theorem}[One periodic input]\label{main}
+Let $b\ge2$ and let $S\subseteq\N_{>0}$ have a $b$-automaton with at
+most $N$ states. Put
+\[
+   z=N-1,\qquad
+   \mathcal L=\{1\le d\le N:\gcd(d,b)=1\},\qquad
+   Q=b^z\lcm_{d\in\mathcal L}d .
+\]
+The following are equivalent.
+\begin{enumerate}
+\item $\E(S)$ holds.
+\item $S\cap Q\Z$ is syndetic in $\N$.
+\item $S\cap db^z\Z$ is syndetic in $\N$ for every $d\in\mathcal L$.
+\end{enumerate}
+Every positive period that works in place of $Q$ in the equivalence
+of 1 and 2 for \emph{all} such $S$ is a multiple of $Q$.
+\end{theorem}
+
+\paragraph{The graph algorithm.}
+Condition 3 is equivalent to the following finite test.
+For each $d\in\mathcal L$, build the reachable graph on states and
+residues modulo $d$. Start at the initial state and residue zero and use
+the digit transitions
+\[
+             (u,a)\xrightarrow{e}(\tau_e(u),ba+e\bmod d).
+\]
+Here $\tau_e$ is the given transition on digit $e$. Mark $(u,0)$ precisely
+when $\tau_0^z(u)$ is accepting. Leave other residues unmarked.
+
+\emph{Accept if every cyclic class of every terminal component of every
+graph has a marked vertex.} A terminal component is a strongly connected
+component with no outgoing edges. Its period $p$ is the gcd of its
+positive closed-walk lengths. Vertices in it are divided into cyclic
+classes by the length modulo $p$ of a path from any fixed root in the
+component.
+
+For inputs $A_i$ given by automata in a common base, this graph test
+is computed from their transition tables. It needs no information
+about the $B_j$. Indeed, the membership test for the common set is
+\[
+ n>0\quad\text{and}\quad
+ \bigwedge_{i=1}^s \ \forall t\ \exists x>t\quad
+                     (x\in A_i\ \text{and}\ x+n\in A_i).
+\]
+This construction and decidability of ordinary syndeticity are standard
+automatic arithmetic \cite[Theorem~1]{CRS}. The quantification over
+arbitrary new sets in 1 is the extra step. Section~\ref{finite} gives
+a direct construction and proof. The state bounds in the theorem refer to
+the resulting automaton for $S$. Forming it can be expensive.
+
+\paragraph{A sufficient hypothesis for arbitrary inputs.}
+It suffices that each $A_i$ contain translates of every finite subset
+of a specified $b$-automatic model $P_i$ arbitrarily far to the right,
+and that the models pass the graph test. Each model difference can then be repeated
+arbitrarily far out in the corresponding input. One can even require
+only that for every $k$, \emph{one} translate $t+(P_i\cap[0,k])$ is
+contained in $A_i$ for some $t\ge0$. Every recurring model difference
+has witnesses with unbounded smaller endpoint, and the translations
+cannot decrease those endpoints. This permits unstructured additions
+and arbitrarily separated copies. The graph test is exact on the
+automatic inputs themselves.
+
+\section{A rotation test and the earlier Ramsey criterion}\label{rotation}
+
+For $\alpha\in\T^r$, $\T=\R/\Z$, write
+\[
+ U(\alpha,\eps)=\{n\in\Z:\max_{j\le r}\|n\alpha_j\|<\eps\},
+       \quad \|x\|=\dist(x,\Z).
+\]
+We recall the Fourier argument underlying F{\o}lner's almost-Bohr theorem
+\cite[Theorem~1.2]{BGL}. We need recurrence of every difference obtained and
+exceptions of upper \emph{Banach} density zero.
+
+\begin{lemma}\label{bohr}
+For any $S\subseteq\N_{>0}$, the assertion $\E(S)$ is equivalent to
+syndeticity of $S\cap U(\alpha,\eps)$ for every finite rotation and every
+$\eps>0$.
+\end{lemma}
+\begin{proof}
+The return times in $\N$ of the rotation to the ball of radius $\eps/3$
+about zero are syndetic. Indeed, translates of the ball cover the compact
+orbit closure and a finite subcover gives bounded waiting times. Nonnegative
+powers are dense in the same closure by compactness, or one can use
+integer translates and increase the bound. This set $B$ has positive
+upper Banach density and $D(B)\subseteq U(\alpha,\eps)$.
+
+For the converse let $d^*(B)=\eta>0$. Choose $F_l=B\cap I_l$ on intervals
+of lengths $L_l\to\infty$ with $|F_l|/L_l\to\eta$. With $e(t)=\exp(2\pi i t)$,
+take a weakly convergent subsequence of positive measures on the circle,
+\[
+   L_l^{-1}\left|\sum_{a\in F_l}e(at)\right|^2\,dt\ \longrightarrow\ \mu .
+\]
+The masses tend to $\eta$. At each $n\in\Z$ the Fourier coefficient
+$\widehat\mu(n)$ is the limit of the number of ordered pairs in $F_l$
+at difference $n$, divided by $L_l$. Thus positivity implies infinitely
+many distinct pairs.
+
+The atom at zero has mass at least $\eta^2$. For fixed $H$ integrate
+$|H^{-1}\sum_{h=1}^H e(ht)|^2$ against the approximating measures.
+The numerator before division by $L_l H^2$ is the sum of squares of
+the representation counts of $F_l+[1,H]$. Cauchy--Schwarz gives a
+lower bound $|F_l|^2/(L_l(L_l+H-1))$ after division. Take the weak limit
+first and then let $H\to\infty$ by bounded convergence.
+
+Write $\mu=\mu_{\rm at}+\nu$, with $\nu$ atomless. List finitely many
+atoms $\alpha$ including zero, leaving total atomic mass less than
+$\eta^2/4$ unlisted. On $U(\alpha,1/4)$ the listed phases have nonnegative
+real parts. Thus $\Re\widehat\mu_{\rm at}(n)\ge3\eta^2/4$ there.
+Moreover
+\[
+ \sup_{a\in\Z}\frac1H\sum_{n=a}^{a+H-1}|\widehat\nu(n)|^2
+ \le \iint\left|\frac1H\sum_{h=0}^{H-1}e(h(s-t))\right|\,d\nu(s)d\nu(t)
+ \longrightarrow 0 .
+\]
+The diagonal has product measure zero. Off a set of upper Banach density
+zero the chosen neighborhood therefore gives $\widehat\mu(n)\ge\eta^2/4$.
+Combine the finite lists of atoms for all $B_j$ and take the union of
+their exceptional sets. Removing this union from a syndetic set leaves
+a syndetic set, since a lost interval of length $L$ would contain at least
+$\f{L/C}$ exceptional points for the previous gap bound $C$.
+\end{proof}
+
+In particular one can demand in \eqref{extension} that
+$d^*(B_j\cap(B_j-n))\ge d^*(B_j)^2/4$ simultaneously for the surviving
+$n$. The constant $1/4$ can be replaced by any fixed number less than one
+by shrinking the rotation neighborhood and both error tolerances.
+
+\paragraph{Comparison.}
+A set of positive integers is thick if it contains intervals of every
+finite length. A $\Delta^*$ set meets the positive differences of every
+infinite subset of $\N$. The anonymous preprint \cite[\S2.1]{Anon}
+characterizes the sets $S$ whose intersection with every $\Delta^*$ set
+is syndetic by property (R), which requires that every thick $T$ contain
+all positive differences of some infinite set inside $S\cap T$.
+This is actually equivalent to Lemma~\ref{bohr}. Every $U(\alpha,\eps)$
+is $\Delta^*$ by compactness. Conversely, if $S\cap V$ misses arbitrarily
+long intervals for some $\Delta^*$ set $V$, Host and Kra
+\cite[Definition~2.4 and Theorem~2.8]{HK} give arbitrarily long
+subintervals of these intervals on which $V$ contains a single fixed
+Bohr neighborhood of zero. This contradicts the rotation test. The
+strongly piecewise version, which lets us specify the original intervals,
+is essential here. We use this result only for the comparison.
+
+\section{From the graph test to all rotations}\label{finite}
+
+\paragraph{Building the automaton.}
+For a single $A_i$, guess padded digits $x_j,y_j$ of $x,y=x+n$ while
+reading digits $e_j$ of $n$. Keep the two automaton states and a carry.
+At a step with current carry $c$ guess the next carry $c'\in\{0,1\}$
+and check $x_j+e_j+c'=y_j+bc$. Start and end with zero carry. To count
+unboundedly large witnesses without counting extra leading zeros, prepend
+arbitrarily many zero digits of $n$ and require the first digit of $y$
+to be nonzero. After the first such step, the states attainable after
+arbitrarily long zero prefixes are precisely the descendants of reachable
+directed cycles in the zero-digit graph. Use that set as the initial
+subset, determinize on the actual digits and require both final states
+to accept and the final carry to vanish. The initial subset is unchanged
+by another leading zero. Reject $n=0$, then take the product for the
+given list. This recognizes $S$ because $y$ is unbounded exactly when
+infinitely many pairs exist for fixed $n$.
+
+\paragraph{Why the finite marks work.}
+A digit automaton recognizes a syndetic set exactly when some fixed suffix
+length $k$ admits an accepting continuation from every reachable state.
+Indeed each prefix determines an aligned interval of length $b^k$.
+Conversely every interval of length $2b^k$ contains such an aligned interval.
+Once the condition holds at $k$, it holds at every larger length.
+
+Equivalently, every cyclic class of every terminal component meets the
+accepting set. A missing class defeats every length by starting in the
+corresponding predecessor class. Conversely one can first reach a terminal
+component. In it, all sufficiently large lengths of paths between two
+given vertices in the correct congruence class occur. To see this,
+closed walks at a fixed root have the same gcd as all closed walks, by
+inserting a walk between paths to its vertex and back. A finite sublist
+already has that gcd. After division by the gcd its nonnegative sums
+contain every large integer, since they meet all residues modulo the
+first length. Go to the root, insert walks and continue to the desired
+vertex. There are finitely many vertices and classes.
+
+The marked graph recognizes $\{t:d\mid t,\ b^z t\in S\}$.
+Scaling by $b^z$ preserves syndeticity in both directions. This proves
+the algorithm for condition 3 of Theorem~\ref{main}. One may find the period by assigning
+each vertex a path length $\ell_v$ from the root and taking the gcd of
+$\ell_v+1-\ell_w$ over edges $v\to w$ in the component. Telescoping
+gives one divisibility, and comparing paths followed by a return to the
+root gives the other. Thus the number of graph operations is polynomial
+in $N,b$ after the common automaton is built.
+
+\paragraph{The ordinary optimal bound.}
+One can also compute the largest gap between consecutive points of
+$\{0\}\cup S$ when $S$ is syndetic. Accept zero as well, using a flag
+for a nonzero digit. Increase the common suffix length until each state
+admits a hit. For each state, keep the length and the leading, trailing
+and longest runs of misses in its ordered list of suffix outcomes.
+At length zero these are immediate. At the next length concatenate
+the lists for the children, updating the runs, including sums of
+adjacent trailing and leading runs. No list need be stored.
+At the stopping length each block has a hit, so it remains to inspect
+adjacent pairs of blocks. Their state pairs are exactly the closure of
+$(\tau_e(u),\tau_{e+1}(u))$ for reachable $u$ and $0\le e<b-1$
+under $(v,w)\mapsto(\tau_{b-1}(v),\tau_0(w))$, by the carry rule
+for incrementing a prefix. Add one to the largest run of misses.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Taking the single partner $Q\N$ proves $1\Rightarrow2$, and inclusion
+gives $2\Rightarrow3$. Assume 3. First observe that for each
+$d\in\mathcal L$ and every $R\ge z$,
+\begin{equation}\label{scales}
+                    S\cap db^R\Z\text{ is syndetic}.
+\end{equation}
+Indeed, by time $z$ every orbit of $\tau_0$ is on a cycle. For some
+common period $p\ge1$ we have $\tau_0^{z+jp}=\tau_0^z$ for all $j\ge0$.
+Multiplying members of $S\cap db^z\Z$ by $b^{jp}$ preserves acceptance.
+Choose $j$ with $z+jp\ge R$.
+
+For each state $s$ in a terminal component choose two words of the same
+positive length returning to $s$ whose values differ by
+\begin{equation}\label{loops}
+                      D_s=a_s b^{u_s},\qquad 1\le a_s\le N .
+\end{equation}
+Indeed, read the $N+1$ integers $0,\ldots,N$ in a common length from $s$.
+Two lead to the same state. Append the same path back to $s$.
+By appending identical loops to each pair, arrange one common length $L$
+for all pairs, using a common multiple of the lengths. Let $d_s$ be the
+part of $a_s$ coprime to $b$. It belongs to $\mathcal L$.
+
+Fix a rotation $\alpha\in\T^r$ and $0<\eps<1/2$. Choose a trigonometric
+polynomial
+\[
+       K(x)=\prod_{i=1}^r\left(\frac{1+\cos(2\pi x_i)}2\right)^M
+                  =\sum_h c_h e(h\cdot x)
+\]
+with $\sup_{\max_i\|x_i\|\ge\eps}K(x)<c_0/2$. This is possible since
+$c_h\ge0$ and $c_0=(4^{-M}\binom{2M}{M})^r\ge(2M+1)^{-r}$,
+while the indicated supremum decays exponentially. For every rational
+$\theta=h\cdot\alpha$ in this finite sum, choose $R\ge z$ large enough
+in common that the part of its reduced denominator supported on primes
+dividing $b$ divides $b^R$.
+
+By \eqref{scales} choose $k\ge R$ so every prefix admits a length-$k$
+completion into $S\cap d_s b^R\Z$ for each of the finitely many $s$.
+Start with any prefix, append $N$ digits leading to some terminal state
+$s$, then $J$ copies of the smaller loop word at $s$, and then such a
+completion. The resulting integer $n_0$ belongs to $S\cap d_s b^R\Z$.
+Independently replacing any of the loop words by the larger one preserves
+acceptance. The new integer is
+\[
+              n=n_0+D_s b^k\sum_{j=0}^{J-1}\xi_j b^{Lj},
+                          \qquad \xi_j\in\{0,1\}.
+\]
+With independent fair choices the character average is
+\begin{equation}\label{product}
+     \mathbb E e(n\theta)
+       =e(n_0\theta)\prod_{j=0}^{J-1}
+            \frac{1+e(D_s b^{k+Lj}\theta)}2 .
+\end{equation}
+For irrational $\theta$ the product tends to zero. Otherwise the distances
+$\|D_s b^{k+Lj}\theta\|$ would tend to zero. Once sufficiently small at
+all later times, each distance is multiplied by $b^L$ at the next step,
+which is impossible unless it is zero. Here we used that the modulus
+of each factor is $|\cos(\pi D_s b^{k+Lj}\theta)|$, so a nonzero
+limit of the partial product moduli would force those moduli to approach
+one individually.
+
+For rational $\theta$ let $q$ be the part of the denominator coprime to
+$b$. If $q\nmid d_s$, the phases in the product range over finitely many
+values different from one, so again the product tends to zero.
+If $q\mid d_s$, every phase in \eqref{product}, including the initial
+one, is one. The bounds are uniform over prefixes because $s$ and the
+frequencies form finite lists. Hence $\mathbb E K(n\alpha)\ge c_0-o(1)$.
+A single sufficiently large $J$ works for every prefix. Some choice puts
+$n$ in $S\cap U(\alpha,\eps)$, using exactly $N+JL+k$ digits after the
+prefix. This proves syndeticity and therefore 1 by Lemma~\ref{bohr}.
+
+For optimality let $S_m=\{n>0:m\nmid n\}$ for $m\ge2$. It fails 1
+by adjoining $m\N$, yet $S_m\cap P\Z$ is syndetic whenever $m\nmid P$.
+For each $2\le m\le N$ coprime to $b$ a residue counter uses $m$ states.
+For $m=b^{N-1}$, $N\ge2$, a counter of trailing zeros saturated at $N-1$
+uses $N$ states, starting saturated. Thus $Q\mid P$ is necessary.
+For $N=1$ this divisibility is automatic.
+\end{proof}
+
+Optimality here concerns automata for $S$. Every such $S$ is a positive
+recurring spectrum of some input by the separated-pair construction
+\cite[Theorem~2]{Report}. This need not provide an automatic input of
+controlled size. We make no state-optimality claim for the input machines.
+
+\section{Optimal sparsity and two digit families}\label{examples}
+
+\begin{proposition}[Necessary local growth]\label{growth}
+If $A$ has an $m$-state input automaton in base $b$, put $C=b^{2m^2+2}$.
+For every integer $X\ge1$ all positive $d\in D(A)$ with $d\le X$
+already have both witnesses in $A\cap[X,CX]$. In particular, if $D(A)$
+is syndetic, then $|A\cap[X,CX]|\gg_A\sqrt X$ for all large $X$.
+\end{proposition}
+\begin{proof}
+Take $k$ minimal with $b^k>X$. For a fixed $d$ as stated, start from
+a witness $y=x+d$ with $y$ having at least $k+2$ digits.
+In the addition automaton of Section~\ref{finite}, the last $k$ digits
+of $d$ are preceded by zeros. Keep the first two prefix steps, including
+the nonzero leading digit of $y$. Shorten the rest of the zero prefix
+by deleting loops, leaving at most $2m^2-1$ further steps since there
+are only $2m^2$ states. The last $k$ steps still apply. The new witnesses
+satisfy $b^{k+1}\le y<b^{k+2m^2+1}\le CX$ and $x=y-d\ge X$.
+If there are $\gg_A X$ distinct differences, counting pairs proves
+the growth bound.
+\end{proof}
+
+Write $C_k=\{\sum_{j<k}a_j4^j:a_j\in\{0,1\}\}$, $C=\bigcup_k C_k$,
+and let $C^0$ denote the elements of $C$ with an even number of ones.
+The identity $C-2C=\Z$ follows from the unique finite expansion in
+base four with digits $-2,-1,0,1$. At each step the residue chooses the
+digit, and division by four after subtraction decreases absolute value
+when it exceeds one. Both signs of one are digits.
+Each digit has a unique form $a-2b'$ with $a,b'\in\{0,1\}$.
+Write $\sigma(x)\in\Z/2\Z$ for the parity of the sum of the $a$'s
+in the expansion of a signed integer $x$.
+
+\begin{proposition}[A parity condition]\label{parity}
+Let $A$ consist of the base-four words with first significant digit one
+whose remaining digits satisfy either of the following rules.
+\begin{itemize}
+\item They belong to $\{0,1\}$ and the number of ones is even.
+\item They belong to $\{0,2\}$.
+\end{itemize}
+Then $d^*(A)=0$, $|A\cap[0,x]|\asymp\sqrt x$, and $\E(D(A)\cap\N_{>0})$
+holds. The optimal ordinary bound is two. Both the recurring and the
+missing positive differences meet every translate of every Bohr
+neighborhood of zero syndetically.
+\end{proposition}
+\begin{proof}
+The level at $4^k$ is $4^k+((C_k\cap C^0)\cup 2C_k)$. Its cardinality
+is between $2^k$ and $2^{k+1}$ and consecutive levels have gaps tending
+to infinity. Any length-$H$ interval meets $C$ in $O(\sqrt H)$ points,
+by taking the least $j$ with $4^j\ge H$ and counting the allowed last
+$j$ digits in at most two aligned blocks. The same estimate holds for
+$2C$. All levels starting at most $H$ contribute $O(\sqrt H)$ in total,
+and at most one later level can meet the interval. This proves both
+growth assertions.
+
+Within-level differences persist at every larger level. Consequently
+\begin{equation}\label{parity-set}
+ D(A)=\{n:\sigma(n)=0\ \text{or}\ \sigma(-n)=0\}
+              \ \cup\ (C^0-C^0)\ \cup\ 2(C-C).
+\end{equation}
+The last two sets have upper Banach density zero. Indeed $C-C$ has
+only $3^j$ possible residues modulo $4^j$, and dilation preserves nullity.
+
+No two consecutive integers can miss the first set in \eqref{parity-set}.
+Incrementing an integer toggles its parity $\sigma$ unless the last
+balanced digit is $1$. For $n,n+1$ one may instead increment $-n-1$
+to $-n$, and $n$ and $-n-1$ cannot both be $1$ modulo four.
+The difference one is absent. Both signs have parity one, $2(C-C)$
+is even, and in $C^0-C^0$ the two strings would differ at exactly one
+place by uniqueness of the signed expansion. This proves optimality.
+
+Fix $0\le r<q$. We can change the two parities of $r$ independently
+by adding suitable multiples of $q$ at higher digits. Write $q=2^a u$
+with $u$ odd. Take $u$ widely separated powers of four, all above the
+expansions of $\pm r$, divisible by $2^a$ and congruent to one modulo
+$u$. Their sum $W$ is divisible by $q$. Each contributes $(1,1)$ to
+$(\sigma(n),\sigma(-n))$, so adding $W$ changes the pair by $(1,1)$.
+A second disjoint group, doubled, changes it by $(1,0)$, since $2$
+has digits $-2,1$ whereas $-2$ is a single digit. Use spacings at least
+two to avoid any interaction. This gives fixed representatives for all
+four parity pairs, each congruent to $r$ modulo $q$.
+
+Choose $K$ so the expansions of all representatives and their negatives
+are shorter than $K$ digits. For every $t\ge0$ we can add $4^Kqt$ and
+still realize all four pairs, because this changes the pair by the same
+vector for all representatives. Thus both the first set in
+\eqref{parity-set} and its complement meet the residue class syndetically.
+Deleting the Banach-null exceptions from that complement preserves
+syndeticity. For each of the positive spectrum and its complement,
+every residue class thus meets it syndetically. The same holds for any
+fixed integer translate restricted to the positive side. These sets
+are automatic by the same arithmetic closure as in Section~1. Every
+translate therefore passes Theorem~\ref{main}(3). Apply
+Lemma~\ref{bohr} and translate back to obtain the assertion.
+\end{proof}
+
+The parity links arbitrarily distant digit positions. There is also
+no finite packing bound. The shifts $7\cdot4^{3i}$, $i\ge0$, give
+pairwise finite intersections of translates of $A$. Indeed $7$ has
+digits $-1,-2,1$ in increasing order and $-7$ has digits $1,-2$.
+Every positive difference of shifts has parity one in both signs by
+disjointness of the digit positions. Its expansion contains $-2$, so
+it is outside $C-C$, and its even $2$-adic valuation rules out $2(C-C)$.
+The six-state input is supplied as \texttt{parity.json}.
+
+\begin{proposition}[A prescribed modular obstruction]\label{modular}
+For every $m\ge2$ there is a $4$-automatic set $A_m$ of upper Banach
+density zero and growth $\asymp_m\sqrt x$ whose positive recurring
+differences agree with $S_m$ off a set of upper Banach density zero.
+Thus its recurring differences have bounded gaps but adjoining $m\N$
+destroys this property.
+\end{proposition}
+\begin{proof}
+Use at each level $k$ the union
+\[
+ m4^k+\left( 2m C_k\ \cup\
+                  \bigcup_{r=1}^{m-1}(m C_k+r)\right).
+\]
+Divide by $m$ with a finite remainder register. The quotient has first
+significant digit one. Its suffix uses $\{0,2\}$ if the final remainder
+is zero, and $\{0,1\}$ otherwise. This gives a finite machine by tracking
+both suffix conditions during division. The length and sparsity estimates
+are as in Proposition~\ref{parity}, with constants depending on $m$.
+Between different residues the differences include $m(C-2C)+r$
+for every $1\le r<m$, all recurrent. Within each residue they give
+precisely $m(C-C)\cup 2m(C-C)$ in union. The latter is Banach-null.
+Hence for every $V$ the two intersections of $V$ with the positive
+spectrum and with $S_m$ are syndetic simultaneously.
+\end{proof}
+
+\section{Fixing the density of every added set}\label{delta}
+
+For any $S\subseteq\N_{>0}$ let $\E_\delta(S)$ denote the requirement
+\eqref{extension} for all finite families with $d^*(B_i)\ge\delta$.
+Say that $B$ has bounded discrepancy at density $\delta$ if
+$\big||B\cap[x,x+H)|-\delta H\big|$ is bounded independently of
+$x,H\in\N$. The bound can depend on $B$.
+
+\begin{theorem}[Three density ranges]\label{ranges}
+For $0<\delta\le1$ one has
+\[
+ \E_\delta(S)\quad\Longleftrightarrow\quad
+ \begin{cases}
+    \E(S),&0<\delta<1/2,\\
+    S\cap 2^j\Z\text{ is syndetic for all }j\ge0,&\delta=1/2,\\
+    S\text{ is syndetic},&\delta>1/2 .
+ \end{cases}
+\]
+The same classifications hold when testing only sets of bounded
+discrepancy at exactly $\delta$. Both transitions are strict even for
+the $4$-automatic inputs of Proposition~\ref{modular}.
+\end{theorem}
+
+\begin{proof}
+First suppose $\delta<1/2$ and choose $\delta<\lambda<1/2$.
+We use two observations.
+
+\emph{Extracting bounded discrepancy.} If a set $B$ has occupied
+fraction at least $\delta+\eta$ on all sufficiently long intervals
+for some $\eta>0$, then it contains a bounded-discrepancy set of
+density $\delta$. Starting with zero deficit, add $\delta$ at each site.
+If the resulting deficit is at least one and the site is in $B$, keep
+the site and subtract one. The deficit stays nonnegative and bounded.
+Indeed, after its last value below one, every available site has been
+used, so such a run cannot have arbitrarily large length by the assumed
+occupancy. Subtract the prefix estimates at both endpoints. For a periodic
+set of density exactly $\delta$ no thinning is needed.
+
+\emph{Forcing a rotation return.} Fix an integer $Q_0>1/(1/2-\lambda)$,
+put $L=\lcm(1,\ldots,Q_0)$ and $M=\f{4\lambda L}+Q_0$.
+Then for every $\theta\in\T$,
+\begin{equation}\label{multiplier}
+     \|m\theta\|<\lambda\quad(1\le m\le M)
+                    \quad\Longrightarrow\quad \|L\theta\|<1/4 .
+\end{equation}
+Otherwise pigeonhole among $0,\theta,\ldots,Q_0\theta$ in $Q_0$ equal arcs
+gives $1\le q\le Q_0$ with
+\[
+           q/(4L)\le z=\|q\theta\|\le1/Q_0<1/2-\lambda .
+\]
+The lower bound uses $q\mid L$. Now $v=\f{\lambda/z}+1$ gives
+$\lambda<vz<1/2$ and $vq\le M$, a contradiction.
+
+For $U(\alpha,\eps)$ with $0<\eps<1/4$ take
+$J=\lceil\log_2(1/(4\eps))\rceil$. For every coordinate $i$, every
+$0\le j\le J$ and $1\le m\le M$, use the partner
+\[
+       B=\{a\in\N:\{a\,m2^j\alpha_i/L\}\in[0,\lambda)\}
+\]
+with a fixed real lift of $\alpha_i$. Braces denote fractional part.
+An irrational frequency gives uniform density $\lambda$ by geometric
+sums and continuous approximation of the arc, since shifting the
+interval only changes the phase of a character average. For a rational
+frequency of reduced denominator $v$, periodicity gives density
+$\lceil v\lambda\rceil/v\ge\lambda$. In either case apply the extraction
+above. All differences $n$ from the retained set have
+$\|n m2^j\alpha_i/L\|<\lambda$. Thus a common difference satisfies
+$\|2^j n\alpha_i\|<1/4$ at every step by \eqref{multiplier}.
+The distances double without folding, so $\|n\alpha_i\|<2^{-J}/4\le\eps$.
+This forces the rotation test. Lemma~\ref{bohr} proves the first case.
+
+For the other cases we recall the half-density argument of
+\cite[Theorem~8.1]{Anon}. If $d,e>0$ are both missing from $D(B)$,
+every sufficiently late interval of length $d+e$ avoids them.
+Modulo $d+e$, addition by $d$ sends the occupied positions into their
+complement. Thus at most half the positions occur. If $\vd(d)\ne\vd(e)$,
+where $\vd$ is the exponent of two, every cycle of this rotation has odd
+length $(d+e)/\gcd(d,e)$, so there is a strict deficit. Tiling long
+intervals by this fixed length shows $d^*(B)<1/2$ in the latter case.
+Taking $e=d$ excludes any missing positive difference above half.
+
+At half each partner can thus exclude at most one valuation. For any
+finite family all multiples of a sufficiently large power of two survive.
+Conversely the periodic partner
+\begin{equation}\label{half}
+                  H_j=\{a\in\N:a\bmod 2^{j+1}<2^j\}
+\end{equation}
+excludes exactly valuation $j$ among positive differences. Using
+$H_0,\ldots,H_{j-1}$ forces divisibility by $2^j$. This proves both
+remaining cases including the bounded-discrepancy versions.
+The input $A_3$ passes at half, yet fails below half by its failure
+of $\E$. The input $A_2$ passes above half and fails at half.
+\end{proof}
+
+\paragraph{How many partners force a rotation test?}
+For fixed $0<\delta<1/2$ and $0<\eps<1/4$, the proof uses
+$O_\delta(r\log(1/\eps))$ partners. This order is necessary, even for
+testing syndeticity. Take $1,\alpha_1,\ldots,\alpha_r$ rationally
+independent and let $S$ be the positive complement of $U(\alpha,\eps)$.
+If $h$ partners of upper Banach density at least $\delta$ defeat
+\eqref{extension}, then with $q=\lceil 1/\eps\rceil-1$,
+\begin{equation}\label{number}
+                           q^r\delta^h\le1 .
+\end{equation}
+Indeed, their intersection with $S$ misses a thick set $T$. Choose $q^r$
+increasing integers with all positive differences in $T$, their phases
+approximating the distinct points of the mesh $(\frac1q\Z/\Z)^r$
+to error less than $(1/q-\eps)/3$. This is possible successively
+because a finite intersection of translates of the same thick set is
+thick, while the visits to any prescribed open box are syndetic.
+The orbit is dense by rational independence, as follows by geometric
+sums of characters and uniform approximation of continuous functions.
+All these differences lie in $S$. For each pair some partner therefore
+has only finitely many representations of its difference.
+On products of long intervals realizing the respective densities,
+the diagonal translates of $\prod_i B_i$ by our chosen integers have
+pairwise intersections of limiting proportion zero. Each has limiting
+proportion at least $\delta^h$. This proves \eqref{number}.
+
+\section{Fixed numbers of partners and the loss of a gap bound}
+
+\begin{theorem}[Strict hierarchy]\label{hierarchy}
+Fix $0<\delta\le1/2$. For every $h\ge0$ there is a $4$-automatic set
+of upper Banach density zero that passes \eqref{extension} for all
+$h$ partners of upper Banach density at least $\delta$, yet fails for
+$h+1$ such partners. This remains true if throughout one restricts the
+partners to bounded discrepancy at density $\delta$.
+\end{theorem}
+\begin{proof}
+Fix either class of partners. Include $S_1=\varnothing$ in the
+notation of Proposition~\ref{modular}. Let $M_h$ be the largest $m$
+for which $S_m$ can fail with $h$ partners. This exists and
+\begin{equation}\label{boundM}
+                  \f{1/\delta}^h\le M_h\le \delta^{-h}.
+\end{equation}
+For the upper bound repeat the proof of \eqref{number}, taking one
+integer in every residue modulo $m$ with pairwise positive differences
+in the thick set of failures. For the lower bound write $k=\f{1/\delta}$.
+The $h$ sets specifying a zero in one of the first $h$ base-$k$ digit
+positions each have periodic density $1/k$. Their common recurring
+differences are divisible by $k^h$. Indeed, assume divisibility by
+$k^j$ already holds. Two witnesses with digit $j$ zero and with that
+difference agree on all lower digits and hence modulo $k^{j+1}$.
+Thin the sets if necessary as in Theorem~\ref{ranges}.
+
+Starting from witnesses for $M_h$, one more partner
+$H_{\vd(M_h)}$ from \eqref{half} removes all odd multiples of $M_h$.
+Thinning preserves these exclusions. Hence $S_{2M_h}$ fails with
+$h+1$ and passes with $h$ by maximality. Apply Proposition~\ref{modular}.
+\end{proof}
+
+When $\delta=1/k$, \eqref{boundM} gives $M_h=k^h$, so the example
+$A_{k^{h+1}}$ works explicitly. For arbitrary $\delta$ the first two
+values are
+\[
+                  M_1=k,\qquad M_2=\f{k/\delta}.
+\]
+For the upper bound on $M_2$, take the same $m$ shifts used in
+\eqref{boundM}. No $k+1$ translates of the second partner can have
+pairwise finite intersections, by counting along density intervals.
+Thus any $k+1$ corresponding translates of the first partner have
+finite common intersection. Only finitely many points can lie in
+more than $k$ of the first translates. Consequently $m\delta\le k$.
+For equality put $m=\f{k/\delta}\ge k^2$ and use residues
+$\{0,\ldots,k-1\}$ and $\{0,k,\ldots,(k-1)k\}$ modulo $m$.
+Both have density $k/m\ge\delta$ and their nonzero difference residues
+are disjoint. Again one may thin. We do not give a general formula for
+$M_h$ at nonreciprocal densities.
+
+\paragraph{The exact loss at half.}
+For a fixed $S$ let $m_h(S)$ be the least $C\ge1$ such that
+every $(t,t+C]$, $t\in\N$, meets the intersection in \eqref{extension}
+for every $h$ partners of upper Banach density at least $1/2$.
+Put $m_h=\infty$ when no such $C$ exists. For a common positive
+spectrum this equals the optimal signed bound. The proof of
+Theorem~\ref{ranges} gives the exact rule
+\begin{equation}\label{loss}
+ m_h(S)\le C\quad\Longleftrightarrow\quad
+     |\{\vd(n):n\in S\cap(t,t+C]\}|\ge h+1
+                 \quad\text{for every }t\in\N .
+\end{equation}
+Indeed, periodic partners \eqref{half} can delete every valuation
+of a deficient window. This uses the half-density obstruction of
+\cite[Theorem~8.1]{Anon} with one or more specified inputs kept fixed.
+
+As a concrete application take $S_E=\{n>0:\vd(n)\in E\}$, where
+$E=\{e_0<e_1<\cdots\}$ omits infinitely many levels. Then
+\begin{equation}\label{exact}
+                             m_h(S_E)=2^{e_h+1}.
+\end{equation}
+Every interval of that length meets the first $h+1$ levels. Delete
+the first $h$, then take an integer of valuation $f>e_h$ outside $E$.
+The two integers at distance $2^{e_h}$ on either side survive, and
+nothing strictly between them survives. These gaps occur in a fixed
+periodic pattern of candidate intervals. Therefore \eqref{exact} remains
+true if one adds any fixed set of upper Banach density zero to $S_E$.
+Otherwise that set would have to meet the interiors of all those
+disjoint intervals, giving positive lower density.
+
+Every $S_E$ with $E$ infinite passes the full positive-density test.
+The claim follows
+directly from the following elementary argument, which avoids any
+equidistribution assertion about the sequence of powers of two.
+In an arbitrary thick set $T$ choose $x_0<x_1<\cdots$ with
+$\vd(x_i)=e_i$ and all positive pairwise differences in $T$.
+At each step a thick intersection of translates meets the prescribed
+residue class arbitrarily far out. Each difference then has the
+valuation of the earlier point. Two phases $x_i\alpha,x_j\alpha$
+are arbitrarily close by compactness, so $S_E\cap U(\alpha,\eps)$ meets
+every thick $T$. This is syndeticity. By separated pairs
+\cite[Theorem~2]{Report}, a single upper-Banach-null input with $e_0=0$
+can thus have $m_0=2$ and $m_h$ grow faster than any prescribed rate.
+
+For the explicit parameter of \cite[\S2]{Powers} of degree $k\ge3$,
+the returning labels are all odd numbers, since for fixed $r\ge0$
+the distance from $j^2+r$ to the nearest square is $r$ for all large
+$j$. By its Theorem~1 the positive
+spectrum is $S_E$ with $E=\{0,k,2k,\ldots\}$. Hence the exact loss is
+$m_h=2^{hk+1}$. In particular two inputs with individual optimal
+bound two, this set and the even integers, can have arbitrarily large
+joint optimal bound. More generally, use finitely many such parameters
+or the active-column parameters of \cite[\S3]{Powers}. For degree $k_i$
+write $a_i=0$ in the explicit case and otherwise take the least active
+index. Each spectrum consists of the levels $k_i j$ for $j\ge a_i$
+together with all positive $k_i$th powers. Indeed the active label
+$2^{k_i a_i}$ times every odd number recurs, and the realization theorem
+allows multiplication by $k_i$th powers. Thus, with
+\[
+ L=\lcm_i k_i,\qquad t=L\left\lceil\max_i(k_i a_i)/L\right\rceil,
+\]
+the common spectrum is $S_E$, $E=\{t+jL:j\ge0\}$, up to additions in the
+finite union of the power sequences. This union has upper Banach density
+zero, so $m_h=2^{t+hL+1}$ by \eqref{exact}.
+
+\section{Scope, comparison and checks}
+
+Theorem~\ref{main} answers the extension question exactly for automatic
+common spectra, hence for finite lists of automatic inputs in a common
+base. Individual syndeticity alone need not suffice for intersections.
+For general inputs Theorem~\ref{ranges} compares universal density tests.
+The fixed input is important. The optimal bound using \emph{only} the
+density vector of all sets is treated in \cite[Theorem~8.1]{Anon}.
+Syndeticity implies positive lower density and divergence of the
+reciprocal sum on the positive side. We do not require existence of a
+natural density or claim a classification for each weaker conclusion.
+
+The classical finite-intersection results include
+\cite{ST,DN,BBBK}. AfwAllah \cite[\S\S2,5,6]{Af} gives Sidon tests
+and sufficient conditions using patterns and exceptional pairs.
+Howe, Huffman, Kohlmeyer and Kruer \cite[Theorems~1.1--1.2]{Howe}
+use overlapping progressions. Yu \cite{Yu} obtains a Bohr-type subset
+from two progressions. Proposition~\ref{parity} precludes even a
+translated Bohr neighborhood and has infinite packing, ruling out
+the hypothesis of \cite[Theorem~7]{Af}. The anonymous preprint
+\cite[\S\S6--7]{Anon} includes a classification for independent digit
+restrictions in mixed bases. Its Theorem~7.1 would force a full residue
+class of recurring differences even for a single passing digit system.
+Proposition~\ref{parity} permits no such class, so that example cannot
+even contain such a system as a subset. Our machines permit arbitrary
+finite memory in one common base. Theorem~\ref{main} addresses all future dense inputs
+using tests on finite graphs. Irrational phase cancellation for automatic
+sequences has earlier general treatments, including
+\cite[Proposition~5.1]{EK} and the decomposition in
+\cite[Theorem~C]{BKM}. Our proof uses two equal-length loops to keep
+track of the precise rational obstruction.
+
+The Python program \texttt{automatic332.py} takes a nonempty list of
+digit automata and performs the test. The regression file
+\texttt{check332.py} compares the cyclic classes with a separate
+suffix-set search on small automata. It also checks the examples,
+including the parity input with six states, whose positive spectrum
+has a 29-state minimized machine. The tests there use 15 residue graphs
+with at most 813 reachable vertices each. These computations illustrate
+the algorithm. The proofs above do not rely on them.
+
+\begin{thebibliography}{99}
+\bibitem{Af} F. AfwAllah,
+\href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}
+{\emph{A Sidon packing criterion for recurrent differences}},
+21 December 2026, revision e89eb71.
+\bibitem{Anon} Anonymous,
+\href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{\emph{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion theorem for sparse sets}},
+v1, 25 December 2026, pp.~4, 10--17.
+\bibitem{BBBK} K. Belgikar, V. Bergelson, G. Black and D. Kruzel,
+\href{https://arxiv.org/abs/2412.01185}{\emph{New applications of ergodic theory to sets of differences}},
+Theorem~4.1.
+\bibitem{BGL} P.-Y. Bienvenu, J. T. Griesmer, A. N. Le and T. H. L\^e,
+\href{https://arxiv.org/abs/2603.11376v2}{\emph{Bohr sets in sumsets III: expanding difference sets and almost Bohr sets}},
+Theorem~1.2 and references therein.
+\bibitem{BKM} J. Byszewski, J. Konieczny and C. M\"ullner,
+\href{https://arxiv.org/abs/2002.09509}{\emph{Gowers norms for automatic sequences}},
+Discrete Analysis 2023:4.
+\bibitem{CRS} \'E. Charlier, N. Rampersad and J. Shallit,
+\href{https://arxiv.org/abs/1102.3698}{\emph{Enumeration and decidable properties of automatic sequences}},
+Theorem~1.
+\bibitem{DN} M. Di Nasso,
+\href{https://arxiv.org/abs/1201.5865}{\emph{Embeddability properties of difference sets}},
+Theorem~4.5 and Corollary~5.3.
+\bibitem{EK} T. Eisner and J. Konieczny,
+\href{https://arxiv.org/abs/1710.08643v3}{\emph{Automatic sequences as good weights for ergodic theorems}},
+Proposition~5.1.
+\bibitem{EG} P. Erd\H{o}s and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de L'Enseignement Math\'ematique 28 (1980), printed p.~50.
+\bibitem{Report} Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/332}{\emph{Working report on problem 332}},
+28 July 2026, Theorem~2.
+\bibitem{HK} B. Host and B. Kra,
+\href{https://arxiv.org/abs/0903.1642}{\emph{Nil-Bohr sets of integers}},
+Definition~2.4 and Theorem~2.8.
+\bibitem{Howe} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer,
+\href{https://hexagonmath.org/pdf/2611.00782v1}
+{\emph{Recurring differences from overlapping arithmetic progressions}},
+Theorems~1.1--1.2.
+\bibitem{Powers} J. Lopez,
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/61b8e6b11b33fe6074773542a3b051d572d4c456/POWERS.tex}
+{\emph{Recurring differences on two power branches}},
+27 December 2026, revision 61b8e6b, Theorem~1 and \S\S2--3.
+\bibitem{ST} C. L. Stewart and R. Tijdeman,
+\href{https://doi.org/10.4153/CJM-1979-085-6}{\emph{On infinite-difference sets}},
+Canad. J. Math. 31 (1979), 897--910.
+\bibitem{Yu} Y. Yu,
+\href{https://doi.org/10.5281/zenodo.24705637}
+{\emph{Erdos problem \#332: Bohr sets and bounded-index subgroups from
+two progressions}}, Zenodo, 1 December 2026.
+\end{thebibliography}
+\end{document}

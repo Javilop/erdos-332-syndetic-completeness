@@ -1,0 +1,1404 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Recurring differences after thinning an automatic set},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Thinning an automatic set}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{\mathcal U}
+\newcommand{\vd}{v_2}
+\newcommand{\f}[1]{\lfloor #1\rfloor}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\sq}[1]{\left\lvert#1\right\rvert}
+\newcommand{\rel}{\underline{\rho}}
+\newcommand{\rup}{\overline{\rho}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\al}{\mathcal A}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\diam}{\operatorname{diam}}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Recurring differences after thinning\\[4pt]an automatic set\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 28 December 2026\\[2pt]
+{\small Mathematical development, drafting and computer checks by OpenAI Codex}
+\end{center}
+\begin{abstract}
+Let $E$ be an infinite $b$-automatic set. We give a finite test on its
+recognizer for every $b$-automatic subset of positive lower relative density
+to have syndetic recurring differences. Positive upper relative density
+gives exactly the same universal test. It examines the compact sets of
+infinite paths in the components of maximal growth, with a synchronization
+condition when several such components are visited in series. The
+quantifier over subsets places no bound on the size of their automata. The same
+test permits simultaneous recurrence with any finite family of sets
+of positive upper Banach density. We give exact tests at each logarithmic
+scale of representation counts. For any finite coloring of a qualifying automatic subset, one color
+works for every thick set simultaneously. Its recurring differences
+inside each thick set include all the positive differences of an
+infinite sequence. We exhibit a sparse model with this property
+outside both branches of a recent pattern criterion.
+The growth exponent must exceed one half,
+and can be arbitrarily close to it.
+In contrast, if $E$ has zero density, for each $\varepsilon>0$ one
+can retain a proportion $1-\varepsilon$ in \emph{every} prefix and
+leave arbitrarily long positive intervals out of the entire one-sided
+difference set $B-E$. This second construction allows unrestricted subsets.
+For Erd\H{o}s problem~332 we obtain a sufficient condition for arbitrary
+inputs via translates of finite subsets of one fixed set. It strictly
+weakens positive upper Banach density.
+\end{abstract}
+
+\section{Two kinds of thinning}
+Write $\N=\{0,1,\ldots\}$ and
+\[
+  D(A)=\{d\in\Z:\#\{(x,y)\in A^2:x-y=d\}=\infty\}.
+\]
+A set in $\Z$ is syndetic if it meets every interval of some fixed
+positive integer length. Erd\H{o}s and Graham asked for hypotheses weaker than
+positive density which force $D(A)$ to be syndetic \cite{eg}. For infinite
+$E\subseteq\N$ write $\rel_E(B)$ and $\rup_E(B)$ for the lower and upper
+limits of $\abs{B\cap[0,X)}/\abs{E\cap[0,X)}$ as $X$ tends to infinity,
+where $B\subseteq E$. Write $\bar d$ for ordinary upper density.
+We use most significant digit first in base $b\ge2$ and canonical finite
+words, without initial zeroes except for the integer zero. A $b$-automatic
+set has a regular language of such words.
+
+\begin{theorem}[Two quantifiers]\label{th:main}
+For an infinite $b$-automatic set $E$ the following are equivalent.
+\begin{enumerate}
+\item Every $b$-automatic $B\subseteq E$ with $\rel_E(B)>0$ has syndetic $D(B)$.
+\item The same holds with $\rup_E(B)>0$.
+\item The finite test of Section~\ref{sec:test} succeeds on a deterministic
+recognizer for $E$.
+\end{enumerate}
+If these fail, one can effectively construct a counterexample in (1)
+even with $B-B$ nonsyndetic. Thus the same test applies to ordinary
+differences.
+For \emph{arbitrary} $B\subseteq E$, the property in (1) holds exactly when
+$\bar d(E)>0$. Indeed, if $\bar d(E)=0$, then for each $\eps>0$ there
+is a $B\subseteq E$ such that
+\begin{equation}\label{eq:all}
+ \abs{B\cap[0,X)}\ \ge\ (1-\eps)\abs{E\cap[0,X)}\quad(X\ge1)
+\end{equation}
+and $B-E$ misses arbitrarily long positive intervals.
+\end{theorem}
+
+For example, take all finite sums of distinct powers of three. Every
+automatic thinning in (2) has syndetic recurring differences, while an
+unrestricted thinning satisfying \eqref{eq:all} can lose entire long intervals
+even against the original set. This example has zero upper Banach density.
+It is also possible for the same set to pass (1) and have no common
+gap bound for the different thinnings.
+
+Section~\ref{sec:ramsey} gives a strengthening for arbitrary finite
+covers, adapting \cite[Theorem 2.1]{anon}. It also gives a direct
+proof of the dense-partner conclusion at every scale.
+
+The application to a given input $A$ does not require $A$ to be automatic.
+It suffices that $A$ contain the image of any $B$ as in (2) for an $E$ passing the test under an
+integer perturbation of bounded size. Indeed, suppose
+$f\colon B\to A$ satisfies $\abs{f(n)-n}\le R$. Infinitely many
+representations of a fixed difference in $B$ yield infinitely many
+distinct image pairs, since each fibre has size at most $2R+1$ for integral
+$R$. One of at most $4R+1$ differences recurs. Thus a gap bound $g$
+for $D(B)$ gives the bound $g+4R$ for $D(A)$, as in \cite[Lemma 2.1]{hhkk}.
+
+\paragraph{A sufficient condition for arbitrary inputs.}
+The following is a direct consequence of Section~\ref{sec:ramsey}.
+Fix the following base-$15$ model $P_0$ with words
+\[
+  1\,(U^8)^*\,1\,2\,(V^8)^*,\qquad
+  U=\{0,2,4,11,14\},\quad V=\{0,2,6,9,14\},
+\]
+keeping only words whose number of digits $14$ is divisible by three.
+Here $1,2$ denote single digits and each variable part has length a
+multiple of eight. For each of finitely many sets $A$ assume that
+some $K$ works for every nonempty finite $F\subseteq P_0$ in the following sense.
+\begin{equation}\label{eq:first}
+      \text{some }t\in\N\text{ satisfies }
+              K\abs{A\cap(t+F)}\ge\abs F .
+\end{equation}
+Then the common recurring differences are syndetic, even after
+selecting one suitable piece of every input under arbitrary finite covers.
+The choices work simultaneously against all additional sets of
+positive upper Banach density, finitely many at a time.
+
+Indeed $P_0$ is a positive-relative-density automatic thinning of the
+passing model $P$ of Section~\ref{sec:ramsey}, so the assertion follows
+from Theorem~\ref{th:ramseythin} and the paragraph after its proof.
+For positive upper Banach density, averaging $t$ over long intervals
+witnessing the density gives \eqref{eq:first}. For fixed $F$ the
+endpoint cost in each summand is bounded independently of interval
+length. On the other hand $P_0$ itself passes with $K=1$, has upper
+Banach density zero and has infinitely many pairwise disjoint
+translates. Section~\ref{sec:ramsey} gives additional separations,
+including from capture of any extensible pattern class of~\cite{anon}.
+
+\paragraph{Scope.}
+The deletion theorem of \cite[Theorem 4.1]{anon} gives a large
+\emph{upper} mass along arbitrary prescribed samples of any ambient set of
+zero upper Banach density. Its Theorem~3.2 exhibits such a set in which
+every subset of positive lower relative density has syndetic recurring
+differences. For normalized prefix samples of an automatic ambient set,
+\eqref{eq:all} strengthens the former conclusion and rules out the
+latter phenomenon. In the ternary example, the construction
+following \cite[Theorem 5]{afw} already yields the prefix estimate.
+For each block filled with ones, the words obtained by arbitrary
+changes within that block still lie below the same cutoff. This
+gives the same union bound for every cutoff. The missing intervals
+also persist for $B-E$ since a positive balanced digit forces a
+one in the minuend.
+The digit test in \cite[Theorem 6.1]{anon} concerns the set of numbers
+with prescribed independent digits. Here the subset being quantified
+over may impose dependencies recognized by arbitrarily many states.
+We use standard path-counting and real-expansion methods
+\cite{bg,bs}. Decidability for an individual automatic input via
+first-order arithmetic \cite{crs} does not itself quantify over all finite
+recognizers of subsets. We do not give an easier exact test on arbitrary
+subsets of $\N$.
+
+\section{A test on the generator}\label{sec:test}
+Trim the deterministic finite automaton for $E$ by deleting vertices
+not on a path from the initial vertex to an accepting vertex. Missing
+transitions reject. We count edges with multiplicities of labels, so the
+adjacency matrix entry counts the digits giving that transition.
+Let $\lambda$ be the largest spectral radius of a strongly connected
+component. It is at least $1$, by infinitude. Call a component of radius
+$\lambda$ \emph{critical}. Let $r$ be the maximum number of distinct critical
+components visited by an accepting walk. The period $h_C$ of a critical
+component $C$ is the greatest common divisor of its closed walk lengths
+of positive length.
+
+For $q$ in a critical component $C$ let
+\[
+ K_q=\left\{\sum_{j=1}^\infty a_j b^{-j}:
+       a_1a_2\cdots\text{ labels a path from $q$ entirely in } C\right\}.
+\]
+It is compact, by compactness of the space of infinite paths. We mark
+an accepting walk through $r$ critical components $C_1,\ldots,C_r$
+once in each $C_i$, at a vertex $q_i$ for which the length still to
+read is divisible by $h_{C_i}$. Keep all tuples $(q_1,\ldots,q_r)$ that
+can arise this way. Such tuples exist. At any vertex in a critical
+component one can insert a sufficiently long closed walk. Once each
+critical visit has at least $h_{C_i}$ consecutive vertices, the required
+positions exist.
+\begin{center}
+\fbox{\begin{minipage}{0.91\linewidth}
+\textbf{Test.} For every retained tuple, check that
+\begin{equation}\label{eq:test}
+   0\in\operatorname{int}_{\R}\left(\bigcup_{i=1}^{r}(K_{q_i}-K_{q_i})\right).
+\end{equation}
+Only paths within individual critical components enter these compact sets.
+The suffix congruences align their scales.
+\end{minipage}}
+\end{center}
+The tuple list is finite. To obtain it one may traverse the graph backwards
+from acceptance, tracking the length modulo the least common multiple of
+critical periods, the components visited and the chosen marks. Spectral
+radii are real algebraic numbers computable from finite integer matrices.
+
+Here is a finite decision for \eqref{eq:test}. A word $x_1x_2\cdots$
+represents the fractional value $\sum_{j\ge1}x_jb^{-j}$. Start with
+the set of triples $(q_i,q_i,0)$ for all marks. On digit $x$ take all
+successors
+\[
+  (u,v,c)\ \longmapsto\ (u',v',bc+a-a'-x)
+\]
+where the two internal edges $u\xrightarrow{a}u'$,
+$v\xrightarrow{a'}v'$ stay in their component and the new integer has
+absolute value at most $2$. Acceptance means that the subset of surviving
+triples never becomes empty. Indeed, for an expansion giving a difference,
+$c$ is the discrepancy between the two prefixes and the input prefix,
+all read as integers. The remainders show $\abs c\le2$. Conversely,
+survival at every depth gives one infinite path by finite branching,
+and its bounded discrepancies divided by $b^n$ tend to zero. This argument
+applies to either expansion at ambiguous points.
+By symmetry, \eqref{eq:test} holds exactly when some string of zeroes
+leads to a subset from which the empty subset is unreachable by any
+word. The corresponding cylinder gives $[0,b^{-m}]$ for $m$ zeroes.
+Both the zero orbit and reachability are finite computations.
+
+\paragraph{Counting paths.}
+We record the facts needed below. In a strongly connected component of
+radius $\lambda>0$ and period $h$, the number of paths between two fixed
+vertices is $O(\lambda^n)$ at length $n$, and is $\gg\lambda^n$ for all
+sufficiently large $n$ in the permitted class modulo $h$. This follows
+by applying the primitive Perron--Frobenius theorem to the diagonal
+blocks of the $h$-th matrix power.
+If $\lambda>1$, the number of accepted words of length at most $n$
+is
+\begin{equation}\label{eq:growth}
+    \Theta\big(n^{r-1}\lambda^n\big).
+\end{equation}
+For the upper bound sum over the finitely many routes in the acyclic
+graph of components, fixing the crossing edges. A route with $s\ge1$
+critical visits and $k$ steps distributed among them has
+$O((k+1)^{s-1})$ allocations. Normalized by $\lambda$ per step, the
+other component counts are summable because their radii are smaller.
+Routes without critical visits satisfy a smaller exponential bound.
+Summing up to $n$ gives the upper estimate. For the lower bound fix a
+walk through $r$ critical components and insert a loop in each, at a
+fixed vertex of the visit, with lengths sufficiently large multiples
+of a common period multiple $H$. For total inserted length $Hj$ there
+are $\gg j^{r-1}$ allocations, and each gives $\gg\lambda^{Hj}$ words.
+Distinct allocations have different visit lengths, and determinism
+prevents repetitions. Take the largest admissible $j$ below the length
+cutoff. In particular this lower bound still holds for the restricted
+language just constructed, for \emph{any} fixed $H$ divisible by all
+the periods.
+
+If $\lambda=1$, every critical component is a directed cycle with one
+internal edge per vertex. Indeed, two choices of outgoing internal
+edges give two closed walks starting differently, and by repetition
+two such walks of the same length, forcing exponential growth. The
+sets $K_q$ are then singletons. Also the number of length-$n$ internal
+or crossing paths in the whole trim graph is polynomially bounded, by
+the same decomposition into routes.
+Hence only polynomially many residues
+of $E$ occur modulo $b^n$, by considering suffixes and the shorter words.
+The same is true of $E-E$. Some cyclic gap therefore tends to infinity
+in length as $n$ tends to infinity. In this case $B=E$ witnesses failure
+and the test fails. Assume henceforth until Section~\ref{sec:free}
+that $\lambda>1$.
+
+\section{Why the test suffices}
+Form the trimmed product of the given automaton with a deterministic
+recognizer for $B\subseteq E$ as in (2). It recognizes $B$. Its largest
+component radius equals $\lambda$ and its longest chain of components
+of that radius has length $r$. Indeed, by inclusion the growth pair is
+at most that for $E$ in lexicographic order. If strictly smaller, the
+number of accepted words through length $n$ is
+$o(n^{r-1}\lambda^n)$. Every $X$ in $[b^{n-1},b^n)$ includes all
+shorter words of $E$, contradicting $\rup_E(B)>0$.
+
+\begin{lemma}[Internal edges lift]\label{le:lift}
+Every critical product component $C'$ projects into a critical
+component $C$ of the original graph. From any vertex of $C'$, every
+label whose projected edge stays in $C$ leads to a vertex in $C'$.
+In particular different critical components on one product walk
+project into different critical components.
+\end{lemma}
+\begin{proof}
+The projection is strongly connected in $C$ and has cycles. Pull back
+a positive right Perron vector of $C$ to a vector $v>0$ on $C'$.
+For the adjacency matrix $M'$ of $C'$ we have
+$M'v\le\lambda_C v$, since determinism allows at most one lifted
+edge per label. Multiplication by a positive left Perron vector of $M'$
+gives $\lambda\le\lambda_C\le\lambda$.
+ Positivity forces
+equality in every row, which requires every internal label. Leaving
+$C'$ therefore leaves $C$, and returning to $C$ is impossible.
+\end{proof}
+
+Take a product walk through $r$ critical components, and mark as before
+using the product periods $h'_i$ at vertices $q'_i$. Their projections
+$q_i$ form a retained tuple since $h_{C_i}$ divides $h'_i$ and
+Lemma~\ref{le:lift} accounts for all $r$ components. Write $s_i$ for
+the remaining length of the chosen accepting walk at $q'_i$.
+For any $n$ divisible by all $h'_i$, an internal $n$-step path from
+$q'_i$ ends in the same cyclic class as $q'_i$. Fix $t$ a sufficiently
+large common multiple of the $h'_i$, independent of $n$. Every such
+endpoint has a path of length $t-s_i$ back to $q'_i$ by the path
+counts, since there are finitely many endpoints. Following the original
+final $s_i$ steps gives an accepting continuation of length $t$.
+
+Now fix $d\in\Z$. Choose $n$ as above so large that $d/b^{n+t}$
+is a difference of two members of one $K_{q_i}$, by \eqref{eq:test}.
+Take their first $n$ digits as words $u,v$. Then
+\[
+  \abs{\val(u)-\val(v)-d/b^t}\le1,
+\]
+where $\val$ reads a finite word as an integer, allowing initial zeroes.
+Both words lift by Lemma~\ref{le:lift}. Append the length-$t$
+continuations, one to each. Any common prefix leading to $q'_i$
+gives a pair of elements of $B$ whose difference $d'$ is independent
+of that prefix and satisfies $\abs{d'-d}\le2b^t$. There are infinitely
+many such prefixes by repeating a closed walk at $q'_i$.
+ Consequently
+$d'\in D(B)$, and $4b^t+1$ is a gap bound.
+
+\section{Why failure gives a regular counterexample}
+Fix a retained tuple failing \eqref{eq:test} and one witnessing marked
+walk. Put $h=\operatorname{lcm}_i h_{C_i}$ and
+$\K=\bigcup_i(K_{q_i}-K_{q_i})$.
+Our aim is to isolate long runs inside the critical components at the
+same digit positions in any two words of comparable difference. We first
+bound how much of a common component is needed above such a run.
+
+\begin{lemma}[Short prefixes]\label{le:short}
+There is a common $J$ with the following property simultaneously for all
+marks. Suppose two internal paths from $q_i$ have the same length divisible
+by $h_{C_i}$, end at $u$ and $v$, and their labels have integer difference
+$c\in\{0,1\}$. Then two internal paths from $q_i$ of length $J$ have
+the same endpoints and the same integer difference.
+\end{lemma}
+\begin{proof}
+Choose one witness per occurring quadruple $(i,u,v,c)$. Prepending
+the same closed walk at $q_i$ to both paths preserves the difference.
+Every sufficiently large multiple of $h$ can be used as $J$, by the
+periodic path counts. This procedure is effective. In any witness having
+final difference $0$ or $1$, the integer difference at each prefix
+is again $0$ or $1$, as the two remaining tails of length $k$ differ
+by less than $b^k$. Reachability on state pairs with this difference
+and length modulo $h_{C_i}$ decides which witnesses occur.
+\end{proof}
+
+By symmetry and closedness there are $0<a<c<1$ and $m\ge1$ with
+\begin{equation}\label{eq:hole}
+   \operatorname{dist}\big(b^{-J}[a,c],\K\big)>2b^{-J-m}.
+\end{equation}
+One can find such rational $a,c$ and then enlarge $m$ so $m\ge 2$ and
+$b^{-m}<a$. For instance, find a complementary interval by enumerating the finite path
+approximations of the compact sets. The first $k$ digits give a finite
+cover by intervals of length $b^{-k}$ containing points of $K_q$, so
+the covers converge in Hausdorff distance.
+
+\paragraph{The restricted language.}
+In the witnessing walk insert, just before each marked position $q_i$,
+a fixed closed walk there of length divisible by $h$, whose word has
+both a digit different from $0$ and a digit different from $b-1$.
+Call it the marker. It exists since $\lambda>1$ supplies more than
+two such closed walks at every sufficiently large multiple of $h$,
+and determinism makes their words different. Choose the first marker
+long enough that at least two fixed digits precede the first variable
+part. These insertions preserve all suffix congruences. Call the resulting
+fixed word the template and its length $T$.
+
+Choose $H$ a multiple of $2h$ so large that $H/2>T+m+2$.
+After each marker and before the next template digit allow \emph{any}
+closed walk at $q_i$ of length a multiple of $H$, including zero.
+The resulting words form a regular language of canonical words of a
+set $B\subseteq E$. By the lower bound in \eqref{eq:growth} applied
+to this template, $\rel_E(B)>0$. Indeed the restricted count through
+length $n-1$ is comparable to the unrestricted count through length $n$.
+
+Fix $p>m$ congruent to $H/2$ modulo $H$. Cut words just before the
+last $p$ digits. For every word of length $N>p+m$, the cut and at
+least $m$ digits on each side of it are in a single variable part.
+Indeed, a boundary of a variable part has remaining length congruent
+modulo $H$ to an integer in $[0,T]$, and the same holds throughout
+the fixed portions.
+
+\begin{lemma}[Alignment]\label{le:align}
+For two such words of the same length and positive integer difference
+less than $b^p$, the cut lies in the same indexed variable part $i$
+in both words. They agree up to the start of this part.
+\end{lemma}
+\begin{proof}
+The prefix integers above the cut are equal or differ by one. In the
+latter case after their first unequal digit the larger prefix has only
+zeroes and the smaller only digits $b-1$. Neither prefix can contain a
+whole marker after any disagreement.
+
+Let $j$ be the smaller of the two indices at the cut. For each earlier
+critical visit both words leave that component before the cut and read
+the whole next marker. Starting from the first visit, their exit
+positions must agree. Otherwise at the earlier exit the two paths
+already differ, by determinism, and the word exiting earlier has a
+whole subsequent marker before the cut. Nor can there be disagreeing
+digits inside either of these earlier visits, for the same reason.
+The fixed parts now give identical prefixes up to variable part $j$.
+If only one word had already left $C_j$ by the cut, its next marker
+would again be entirely before the cut and after a disagreement. Thus
+both indices equal $j$.
+\end{proof}
+
+All words have the same first two digits, of value $v\ge b$.
+Suppose $d\in (B-B)\cap[ab^p,cb^p]$. If $N$ is the length of the
+larger word, then $b^N>d>b^{p-m}$. As $N\equiv T\bmod H$, the
+separation of residues gives $N>p+m$. If the other word were shorter,
+the common first two digits would imply
+\[
+  d>v b^{N-2}-(v+1)b^{N-3}
+    =\big(v(b-1)-1\big)b^{N-3}\ge b^p.
+\]
+Thus both lengths are $N$. Take this pair and apply Lemma~\ref{le:align}. From the start of
+variable part $i$ to the cut we have two internal paths whose integer
+difference is $0$ or $1$. Their common length is divisible by $h_{C_i}$:
+the remaining length at the mark is divisible by this period, and so is
+$p$. Replace these paths by the length-$J$ witnesses of
+Lemma~\ref{le:short}, then keep the next $m$ digits of each and extend
+arbitrarily inside $C_i$. The resulting fractional difference belongs to
+$\K$ and differs from $d/b^{p+J}$ by at most $2b^{-J-m}$, by comparison
+of the unread tails. This contradicts \eqref{eq:hole}. As these $p$
+are unbounded, the missing intervals establish the counterexample.
+
+\begin{corollary}[Exponential growth alone]\label{co:exp}
+For every $b$-automatic subset $B$ of $E$ with the same exponential
+growth rate as $E$ to have syndetic $D(B)$, it is necessary and
+sufficient that $0\in\operatorname{int}(K_q-K_q)$ at every critical
+vertex $q$. Growth here means the upper limit of the $n$-th root
+of the cumulative word count through length $n$.
+\end{corollary}
+\begin{proof}
+For sufficiency use just one critical product component in the lifting
+argument. For necessity, if a vertex fails, every vertex in its component
+fails, since a fixed path from $q$ to $u$ gives
+$b^{-\ell}(K_u-K_u)\subseteq K_q-K_q$ for its length $\ell$.
+Choose an accepting walk spending long enough in that component to mark
+it at a position satisfying the suffix congruence. Use the counterexample
+above with only this visit variable and all other visits fixed.
+The single loop length supplies the exponential rate, even if the
+polynomial factor decreases. Again the full $B-B$ is nonsyndetic.
+The cycle case was dealt with separately.
+\end{proof}
+
+\section{Arbitrary thinnings}\label{sec:free}
+We give a more general statement for the negative direction.
+For $P\ge1$ put
+\[
+ R(P)=\{e\bmod P:e\in E\},\qquad
+ \mathcal T(P)=\{(E-kP)\cap[0,P):k=0,1,\ldots\}.
+\]
+\begin{proposition}[Aligned blocks]\label{pr:blocks}
+Suppose $E$ is infinite and
+\begin{equation}\label{eq:aligned}
+  \liminf_{P\to\infty}
+    \frac{\abs{\mathcal T(P)}\,\abs{R(P)}}{P}=0 .
+\end{equation}
+For every $\eps>0$ the conclusion \eqref{eq:all} with arbitrarily
+long gaps in $B-E$ holds.
+\end{proposition}
+\begin{proof}
+Fix a length $L\ge1$ and a loss budget $\eta>0$. Choose $P$ so that
+$L\abs{\mathcal T(P)}\abs{R(P)}/P<\eta/2$. For a uniform residue
+$s$ modulo $P$, mark the cyclic set
+$U_s=R(P)+s+\{0,\ldots,L-1\}$. Every individual residue has probability
+at most $L\abs{R(P)}/P$ of being marked.
+ Consequently
+\[
+  \mathbb E_s
+     \sum_{\substack{T\in\mathcal T(P)\\T\ne\varnothing}}
+      \frac{\abs{T\cap U_s}}{\abs T}
+      <\frac{\eta}{2}.
+\]
+Fix a choice for which each fraction is at most $\eta/2$.
+Choose a cutoff $X_0$ with $\abs{E\cap[0,X_0)}\ge 2P/\eta$.
+Delete from $E$ the points at least $X_0$ whose residue is marked.
+In a prefix extending beyond the cutoff, the complete aligned blocks
+cost at most $\eta/2$ of the prefix count and the last incomplete block
+costs at most $P$. Thus the fraction lost in any prefix with positive
+count is at most $\eta$. For $t\equiv s\bmod P$, $t\ge X_0+1$, every
+$x=e+t+j\in E$ with $e\in E$ and $0\le j<L$ is deleted. This holds for
+all such $t$, and exempts the early points without any finite exceptions
+to the forbidden differences.
+
+Do this independently on the original $E$ for $L=1,2,\ldots$, with
+respective budgets $\eta_L=\eps 2^{-L}$. Remove the union of the
+deletion sets. Summing the loss on each prefix gives \eqref{eq:all},
+while each length $L$ has the asserted gaps in $B-E$.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorem~\ref{th:main}]
+For an automatic $E$ of upper density zero take $P=b^j$. The block
+$k\ge1$ is determined by the state after the canonical prefix for $k$,
+reading all $j$-digit suffixes including initial zeroes. The block
+$k=0$ gives at most one extra type. For each reachable prefix state
+choose one fixed positive prefix $k$ witnessing it if any exists.
+The block size is bounded by the count of $E$ below $(k+1)b^j$, which
+is $o(b^j)$, as is the size of the first block. The number of types
+is bounded, so their union $R(P)$ has size $o(P)$. Apply
+Proposition~\ref{pr:blocks}. For positive rational $\eps$ the
+construction is effective: the finite list of prefix states supplies
+all types and the cutoffs can be taken strictly increasing, tending to
+infinity.
+
+Finally, if $\bar d(E)>0$ and $\rel_E(B)>0$, then $\bar d(B)>0$.
+Here is the classical packing argument. If $D(B)$ were not syndetic,
+we could find arbitrarily many nonnegative shifts with all pairwise
+nonzero differences outside $D(B)$. Having chosen finitely many,
+place all differences of the next larger shift with them inside a
+single sufficiently long positive gap. The translates of $B$ then have
+pairwise finite intersections. Counting on a common sequence of prefixes
+attaining $\bar d(B)$ shows their number is at most $1/\bar d(B)$,
+a contradiction.
+\end{proof}
+
+\section{Dense partners and representation counts}
+\subsection*{Simultaneous recurrence}
+For a set $F$ let $d^*(F)$ be its upper Banach density. The following
+strengthening uses Theorem~1 of the companion paper \cite{extension}.
+\begin{corollary}\label{co:dense}
+The finite test also characterizes the following property.
+For every $b$-automatic $B\subseteq E$ with $\rup_E(B)>0$ and every
+finite family $F_1,\ldots,F_s$ of \emph{arbitrary} sets of positive
+upper Banach density, the set
+\[
+  D(B)\cap D(F_1)\cap\cdots\cap D(F_s)
+\]
+is syndetic. One may use $\rel_E(B)>0$ instead. The analogous statement
+holds for the exponential-growth test in Corollary~\ref{co:exp}.
+\end{corollary}
+\begin{proof}
+For necessity take $F_1=\N$. For sufficiency, fix any positive
+integer $m$. In the partition of $B$ by residues modulo $m$, some
+class $B'$ has positive upper density relative to $E$. Each class is
+$b$-automatic by keeping track of the residue along the word.
+Thus $D(B')$ is syndetic and lies in $D(B)\cap m\Z$. The same
+argument works for exponential growth because a finite union has
+the largest exponential growth rate of its pieces.
+The positive part of $D(B)$ is automatic by first-order definability
+\cite{crs}, using arbitrarily large witnesses for the repeated
+difference. Now apply the one-period theorem of \cite{extension}
+to this set, since we have verified the hypothesis for every period.
+Reflection gives the signed assertion.
+\end{proof}
+
+\subsection*{How often the differences recur}
+
+The order of the critical components also records the number of
+representations. Suppose $\lambda>1$, put $\alpha=\log_b\lambda$
+and let $1\le s\le k\le r$. Write
+\[
+ R_B(d,X)=\#\{(x,y)\in (B\cap[0,X))^2:x-y=d\},\qquad
+ g_i(X)=X^\alpha(\log X)^{i-1}.
+\]
+Define
+\[
+ D_s(B)=
+ \left\{d\in\Z:
+   \liminf_{X\to\infty}
+   \frac{R_B(d,X)}{g_s(X)}>0
+ \right\}.
+\]
+Keep all tuples of $k$ marks on distinct critical components, in order
+on one accepting walk, using the same suffix congruences as in the main
+test. Other critical components may be visited without being marked.
+
+\begin{corollary}\label{co:suffix}
+Every $b$-automatic $B\subseteq E$ with $\abs{B\cap[0,X)}\gg g_k(X)$
+has syndetic $D_s(B)$ if and only if every such tuple satisfies
+\[
+  0\in\operatorname{int}_{\R}
+       \left(\bigcup_{i=s}^k(K_{q_i}-K_{q_i})\right).
+\]
+The same criterion applies if one requires the growth bound only along
+an unbounded sequence of $X$, and also if the lower limit in $D_s$ is
+changed to an upper limit.
+\end{corollary}
+
+For $k=r$ this concerns positive relative density, and for $k=1$ it
+concerns equality of exponential growth rates. At $s=1$ we recover the
+original tests at these two extremes. At $s=k=r$ we test the last mark
+alone and require a positive fraction of the points of $B$ as witnesses
+for each surviving difference.
+
+\begin{proof}
+By the path counts the product for $B$ has radius $\lambda$ and a
+walk to acceptance visiting at least $k$ critical components, even
+under the subsequence assumption. Mark the first $k$ such components
+as in the main proof. Their projections satisfy the required conditions
+by Lemma~\ref{le:lift}. In the proof of sufficiency choose the two paths
+at a mark $i\ge s$. For their resulting fixed difference $d'$ the two
+suffixes are fixed. The common prefix can be any path from the start to
+$q'_i$. The fixed walk to this vertex visits $i$ critical product
+components. By inserting loops in these components as in
+\eqref{eq:growth}, there are $\gg \lambda^n n^{i-1}$ such prefixes
+through length $n$, including loops at $q'_i$ itself. They give distinct
+pairs. For $X$ large take $n=\lfloor\log_b X\rfloor$ minus the fixed
+suffix length. Thus $d'\in D_s(B)$ with a constant allowed to depend
+on $d'$ and $B$. The same approximation bound as before gives
+syndeticity.
+
+Conversely, construct the restricted language for a bad tuple, using
+only the union over $i\ge s$ in \eqref{eq:hole} and allowing variable
+parts at exactly the $k$ marks. All intervening unmarked visits have
+fixed words, so Lemma~\ref{le:align} applies unchanged. The loop
+count gives $\abs{B\cap[0,X)}\gg g_k(X)$. Fix one of the resulting
+integers $p$ and a positive integer $d\in[ab^p,cb^p]$. As before, each
+representation uses two words of the same length, long enough for
+Lemma~\ref{le:align}. The cut cannot lie in part $i\ge s$, by exactly
+the compression argument. When $s=1$ this leaves no pairs. Otherwise,
+if the cut lies in part $i<s$, every variable part following $i$ has
+length at most $p$. There are finitely many possibilities for these
+later words for fixed $p$. Counting the remaining $i$ variable parts
+as in \eqref{eq:growth}, the number of possible larger words through
+length $n$ is $O_p(\lambda^n n^{i-1})$. Each fixes its partner at
+distance $d$. Taking $n=\lceil\log_b X\rceil$ gives upper limit zero
+at the stated scale. This excludes every $d$ in the long intervals.
+\end{proof}
+
+\paragraph{Dense partners at each representation scale.}
+The residue-class argument of Corollary~\ref{co:dense} also applies to
+$D_s(B)$ in Corollary~\ref{co:suffix}.
+Here are the additional details showing automaticity. Fix a positive
+$d$ with $l$ canonical digits. Use the usual addition graph for
+$x=y+d$ with two copies of the automaton for $B$, allowing leading
+zeroes in both. From most significant to least significant, on input
+digit $e$ of $d$ a transition with guessed digits $u,v$ of $x,y$
+and carries $c,c'\in\{0,1\}$ must satisfy
+$u+bc=v+e+c'$. Start and end with zero carry, and require both
+machines to accept. To read a number $x$ of length $l+j$ with $j>0$,
+prepend $j$ zeroes to $d$ and require the first digit of $x$ to
+be nonzero. Each pair is then counted exactly once because the
+carries are determined from the right. Pairs with $j=0$ contribute
+a bounded number for each fixed $d$.
+
+For each state reached after a positive number of prepended zeroes,
+count paths through length $n$ ending there in this zero-input graph,
+imposing the first-digit condition by a separate initial state.
+Mark a state if this cumulative count is
+$\gg\lambda^n n^{s-1}$. These marks are effective by the same
+component calculation as in \eqref{eq:growth}, now counting parallel
+edges separately. At an unmarked state the count is
+$o(\lambda^n n^{s-1})$. On the actual $l$ digits of $d$ the number
+of accepting continuations from each state is fixed. It follows
+that $d\in D_s(B)$ exactly when some marked state admits such a
+continuation. Indeed, the word counts apply at cutoffs $b^{n+l}$,
+and consecutive such cutoffs change the normalization by a bounded
+factor. Thus this is a finite automaton test, with either limit
+convention. The residue-class argument now works verbatim since
+the normalization depends only on $E$ and $s$, and one residue
+class retains the assumed growth along an unbounded subsequence.
+
+\subsection*{A strict square-root threshold}
+
+\begin{corollary}\label{co:sqrt}
+For every base $b$, the infimum of $\log_b\lambda$ among the infinite
+$b$-automatic sets passing Theorem~\ref{th:main} is $1/2$. This
+infimum is never attained, even with arbitrarily many critical components
+in series.
+\end{corollary}
+\begin{proof}
+The cycle case fails. Suppose $1<\lambda\le\sqrt b$ and fix a critical
+component $C$. We show that each $K_q-K_q$ has measure zero.
+Run two internal paths simultaneously, using as states the pairs
+$(u,v)$ in the same cyclic class of $C$. Each digit pair outputs
+its signed difference. Let $P$ count transitions with multiplicity.
+If $w$ is a positive right Perron vector of $C$, the positive vector
+$z_{u,v}=w_uw_v$ satisfies $Pz=\lambda^2z$.
+
+For a fixed $L$ let $R$ count, between each two states, the distinct
+length-$L$ output words. Then $R\le P^L$. For $L$ sufficiently large
+there is strict inequality somewhere in each row. Indeed, from each
+pair we can reach $(q,q)$ since the relevant path lengths have the
+same residue modulo the period. At $q$ there are two different returns
+of the same length, by the path counts. Following one return on both
+tracks, or the other on both tracks, gives the same all-zero output
+and the same terminal state. Append an identical continuation to
+reach length $L$. There are finitely many starting pairs.
+
+Hence $Rz\le\theta z$ for some $\theta<\lambda^{2L}\le b^L$.
+There are $O(\theta^j)$ output words of length $Lj$ from $(q,q)$,
+by the row sum of $R^j$. Each covers an interval of possible differences
+of length at most $2b^{-Lj}$. This proves the claim. A finite union
+of the compact difference sets cannot contain a neighborhood.
+
+For sharpness let $m=b^k$, $k\ge1$. Use an initial digit $1$ followed
+by any number of blocks of $2k$ digits, each encoding a member of
+\[
+  U=\{0,1,\ldots,m-1\}\cup\{0,m,2m,\ldots,(m-1)m\}.
+\]
+A prefix tree for the blocks with every completed block returning to
+the root has one critical component of radius $(2m-1)^{1/(2k)}$ by
+counting words. The signed differences of block values contain every
+integer between $-m(m-1)$ and $m(m-1)$. In base $m^2$ these digits
+fill the interval $[-m/(m+1),m/(m+1)]$ of fractional differences,
+since the first-digit subintervals overlap and cover it. This gives
+a neighborhood at the root and hence at every vertex by taking a
+fixed path to the root. Now let $k$ tend to infinity.
+\end{proof}
+
+\section{Examples and the role of the union}
+In base three let $E$ consist of all integers with digits $0,1$.
+The only critical component allows both digits freely and
+$K_q-K_q=[-1/2,1/2]$, by balanced ternary expansions. Thus (2)
+holds. For $B=3^jE$ the relative density has a positive lower bound
+for fixed $j$, by the word counts, while $D(B)=3^j\Z$.
+Indeed any integer difference of finite ternary words can be repeated
+by adjoining common higher digits, and balanced ternary gives all
+integers. This verifies the absence of a common gap bound.
+Each interval of length $3^n$ contains at most $2\cdot2^n$ elements
+of $E$ by covering it by two aligned blocks. In particular its upper
+Banach density is zero. In base four with the same digit set, the
+difference compactum at level $n$ is covered by $3^n$ intervals of length
+at most $2\cdot4^{-n}$, so the test fails.
+
+\subsection*{Two components that work only together}
+Consider the following language in base $15$, writing each integer in a
+digit set as a \emph{single} digit:
+\[
+    1\,U^*\,1\,V^*,\qquad
+    U=\{0,2,4,11,14\},\quad V=\{0,2,6,9,14\}.
+\]
+It is deterministic because neither alphabet contains $1$. There are two
+critical components in series, each of radius $5$ and period one.
+Neither component passes by itself. Yet the set passes
+Theorem~\ref{th:main} because their two difference compacta together
+cover $[-1,1]$.
+
+Here is a short certificate. For $W=U,V$ the nonnegative differences
+$\Delta_W$ respectively are
+\[
+  \{0,2,3,4,7,9,10,11,12,14\},\qquad
+  \{0,2,3,4,5,6,7,8,9,12,14\}.
+\]
+It suffices by closedness and symmetry to check expansions of points
+in $(0,1)$ which are not $15$-adic endpoints. Their fractional tails
+lie strictly between zero and one, so a viable integer carry is $0$
+or $1$. For input digit $x$ and current carry $s$ the new carry $t$
+is allowed precisely when $\abs{x+t-15s}\in\Delta_W$.
+For either alphabet the full set $\{0,1\}$ maps to itself under
+every digit. From two equal singleton states, one for each alphabet,
+the following table gives all transitions on which neither reaches
+the full set. Entries name the new common singleton.
+\[
+\begin{array}{c|cc}
+  \text{old singleton} & \text{digits giving }0 & \text{digits giving }1\\
+  \hline
+ 0&0,12,14&1,13\\
+ 1&1,13&0,2,14
+\end{array}
+\]
+Thus from the common start $0$ at least one path survives indefinitely.
+On the other hand a zero digit from $0$ gives only $0$ for either
+alphabet. After arbitrarily many zeroes the digit $5$ leaves no
+survivor for $U$, and the digit $10$ leaves none for $V$. This proves
+both claims.
+\subsection*{One digit changes the answer}
+
+Here are two base-four languages with the same critical components in
+the same order and the same exponential and polynomial growth rates.
+The parity of a connector decides which language passes the test.
+
+Use two copies of the following graph. The entry and exit vertex
+in each is $0$. Each row lists the target on each digit.
+An absent transition is denoted by a dash.
+\[
+\begin{array}{c|cccc}
+ &0&1&2&3\\ \hline
+ 0&1&3&-&-\\
+ 1&2&-&2&-\\
+ 2&1&-&1&5\\
+ 3&4&4&-&-\\
+ 4&3&3&-&5\\
+ 5&0&-&-&-
+\end{array}
+\]
+Start with the digit $1$ from a fresh initial state to vertex $0$ of
+the first copy. Connect vertex $0$ of the first copy to vertex $0$
+of the second by the word $2$ or, in the other language, the word $20$
+through a fresh intermediate state. Accept only at vertex $0$ of the
+second copy. The connector is deterministic since digit $2$ is unused
+at the exit.
+
+Each copy is strongly connected with period two. The two classes are
+$\{0,2,4\}$ and $\{1,3,5\}$, and there are returns to $0$ in four
+and six steps. These are precisely the two critical components.
+Write $F_q=K_q-K_q$ using the common internal graph, and let $C$ be
+the set of base-four fractions with all digits in $\{0,1\}$.
+Following the two choices at $0$ and avoiding the return edges gives
+\[
+  F_0\ \supseteq\ (1+C-2C)/4=[1/12,1/3],
+\]
+since the possible digits in $C-2C$ are the four consecutive values
+$-2,-1,0,1$. For any path of length $n$ from $q$ to $0$, a common
+prefix shows $F_q\supseteq 4^{-n} F_0$. From each vertex we have all
+sufficiently large such lengths of its parity.
+
+For connector $2$, every retained tuple marks an odd vertex in the
+first copy and an even one in the second. Its union therefore contains
+$4^{-n}[1/12,1/3]$ for every sufficiently large integer $n$.
+These intervals abut, so symmetry gives the required neighborhood.
+For connector $20$, the tuple $(0,0)$ is allowed. It fails, as we
+verify next. In particular neither component can pass on its own.
+
+For target fractions that are not base-four endpoints, all tails
+lie strictly between zero and one, so only carries $0,1$ are possible.
+Write $uvc$ for the triple of two vertices and a carry. On input digit
+$x$ and internal edge labels $a,a'$ the updated carry is $4c+a-a'-x$.
+Starting from $000$, four zeroes give the set
+$S=\{000,220,440,441\}$. Each further pair of zeroes maps $S$ to
+itself. The successive survivor sets on reading $3133$ from $S$ are
+\[
+ \{330,331,510,530,551\},\qquad \{440\},\qquad
+ \{530\},\qquad \varnothing.
+\]
+Thus $F_0$ misses nonendpoint fractions arbitrarily close to zero.
+Every other vertex can be reached from $0$, so no $F_q$ contains
+a neighborhood of zero either.
+
+The same example separates every successive pair of tests in
+Corollary~\ref{co:suffix} at $k=r$. Use $r\ge2$ copies in order. Fix
+$1\le s<r$, use connector $2$ after copy $s$ and connector $20$
+everywhere else. Every retained tuple has odd marks through copy
+$s$ and even marks afterwards, by counting the lengths still to
+read. The suffix starting at $s$ therefore passes. The suffix
+starting at $s+1$ can have every mark at vertex $0$, so fails.
+Indeed one may traverse a return of length four in every copy to
+make the required marks.
+
+\section{Arbitrary finite covers and the order of the components}
+\label{sec:ramsey}
+
+For $X\subseteq\N$ write $\Delta(X)=\{y-x:x,y\in X,\ y>x\}$.
+Call $T\subseteq\N$ thick if it contains intervals of every finite length.
+Following \cite[Section 2]{anon}, a symmetric set $S\subseteq\Z$
+has property \textup{(R)} if for each thick $T$ some infinite
+$X\subseteq\N$ satisfies $\Delta(X)\subseteq S\cap T$.
+In particular $S$ is syndetic. We use the finite-cover argument of
+\cite[Theorem 2.1]{anon}. The new point is that we can put the
+required operations in the order permitted by a path through the
+components, even when no class of extensible patterns is captured.
+
+\begin{theorem}\label{th:ramseythin}
+Suppose $E$ passes the test and $B\subseteq E$ is $b$-automatic with
+positive upper relative density. Let $A_1,\ldots,A_s\subseteq\N$ be
+arbitrary sets with the following property. For each $\nu$ some
+constant $K_\nu\ge1$ works for every nonempty finite $F\subseteq B$,
+in the sense that there is a $t\ge0$ with
+\[
+  K_\nu\abs{A_\nu\cap(t+F)}\ge\abs F .
+\]
+For every finite cover $A_\nu=\bigcup_{c=1}^{r_\nu}A_{\nu,c}$ there
+are choices $c_\nu$ such that
+$\bigcap_{\nu=1}^s D(A_{\nu,c_\nu})$ has \textup{(R)}.
+In particular every finite coloring of $B$ has a color with
+\textup{(R)} for its recurring differences. The colors need not be
+automatic.
+\end{theorem}
+
+\begin{proof}
+Use the marked product walk from the proof of sufficiency. Write
+$q'_i$ for its marks, $h'_i$ for their periods, $s_i$ for the
+corresponding remaining lengths, and $H=\lcm_i h'_i$. Write $q_i$
+for the projections. All lengths inserted at the marks will be
+multiples of $H$.
+
+\paragraph{Assigning a component to a thick set.}
+We claim that to every thick $T$ one can assign an index $i=i(T)$
+with the following uniform property. Given any $M\ge0$ divisible
+by $h'_i$ and any $L\ge1$, there exist two loops at $q'_i$ of
+equal length divisible by $H$, carrying words $u,v$, such that
+\begin{equation}\label{eq:thickloop}
+   d=b^M(\val(u)-\val(v))>L,\qquad [d-L,d+L]\cap\Z\subseteq T .
+\end{equation}
+The index may be fixed before $M$ or $L$ is known.
+
+Take integers $x_j$ with $[x_j-j,x_j+j]\cap\Z\subseteq T$,
+so $x_j\ge j$. For each $j$ choose a multiple $n_j$ of $H$ tending
+to infinity so large that $x_j/b^{n_j}$ belongs to one of the
+$K_{q_i}-K_{q_i}$. Some fixed $i$ works on an infinite subsequence.
+Choose a large multiple $\ell$ of $h'_i$ so every vertex of the
+cyclic class of $q'_i$ returns to $q'_i$ in $\ell$ steps.
+For given $M$, truncate the two expansions at $n_j-M-\ell$ digits
+and lift their paths. This length is divisible by $h'_i$.
+Appending the return paths gives loops whose integer difference,
+multiplied by $b^M$, differs from $x_j$ by at most $2b^{M+\ell}$.
+Their length is $n_j-M$. Prepend the same loop at $q'_i$ to both,
+of any sufficiently large length congruent to $M$ modulo $H$.
+This preserves the difference and makes their length divisible by
+$H$. Large enough $j$ gives \eqref{eq:thickloop}.
+
+\paragraph{Processing the failed choices from right to left.}
+Suppose that every vector $\mathbf c$ of choices fails. For each,
+fix a thick $T_{\mathbf c}$ witnessing its failure and assign it
+the index just obtained. Process the finitely many vectors in
+nonincreasing order of these indices. Fix an integer
+$m>\max_\nu K_\nu r_\nu$.
+
+Work backwards through the marked walk. At the current mark $q'_i$
+we have a nonempty finite family of accepting suffixes, of one
+length $M$ divisible by $h'_i$. Initially use the fixed suffix of
+the walk. When moving to an earlier mark, prepend the fixed section
+of the walk to every suffix. Since all previous insertions have
+length divisible by $H$, this preserves the required congruences.
+Write $F$ for the set of integer values of the current suffixes.
+
+For the current vector, build successive loop pairs $u_j,v_j$
+from \eqref{eq:thickloop} at the assigned mark. If their common
+length is $a_j$, the offsets are
+\[
+ t_j=b^{M+a_1+\cdots+a_{j-1}}\bigl(\val(u_j)-\val(v_j)\bigr).
+\]
+At step $j$ use \eqref{eq:thickloop} with the exponent displayed
+here and with $L>t_{j-1}+\max F$, taking $t_0=0$.
+Then for $j>k\ge1$ the difference $t_j-t_k$ belongs to
+$T_{\mathbf c}$ and exceeds $\max F$.
+
+Color each pair $k<j$ by an index $\nu$ for which
+$t_j-t_k\notin D(A_{\nu,c_\nu})$, with a special color if there is
+no such index. Infinite Ramsey gives an infinite homogeneous set,
+whose color cannot be special by the choice of $T_{\mathbf c}$.
+Keep $m$ indices $I$ in that set, and put $J=\max I$.
+The new suffix family consists of $m$ copies of the old one.
+For copy $j\in I$, prepend $v_J\cdots v_1$ with just $v_j$
+replaced by $u_j$. Its values are $F+t_j$ plus a common
+nonnegative constant. These copies are disjoint.
+
+For every sufficiently high translate of this union the piece
+$A_{\nu,c_\nu}$ of the homogeneous color occupies at most the
+fraction $1/m$. Indeed two hits with the same old suffix in
+different copies would realize one of finitely many nonrecurring
+differences beyond its last occurrence. All earlier bounds of
+this form persist under disjoint unions of nonnegative translates.
+This finishes the step.
+
+After all steps, every vector has a constrained coordinate.
+Consequently some $\nu$ has all $r_\nu$ pieces constrained, since
+otherwise the unconstrained choices give a missed vector.
+Prepend the rest of the fixed walk and pump a common loop at its
+first mark, before all variable suffixes. This gives arbitrarily
+high translates of the final pattern inside $B$. For one such
+translate, every further nonnegative translate has occupancy by
+$A_\nu$ at most $r_\nu/m<1/K_\nu$. This is a contradiction.
+\end{proof}
+
+The theorem applies when $A_\nu$ contains a bounded perturbation of
+$B$, by choosing a common error on a positive fraction of each
+finite pattern. If a common error can be negative, first apply
+the theorem to a fixed positive translate of $A_\nu$ making every
+possible error nonnegative. Translate its cover as well, which
+does not change any recurring differences. As in
+\cite[Section 2.1]{anon}, the chosen intersection keeps \textup{(R)}
+after intersection with any finite collection of symmetric
+$\Delta^*$ sets. Here $\Delta^*$ means meeting $\Delta(Y)$ for
+every infinite $Y\subseteq\N$. This follows by Ramsey on each
+successive set. In particular one may adjoin recurring difference
+sets of positive upper Banach density inputs.
+
+\subsection*{A model outside the extensible-pattern hypothesis}
+
+Use the base-$15$ digit sets $U,V$ above and consider the language
+\[
+        1\,(U^8)^*\,1\,2\,(V^8)^* .
+\]
+Here $U^8$ and $V^8$ denote all words of length eight over the
+respective alphabets. Write $P$ for the set of integers represented.
+The two critical components have radius five and period eight.
+Internally the digits in their alphabets are unrestricted from
+every phase. Thus every eligible tuple has the same two compact
+difference sets as in the two-component example. In particular $P$
+passes the test. Its counting function has order
+$X^{\log_{15}5}\log X$. It has zero upper Banach density, for
+its length-$n$ suffixes number $O((n+1)5^n)$, even allowing the
+shorter words. Any interval of length $15^n$ meets at most two
+aligned blocks.
+
+Nevertheless $P$ does not capture any extensible pattern class of
+\cite[Section 2]{anon}, even if just one translate is required per
+pattern. To prove this, count digit positions from the right, starting
+at one. For each $p\equiv4\pmod8$ consider the open intervals
+\[
+ I_p^U=(10,11)15^{p-1},\qquad I_p^V=(5,6)15^{p-1}.
+\]
+We claim that a difference in $I_p^W$, $W=U,V$, between two
+members of $P$ forces the $p$-th digit of both members to lie in
+the $W$ part of their word.
+
+All word lengths are $3$ modulo eight. The larger word has length
+at least $p+7$, since a length at most $p-1$ is too short. The
+lengths agree, since a shorter word would be shorter by at least
+eight digits and the difference would exceed $15^p$. In both
+words the $p$-th digit is in a variable part. The leading prefix
+integers above the last $p$ digits differ by zero or one.
+A difference one would require first differing digits one apart
+and then only extreme digits $0$ and $14$ respectively. Neither
+alphabet contains two digits one apart. A first disagreement
+involving the separator $1$ is also impossible because the following
+fixed $2$ is still above the cut. In fact if the separator is
+above the cut its position is $2$ modulo eight, at least $p+6$.
+Thus the prefixes coincide, so the two $p$-th digits are in the
+same part. Their difference must be $10$ or $11$ in the first
+interval and $5$ or $6$ in the second. The first pair is absent
+from the differences of $V$ and the second from those of $U$.
+This proves the claim.
+
+Let an extensible class be given. Starting with $F_0=\{0\}$, choose
+\[
+ F_j=F_{j-1}\cup(F_{j-1}+d_j)
+\]
+in the class for $1\le j\le 2n$, taking $d_j>\max F_{j-1}$.
+By extensibility we may successively choose increasing
+$p_j\equiv4\pmod8$ so that
+\[
+ [d_j-\max F_{j-1},d_j+\max F_{j-1}]
+       \subseteq I_{p_j}^{W_j},
+\]
+where $W_j$ alternates between $U$ and $V$. Indeed the allowed
+doubling offsets for each fixed current pattern have bounded gaps,
+and the displayed intervals can be placed inside arbitrarily wide
+target intervals.
+
+For any translate of $F_{2n}$ retain only its points in $P$.
+Represent the $2^{2n}$ points by their binary choices of offsets,
+in the order $2n,2n-1,\ldots,1$. In the resulting tree of retained
+points a branching node at level $j$ forces every leaf below it
+to use the $W_j$ part at digit $p_j$, by comparison with any leaf
+in the other branch. Along the digit positions of a word in $P$
+there is at most one switch of parts. Hence each retained path
+can branch at most $n+1$ times, since a subsequence of an alternating
+list of length $2n$ with at most one switch has length at most
+$n+1$. Suppressing nodes of degree one gives at most $2^{n+1}$
+retained leaves. The occupied fraction is at most $2^{1-n}$ for
+every translate. This tends to zero as claimed.
+
+\subsection*{Avoiding an infinite family of differences as well}
+
+There is even a passing automatic model $P_0$ outside the preceding
+hypothesis for which infinitely many distinct translates are
+pairwise disjoint. Keep from $P$ only the words in which the number
+of digits $14$ is divisible by three. This is automatic and has
+positive lower relative density in $P$. Indeed with the two
+variable lengths fixed and not both zero, the last two digits in
+a nonempty variable part can be chosen to realize any required
+residue, leaving at least a fraction $1/25$ of the words.
+The length counts through $n-1$ and through $n$ are comparable.
+Hence every positive upper relative automatic thinning of $P_0$ is
+also one of $P$ and Theorem~\ref{th:ramseythin} applies. Noncapture
+of extensible pattern classes is inherited from $P$.
+
+Take the shifts $17\cdot15^{24j+2}$ for $j\ge0$. If $N>M$ are
+two exponents in this list, their difference of shifts has base-$15$
+digits, from left to right,
+\[
+  1,\ 1,\ \underbrace{14,\ldots,14}_{N-M-2},\
+   13,\ 13,\ \underbrace{0,\ldots,0}_{M}.
+\]
+Suppose this difference were realized in $P$. Put $p=N+2$.
+As in the previous example, $p\equiv4\pmod8$, the lengths agree
+and the prefixes above the last $p$ digits are identical.
+For an exact integer difference, the running discrepancy between
+the two prefixes and the target prefix can be only $0$ or $1$.
+At the first two displayed positions, numbered $4,3$ modulo eight
+from the right, no separator can occur. The target digits $1,1$
+force the actual signed digit differences $2,-14$ in this order,
+since neither alphabet has difference one. The carry returns to
+zero. Each target digit $14$ then forces difference $14$ and
+carry zero, precluding a separator anywhere in that run.
+At the next two positions, again $4,3$ modulo eight, the target
+digits $13,13$ force differences $14,-2$. Here neither alphabet
+has difference $13$ or $1$. The last $M$ digits agree since the
+carry is now zero and the remaining difference is zero.
+
+In both alphabets a difference of absolute value two never uses a
+digit $14$. The number of digits $14$ in the larger word minus the
+number in the smaller is therefore
+$-1+(N-M-2)+1=N-M-2\equiv1\pmod3$. This excludes a representation
+by $P_0$. Consequently the asserted translates are disjoint, even
+before passing to recurrent differences.
+
+This also excludes the bounded packing conclusion of
+\cite[Theorem 3.1]{anon} and the hypothesis of
+\cite[Theorem 7]{afw}, which implies such a bound.
+The finite-subset-sum condition of \cite[Theorem 5]{afw} would
+already give an extensible class. Indeed, write $P_j$ for the
+set of all subset sums of the first $j$ weights in that theorem.
+All finite subsets of integer
+translates of these $P_j$ form an extensible class after restricting
+to nonnegative points. For fixed $j$, the tail weights still meet
+the same growth condition with constant increased by twice the sum
+of the first $j$ weights. Their signed finite sums thus have bounded
+gaps and supply the doubling offsets. Moreover the occupancy tending
+to one in that theorem places whole translates of $P_j$ arbitrarily
+far out. For $n>j$ there are at least $\abs{P_n}/\abs{P_j}$
+tail subset sums, and one missing point spoils at most $\abs{P_j}$
+choices. The same extensibility argument applies to the finite
+prefixes of a good independent digit system in \cite[Theorem 6.1]{anon},
+since all tails remain good after rescaling.
+
+\subsection*{A finite placement obstruction}
+
+The same computation separates these models from the criterion
+of Bienvenu, Griesmer, Le and L\^e \cite[Proposition 6.3]{bgll}.
+We use the interval construction of \cite[Appendix]{anon} with a
+different digit obstruction. For any fixed integer $R\ge0$, let
+$X$ lie in the $R$-neighborhood of $P$. For every $\ell,C\ge1$
+there are $\ell$ disjoint positive intervals of diameter $C$ such
+that any choice of one point per interval has at most four hits
+in $X$ under any forward translation. Taking $k=5$ rules out the
+two hypotheses of that proposition.
+
+Write $v_j=17\cdot15^{24j+2}$ and choose $w$ a positive multiple of
+eight with $p=15^w>C+2R$. Use the intervals
+$[p v_j+R,p v_j+R+C]$, $1\le j\le\ell$. For a forward translation
+$qp+a$ with $0\le a<p$, each hit gives a word in $P$ whose value
+is between $p(q+v_j)$ and $p(q+v_j+2)$, excluding the right
+endpoint. Deleting its last $w$ digits leaves a word of value
+$z_j=q+v_j+e_j$ with $e_j\in\{0,1\}$. Every truncated word is in
+the original language or in $1(U^8)^*U^2$, since the cut cannot
+split the separator.
+
+Let $c(z)$ count the digits $14$. For $i<j$ with $e_i=e_j$ the
+calculation for the shifts gives
+\[
+  c(z_j)-c(z_i)=24(j-i)-2 .
+\]
+Indeed the truncated words still have length $3$ modulo eight
+and start with $1$. A separator, when present, is still at
+positions $2,1$ modulo eight. The proof forcing the identical
+prefixes and the signed digit differences therefore applies without
+change, including when a word consists entirely of the first part
+after its initial digit. Three indices with equal $e_j$ are
+impossible, since the displayed differences do not add over a
+triple. This proves the bound of four.
+
+This also rules out capture of all admissible patterns in the sense
+of \cite[Section 3]{anon}. Indeed take $\ell>4K$ and $p>\ell$.
+The left endpoints are mutually at least $\ell$ apart but no
+translate has even a fraction $1/K$ in $X$. Capture of an extensible
+class is likewise impossible for any such $X$, since one of the
+$2R+1$ possible errors would give a fraction at least $1/(K(2R+1))$
+in an integer translate into $P$, contradicting the tree bound.
+Thus neither branch of \cite[Theorem 7.2]{anon} applies even to
+bounded perturbations of $P$.
+
+\subsection*{Uniform sparsity along arithmetic progressions}
+
+For every integer progression $Q$ of $L$ distinct terms,
+\[
+   \abs{P\cap Q}\ll L^{1-\delta},\qquad
+   \delta=\log_{225}(9/7)>0 .
+\]
+This excludes the progression hypotheses of
+\cite[Theorems 1.1 and 1.2]{hhkk} even for any set in a fixed bounded
+neighborhood of $P$. Indeed a fixed neighborhood satisfies the
+same estimate by summing over the possible errors. Either theorem
+requires arbitrarily long progressions within a fixed distance
+of the input.
+
+All digits of $P$ lie in $A=\{0,1,2,4,6,9,11,14\}$.
+Write $W=15A+A\subseteq[0,225)$. In each residue class modulo $9$
+or $25$, at most a fraction $7/9$ of the residues modulo $225$
+belong to $W$. For verification the counts, starting at residue
+zero, are
+\[
+\begin{array}{c|l}
+9&9,5,8,8,6,9,7,5,7\\
+25&1,4,1,0,4,\ 1,2,1,0,2,\ 3,5,3,0,5,\ 3,7,3,0,7,\ 0,6,0,0,6 .
+\end{array}
+\]
+
+Write the positive step of $Q$ as $15^a h$ with $15\nmid h$.
+Discard the common low $a$ digits by taking integer parts after
+division by $15^a$. The new progression has step $h$. In one
+period modulo $225$, its residues form a whole class modulo
+$c=\gcd(h,225)$, which divides $9$ or $25$. At most a fraction
+$7/9$ survive the condition on the next two digits. Fixing a
+surviving residue and deleting that digit pair leaves a progression
+of step $h/c$, still not divisible by $15$.
+
+In a run of $225^n$ terms, every period in this argument is complete
+through $n$ such steps. Indeed the period at each split divides
+$225$, so each child has a number of terms divisible by the next
+required power of $225$. At most $(7/9)^n$ of the initial terms
+can thus belong to $P$. Set $n=\lfloor\log_{225} L\rfloor$ and
+extend the progression at the end to a multiple of $225^n$ terms,
+at most $2L$. This proves the claimed bound.
+
+\subsection*{A direct proof at every representation scale}
+
+Assume the successful suffix test for $1\le s\le k\le r$ in
+Corollary~\ref{co:suffix}, and let $B$ be an automatic subset of the
+stated growth. Use the first $k$ product marks from that proof.
+The assignment \eqref{eq:thickloop} still holds, now always with
+$i\ge s$, since only the union over these indices is needed.
+In particular $D_s(B)$ itself has \textup{(R)}.
+
+Indeed, for a thick $T$ use the assigned component to construct the
+sequence $t_1,t_2,\ldots$ in the proof of
+Theorem~\ref{th:ramseythin}, starting with the fixed accepting suffix
+at the mark. For any $j>l$ use the first $j$ loop pairs and replace
+just the $j$-th or just the $l$-th loop by the larger loop. The
+resulting suffix values differ by $t_j-t_l$. An arbitrary common
+prefix reaching the mark gives a representation in $B$. The count
+of prefixes used in Corollary~\ref{co:suffix} shows that
+$t_j-t_l\in D_s(B)$, since the mark has index at least $s$.
+Thus $\Delta(\{t_j:j\ge1\})\subseteq T\cap D_s(B)$.
+This also proves the conclusion about dense partners without
+invoking a characterization of automatic sets by rotations.
+For a set $Y$ of positive upper Banach density, $D(Y)$ is
+$\Delta^*$ by the usual packing argument on the intervals
+witnessing its density.
+
+There is a quantitative version even for arbitrary finite colorings.
+It gives another equivalence for the same finite test.
+The converse follows at once on using a single color on the negative
+witness of Corollary~\ref{co:suffix}, where even the upper limit
+test has arbitrarily long gaps.
+
+\begin{corollary}\label{co:colorscale}
+Under the successful suffix test, for every $B$ as in
+Corollary~\ref{co:suffix}, every finite coloring of $B$ and every sequence $X_n\to\infty$,
+there are a color $A$ and a subsequence $Y_j$ of $X_n$ such that
+\begin{equation}\label{eq:subseqcolor}
+  \left\{d\in\Z:\liminf_{j\to\infty}
+     \frac{R_A(d,Y_j)}{g_s(Y_j)}>0\right\}
+    \quad\text{has \textup{(R)}} .
+\end{equation}
+One subsequence works for all the differences in this set.
+\end{corollary}
+
+
+\begin{proof}
+Choose the subsequence first by diagonal extraction,
+so all ratios for all colors and all integer differences converge
+in $[0,\infty]$. Supposing the assertion false, choose a thick
+witness for each color and perform the same ordered construction as
+in Theorem~\ref{th:ramseythin}, with $m$ larger than the number of
+colors. Use the special color if the offset difference belongs to
+the set in \eqref{eq:subseqcolor}, and the other color otherwise.
+For each step remember the finite list of differences between the
+$m$ selected offsets. Each of these has count $o(g_s(Y_j))$ in
+that step's color.
+
+At the end, stop at the earliest mark used, whose index is at
+least $s$. The suffixes form a fixed pattern $F$ of one length $M$.
+There are $\gg g_s(Y_j)$ distinct common prefixes to that mark
+of lengths at most $\lfloor\log_bY_j\rfloor-M$. With every such
+prefix all the points belong to $B\cap[0,Y_j)$. The resulting
+translates of $F$ are disjoint by canonicity and equality of the
+suffix lengths. Discard a translate if it contains a pair in one of
+the finitely many recorded colors at a difference on that color's
+list. At most $o(g_s(Y_j))$ translates are discarded. In any
+remaining translate each color occupies at most the fraction $1/m$,
+by the disjoint-copy count in the proof above. This is impossible.
+\end{proof}
+
+The use of a subsequence for arbitrary pieces is substantive.
+Even for $B=\N$ and the ordinary linear scale, color alternating
+successive intervals $[M_j,M_{j+1})$ in two colors, with
+$M_{j+1}/M_j\to\infty$. Each color has lower density zero, so every
+representation count for that color has zero lower limit on the
+full scale.
+
+\subsection*{Different automatic thinnings of the same model}
+
+In one useful case the finite family can even use different
+automatic thinnings. Suppose that the retained tuples in the main
+test all visit the same ordered list of critical components and
+that at each index all the marks are in one cyclic class of that
+component. The actual vertices may vary. Suppose also that the test
+passes. This applies in particular to the two-alphabet example and
+to its period-eight version $P$.
+
+Then in Theorem~\ref{th:ramseythin} one may use a different
+$b$-automatic $B_\nu\subseteq E$ of positive upper relative density
+for each $A_\nu$. In particular the intersection of the $D(B_\nu)$
+has \textup{(R)}. If the suffix test of
+Corollary~\ref{co:suffix} passes for $k=r$, then even
+$\bigcap_\nu D_s(B_\nu)$ has \textup{(R)}. The colored subsequence
+conclusion \eqref{eq:subseqcolor} holds with one chosen color for
+each $B_\nu$, a single subsequence and the intersection of the
+chosen spectra.
+
+\begin{proof}
+Choose the marked product walks for all $B_\nu$. At index $i$
+write $q_{\nu i}'$ for the marked states and $h_{\nu i}'$ for
+the corresponding product periods. To synchronize the loops, first
+consider just one index. Its projected marks are in the same cyclic
+class of $C_i$. From each projected mark take a path of a common
+sufficiently large length divisible by all $h_{\nu i}'$ to a fixed
+vertex of this class. Lift the paths. The resulting product states
+have the same projection, and each is in the cyclic class of its
+own original mark.
+
+Starting with this tuple of states, follow all common internal labels
+of $C_i$, using Lemma~\ref{le:lift}. In the resulting finite graph
+choose a terminal strongly connected component and reach a tuple in
+it by a path of length divisible by all $h_{\nu i}'$, extending
+inside the component if needed. Denote the tuple by $u_i'$ and
+its projection by $u_i$. At each tuple in the terminal component
+every internal label at the projection is available and stays in the
+component. Each coordinate $u_{\nu i}'$ is in the cyclic class of
+$q_{\nu i}'$. The compact union still contains a neighborhood at
+zero when the $u_i$ replace the original projected marks. Indeed
+paths back to the marks of the first model exist with a common
+large length $l$ by the cyclic classes. The replacement union
+contains the original union scaled by $b^{-l}$. This works for
+the suffix union as well.
+
+Let $H$ now be a common multiple of all the product periods and the
+periods of the terminal components just chosen. We make the suffix
+lengths at the new tuples equal in all models. Work from right to
+left. At the old mark in model $\nu$, let $M_\nu$ be the current
+remaining length, still divisible by $h_{\nu i}'$. Choose a common
+large multiple $M$ of $H$. Insert a path from $q_{\nu i}'$ to
+$u_{\nu i}'$ of any sufficiently large length congruent to
+$M_\nu$ modulo $H$, followed by a path back to $q_{\nu i}'$ of
+length $M-M_\nu$. Both paths exist by the cyclic classes. This
+gives remaining length $M$ at $u_{\nu i}'$, and the total
+insertion is a multiple of $H$, preserving the required earlier
+congruences.
+
+Apply \eqref{eq:thickloop} in the terminal components to obtain
+common loop words. At every step the current suffixes have the
+same length in all models. The new offsets are therefore identical
+integers in every model. The fixed connecting sections may carry
+different labels, but add only a model-dependent common translation
+to that model's pattern. The ordered proof with thick witnesses for
+the vectors of colors now applies without change. In particular
+every forbidden pair of offsets for the homogeneous coordinate
+constrains the corresponding copies in that coordinate. For the
+uncolored representation claim use a single assigned index $i\ge s$
+for each thick set and count common prefixes separately in each
+model. For the colored version extract a subsequence for every
+model and color together. After all vectors have been processed
+one model has all its colors constrained. The prefix-count
+contradiction is needed only in that model.
+\end{proof}
+
+\begingroup\small
+\begin{thebibliography}{99}\raggedright\setlength{\itemsep}{2pt}
+\bibitem{anon} Anonymous,
+\href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{\emph{Structural sufficient conditions for Erd\H{o}s problem 332 and
+a deletion theorem for sparse sets}}, v1, 25 December 2026,
+Sections~2 and 2.1, Theorems~3.1, 3.2, 4.1, 6.1 and 7.2, and Appendix.
+\bibitem{bs} J. Bell, K. Hare and J. Shallit,
+\href{https://arxiv.org/abs/1710.08353}{\emph{When is an automatic set an additive basis?}},
+arXiv:1710.08353.
+\bibitem{bg} A. Block Gorman and C. Schulz,
+\href{https://arxiv.org/abs/2205.02915}{\emph{Fractal dimensions of
+$k$-automatic sets}}, arXiv:2205.02915.
+\bibitem{crs} \'E. Charlier, N. Rampersad and J. Shallit,
+\href{https://arxiv.org/abs/1102.3698}{\emph{Enumeration and decidable
+properties of automatic sequences}}, arXiv:1102.3698.
+\bibitem{eg} P. Erd\H{o}s and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de L'Enseignement Math\'ematique 28 (1980), printed p.~50.
+\bibitem{extension} J. Lopez,
+\emph{A finite test for adjoining dense sets to automatic sets},
+companion paper, 28 December 2026, Theorem~1.
+\bibitem{afw} F. AfwAllah.
+\href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}{Erd\H{o}s problem 332}, Theorems 5 and 7.
+\bibitem{bgll} P.-Y. Bienvenu, J. T. Griesmer, A. N. Le and T. H. L\^e.
+\href{https://doi.org/10.1017/etds.2024.73}{\emph{Intersective sets for sparse sets of integers}},
+Ergodic Theory Dynam. Systems 45 (2025), 1370--1402, Proposition~6.3.
+\bibitem{hhkk} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer.
+\href{https://hexagonmath.org/pdf/2611.00782v1}{\emph{Recurring differences from overlapping arithmetic progressions}},
+Hexagon 2611.00782v1, Theorems~1.1 and 1.2 and Lemma~2.1.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -2,6 +2,8 @@
 
 [Main paper (9 pages)](ALTERNATE.pdf) · [Two power branches (6 pages)](POWERS.pdf) · [Short Lean statement](Answer332.lean) · [Expanded version](AuditCore332.lean) · [Full checks](Audit332.lean)
 
+**New sufficient conditions on the input.** [Three notes and a short verification](automatic/README.md) give a fixed finite-pattern test strictly weaker than positive upper Banach density, two occupancy tests proved in Lean, and two algorithms on digit automata. [Thinning](automatic/THINNING.pdf) · [A sharp gap of five](automatic/ODD.pdf) · [Dense partners](automatic/AUTOMATIC.pdf). These are independent of the exact equivalence below.
+
 **Proposed answer for arbitrary subsets of the natural numbers.** Let D(A) be the integers with infinitely many representations as a difference of two members of A. Fix any positive integer C. Then D(A) meets every half-open interval of length C starting at an integer if and only if A has a subsequence
 
 > x₀ < y₀ < x₁ < y₁ < … whose alternate gaps wᵢ = yᵢ − xᵢ are unbounded,

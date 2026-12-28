@@ -1,0 +1,471 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A progression-free set with recurring differences in every five consecutive integers},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Odd digit sums and recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\U}{\mathcal U}
+\newcommand{\vd}{v_2}
+\newcommand{\f}[1]{\lfloor #1\rfloor}
+\newcommand{\e}{\mathrm e}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\dist}{dist}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\val}{\operatorname{val}}
+\newcommand{\sq}[1]{\left\lvert#1\right\rvert}
+\newcommand{\rel}{\underline{\rho}}
+\newcommand{\rup}{\overline{\rho}}
+\newcommand{\K}{\mathcal K}
+\newcommand{\D}{\mathcal D}
+\newcommand{\al}{\mathcal A}
+\newcommand{\bb}{\mathcal B}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\diam}{\operatorname{diam}}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}A progression-free set with recurring differences\\[4pt]
+in every five consecutive integers\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 28 December 2026\\[2pt]
+{\small Mathematical development, drafting and computer checks by OpenAI Codex}
+\end{center}
+\begin{abstract}
+A single seven-state machine gives a set $A$ of order $\sqrt X$ through
+$X$, with no three distinct terms in arithmetic progression. Its recurring
+differences have optimal gap bound five. Both the recurring and the
+missing positive differences meet every translate of every Bohr
+neighborhood syndetically. One may intersect either set with the
+recurring differences of any finite family of sets of positive upper
+Banach density and still have bounded gaps. We prove the gap bound,
+its optimality and the exclusion of three-term progressions in Lean.
+We also give a separate sufficient condition on arbitrary sets using
+successive refinements of residue classes.
+\end{abstract}
+
+\section{An occupancy test}
+Let $D(A)$ denote the integers $d$ with infinitely many representations
+$x-y=d$ in $A^2$ for $A\subseteq\N=\{0,1,\dots\}$. A gap bound is an integer
+$M\ge1$ such that every $[z,z+M)$, $z\in\Z$, meets $D(A)$.
+This note addresses the request for sufficient conditions in
+Erd\H{o}s problem~332 \cite{eg,fc}. Our test concerns the presence of
+individual numbers in a block. It does not ask which differences occur,
+or require the input to be automatic.
+
+Write $C$ for the integers with base-four digits in $\{0,1\}$, and $O$
+for the members of $C$ with an odd number of ones. Put $O_k=O\cap[0,4^k)$
+and $U_k=O_k\cup 2O_k$, where $2O_k$ denotes dilation.
+\begin{theorem}\label{main}
+Assume that for every $k,N$ there exists $t\ge N$ with $t+U_k\subseteq A$.
+Then five is a gap bound for $D(A)$. The automatic set
+\begin{equation}\label{example}
+    A_*=\bigcup_{k\ge1}\left(2\cdot4^k+U_k\right)
+\end{equation}
+satisfies this hypothesis. For $A_*$ the following hold.
+\begin{enumerate}
+\item Five is the least gap bound. No three distinct elements of $A_*$
+form an arithmetic progression.
+\item $\abs{A_*\cap[0,X)}\asymp\sqrt X$, and every interval of length
+$H\ge1$ has $O(\sqrt H)$ elements of $A_*$. The growth order is the
+smallest possible for an automatic set with syndetic recurring differences.
+\item Both $D(A_*)$ and its complement meet every translate of every
+Bohr neighborhood of zero syndetically. For any finite family of sets
+$B_i\subseteq\N$ of positive upper Banach density,
+both $D(A_*)\cap\bigcap_i D(B_i)$ and
+$(\Z\setminus D(A_*))\cap\bigcap_i D(B_i)$ are syndetic.
+\end{enumerate}
+\end{theorem}
+The conclusion in (3) for $D(A_*)$ intersected with $D(B_i)$ passes to
+every $A$ in the hypothesis, by inclusion of $D(A_*)$ as proved below.
+Containment need not preserve progression-freeness or the conclusion
+about the complement. The proof of Proposition~\ref{prop:oddtranslates} gives a
+stronger statement for arbitrary translates using a direct digit argument.
+Here and below intervals in $\N$ or $\Z$ count integers.
+Upper Banach density is the limsup over $H$ of the largest occupied
+fraction of an interval of length $H$. A set is syndetic if it meets
+all intervals of some fixed length.
+
+\section{A sharp gap of five}
+Every integer $n$ has a unique finite expansion in base four with
+digits $-2,-1,0,1$, ignoring initial zeroes. Indeed the last digit is
+specified by its residue and the remaining number is
+$\lfloor(n+2)/4\rfloor$, which has smaller absolute value when $n\ne0$.
+Every digit can be written uniquely as $u-2v$ with $u,v\in\{0,1\}$.
+Consequently $n=x-2y$ for a unique pair $x,y\in C$.
+Let $P(n)$ be the two digit-count parities of $x,y$, in that order.
+Set $T=\{n:P(n)=(1,1)\}=O-2O$. The hypothesis gives arbitrarily late
+representations of every element of
+\[
+  W=T\cup(-T)\cup(O-O)\cup 2(O-O).
+\]
+In \eqref{example} different levels have distances tending to infinity,
+and each level repeats all earlier finite patterns up to translation.
+Thus $D(A_*)=W$. In particular $D(A_*)\subseteq D(A)$.
+
+Exactly one element of each $[4a-2,4a+1]$ is in $T$, since choosing
+the last digit adds any prescribed pair of parities to $P(a)$.
+Reflecting gives a hit of $-T$ in $[4a-1,4a+2]$. Every interval of
+five integers contains one of these quartets unless it is
+$[4a,4a+4]$.
+If $a$ is even, $P(a)$ and $P(a+1)$ have the same second
+coordinate: the last digit changes from $0$ to $1$, or from $-2$ to
+$-1$. If this coordinate is one, adjoining $0$ or $1$ to $a$ gives
+a hit in $[4a,4a+1]$. If it is zero, adjoining $-2$ or $-1$ to
+$a+1$ gives a hit in $[4a+2,4a+3]$. When $a$ is odd, apply this
+argument to $-a-1$ and reflect. This proves the bound.
+
+For the lower bound on $A_*$, the following table reads digits from
+\emph{least} significant to most significant. A bar denotes negation.
+\[
+\begin{array}{c|c|cc|c}
+ n & \text{digits of }n &P(n)&P(-n)&
+       \text{digits of }n/2\text{ if integral}\\ \hline
+433&1\,0\,\bar1\,\bar1\,\bar2\,1&01&10&-\\
+434&\bar2\,1\,\bar1\,\bar1\,\bar2\,1&00&00&1\,\bar2\,\bar2\,0\,1\\
+435&\bar1\,1\,\bar1\,\bar1\,\bar2\,1&10&00&-\\
+436&0\,1\,\bar1\,\bar1\,\bar2\,1&01&10&\bar2\,\bar1\,\bar2\,0\,1
+\end{array}
+\]
+None of these integers lies in $\pm T$. A difference from $C-C$ has
+no digit $-2$. Applying this to the second and last columns excludes
+both remaining possibilities in $W$. Thus four consecutive integers
+are missing, proving optimality.
+
+\section{Sparsity and absence of progressions}
+At level $k$ every point lies in $[2\cdot4^k,(8/3)4^k)$.
+In an arithmetic progression $a<b<c$ the last two points cannot
+be on different levels since then $c>2b$. If $b,c$ are on the
+same level and $a$ is earlier, then $a+c<(10/3)4^k<2b$.
+It remains to consider a single $U_k$.
+
+All nonzero differences from $C-C$ have even $2$-adic valuation, by
+the first differing digit from the right. Thus $C$ has no nonconstant
+three-term progression, since the displacement between outer terms is
+twice the common step. The same holds for $2C$. There are four other
+possibilities, writing $x,y,z\in O$.
+\begin{itemize}
+\item Two outer terms in $O$ and midpoint in $2O$ would give
+$x+y=4z$. Two in $2O$ and midpoint in $O$ would give $x+y=z$.
+In either case there is no carry. The two summands have disjoint
+supports, giving an even number of ones on the left and an odd number
+on the right.
+\item With mixed outer terms, $x+2y=2z$ contradicts the valuation
+of $x=2(z-y)$, since $x\ne0$. Finally $x+2y=4z$ has no carry, and
+$y\ne0$ forces a digit at least two on the left.
+\end{itemize}
+
+The two parts of $U_k$ are disjoint by valuation, each of size
+$2^{k-1}$. Summing the levels gives the claimed growth.
+For $4^{j-1}<H\le4^j$, a length-$H$ interval meets $C$ in at most
+$2\cdot2^j$ points by using two aligned blocks, and the same bound
+holds for $2C$.
+The levels starting at most $H$ contribute $O(\sqrt H)$ in
+total. Their successors are separated by gaps larger than $H$, so at
+most one later level contributes. This proves the interval estimate,
+also at $H=1$ directly. A seven-state automaton reads initial zeroes
+then requires a $2$. It skips subsequent zeroes until a $1$ or $2$
+selects a branch, tracks the parity of that digit in the selected
+alphabet and rejects forbidden digits. Its states are the initial state,
+the state before branch selection, four branch-parity states and a sink.
+The lower bound for all automatic examples follows from
+\cite[Proposition~3]{extension}.
+
+\section{Recurrence with arbitrary dense sets}
+
+Write $\Delta(X)=\{y-x:x,y\in X,\ x<y\}$ for $X\subseteq\N$.
+A set $H\subseteq\N$ is thick if it contains intervals of every
+finite length. A set $L\subseteq\Z$ is $\Delta^*$ if it meets
+$\Delta(X)$ for every infinite $X\subseteq\N$.
+
+\begin{proposition}\label{prop:oddtranslates}
+Let $S$ be either $W=D(A_*)$ or $\Z\setminus W$. For every
+$h\in\Z$ and every thick $H\subseteq\N$ there exists an infinite
+$X\subseteq\N$ such that
+\[
+             \Delta(X)\subseteq H\cap(S-h).
+\]
+Consequently, for any finite family of symmetric $\Delta^*$ sets
+$L_1,\ldots,L_m$, the set $(S-h)\cap\bigcap_{i=1}^m L_i$ is
+syndetic in $\Z$.
+\end{proposition}
+
+\begin{proof}
+Put $Q(n)=(P(n),P(-n))$ in $\mathbb F_2^4$, writing the coordinates
+as two pairs of bits. Multiplying by $4^k$ leaves $Q$ unchanged.
+If the signed base-four expansions of several integers have disjoint
+supports, and the same holds for their negatives, $Q$ of their sum
+is the sum of their $Q$ values. Indeed in each sign the blocks
+combine without a carry.
+
+\paragraph{Prescribing all four bits.}
+For each $v\in\mathbb F_2^4$ the positive integers $w$ with
+\[
+                   w\equiv7\pmod{16},\qquad Q(w)=v
+\]
+have bounded gaps. To see this, put $(d_1,d_2,d_3,d_4)=(1,2,-1,-2)$.
+The four vectors $Q(d_i)$ in order are
+\[
+                  1011,\qquad1101,\qquad1110,\qquad0111.
+\]
+Taking these as rows and reordering them gives $I+J$ with $J$
+the all-ones matrix. They form a basis since $(I+J)^2=I$ over
+$\mathbb F_2$. For each integer $t$ consider
+\[
+   w=4^{11}t+7+\sum_{i=1}^4 \epsilon_i\,4^{2i+1}d_i,
+             \qquad \epsilon_i\in\{0,1\}.
+\]
+In either sign the block for $7$ uses only positions $0,1,2$,
+numbered from the right, and the block for $d_i$ uses only
+$2i+1,2i+2$. Thus
+\[
+       Q(w)=Q(t)+Q(7)+\sum_{i=1}^4\epsilon_i Q(d_i).
+\]
+For every $t$ exactly one choice gives $v$. All choices are
+$7$ modulo $16$ and differ from $4^{11}t$ by less than $4^{11}$.
+This proves the bounded-gap assertion.
+
+\paragraph{Forcing all pairwise differences.}
+Write $Q(h)=(a,b)$ and let $e=(1,1)$, $o=(0,0)$ in
+$\mathbb F_2^2$. For $S=W$ choose $r=e+a$. For $S=\Z\setminus W$
+choose $r$ outside $\{e+a,e+b\}$, which excludes at most two of
+the four choices. We construct increasing positive integers
+\[
+       x_j=4^{K_j}w_j,\qquad
+       w_j\equiv7\pmod{16},\qquad Q(w_j)=(r,o).
+\]
+At step $j$ choose $K_j\ge2$ so large that the expansions in both
+signs of $h$, of every $h-x_i$ with $i<j$, and of $(h-x_i)/2$
+whenever integral, use only positions strictly below $K_j-1$.
+For this fixed $K_j$ the possible $x_j$ have bounded gaps by the
+preceding construction. Put $M=\max(\{0\}\cup\{x_i:i<j\})$.
+Choose an interval in $H$ long enough that, after deleting its
+first $M+1$ integers, it still contains a possible $x_j$.
+Then $x_j>M$ and $x_j-x_i\in H$ for every $i<j$.
+
+For $i<j$ put $y=h+x_j-x_i$. The separation at step $i$ allows
+us to split $h-x_i$, and the separation at step $j$ allows us to
+adjoin $x_j$. Hence
+\[
+   Q(y)=Q(h)+Q(-x_i)+Q(x_j)
+       =(a,b)+(o,r)+(r,o)=(a+r,b+r).
+\]
+In the first case $P(y)=e$, so $y\in T=O-2O\subseteq W$.
+In the second case neither $P(y)$ nor $P(-y)$ equals $e$,
+excluding both $T$ and $-T$. To exclude the remaining two sets,
+recall that a difference in $C-C$ has no digit $-2$ in its
+unique signed expansion. The two lowest signed digits of $w_j$
+are $-1,-2$ in that order, since $7\equiv-1-2\cdot4\pmod{16}$.
+Thus $y$ has digit $-2$ at position $K_j+1$ and cannot lie in
+$O-O$. If $y$ is even, then
+\[
+                 y/2=4^{K_j-1}(2w_j)+(h-x_i)/2.
+\]
+The low block ends before position $K_j-1$, where $2w_j\equiv2
+\pmod4$ supplies a digit $-2$. Thus $y/2\notin O-O$.
+An odd $y$ is already outside $2(O-O)$. This proves $y\notin W$
+in the second case and gives the required $X=\{x_j:j\ge1\}$.
+
+\paragraph{Intersecting with $\Delta^*$ sets.}
+Color each unordered pair from $X$ by the membership vector of its
+positive difference in the $L_i$. There is an infinite homogeneous
+subset. Indeed repeatedly select the least remaining point and
+retain an infinite class of larger points of one color from that
+point. Infinitely many selected points have the same outgoing color.
+On this subsequence every coordinate must be one by the definition
+of $\Delta^*$. Hence $(S-h)\cap\bigcap_i L_i$ meets every thick
+subset of $\N$. This gives bounded gaps on $\N$, since otherwise
+its complement there would be thick. Applying the same argument
+to $-h$ and reflecting gives bounded gaps on the other half-line,
+by symmetry of $S$ and the $L_i$.
+\end{proof}
+
+A Bohr neighborhood of zero is a set
+$\{n\in\Z:\max_{1\le j\le d}\|n\alpha_j\|<\eta\}$, with
+$\alpha_j\in\R$, $\eta>0$ and $\|t\|$ the distance from $t$ to
+the nearest integer. It is symmetric and $\Delta^*$. Indeed,
+partition $[0,1)^d$ into finitely many boxes of side lengths less
+than $\eta$. For any infinite $X\subseteq\N$ two distinct $n\in X$
+give vectors $(n\alpha_j\bmod 1)_{j=1}^d$ in the same box.
+Applying Proposition~\ref{prop:oddtranslates} and translating back
+shows that both $W$ and its complement meet every translate of
+every such neighborhood syndetically. In particular $W$ contains
+no translate of a Bohr neighborhood.
+
+For $B\subseteq\N$ of positive upper Banach density, $D(B)$ is
+also symmetric and $\Delta^*$. Choose $\delta>0$ and arbitrarily
+long intervals $I$ of length $L$ with $\abs{B\cap I}\ge\delta L$.
+From any infinite subset of $\N$ choose $z_1<\cdots<z_m$ with
+$m\delta>1$. The sets $F_i=z_i+(B\cap I)$ lie in an interval of
+length $L+z_m-z_1$, so
+\[
+ \sum_{i<j}\abs{F_i\cap F_j}
+ \ \ge\ \sum_i\abs{F_i}-\abs{\textstyle\bigcup_i F_i}
+ \ \ge\ (m\delta-1)L-(z_m-z_1).
+\]
+Some fixed pair has unbounded intersection sizes, giving infinitely
+many representations of $z_j-z_i$ in $B^2$. Taking $h=0$ in the
+proposition proves the dense-set assertion of Theorem~\ref{main}(3)
+for both $W$ and its complement.
+
+\paragraph{Separation from earlier hypotheses.}
+The progression-free example excludes any hypothesis requiring
+arbitrarily long nonconstant arithmetic progressions in the input.
+It also has no finite packing bound: the translates by
+$23\cdot4^{4i}$, $i\ge0$, have pairwise finite intersections.
+In fact the signed expansions of $23$ and $-23$ in increasing order are
+$(-1,-2,-2,1)$ and $(1,-2,-1)$. Any difference of distinct shifts
+has disjoint copies of these two blocks, giving $P=01$ for either
+sign, excluding $\pm T$. A digit $-2$ excludes $O-O$, and the even
+$2$-adic valuation excludes $2(O-O)$.
+This rules out a finite packing hypothesis as in \cite[Theorem~7]{af}.
+The absence of any full residue class also rules out containing a
+passing independent-digit system from \cite[Theorem~7.1]{anon}.
+This last observation does not rule out general perturbations.
+The companion paper \cite[Proposition~4]{extension} takes one
+even-count branch and one unrestricted branch. The simultaneous
+odd-count restrictions here exclude progressions and require the
+four-bit computation above.
+
+\section{An independent test by residue classes}
+The next sufficient condition does not require independent choices
+of digits or an automaton. It applies also with small errors in
+position. We give it separately: it is not used to compute the
+bound five.
+
+For a set $X$ of integer addresses, write $L(X;m,n)$ if for every
+$x\in X$ and every $u\equiv x\bmod m$ there exists $x'\in X$ with
+$x'\equiv u\bmod n$. Usually $m\mid n$ and the occupied classes of
+$X$ lift to \emph{all} their children. Fix an integer $c\ge1$.
+
+\begin{theorem}\label{lifts}
+Suppose for every integer $R\ge0$ and $N\in\N$ one can find
+$t\ge N$, a chain of positive moduli
+$1=s_0\mid s_1\mid\cdots\mid s_k=M$ and nonempty sets
+$X\subseteq[0,M)$, $Y\subseteq[0,M-R)$ with
+\begin{enumerate}
+\item each address $u\in X\cup Y$ has
+$A\cap[t+cu,t+cu+c)\ne\varnothing$,
+\item at each $i<k$ one has $L(X;s_i,s_{i+1})$ or
+$L(Y;s_i,s_{i+1})$.
+\end{enumerate}
+Then $3c-2$ is a gap bound for $D(A)$.
+\end{theorem}
+\begin{proof}
+The residues of $X-Y$ exhaust each successive modulus. This holds
+at one. If $x-y\equiv d\bmod s_i$, lift $x$ to match $d+y$, or
+lift $y$ to match $x-d$, according to the available side. For
+$0\le d\le R$ a representation modulo $M$ necessarily gives equality,
+since $-M<x-y-d<M$. Reflection gives all signed targets with
+$\abs d\le R$. Hit the corresponding cells. For each fixed $d$ and
+arbitrarily large $N$ we obtain a difference strictly between $cd-c$
+and $cd+c$ with both entries at least $N$. One of these finitely
+many values recurs. Taking $d=\lfloor(z+2c-2)/c\rfloor$ places it in
+$[z,z+3c-2)$.
+\end{proof}
+
+For instance, take $M=4^j$ with successive binary moduli. In $X$
+use free bits at even positions numbered from zero, and at every odd
+position prescribe a bit as an arbitrary function of the less significant
+bits. In $Y$ take free odd bits and zero even bits. This gives
+$\abs X=\abs Y=2^j$ and $\max Y\le 2(M-1)/3$. Both the functions and
+the cell choices can vary from block to block.
+For context, complementary branching occurs in the study of finite
+cyclic factorizations. The induction above only requires a covering,
+with no uniqueness or cardinality assumption.
+
+\begin{proposition}
+The constant $3c-2$ is optimal for every $c\ge1$.
+\end{proposition}
+\begin{proof}
+For successive integers $m\ge12$ take $M=m^2$ and the chain
+$1\mid m\mid M$. Use
+\[
+  X_i=(m+1)i,\qquad Y_i=mi,\qquad 0\le i<m .
+\]
+The two address sets satisfy the hypothesis for $R<m$. In each
+occupied cell of a block place one point at its left endpoint, except
+in the four cells
+\[
+        Y_2,\qquad X_{m-2},\qquad X_3,\qquad Y_{m-2},
+\]
+where the point is at the last integer of the cell. Separate the blocks
+by gaps tending to infinity. Thus no fixed positive difference can recur
+using different blocks alone.
+For $d=1,2,3,4$ the only pairs of
+addresses at separation $d$ are
+\[
+        X_d-Y_d=d\quad(1\le d\le4),\qquad
+        Y_{m-d+1}-X_{m-d}=d\quad(2\le d\le4).
+\]
+This follows by reduction modulo $m$, since no same-side pair can
+occur. The seven pairs use disjoint addresses. The actual separations
+for these four values of $d$ are respectively
+$c,c+1,4c-1,4c$. A larger address separation gives at least $4c+1$.
+Hence $c+1$ and $4c-1$ are consecutive recurring differences.
+Their gap is $3c-2$.
+\end{proof}
+
+\section*{Proof and verification scope}
+The file \texttt{Odd.lean} proves the occupancy implication in
+Theorem~\ref{main} with bound five, the hypothesis for $A_*$, the exact
+minimum for $A_*$ and the absence of nonconstant three-term progressions.
+The finite exclusion in Lean uses ordinary kernel reduction on seven
+digit steps after proving the reduction valid on arbitrary witnesses.
+The sample definition bounds $x\in O$ by $4^k$ before dilating by two.
+The condition in Lean asks for all cutoffs $R$ on $x$, equivalently the
+ones at the ends of complete levels.
+
+The file \texttt{Canopy.lean} proves the sufficient implication of
+Theorem~\ref{lifts} using only the two lifting tests, without needing
+divisibility of successive moduli. It proves the explicit window
+in every tail. The finite-window equivalence in \texttt{Criterion.lean}
+uses the same bound. In particular \texttt{DigitAudit.grid\_bound}
+records the resulting syndeticity bound. The sharpness construction for this second test,
+the growth and Bohr statements, the comparisons and the general
+automaton theorems are proofs on paper.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{af} F. AfwAllah,
+\href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}
+{\emph{A Sidon packing criterion for recurrent differences}},
+21 December 2026, revision e89eb71.
+\bibitem{anon} Anonymous,
+\href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{\emph{Structural sufficient conditions for Erd\H{o}s problem 332 and
+a deletion theorem for sparse sets}}, v1, 25 December 2026,
+Sections~6--7.
+\bibitem{eg} P. Erd\H{o}s and R. L. Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{\emph{Old and new problems and results in combinatorial number theory}},
+Monographies de L'Enseignement Math\'ematique 28 (1980), printed p.~50.
+\bibitem{fc} Formal Conjectures, Google DeepMind,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}{\emph{Erd\H{o}s problem~332}},
+pinned statement, main question.
+\bibitem{extension} J. Lopez,
+\emph{A finite test for adjoining dense sets to automatic sets},
+companion paper, 28 December 2026, Lemma~2 and Propositions~3--4.
+\end{thebibliography}
+\end{document}

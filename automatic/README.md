@@ -1,0 +1,92 @@
+# When do recurring differences have bounded gaps? · Erdős 332
+
+A recurring difference has infinitely many representations as a difference from the set. We give sufficient conditions stated in terms of **which individual entries occur**, and finite tests for two universal questions on automatic sets. Positive upper Banach density is enough for the first condition below, but it is unnecessary.
+
+## A condition on arbitrary sets
+
+Write P₀ for the positive integers whose base-15 words have the form
+
+```text
+1  [U block]  1  2  [V block]
+U = {0, 2, 4, 11, 14}       V = {0, 2, 6, 9, 14}
+```
+
+Each block has length divisible by eight, possibly zero. Keep a word if its count of the digit 14 is divisible by three.
+
+For each input A, suppose there is a constant K such that for every nonempty finite F in P₀ some translate t + F, with t ≥ 0, has at least |F| / K points in A. Different inputs can use different K and t.
+
+**Conclusion.** Any finite family of such inputs has syndetic common recurring differences. Even if each input is split into finitely many pieces, one can pick one piece per input so that the common recurring differences contain every positive difference from some infinite sequence inside any prescribed thick set. The choices of pieces precede the thick set. The sequence may depend on it. A thick set contains arbitrarily long intervals.
+
+* [Thinning, p. 2 and Theorem 10 in §8](THINNING.pdf) proves this via finite covers and synchronized components. Averaging proves the hypothesis at positive upper Banach density. P₀ itself passes with K = 1 yet has zero upper Banach density and infinitely many pairwise disjoint translates. The comparison with earlier extensible patterns is in §8.
+* [Theorem 1 and §§2–7](THINNING.pdf) decide whether **all** automatic subsets of positive relative density of a given automatic set have syndetic recurring differences. There is no bound on the number of states of those subsets. The same test applies with upper or lower relative density, using the same base. Arbitrary thinnings behave differently. At zero upper density one can keep at least 1−ε of every prefix and still lose arbitrarily long intervals even against the original set.
+* [TeX](THINNING.tex) · [Finite test](thinning.py). Call `classify(base, graph, final)` on an infinite language of canonical digit words. Each row of the partial deterministic graph is a dictionary from digits to next states, starting at state zero. The result gives the decision and the individual tests on marked tuples. Section 7 explains how one connector digit can reverse the decision.
+
+## Two sufficient conditions checked in Lean
+
+[Occupancy and successive refinements](ODD.pdf) · [TeX](ODD.tex) · [Eight statements](DigitAudit.lean) · [First proof](Odd.lean) · [Second proof](Canopy.lean)
+
+1. Use the base-four strings of zeroes and ones with an odd number of ones. Ask for arbitrarily late translates of each finite prefix of those numbers together with their doubles. Every five consecutive integers then contain a recurring difference. A seven-state example has no nonconstant three-term arithmetic progressions and misses 433 through 436, so five is best possible. Proposition 2 shows that **both** its recurring differences and their complement have a Ramsey property under every translate.
+2. Use two families of occupied cells of length c with complementary lifting conditions. The gap bound is 3c−2. Proposition 4 gives equality for every c ≥ 1.
+
+Lean covers the first occupancy implication, its sharpness, the explicit example and its progression exclusion. For the second test Lean proves the implication and bound. The sharpness of the second bound, Ramsey and Bohr results, all asymptotic statements and the general automaton theorems have written proofs. Finite tests supplement those proofs.
+
+## A finite test for adjoining dense sets to automatic sets
+
+[Read the paper](AUTOMATIC.pdf) · [TeX source](AUTOMATIC.tex) · [Python implementation](automatic332.py)
+
+For a set of nonnegative integers, a recurring difference has infinitely many representations as a difference from that set. Given a finite list of sets recognized by digit automata in one base, this algorithm answers two questions.
+
+1. Do their common recurring differences have bounded gaps? If so, what is the least gap bound?
+2. Will bounded gaps persist after adding **any finite list** of sets of positive upper Banach density? The added sets can be arbitrary and the resulting bound can depend on them.
+
+The first decision is an instance of standard automatic arithmetic. The main result addresses the second one. A finite list of residue graphs suffices. Failure produces one explicit periodic obstruction. Acceptance also gives a sufficient hypothesis for unrestricted inputs containing translates of arbitrarily long initial segments of the automatic models.
+
+The [historical question](https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=46) on printed p. 50 of Erdős and Graham asks for weaker hypotheses on finite families. This paper gives an exact answer to the extension question above for automatic common spectra. It makes no claim to a finite test for unrestricted sets or to a classification of every weaker conclusion.
+
+### Run the examples
+
+Use Python 3.11 or later in this directory. The programs use only the standard library.
+
+```sh
+python3 -BI automatic332.py parity.json
+python3 -BI automatic332.py mod3.json
+```
+
+Both examples have ordinary optimal bound 2 and counting function of order √x. The first passes the universal test. The second fails even after adjoining the multiples of three.
+
+Each file contains a nonempty JSON list of deterministic digit automata in a common base. In each object, `rows` has one row per state and one entry per digit from 0 to b−1. Its entries are the target state numbers starting at 0. Read from the most significant digit. State 0 is initial and digit 0 must fix it. The list `final` contains the accepting state numbers. For example, the following input specifies the nonnegative multiples of two in base two.
+
+```json
+[{"rows": [[0, 1], [0, 1]], "final": [0]}]
+```
+
+The result contains the following fields.
+
+- `spectrum_states` counts states of the minimized automaton for the common **positive** recurring differences.
+- `ordinary_syndetic` and `ordinary_gap` concern the signed question before adding any new input. The gap is the greatest distance between consecutive hits of the signed set or `null` if there is no bound.
+- `universal` answers question 2. Each pair in `tests` records a modulus coprime to the base and the number of reachable vertices examined for it.
+- On failure, `failure.d` and `failure.zero_digits` give a single failing partner consisting of all multiples of `d * base ** zero_digits`. The remaining fields locate a terminal component and a missing cyclic class in the program's graph enumeration. A smaller period can also fail.
+
+Building the spectrum automaton may involve an exponential subset construction. Once the spectrum has N states, the universal test uses at most N graphs of at most N² vertices each. This size bound concerns the universal test after building the spectrum.
+
+## Verification from the repository root
+
+```sh
+python3 -uIB automatic/replay.py --checks-only
+python3 -uIB automatic/replay.py
+```
+
+The first command runs the Python checks without downloads. The second includes them and rebuilds just four Lean modules in a fresh directory, using the pinned toolchain and dependencies in the [root instructions](../README.md). With an existing pinned cache, append `--local-cache /path/to/cache`. The two commands are alternatives. The separate `digit-notes` job runs the second command on GitHub.
+
+* [Replay](replay.py) checks the inventory, the same base definitions used in the original repository, 51 axiom reports, six deliberately corrupted or missing reports and eight changes of theorem targets. It finishes with `leanchecker --fresh` on the audit module.
+* [Residues](check332.py) compares tests on 1,053 machines and 16,848 residue cases. [Density](density332.py) checks rational multipliers, periodic sets, partner pairs and valuation windows.
+* [Carry tests](cross_check.py) and [independent component tests](independent.py) compare implementations, including 3,072 small automata. [Obstructions](obstruction.py) checks the order and packing example in §8 of the thinning paper.
+* [Odd example](check_odd.py) compares 65,536 positive differences, checks seven pairs of close cells in the sharpness construction and samples the translated-difference argument.
+
+For the PDFs, run `tectonic --untrusted` on each source in this directory. The [checksums](SHA256SUMS) identify the distributed copies. Rebuilding can change PDF metadata.
+
+## Credit and limits
+
+Javi Lopez coordinated this work. OpenAI Codex (Astra) developed the arguments, drafted the papers and wrote and tested the programs and formal proofs. Separate Codex sessions checked the arguments. Earlier results and the methods used from them are cited in the papers. These are proposed results for the [question](https://erdosproblemaday.com/problem/332). Acceptance is a matter of mathematical judgment.
+
+The three papers and their TeX sources are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [Formal Conjectures reference material](../LICENSE-Formal-Conjectures.txt) retains its own terms.

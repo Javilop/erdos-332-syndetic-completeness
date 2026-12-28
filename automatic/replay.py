@@ -1,0 +1,119 @@
+"""Short verification for the three digit notes. Standard library only."""
+import argparse
+import importlib.util
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess as sp
+import sys
+import tempfile
+
+HERE = Path(__file__).resolve().parent
+PARENT = HERE.parent
+spec = importlib.util.spec_from_file_location("common_checker", PARENT / "verify.py")
+common = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(common)
+require = common.require
+
+MUTATIONS = [
+    ("5 ≤ M :=", "4 ≤ M :="),
+    ("x = z ∧ y = z :=", "x ≠ z ∧ y = z :="),
+    ("433 ≤ d", "432 ≤ d"),
+    ("d ≤ 436", "d ≤ 437"),
+    ("window A (3*c-2).toNat", "window A (2*c-1).toNat"),
+    ("x+y=2*z", "x+y=3*z"),
+    ("t + 2*x ∈ A", "t + 3*x ∈ A"),
+    ("z = 2*4^k + 2*x", "z = 2*4^k + 3*x"),
+]
+
+
+def audit_report(out, module, source):
+    prefix, size = {"Odd": ("Odd", 36), "Canopy": ("Lifts", 7),
+                    "DigitAudit": ("DigitAudit", 8)}[module]
+    names = re.findall(r"^#print axioms (\w+)$", source, re.M)
+    require(len(set(names)) == len(names) == size, "report count")
+    heads = out.strip().splitlines()
+    if len(heads) != size:
+        return False
+    for line, name in zip(heads, names):
+        start = "'Erdos332." + prefix + "." + name + "' "
+        if not line.startswith(start):
+            return False
+        t = line[len(start):]
+        if t == "does not depend on any axioms":
+            continue
+        m = re.fullmatch(r"depends on axioms: \[(.*)\]", t)
+        if not m or not set(m[1].split(", ")) <= {"propext", "Classical.choice", "Quot.sound"}:
+            return False
+    return True
+
+
+def sources():
+    expected = set()
+    for line in (HERE/"SHA256SUMS").read_text().splitlines():
+        h, name = line.split("  ", 1)
+        p = HERE / name
+        require(p.is_file() and not p.is_symlink() and p.resolve().parent == HERE
+                and common.digest(p.read_bytes()) == h and name not in expected, name)
+        expected.add(name)
+    require(expected == {p.name for p in HERE.iterdir() if p.name not in
+                         {"SHA256SUMS", "__pycache__"}}, "inventory")
+    for p in HERE.glob("*.lean"):
+        body = re.sub(r"--[^\n]*", "", re.sub(r"/-.*?-/", "", p.read_text(), flags=re.S))
+        require(not re.search(r"\b(sorry|admit|axiom|unsafe|native_decide|run_tac|implemented_by|extern|run_cmd|opaque)\b", body), p.name)
+    print("PASS inventory and Lean sources")
+
+
+def run():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--local-cache", type=Path)
+    parser.add_argument("--checks-only", action="store_true")
+    args = parser.parse_args()
+    require(__debug__, "use Python without optimization")
+    sources()
+    for module in ("check332", "density332", "thinning", "cross_check",
+                   "independent", "obstruction", "check_odd"):
+        sp.run([sys.executable, "-B", module+".py"], cwd=HERE, check=True)
+    if args.checks_only:
+        return
+    modules = common.sources(not args.local_cache, core=True)
+    require("611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9" in
+            common.run(PARENT, "lean", "--version"), "Lean revision")
+    os.environ.update(LEAN_NUM_THREADS="1", OMP_NUM_THREADS="1")
+    with tempfile.TemporaryDirectory(prefix="digits332-") as tmp:
+        base = Path(tmp)
+        libs = common.libraries(base, modules, args.local_cache)
+        wd = base/"fresh"
+        wd.mkdir()
+        os.environ["LEAN_PATH"] = os.pathsep.join(map(str, [wd, *libs]))
+        for name in ["Criterion", "Canopy", "Odd", "DigitAudit"]:
+            file = name+".lean"
+            shutil.copyfile((PARENT if name == "Criterion" else HERE)/file, wd/file)
+            body = (wd/file).read_text()
+            t = sp.run([*common.FLAGS, "-o", name+".olean", file], cwd=wd,
+                       text=True, stdout=sp.PIPE, stderr=sp.STDOUT)
+            print(t.stdout)
+            require(t.returncode == 0, "source " + name)
+            if name != "Criterion":
+                require(audit_report(t.stdout, name, body)
+                        and not audit_report(t.stdout.replace("propext", "sorryAx", 1), name, body)
+                        and not audit_report("", name, body), name + " reports")
+        print("PASS 51 standard axiom reports and six report controls")
+        raw = (wd/"DigitAudit.lean").read_text().split("#print axioms", 1)[0]
+        for old, new in MUTATIONS:
+            require(raw.count(old) == 1, "control ambiguous " + old)
+            (wd/"Changed.lean").write_text(raw.replace(old, new))
+            t = sp.run([*common.FLAGS, "Changed.lean"], cwd=wd,
+                       text=True, stdout=sp.PIPE, stderr=sp.STDOUT)
+            if t.returncode != 1 or not re.search(
+                    r"error: (?:Application type mismatch|Type mismatch)", t.stdout):
+                print(t.stdout)
+                raise ValueError("unexpected control result for " + old)
+            print("PASS type mismatch for", old, "->", new)
+        sp.run(["leanchecker", "--fresh", "-v", "DigitAudit"], cwd=wd, check=True)
+        print("PASS fresh kernel replay")
+
+
+if __name__ == "__main__":
+    run()
