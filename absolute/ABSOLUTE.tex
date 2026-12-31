@@ -1,0 +1,551 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={One bit for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}One bit for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.14}\setlength{\parskip}{3pt}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\LP}{\mathrm{Price}}
+\newcommand{\word}{\{0,1\}}
+
+
+\newcommand{\readval}{\rho}
+\newcommand{\Obs}{\mathcal R}
+\newcommand{\ma}{\operatorname{maj}}
+\newcommand{\calib}{\gamma}
+\newcommand{\dover}{d^*}
+\newcommand{\sw}{\mathsf S}
+\newcommand{\leads}{\longrightarrow}
+\newcommand{\nz}{\mathbb N_{>0}}
+\newcommand{\limu}{\limsup_{n\to\infty}}
+\newcommand{\samp}{\mathsf{sample}}
+\newcommand{\divi}{\par\medskip\hrule\medskip}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}One bit of feedback for\\[2pt]recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+
+\noindent Which sets $A\subseteq\N=\{0,1,\dots\}$ force bounded gaps in the
+integers $D(A)$ occurring infinitely often as differences of elements of $A$?
+We give a density condition on $A$ alone for the main question
+of Erd\H{o}s problem~332 \cite{eg,fc}.
+
+\mh{The condition} At date $n$ display a finite collection of disjoint
+finite sets of sites, called a panel. Count the occupied fraction of each
+set. Require that \emph{for some $\delta>0$, on infinitely many dates
+every fraction is at least $1/2+\delta$}. Use the single procedure on
+pages~\pageref{sec:panels}--\pageref{sec:switch}. It takes only the
+membership bits of $A$. Every date is a finite calculation.
+
+\begin{center}
+\includegraphics[width=.98\linewidth]{Observer.pdf}
+\end{center}
+\vspace{-5pt}
+\noindent Two panels per date are fixed in advance. A switch reads one
+bit per date and retains one panel. Even if every bit is supplied by
+an adversary, \emph{any} set $B$ passing on the retained panels has
+bounded gaps in $D(B)$. With feedback from $A$, the condition is also
+necessary for $A$ itself. The best margin gives the exact gap bound.
+
+\mh{Why allow feedback?} Without it, even countably many fixed sound
+observers miss some $A$ with $D(A)=\Z$. The same obstruction holds
+for a switch with a fixed finite number of states, even with a clock
+and arbitrary advice. Arbitrarily slowly growing memory suffices.
+
+\mh{Why count several sets at once?} With a bounded number, even a
+custom observer can certify precisely the sets of positive upper
+Banach density. Any unbounded budget suffices for the full problem.
+Neither statement requires a conjecture on a reference set.
+
+\newpage
+\section{The condition and its sharp value}\label{sec:definition}
+
+A panel $R$ is a nonempty finite list of nonempty finite sets
+$F\subset\N$, called cells. The score on $B$ is
+\[
+  \readval(R,B)=\min_{F\in R}\frac{|F\cap B|}{|F|}.
+\]
+The two panels offered at date $n$ are $P_n$ and $Q_n$. The input
+produces the bit $b_n=1_{\{\readval(P_n,A)\ge c_n\}}$, with $c_n$
+fixed before observing $A$. Write $R_n(b)$ for the display selected
+using only $b_0,\dots,b_n$, and $b(A)$ for the truthful bit stream.
+The one bit measures communication with the switch. Computing it
+can require many membership queries.
+
+All intervals below are half-open. Write $m(B)$ for the least positive integer $m$ such that
+$D(B)\cap [z,z+m)\ne\varnothing$ for all $z\in\Z$, or $\infty$.
+Set $\calib(B)=0$ for finite $B$. For infinite $B$ put
+\[
+   \calib(B)=\frac12+\frac1{2m(B)},\qquad 1/\infty=0.
+\]
+Let $\readval^+(R,B)$ allow a different forward shift of every cell,
+taking its largest occupied fraction before forming the minimum.
+
+\begin{theorem}\label{th:main}
+For every $B$, the following equality holds for the same two
+preassigned sequences of panels and the same switch.
+\[
+ \boxed{\quad
+ \limu\readval(R_n(b(B)),B)
+   = \max_{b\in\word^{\mathbf N}}\,\limu\readval^+(R_n(b),B)
+   = \calib(B).\quad}
+\]
+For infinite $B$ the left score is at least its limiting upper value
+on infinitely many dates. All cells of each display are disjoint, and
+their minimum sizes and least sites tend to infinity along every stream.
+\end{theorem}
+
+\noindent Thus $m(B)\le m$ is equivalent to reaching
+$(m+1)/(2m)$ infinitely often with truthful feedback. Even with
+arbitrary feedback and shifts it suffices to beat
+$(m+2)/(2m+2)$ infinitely often. Frozen displays can certify a second
+set without any relation between the two inputs.
+
+\mh{Scope} The criterion uses an upper limit, as does upper density.
+There is no stopping verdict on a finite prefix. The Borel complexity
+of an exact condition on all inputs cannot drop \cite{barrier}.
+The content here is an absolute sampling theorem with two sharp
+resource boundaries and a guarantee under arbitrary feedback.
+
+\newpage
+\section{Building the two panels}\label{sec:panels}
+
+Enumerate $(z,k)\in\nz^2$ once, for example in the order of the
+indices $\langle z-1,k-1\rangle$ under the pairing function on
+page~\pageref{sec:compute}. A depth-$t$ panel uses the first $t$
+requests, one per cell. All sites are strictly increasing in order
+of use, starting at or above $t$.
+
+\mh{One cell} For request $(z,k)$ take $t$ copies of the following
+block. Use a pair of arbitrary distinct sites, then one pair at
+each of the $k$ distances
+\[
+             z,z+1,\ldots,z+k-1
+\]
+in that order. The cell comprises all $2t(k+1)$ sites. Only its
+total count matters. The positions of all pairs, subject to these
+rules, are free. We call such panels legal.
+\begin{center}
+\includegraphics[width=.98\linewidth]{Thresholds.pdf}
+\end{center}
+\vspace{-5pt}
+\noindent The picture gives relative positions within one block. Translate
+the labels together by a large multiple of three to fit it after earlier
+sites. The count for a cell is a single sum. In particular it need not
+pass separately on each copy. All the cells in a panel must pass
+at the same date.
+
+\begin{lemma}\label{lem:high}
+For infinite $B$ and every $t\ge1$ some legal panel of depth $t$
+scores at least $\calib(B)$ on $B$.
+\end{lemma}
+\begin{proof}
+Place each pair after all preceding sites. Both free sites can be
+occupied. For each required distance use an occupied left site, and
+occupy both sites whenever the distance recurs in $B$. Each choice
+is possible arbitrarily late. For $m=m(B)<\infty$ the block
+therefore earns at least
+\[
+    k+2+\floor{k/m}\ \ge\ (k+1)(1+1/m)
+\]
+hits by dividing the $k$ distances into disjoint strings of length $m$
+and a remainder. For $m=\infty$ even $k+2$ hits suffice.
+This existential argument is used in the proof alone.
+\end{proof}
+
+\newpage
+\section{The switch and the converse bound}\label{sec:switch}
+
+\mh{Preassigning proposals} Enumerate all triples $(p,t,R)$ with
+$p\in\N$, $t>p$, and $R$ any legal panel of depth $t$. Repetitions
+are harmless. At date $n$ propose $P_n=R$, with
+\[
+       c_n=\begin{cases}
+           1/2 & p=0,\\
+           (p+1)/(2p) & p\ge1.
+       \end{cases}
+\]
+The reserve $Q_n$ is the leftmost legal panel of depth $n+1$.
+Our explicit enumeration has $t\le n+1$.
+
+\mh{Switching rule} Keep the proposal precisely when its bit is one
+and its depth is a strict record among positive replies at the
+same level $p$. Take the reserve otherwise. Every decision is final.
+For any bit stream only finitely many displayed panels have depth
+at most $K$. There are at most $K$ relevant levels, and each
+increases its record at most $K$ times below or at $K$.
+
+\begin{lemma}\label{lem:low}
+If $m(B)>k\ge1$, every sufficiently deep legal panel has
+$\readval^+(R,B)\le(k+2)/(2k+2)$.
+\end{lemma}
+\begin{proof}
+A missing signed interval of length $k$ yields a missing positive
+interval $[z,z+k)$. For infinite $B$ use symmetry and $0\in D(B)$.
+For finite $B$ any positive interval works. Beyond a common cutoff no
+pair in $B$ has any of these finitely many distances. Once $t$ exceeds
+that cutoff and includes the request $(z,k)$, even after shifting its
+cell, every block has at most $k+2$ hits.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Lemma~\ref{lem:low} with $k=m(B)-1$ gives the upper bound for
+$1<m(B)<\infty$. Use all $k$ for infinite width, the trivial bound for
+width one, and escaping sites for finite $B$. For infinite $B$ use
+level $p=m(B)$ if finite and level zero otherwise.
+Lemma~\ref{lem:high} supplies positive replies of unbounded depth,
+hence infinitely many retained proposals at that level. They reach
+$\calib(B)$ without shifts. This proves both inequalities and attainment.
+\end{proof}
+
+\newpage
+\section{Exactly how many counts are needed?}\label{sec:budget}
+
+The question here is intrinsic. For a given $A$, may one find
+\emph{any} sequence of panels whose scores on $A$ have upper limit
+above $1/2$, and such that every $B$ scoring above $1/2$ in upper
+limit on that same sequence has $m(B)<\infty$? Call this certifying
+$A$. Allow cells anywhere in $\N$, with overlap and repetition.
+
+A budget $b(i)\ge1$ at physical time $i$ permits at most $b(i)$
+displayed cells. We may choose increasing dates $f(n)$ and make observations
+only at those dates. Write
+\[
+  \dover(A)=\lim_{\ell\to\infty}\sup_{x\ge0}|A\cap[x,x+\ell)|/\ell
+\]
+for upper Banach density. The limit exists by subadditivity.
+
+\begin{theorem}\label{th:budget}
+The sets which can be certified are exactly
+\[
+ \begin{array}{ll}
+   \{A:\dover(A)>0\} &\text{for bounded } b,\\[2pt]
+   \{A:m(A)<\infty\} &\text{for unbounded } b.
+ \end{array}
+\]
+This holds even allowing arbitrary nonnegative probability weights
+of finite support in each cell. The positive constructions use uniform
+counts. In the unbounded case one choice of dates works for all $A$.
+\end{theorem}
+
+\begin{proof}[Proof for unbounded budgets]
+Every certified input passes its own frozen test. Conversely use
+Theorem~\ref{th:main}. Choose $f(n)$ late enough to have read all
+sites in both panels and to have $b(f(n))\ge n+1$. Every tail
+of $b$ is unbounded, so such dates can be fixed in advance.
+Even charging both panels is possible by waiting for twice the capacity.
+\end{proof}
+
+\mh{Bounded budgets, positive direction} This is classical and is
+included to identify the precise dividing line. If $\dover(A)>0$,
+take increasingly long intervals $I_n$ with
+$|A\cap I_n|\ge\eta |I_n|$ for some $\eta>0$. Use the single cell
+$A\cap I_n$. Every passing $B$ has $\dover(B)\ge\eta/2>0$.
+We recall the implication for $D(B)$ on the next page.
+
+\newpage
+\section{Why a bounded number fails on sparse inputs}
+
+If $\dover(B)>0$ and $D(B)$ had arbitrarily long gaps, we could
+choose arbitrarily many offsets with all positive differences
+outside $D(B)$. Given a finite list in $[0,r]$, take a missing
+interval $[z,z+r+1)$ with $z>0$ and append $z+r$. For a fixed list
+of $k$ offsets, the corresponding translates of $B$ meet pairwise
+in finite sets. They are disjoint after deleting a finite prefix
+of $B$. Counting in a long interval enlarged by the span of the offsets gives
+$k\dover(B)\le1$, a contradiction.
+
+\mh{Bounded budgets, converse} We use the deletion theorem of the
+anonymous preprint \cite[Theorem~4.1]{anon}. It already proves the
+one-measure obstruction. Here is the full reduction for arbitrary
+cells. Suppose $\dover(A)=0$. Take an infinite subsequence on which
+each of at most $K$ measures per panel charges $A$ by at least
+$1/2+\eta$, with $\eta>0$. Repeat a cell to obtain exactly $K$.
+Condition each measure on $A$ and average the resulting $K$
+probabilities into one probability $\mu_n$.
+
+The cited result gives $B\subseteq A$ with $B-A$ missing arbitrarily
+long positive intervals and $\mu_n(B)>1-\eta/(2K)$ infinitely often.
+On those dates each conditional probability loses less than $\eta/2$,
+so every original measure puts mass above $1/2+\eta/2$ on $B$.
+But $D(B)\subset B-A$. This proves Theorem~\ref{th:budget}.
+
+\mh{The deletion step} To see the mechanism, for a desired length $m$
+and a start $c$ consider the $r$ consecutive length-$m$ intervals
+starting at $c+im$, $0\le i<r$. Deleting the sites $x$ for which
+$x-A$ meets one such interval opens that gap. Each $x$ is affected
+by at most $\sup_z|A\cap[z,z+rm)|=o(r)$ of the choices, since
+distinct intervals require distinct witnesses in one window.
+Thus a fixed choice costs arbitrarily little mass on infinitely many
+remaining dates. Protect the sites of one such date before the
+\emph{next} deletion by starting beyond them. Iterate with summable
+losses and $m\to\infty$. The Lean proof applies this argument
+simultaneously to all the cells, with an explicit decreasing margin.
+
+\newpage
+\section{Why fixed observations cannot do the same job}
+\label{sec:blind}
+An event $U_{p,n}(A)$ is \emph{local} if it depends only on a
+finite initial segment of the input, its length allowed to depend
+on $p,n$. It is \emph{increasing} if adding points preserves it.
+Let $p$ range over the natural numbers. Call the family sound if
+for every $p,A$, infinitely many successes imply $m(A)<\infty$.
+
+\begin{theorem}\label{th:fixed}
+For every sound family of increasing local events there is a set
+$A$ with $D(A)=\Z$ on which each $p$ has only finitely many
+successes. It can consist of isolated pairs with any prescribed
+lower bounds on their locations and separations.
+\end{theorem}
+
+\begin{proof}
+Fix a finite set $P$, a positive distance $d$ and an index $p$.
+There exists $C$ such that
+\[
+  U_{p,n}(P\cup\{x,x+d\})\ \text{fails whenever } n,x\ge C.
+\]
+Otherwise choose such successes with times tending to infinity
+and pair locations separated by gaps tending to infinity. By
+monotonicity their union with $P$ passes infinitely often. Its
+recurring differences lie in $\{0,d,-d\}$, contradicting soundness.
+
+Now add pairs one by one, cycling through all positive distances
+infinitely often. On addition $j$ use the current finite set for
+$P$ and take a common $C_j$ for $p\le j$. Place the new pair beyond
+$C_j$, the preceding sites, the prescribed growth bounds and every
+site queried at $p\le j$, $n<C_j$. For these indices, the new pair
+cannot create any success. For $n\ge C_j$ the resulting finite
+set fails outright. Thus for each fixed $p$, no success with
+$n\ge C_p$ can survive from step $p$ onwards. Locality passes the
+statement to the union. All signed distances recur in that union.
+\end{proof}
+
+\noindent This rules out a countable menu of fixed sound panel
+sequences, even allowing a choice from the menu after seeing all
+of $A$. Include both the menu index and a rational margin in $p$.
+Neither the number of cells nor their sizes need be bounded.
+
+\newpage
+\section{The memory boundary}\label{sec:memory}
+
+We charge the switch for its persistent state between dates.
+At each step the clock, the state and the current advice
+symbol determine both the displayed panel and the next state. There
+are finitely many choices per date. All schedules can use the clock. Reading the membership bits and
+computing a proposed comparison are separate from retaining state.
+For soundness the switch has to work with \emph{arbitrary} advice.
+
+\begin{theorem}\label{th:memory}
+If the number of possible states is bounded along an infinite
+subsequence of dates, no such sound switch can cover every input
+with $D(A)=\Z$. Conversely, any state budget tending to infinity
+suffices, however slowly, at any unbounded observation budget.
+\end{theorem}
+
+\begin{proof}
+For sufficiency, delay step $n$ until the state budget stays at least
+$2^{n+1}$ from that date onwards. Also meet the conditions in the
+unbounded case of Theorem~\ref{th:budget}. Store all reply bits to
+date. This is a space bound on persistent state. For arbitrary
+budgets the dates need not be computable from their past values.
+
+For necessity take checkpoints of bounded width. Retain the reachable
+states only and label them in a common finite set $Q$. An edge between
+successive checkpoints represents a possible finite sequence of
+choices. Mark it successful at level $p$ on $A$ when some such sequence
+contains a displayed panel passing the comparison for that margin.
+There are only finitely many possible displays per date. These events
+are local and increasing once the path is fixed. A suffix path from
+a reachable state can be prefixed by any path reaching it.
+
+Colour each pair of checkpoints by the relation on $Q$ of possible
+transitions between them. By infinite Ramsey, on an infinite
+subsequence this relation is the same $L$ for every forward pair.
+In each new block use the single event
+\[
+  \exists x,y\in Q\quad
+  \text{a successful path goes from $x$ to $y$ and } (y,x)\in L.
+\]
+An infinite path with infinitely many successes gives infinitely many
+such blocks by repeating an entrance and exit pair. Conversely choose
+infinitely many nonadjacent such blocks with the same pair. Bridge
+each exit to the next entrance using $L$. This gives one infinite
+path with infinitely many successes. Hence these increasing local
+events are sound, so Theorem~\ref{th:fixed} applies.
+\end{proof}
+
+\newpage
+\section{What the readings alone can establish}\label{sec:sharp}
+
+\mh{A quantitative prediction} Keep any sequence of displays made by
+the switch, even with arbitrary replies. If, on infinitely many dates,
+every cell measures at least $1/2+\eta$ on a set $B$, then
+\[
+                 m(B)\le\floor{\frac{1}{2\eta}}.
+\]
+For $\eta=1/(2m)$ this is attained by $B=m\N$ with truthful replies.
+The conclusion allows a separate forward translation of each cell.
+If a hit can mean that a point of $B$ lies anywhere from $0$ to $b$
+places to the right, the bound increases by at most $2b$. Indeed,
+apply the bound to the set of allowable starts. A recurring difference
+of starts yields one for $B$ within $b$, by finite pigeonhole.
+Remove $b$ positions at each end of a proposed interval.
+
+\mh{A sharp adversarial test} Take separated pairs of positive
+lengths, every length appearing infinitely often and the gaps
+\emph{between} pairs tending to infinity. Call their union $A$.
+Then $D(A)=\Z$. On its truthful stream infinitely many panels are
+entirely filled. Select such dates inductively, each time starting
+past every original pair touched at earlier dates. Theorem~\ref{th:main}
+allows this.
+
+From each displayed panel at the selected dates keep every other
+site in increasing order and let $B$ consist of these retained sites.
+Each cell has even length and the cells occur in order, so its score
+on $B$ is exactly one half. No original pair survives. Its two
+members would have been consecutive in the ordered display.
+Thus $D(B)=\{0\}$. This proves that even the frozen data from a
+perfectly responding input can give false positives at a non-strict
+half threshold.
+
+\mh{Unknown erasures} In contrast, any corruption that leaves
+at least three of every four sites in each cell on infinitely many
+of those dates forces $m(B)\le2$. The set of occupied sites may
+be selected after examining all the panels. The general
+bound of two is sharp. For instance, take the displays produced by
+the even integers. Infinitely many have at least three quarters of
+every cell even, while the even integers themselves have width two.
+No control of the locations of the missing sites is assumed.
+
+\newpage
+\section{Running the test on finite data}\label{sec:compute}
+
+\mh{Literal version} Use
+$\langle a,b\rangle=b^2+a$ for $a<b$ and $a^2+a+b$ otherwise.
+This is the pairing of Lean's \mf{Nat}. Decode $n$ as
+$\langle\langle p,q\rangle,c\rangle$. Put $t=1+\max(p,q)$.
+This leaves the code $c$ for the placements.
+
+To read a stream of codes, unpair the integer, output the first
+component and continue on the second. Use nested streams for cells,
+their $t$ blocks, and the block data. In one block split the code
+into the free pair code and a stream of fixed pair codes. For a pair
+decode $(a,b)$ and use the least allowed site plus $a$ on the left,
+with the required spacing on the right, or $b+1$ for the free pair.
+The first allowed site is $t$, and each new one is one beyond the
+last site used. This enumerates every finite legal placement.
+The proposal order is inefficient but makes the switch especially
+simple to audit.
+
+\mh{Faster finite optimization} To ask whether \emph{some} legal
+panel of depth $t$ meets level $p$ within $N$ bits, optimize one
+cell at a time. For a cell with $s$ slots the required number of
+hits is $H=\ceil{s(p+1)/\max(1,p)}$. For each $0\le h\le H$
+keep the earliest free site after earning at least $h$ hits so far.
+For each next spacing try paying zero, one or two hits. Use the
+earliest finishing feasible pair and minimize over predecessor
+credits. Extra hits may be discarded. Thus an earlier finishing
+state can always replace a later one of the same credit. Apply the
+same argument at cell boundaries, keeping just the earliest finish
+at credit $H$. This proves the dynamic program by induction.
+
+For $s_i$ slots in cell $i$, the number of transitions is
+$O(\sum_i s_i^2)$. With sorted lists of occupied sites and of
+two-hit starts for each required spacing, each transition takes
+$O(\log(N+2))$ time. The lists take $O(N)$ preprocessing per spacing.
+The program returns the actual sites for direct counting.
+
+\mh{Limitation} A finite fit can disappear as a predictor of the limit.
+Any observed word can continue by all zeros or all ones.
+The accelerated search optimizes a finite instance. To use it on a
+stream, revisit every $(p,t)$, $t>p$, on longer and longer prefixes.
+At each visit take any successful layout returned by the optimization
+if it makes a depth record at $p$, and the reserve otherwise.
+The proof on page~4 applies verbatim because any witness fits in
+some finite prefix. In this faster version the proposal itself depends
+on the input, so it does not have the one-bit communication guarantee.
+
+\newpage
+\section{Relation to other criteria and proof scope}
+
+A missing interval eventually forbids pairs in a whole tail.
+This elementary fact underlies the window test and the present
+upper bound. We claim no novelty for it. In particular,
+AfwAllah \cite{af} used consecutive spacings in a Sidon packing
+criterion. The present condition uses only a stream of finite
+counts on the input. Its additional conclusions concern what
+\emph{every} feedback stream certifies, whether a single scheme
+works on all inputs, and the sharp costs in observations and state.
+The lower bounds do not depend on the pair design of Section~2.
+
+Earlier work \cite{sel} treated lower quotas on one list made from
+a reference set. The switch here commits irrevocably at finite
+dates. It need not find a good reference or guess a bound.
+Measuring the minimum over a growing panel and taking the upper
+limit are both material to the result. The source of difficulty
+in a finite decision remains. Our claim is a sufficient condition
+for the main question \cite{fc}, with an exact converse, subject
+to the mathematical judgement called for there.
+
+\mh{Formal scope} \mf{LawAudit.lean} proves the main answer at the
+pinned signature via \mf{LawDirect}, the exact rational bounds,
+transfer under translations and tolerance, and the budget dichotomy
+for finite lists. It also checks the fixed-observation obstruction
+and the finite-state argument for a finite set of checkpoint labels.
+The passage to physical checkpoints, the weighted extension,
+the real upper-limit notation, the boundary examples and the
+accelerated algorithm are explained here. They are separate from
+the Lean proofs. The later progression variant of the formal file
+is outside this note.
+
+\begingroup\footnotesize
+\renewcommand{\refname}{References}
+\begin{thebibliography}{6}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, 1980, p.~50.
+\bibitem{fc} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}{Formal Conjectures, Erd\H{o}s 332}, main question, revision \mf{dcfa7ca}.
+\bibitem{af} F.~AfwAllah, \href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}{A Sidon packing criterion for recurrent differences}, 21 December 2026.
+\bibitem{anon} Anonymous, \href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion theorem for sparse sets}, 25 December 2026, Theorem 4.1.
+\bibitem{barrier} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/a0f4047b7fef3976de205362b9b085ea607e6676/Results.lean}{Sparse separation and $\SSS$ completeness}, 27 December 2026.
+\bibitem{sel} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/tree/773ec942427ca4b1b302681217249640e9722089/selection}{Selection from finite prefixes}, 31 December 2026.
+\end{thebibliography}
+Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+
+\end{document}

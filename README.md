@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**31 December 2026 · One bit of feedback for recurring differences** · [Paper](absolute/ABSOLUTE.pdf) · [Lean statements](absolute/LawAudit.lean#L9-L92) · [Guide and code](absolute/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/absolute.yml)
+
+One fixed procedure uses finite membership counts on the input alone. A switch receives one comparison bit per date and keeps one of two preassigned panels. A strict majority with a uniform margin on infinitely many dates characterizes bounded gaps and determines the best width. The paper gives sharp limits on the number of simultaneous counts and on persistent memory. This is a proposed answer to the main question.
+
 **31 December 2026 · Common recurring differences** · [Paper](intersections/INTERSECTIONS.pdf) · [Lean audit](intersections/HallAudit.lean#L9-L92) · [Guide and scope](intersections/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/intersections.yml)
 
 We determine when reference lists can force bounded gaps in the intersection of several recurring difference sets. A single positive-fraction list works for every finite family whenever such a list exists for one input. At a strict lower fraction of one third on two inputs, rank six suffices and rank five can fail. The machine proof covers lists. The weighted and disjoint cases, including all possible separations between the two optimal thresholds, are written results.
