@@ -1,0 +1,629 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Sampling rules for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Sampling rules for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.14}\setlength{\parskip}{3pt}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RR}{R}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\Adm}{\mathcal I}
+\newcommand{\hits}{\operatorname{hits}}
+\newcommand{\price}{\alpha}
+\newcommand{\cnt}{\#}
+\newcommand{\trap}{\mathcal T}
+\newcommand{\test}{\mathrm{Fit}}
+\newcommand{\lab}[1]{\par\smallskip\noindent{\small\color{teal}\textbf{Lean}\enspace\texttt{#1}}\par}
+\newcommand{\blank}{\vspace{3pt}}
+\newcommand{\thalf}{\tfrac12}
+\newcommand{\blue}[1]{{\color{teal}\textbf{#1}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Which sampling rules force bounded\\[4pt] gaps in recurring differences?\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+
+\noindent Write $D(A)$ for the integers with infinitely many representations
+as $a-b$ with $a,b\in A\subseteq\N=\{0,1,\ldots\}$. Write $m(A)$ for the
+least $m\ge1$ such that every integer interval $[z,z+m)$ meets $D(A)$,
+with $m(A)=\infty$ if there is none.
+
+\mh{A sufficient condition} Fix the single computable increasing
+list $e_0,e_1,\ldots$ constructed in Sections~\ref{sec:graph}--\ref{sec:color}.
+For some integer $b\ge0$, suppose
+\begin{equation}\label{simple}
+ \liminf_{n\to\infty}\ \max_{t\in\N}
+ \frac1n\cnt\{j<n:A\cap[t+e_j,t+e_j+b]\ne\varnothing\}>\thalf .
+\end{equation}
+Then $m(A)<\infty$. This tests individual locations in $A$. The shifts
+can differ at every $n$. A set with bounded gaps is called syndetic. Every set of positive upper Banach density
+passes. The list itself has zero upper Banach density.
+
+Even with $t=b=0$ the strict half is sharp. For example,
+let someone else delete one point from each successive quartet
+of the list. \emph{Every choice works.} Yet with exactly the same counts
+$3j$ at every checkpoint $4j$, the optimal width can be any positive
+integer. There is no common width to certify.
+
+\mh{General result} We classify all increasing lists and all lower
+bounds on their prefix counts, up to sublinear error, that suffice for
+Erd\H{o}s problem~332 \cite{eg,fc}. The test depends only on the proposed
+rule. It is exact even when the allowed width depends on the input.
+Allowing independent shifts and any fixed tolerance leaves the
+classification unchanged. Every good input satisfies some sound rule.
+
+For a finite decision, give a B\"uchi automaton constraining the
+raw membership bits or the quartet masks. Theorem~\ref{finite}
+decides whether its hypothesis suffices for \emph{every} input it
+allows, even if it admits uncountably many inputs.
+
+We also classify systems for simultaneous recurrence, prove a
+descriptive complexity obstruction to a universal algorithm, and
+give an independent weighted extension in \emph{Prices for simultaneous
+sampling constraints}. The mathematical question is open-ended.
+We specify exactly the hypotheses covered by each assertion.
+\newpage
+\section{The classification}\label{sec:class}
+Fix any strictly increasing $e:\N\to\N$ and any $L:\N\to\N$.
+The \emph{fixed rule} requires
+\begin{equation}\label{quota}
+ \hits_A(n)=\cnt\{i<n:e_i\in A\}\ \ge L(n)-o(n).
+\end{equation}
+Precisely, for each positive $k$ one has
+$kL(n)\le k\hits_A(n)+n$ for all sufficiently large $n$. There is
+no monotonicity assumption on $L$. For $0\le a\le1$ and $L(n)=\lfloor an\rfloor$
+the rule asks for lower relative density at least $a$ on this list.
+
+In the \emph{moving rule}, replace the fixed count by the maximum
+number of hits over translations $t\ge0$ of that prefix. The
+\emph{flexible rule} also allows some fixed $b\in\N$. Only the
+positive direction of displacement is needed. A point may serve
+several sample sites. Each site contributes at most one.
+
+\mh{Testing a proposed rule} For a finite set $F$ of positive
+integers, form the graph on $0,\ldots,n-1$ joining $i<j$ when
+$e_j-e_i\in F$. Let $\price_F(n)$ be its independence number.
+These are finite computations on the list alone. For $T\subseteq\pos$ set
+\begin{equation}\label{fit}
+ \test(T)\quad\Longleftrightarrow\quad
+ \forall r\ge1,\qquad
+ \price_{T\cap[1,r]}(n)\ge L(n)-o(n).
+\end{equation}
+A set of positive integers is thick if it contains intervals of
+every finite length. All intervals below have integer endpoints.
+
+\begin{theorem}\label{class}
+The following are equivalent.
+\begin{enumerate}
+\item Every $A$ satisfying the fixed rule has $m(A)<\infty$.
+\item The same holds for the flexible rule.
+\item No thick $T\subseteq\pos$ satisfies \eqref{fit}.
+\end{enumerate}
+For a prescribed width $m\ge1$, the fixed and moving rules force
+$m(A)\le m$ exactly when \eqref{fit} fails for every
+$T=[z,z+m)$ with $z\ge1$. With tolerance $b$, this particular test
+guarantees width at most $m+2b$.
+\end{theorem}
+\noindent For infinite $A$, $D(A)$ is symmetric and contains zero.
+A positive recurring difference already implies these two properties. Reflection
+of negative intervals therefore justifies testing positive intervals,
+even for exact widths. For finite $A$ the recurring set is empty.
+For a fixed $F$ of largest element $r$, the graph computation needs
+only a record of the selected sites within distance $r$ of the next
+site, keeping the best cardinality per record. The outer quantifiers
+in \eqref{fit} are essential. Section~\ref{sec:hard} explains this.
+\lab{all\_profiles, one\_width, variable\_positions, to\_width}
+\newpage
+\section{One set for all prefixes}
+Write $R(A)=D(A)\cap\pos$. The difficulty is that optimal finite
+selections need not agree across different lengths or different graphs.
+
+\begin{theorem}\label{real}
+For every $T\subseteq\pos$, \eqref{fit} holds if and only if there
+exists a single $B\subseteq\{e_i:i\in\N\}$ satisfying \eqref{quota}
+with $R(B)\cap T=\varnothing$. Necessity holds even if some $A$
+satisfies just the moving rule and avoids $T$ in $R(A)$.
+\end{theorem}
+\begin{proof}
+Fix $r$ and put $F=T\cap[1,r]$. If $R(A)$ avoids $F$, after a
+cutoff $C$ no two points of $A$ have separation in $F$. For every
+shift $t\ge0$, remove the first $C$ indices from the hits of the
+shifted list. The remaining hits are independent, since $t+e_i\ge i$.
+Losing $C$ points is harmless in \eqref{fit}.
+
+Conversely, let $r_j$ be the greatest $k\le j$ such that
+\[
+  k L(n)\le k\price_{T\cap[1,k]}(n)+n
+   \qquad\text{for every } n\ge j^3 .
+\]
+Zero qualifies. The sequence is nondecreasing and tends to
+infinity by \eqref{fit}. In $[j^3,(j+1)^3)$ discard its first
+$r_j$ indices. In the rest take a largest independent set for
+$T\cap[1,r_j]$. Let $B$ contain exactly the corresponding $e_i$.
+
+If a selected upper index lies in block $j$, the separation to
+any selected point in an earlier block exceeds $r_j$. This uses
+$e_v-e_u\ge v-u$. Within the block the graph handles the same
+distances. Thus each $d\in T$ has only finitely many representations.
+
+For $j^3\le n<(j+1)^3$, restrict a single optimum for
+$T\cap[1,r_j]$ on the first $n$ indices to each earlier trimmed
+block. Each restriction is admissible there, by monotonicity of $r_j$.
+The discarded indices cost at most $j^2$ in total, the unfinished
+block at most $3j^2+3j+1$. Hence
+\[
+ \hits_B(n)\ge \price_{T\cap[1,r_j]}(n)-(4j^2+3j+1)
+ \ge L(n)-n/r_j-O(j^2)
+\]
+once $r_j>0$. This gives the entire profile, including equality
+at a critical lower density.
+\end{proof}
+\lab{single\_profile, schedule, track, realize, finite\_test}
+\newpage
+\section{Moving the samples and changing the goal}
+\begin{proof}[Proof of Theorem~\ref{class}]
+Theorem~\ref{real} gives the fixed and moving assertions by taking
+$T$ to be the missing positive differences, or a single missed
+interval in the prescribed-width question. Conversely a thick $T$
+passing \eqref{fit} gives a counterexample already in the fixed class.
+
+For the flexible rule let $A_b=\{u\ge0:A\cap[u,u+b]\ne\varnothing\}$.
+Then $A_b$ satisfies the moving rule. For $d\in D(A_b)$ choose
+a representation with arbitrarily large endpoints and replace each
+by a point of $A$ up to $b$ above it. At least one integer in
+$[d-b,d+b]$ recurs. Apply the width-$m$ conclusion for $A_b$ at
+$z+b$ to get width $m+2b$ for $A$.
+\end{proof}
+
+\mh{How much do the rules determine?}
+Let $I$ be any index set. For each $i\in I$ give a list $e^i$
+and a profile $L_i$, and write $\test_i$ for the resulting test.
+Let $Q$ be any property of a family of subsets of $\pos$ preserved
+when any or all of the subsets are enlarged.
+
+\begin{theorem}\label{objective}
+All families $A_i$ meeting their respective rules have
+$Q((R(A_i))_{i\in I})$ if and only if
+\begin{equation}\label{p}
+ \forall (T_i)_{i\in I},\quad
+ \bigl(\forall i,\ \test_i(T_i)\bigr)
+ \ \Longrightarrow\ Q((\pos\setminus T_i)_{i\in I}).
+\end{equation}
+This holds both for fixed positions and for independently moving
+samples, with zero tolerance.
+\end{theorem}
+\begin{proof}
+For sufficiency take $T_i=\pos\setminus R(A_i)$ in
+Theorem~\ref{real}. Conversely choose its realizations $B_i$
+independently. Then $R(B_i)\subseteq\pos\setminus T_i$, which
+proves \eqref{p} by monotonicity.
+\end{proof}
+
+For the finite intersection in Erd\H{o}s and Graham \cite[p.~50]{eg},
+the criterion is that no union $\bigcup_i T_i$ with each
+$\test_i(T_i)$ be thick. For nonemptiness require that no such
+union equal $\pos$. For divergence of the reciprocal sum ask that
+the complement of every such union have divergent reciprocal sum.
+Positive \emph{lower} density works as well. Existence of an ordinary
+density is not upward closed.
+One cannot add arbitrary tolerance to this theorem. See page~9.
+\lab{arbitrary\_objective, all\_fixed, all\_moves}
+\newpage
+\section{How far the classification reaches}\label{sec:reach}
+A \emph{majority} on $e$ means $\liminf_n\hits_A(n)/n>1/2$.
+Its moving and flexible versions use the corresponding counts.
+The class of fixed majorities is the union, over integers $p\ge1$, of the fixed
+rules with $L(n)=\lfloor(p+1)n/(2p)\rfloor$. Theorem~\ref{class}
+therefore also gives the full flexible version of every fixed
+majority implication to bounded gaps.
+
+\begin{theorem}\label{cover}
+For $m\ge1$, all fixed majorities on $e$ have width at most $m$
+if and only if
+\begin{equation}\label{half}
+ \forall z\in\pos,\qquad
+ \liminf_n \price_{[z,z+m)}(n)/n\le\thalf .
+\end{equation}
+Every $A$ with $m(A)\le m$ is a majority on some such $e$.
+Further, for any upward closed $Q$ in Theorem~\ref{objective}, every
+family satisfying $Q$ on its recurring sets is covered by a system
+of rules satisfying \eqref{p}.
+\end{theorem}
+
+\begin{proof}
+For a finite forbidden set the capacity stabilizes in $r$.
+The fixed-width test of Theorem~\ref{class} applied to each $p$
+gives \eqref{half}.
+
+For the stronger preservation statement take a single $A$.
+If $R(A)$ is empty use $L=0$. Otherwise list the members of
+$R(A)$, each infinitely often, as $d_0,d_1,\ldots$. To form $e$,
+append at stage $j$ exactly
+\[
+  (j+1)(s_j+1)\quad\text{pairs,}\qquad
+  s_j=\text{number of pairs previously appended}.
+\]
+Each pair consists of two points of $A$ at distance $d_j$, past
+everything used so far. The last stage occupies a proportion
+tending to one of the prefix at its end. For each $d\in R(A)$
+the liminf in \eqref{half} with forbidden set $\{d\}$ is therefore
+at most $1/2$. This gives the claimed width coverage. It also shows
+that with $L(n)=\lfloor3n/4\rfloor$ every $T$ satisfying \eqref{fit}
+avoids $R(A)$. Apply this separately in each coordinate of $Q$.
+\end{proof}
+
+\noindent This argument uses the conclusion to prove coverage.
+The application below fixes a single list \emph{before} any input
+is given. No choice from $R(A)$ is needed to apply it.
+\lab{sharp\_half, cover\_at\_width, single\_preservation, all\_goals}
+\newpage
+\section{Building a rule once for every input}\label{sec:graph}
+Use a nonempty graph $G$ on the positive integers. Ordered edges and
+loops are allowed. A set is independent if no edge has both ends in it.
+List all edges $(x_t,y_t)$, each infinitely often. There is a computable
+choice if membership in $G$ is decidable and one edge is known.
+
+\mh{The list $e$} At stage $t$ append $(t+1)(s_t+1)$ quartets, where
+$s_t$ is the number of earlier quartets. A quartet is two successive
+pairs. The first pair has distance $x_t$ and the second $y_t$.
+Start at zero. After pair number $i$, numbered from zero, the next
+pair starts at least $i+1$ beyond its right endpoint. Use equality
+unless additional sparsity is desired. In particular $e_i\ge g(i)$
+can be imposed for any prescribed $g$. This construction always
+has zero upper Banach density. For each $K$ every sufficiently late
+interval of length $K$ meets at most one pair.
+
+\begin{theorem}\label{graph}
+Every fixed majority on $e$ has bounded gaps in its recurring
+differences if and only if $G$ has no thick independent set. The
+same equivalence holds for the flexible majority \eqref{simple}.
+All fixed majorities have width at most $m$ if and only if every
+positive interval of length $m$ contains both ends of an edge.
+
+If each positive integer occurs as the first entry of an edge,
+the possible sets $\pos\setminus R(A)$ on fixed majorities are
+\emph{exactly} the independent sets. Each can be realized by
+taking exactly three points per quartet.
+\end{theorem}
+\begin{proof}
+If both ends $x,y$ of an edge are missing, sufficiently late
+quartets of that type contribute at most two points apiece.
+Their stages dominate arbitrarily long prefixes, contradicting
+a strict lower majority.
+
+Conversely, given an independent $T$, keep both left endpoints.
+If $x_t\in T$, keep the right endpoint of the second pair.
+Otherwise keep the right endpoint of the first. All intact pairs
+avoid $T$. Each fixed distance between distinct pairs occurs only finitely often. Every $d\notin T$
+occurring as a first entry now recurs. In particular an independent interval gives a bad
+example at that width even without the first-entry hypothesis.
+This proves all fixed statements, and Section~\ref{sec:reach} gives the flexible assertion.
+\end{proof}
+\noindent Keeping just the two left endpoints gives density $1/2$
+and $R(A)=\varnothing$. Thus the strict inequality matters.
+\lab{graph\_test, uniform\_test, attainable, exact\_threshold, mobile\_graph}
+\newpage
+\section{The same readings and every possible width}\label{sec:color}
+We specify the list in \eqref{simple}. To fix conventions let
+$u(t)=(a,b)$ be given by $s=\lfloor\sqrt{t}\rfloor$ and $r=t-s^2$,
+\[
+   u(t)=\begin{cases}(r,s)&r<s,\\(s,r-s)&r\ge s.\end{cases}
+\]
+This is a bijection from $\N$ to $\N^2$. Colour the integers starting
+at zero by concatenating, for $t=0,1,\ldots$, one zero and then
+$\ell_t$ copies of $\ell_t$, where $\ell_t=1+u(t)_1$ and the
+subscript denotes the first coordinate. The sequence starts
+\[
+  0,\ 1,\ 0,\ 1,\ 0,\ 2,\ 2,\ 0,\ 2,\ 2,\ 0,\ 1,\ 0,\ 2,\ 2,\ 0,\ 3,\ 3,\ 3,\ldots .
+\]
+Join positive integers of different colours in both orders. At
+stage $t$ of Section~\ref{sec:graph} take $u(u(t)_1)+(1,1)$ if
+it is an edge, and $(1,2)$ otherwise. Every edge occurs infinitely
+often. This specifies $e$ completely with the minimum spacings there.
+
+An independent set lies in one colour. Colour zero has isolated
+occurrences. Each colour $a>0$ has runs of length exactly $a$,
+arbitrarily far out. Hence no colour is thick. Theorem~\ref{graph}
+proves \eqref{simple} sufficient.
+
+\mh{Exact separation} To realize $m(A)=m+1$ for any $m\ge0$,
+take $T$ to be $m$ consecutive sites inside a run of colour
+$m+1$. The construction in Theorem~\ref{graph} makes those
+precisely the missing positive differences. Thus for \emph{one}
+fixed $e$, even if the data supplied are
+\[
+       \hits_A(4j)=3j\quad(j\ge1),
+\]
+they settle syndeticity while giving no finite upper bound at
+all for its width. No particular positive difference is forced
+either. Any chosen singleton can be $T$. The decisions can be
+made by an adversary after the list is fixed.
+
+\mh{A finite input check} For a device that reads one symbol per
+quartet and outputs a four-bit mask, check that every reachable
+transition outputs at least three ones. That certificate works for
+all infinite input streams. It does not need eventual periodicity,
+a probability model or access to the stream.
+\lab{one\_absolute\_rule, palette\_range, color\_thin, full\_run}
+\newpage
+\section{What the sample hypothesis buys}
+\begin{proposition}\label{banach}
+For every increasing list $e$, positive upper Banach density of $A$
+implies \eqref{simple}. For the list of Section~\ref{sec:color}
+the implication is strict. The constant $1/2$ cannot be replaced
+by a smaller one even with moving samples and tolerance.
+\end{proposition}
+\begin{proof}
+Put $\delta=d^*(A)>0$. The supremal fraction of hits in an interval
+of length $h$ tends to $\delta$ by subadditivity. Fix $0<\eta<\delta/4$.
+Choose $h$ so that every $h$-block has at most $(\delta+\eta)h$
+points. In arbitrarily long intervals of length divisible by $h$
+with density at least $\delta-\eta$, at least
+$(\delta-\eta)/(\delta+\eta)$ of their $h$-blocks have a hit.
+Moving the interval back by $h$, each corresponding block is now
+entirely in $A_{2h}$, up to loss of at most the initial $h$ sites at
+zero. Thus $d^*(A_{2h})>1/2$.
+
+For any finite sample, average its translated proportion in $A_{2h}$
+over starting points $t$ in such a long interval. Shifting that
+interval by any one of the sample offsets changes the count by
+a bounded amount for this fixed sample. A loss of $2e_{n-1}$
+per offset suffices. The maximum is therefore
+at least $d^*(A_{2h})$, by using intervals approaching that density.
+This proves the claim. The list itself and its left endpoints
+give strictness and sharpness by Section~\ref{sec:graph}.
+\end{proof}
+
+\mh{A computable input with undecidable $R(A)$}
+Index the positive sites of colour one in increasing order as
+$d_0,d_1,\ldots$. At stage $t$ use the deletion rule on page~6,
+temporarily declaring $d_i$ missing if machine $i$ has not halted
+on empty input in its first $t$ steps. Keep all other labels
+out of the temporary missing set. Each quartet keeps three points,
+so $m(A)<\infty$ without knowing any halting answers.
+Each nonhalting $d_i$ is always excluded, including as a second
+label since the first then has another colour. Every other positive label
+eventually recurs as an intact first pair. Computing membership in $A$
+only requires simulation through the finite stage containing a queried
+site or the first stage past it.
+This proves undecidability. The width is two since the missing
+labels are isolated and nonempty. The example uses a standard
+enumeration containing a nonhalting machine.
+\newpage
+\section{Two further distinctions}
+\mh{Common differences} For the specific list of Section~\ref{sec:color}
+let $A_1,\ldots,A_h$ each have a moving majority with \emph{zero}
+tolerance. The intersection $\bigcap_i D(A_i)$ has bounded gaps.
+Indeed each missing set lies in one colour. The edge argument
+still works after shifting a prefix, since a fixed finite cutoff
+costs at most that many sites for any nonnegative shift.
+
+The union of finitely many colours is not thick. If $K$ bounds
+the chosen colours, group the colour blocks by
+$s^2\le t<(s+1)^2$. Once $s>K$, their positive run lengths in
+that group begin with $1,\ldots,s$, followed by $s+1$ repeated
+$s+1$ times. Only the first $K$ runs can contribute positive
+chosen colours. The interspersed zeros add at most $K+1$ consecutive
+separator sites to such a stretch. The remaining zero sites are
+isolated. The finitely many earlier groups add a finite bound.
+The complement of the chosen colours even contains intervals of
+any length $q\ge1$ with bounded waiting time. Trim $q$ sites from
+both ends of a sufficiently long interval. In the rest there is a site
+of colour greater than $K+q$, by the same argument. Its run supplies
+$q$ sites in the original interval. Thus one may intersect further with a syndetic set of width $q$.
+
+\mh{Failure of a packing hypothesis} To see that the method can
+go beyond packing, use instead a colour zero on
+\[
+       P=\{4^j-4^i:0\le i<j\}
+\]
+and colour $1+\lfloor\log_4 d\rfloor$ on other positive $d$.
+Zero has isolated sites (they are multiples of three), all other
+colours are finite. The same majority result holds, with no common
+bound since $[4^k,2\cdot4^k)$ is disjoint from $P$ for every $k$.
+Realize the missing set $P$ by the rule of Theorem~\ref{graph}.
+Then $A+4^i$ have pairwise finite intersections. This excludes
+even the assumption that there is no infinite packing of translates
+modulo finite sets \cite{epad}. This is a different example from
+the one on page~7.
+
+\mh{Why tolerance is separate} A common tolerance need not preserve
+a common recurring set. Using the same list, round each pair to have
+even separation for one input and odd separation for another by
+adding zero or one to its right endpoint. Both satisfy \eqref{simple}
+with $b=1$. The cross-pair separations still tend to infinity and
+their recurring sets have only zero in common.
+\newpage
+\section{An exact finite test for hypotheses on the input}\label{omega}
+Here is a test of the hypothesis itself, given by a finite graph.
+Take a nondeterministic B\"uchi automaton with an initial state,
+a set of accepting states and a symbol on each edge. It accepts if
+some infinite path from the initial state reads the input and visits
+accepting states infinitely often. There are no silent transitions.
+Consider either reading of a set $A$.
+\begin{enumerate}
+\item Read all its membership bits in order. Call the symbol $0$ bad.
+\item Read only the quartet masks on the fixed list of page~7.
+Call a mask bad when neither of its two pairs is intact. All
+membership bits off the list are unrestricted.
+\end{enumerate}
+
+\begin{theorem}\label{finite}
+In each reading, \emph{every} accepted set has syndetic recurring
+differences if and only if no reachable strongly connected component
+meeting the accepting set contains a directed cycle of bad edges.
+The cycle itself need not visit an accepting state.
+\end{theorem}
+
+\begin{proof}
+Every accepting path eventually stays in a reachable component that
+meets the accepting set.
+In the absence of a bad cycle, every sufficiently late stretch of
+as many edges as there are states has a good edge. In the first
+reading the input set then has bounded gaps, which implies the
+conclusion by taking differences from arbitrarily late members.
+In the second, each sufficiently long stage contains an intact
+pair. Thus at least one label of each edge of the colour graph recurs,
+since each edge gets infinitely many stages. Page~7 applies.
+
+Conversely, reach the bad cycle. From a vertex on it fix a
+positive-length closed walk in the component visiting an accepting
+state. Repeat the bad cycle, occasionally inserting the walk.
+In the first reading let the gaps between walks tend to infinity.
+Only differences within one copy of the fixed walk can recur,
+so the recurring set is finite.
+
+In the second reading choose successively later stages whose
+two labels both exceed $j$ for the $j$th excursion. Each selected
+edge recurs in arbitrarily long stages. Allow room for one cycle
+and the walk, so the walk fits entirely inside the stage. Set all
+bits off the list to zero. Intact pairs occur only on these walks
+apart from a finite prefix. Their lengths tend to infinity, as do
+cross-pair distances. No positive difference recurs.
+\end{proof}
+\noindent The single-state rule allowing just masks $1100$ and $0011$
+passes at exactly one half. Every width still occurs by keeping
+just the intact pair in the construction on page~6. Adding a loop
+labelled $1010$ defeats the guarantee.
+
+\newpage
+\section{A limit on classifying the rules}\label{sec:hard}
+\begin{theorem}\label{hard}
+In the space of strictly increasing lists with its product subspace topology, the property that every
+fixed majority has bounded gaps in its recurring differences is
+coanalytic-complete. The same holds for the flexible majority, and
+for the single lower relative density threshold $\ge3/4$ with fixed
+positions or with the flexible rule.
+\end{theorem}
+\begin{proof}
+Failure is witnessed by an input $A$ subject to Borel conditions,
+so is analytic. We give a continuous reduction from the absence
+of an infinite clique in a countable graph $H$. This is a standard
+coanalytic-complete problem. Indeed, code finite sequences by
+integers and join distinct comparable nodes of a tree on $\N$,
+leaving other vertices isolated. An infinite clique exists exactly
+when the tree has an infinite branch. Use the classical completeness
+of ill-foundedness \cite[Theorem~27.1]{kechris}.
+
+Partition the naturals into consecutive blocks $[s_i,s_{i+1})$,
+where $s_0=0$ and $s_{i+1}=s_i+(i+1)(s_i+1)$. Write $v(d)$ for
+the block index. On positive integers use the graph
+\[
+ G(x,y)\ \Longleftrightarrow\
+ x=1\ \text{or}\ y=1\ \text{or}\
+ \big(v(x)\ne v(y)\ \text{and}\ \neg H(v(x),v(y))\big).
+\]
+The guard at $1$ includes a loop. A thick independent set visits
+infinitely many distinct blocks, whose indices make a clique.
+Conversely an infinite clique gives whole blocks of unbounded sizes,
+after dropping those meeting $\{0,1\}$. Their union is independent.
+
+Use $G$ in Section~\ref{sec:graph}, generating potential edges
+as on page~7 and using $(1,1)$ as fallback. Each finite output
+prefix depends on finitely many edge bits of $H$. This proves
+continuity. When a thick independent set exists, the negative
+witness keeps exactly three points per quartet. Otherwise every
+flexible majority works. This proves all four claims.
+\end{proof}
+\lab{code\_iff, clique\_obstruction, robust\_clique}
+\noindent The reduction is also effective on decidable graphs. Even
+on computable lists there is no decision procedure uniform in a
+program for the list. For instance, a program can join $i<j$ iff
+a fixed machine has not halted in $j$ steps, and symmetrize.
+\newpage
+\section{Scope, comparisons and formal checks}
+The original question asks how far a density hypothesis can be
+weakened \cite{eg}. Positive upper Banach density, packing
+arguments \cite{epad}, relative density on sparse sets \cite{bgll},
+and finite distance graphs \cite{dist} are important prior work.
+The anonymous paper \cite{anon} already constructs a sparse reference
+on which \emph{every} subset of positive lower relative density
+works, and gives a general threshold theorem for \emph{upper}
+relative density. We do not claim either result here.
+
+The difference in this paper lies in classifying arbitrary
+\emph{lower} profiles including critical equality. This requires
+one infinite witness working at all late prefixes. Moving each
+prefix independently gives exactly the same implications. The
+example with no uniform bound shows why checking only fixed
+widths misses some sufficient hypotheses. Our earlier count and
+path tests \cite{old} were criteria for individual sets.
+
+The family of rules covers every good input, but finding a suitable
+list for a given input is a separate issue. Theorem~\ref{hard}
+concerns recognition of \emph{rules}, not the Borel complexity of
+the original individual-set question. In particular we give no
+finite decision procedure for arbitrary inputs.
+
+\begingroup\small
+\mh{Verification} The public declarations are in
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/main/quotas/QuotaAudit.lean}{QuotaAudit.lean}.
+The majority comparisons use integer inequalities. The written
+proof for the fixed-width test includes the moving case.
+The Lean classification at prescribed width is for fixed positions. The reduction
+from cliques is formalized, while its continuous implementation and
+descriptive consequences are written arguments. The density,
+computability and intersection arguments on pages 8--9 and the automaton theorem on page~10 are written.
+The weighted paper is separate.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{eg} P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{Old and New Problems and Results in Combinatorial Number Theory}
+(1980), p.~50.
+\bibitem{fc} Formal Conjectures,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s 332}, main question, revision \texttt{dcfa7ca}.
+\bibitem{epad} Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/332}{report on problem 332}.
+\bibitem{bgll} P.-Y.~Bienvenu, J.~T.~Griesmer, A.~N.~Le and T.~H.~L\^e,
+\emph{Intersective sets for sparse sets of integers}, ETDS 45 (2025), 1370--1402.
+\bibitem{dist} J.~M.~Carraher, D.~Galvin, S.~G.~Hartke, A.~J.~Radcliffe and
+D.~Stolee, \href{https://arxiv.org/abs/1401.7183}{On the independence ratio of distance graphs}.
+\bibitem{anon} Anonymous,
+\href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion
+theorem for sparse sets}, 25 Dec 2026, Thms.~3.2 and 5.1.
+\bibitem{old} J.~Lopez and Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/tree/a804f619bc0b7ff0a4017f793064d5581c2e5675/signals}
+{Earlier criteria and their scope}, 31 Dec 2026.
+\bibitem{kechris} A.~S.~Kechris, \emph{Classical Descriptive Set Theory},
+GTM 156, Springer, 1995.
+\end{thebibliography}
+\noindent Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}

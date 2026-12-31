@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**31 December 2026 · Which sampling rules force bounded gaps?** · [Main paper](quotas/QUOTAS.pdf) · [Lean statements](quotas/QuotaAudit.lean#L8-L108) · [Finite decision and verification guide](quotas/README.md) · [Weighted companion](quotas/PRICES.pdf) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/quotas.yml)
+
+We classify all lower bounds on prefix counts along arbitrary increasing lists that suffice for every input. One fixed computable sparse list works after any deletion of one point per quartet, yet every finite optimal width occurs. A written finite test handles hypotheses given by Büchi automata. This is a proposed answer to an open-ended question. The guide separates the Lean results from the written arguments.
+
 **31 December 2026 · A count criterion for arbitrary sets** · [Rearrangement and exchange laws](signals/SIGNALS.pdf) · [Unweighted power sums](signals/WAVES.pdf) · [Lean targets](signals/SignalAudit.lean#L10-L53) · [Guide](signals/README.md) · [Lean replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/signals.yml)
 
 Three statistics of sliding counts recover the optimal signed width. At unit steps the least possible uniform bound on one plus four times the variance is exactly the square of that width. The paper also gives a single-point exchange criterion and computes width four on a family with undecidable recurring differences. This is a proposed answer to the open-ended main question. See the guide for the distinction between the formal results and the written proofs.

@@ -1,0 +1,393 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Prices for simultaneous sampling constraints},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Prices for simultaneous sampling constraints}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.14}\setlength{\parskip}{3pt}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\LP}{\mathrm{Price}}
+\newcommand{\word}{\{0,1\}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Prices for simultaneous sampling constraints\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[3pt]
+{\small Mathematical development, proofs and writing by Astra (OpenAI Codex)}
+\end{center}
+
+\noindent This note treats many observations of \emph{one} set $A$
+in Erd\H{o}s problem~332. The measurements may overlap, use different
+time scales, or reward patterns in finite windows. Independent
+optimization of each measurement can give the wrong answer. We
+prove a dual criterion with finite weighted tests, including at the
+critical threshold. It is a written proof, independent of the Lean
+replay in the companion paper \cite{main}.
+
+\section{What can be measured?}
+Identify $A\subseteq\N=\{0,1,\ldots\}$ with its binary sequence.
+For each row $i=1,2,\ldots$ prescribe
+\begin{itemize}
+\item weights $w_i(x)\in[0,1]$ for $x\in\N$, with
+$W_i(n)=\sum_{x<n}w_i(x)\to\infty$,
+\item a fixed integer $h_i\ge0$ and arbitrary functions
+$f_{i,x}:\word^{h_i+1}\to[0,1]$,
+\item targets $0\le b_i(n)\le W_i(n)$ with no regularity restriction.
+\end{itemize}
+Write $f_{i,x}(A)$ for the value on $A(x),\ldots,A(x+h_i)$ and set
+\[
+   S_i(n,A)=\sum_{x<n}w_i(x) f_{i,x}(A).
+\]
+Our hypothesis on the input is
+\begin{equation}\label{rules}
+   \forall i,\qquad S_i(n,A)\ge b_i(n)-o(W_i(n)).
+\end{equation}
+Only an individual error rate is required per row. Finite lists are
+included by repetition. Complementing the score gives upper bounds.
+The weights may have disjoint supports or coincide, and any row
+may be arbitrarily sparse. For example indicator weights and
+$f_{i,x}(A)=A(x)$ give simultaneous lower density tests on arbitrary
+lists. Local word frequencies can be specified exactly by paired
+upper and lower rows.
+\newpage
+\section{Finite prices}
+Write $R(A)$ for the positive integers occurring infinitely often
+as $a-b$ with $a,b\in A$. For finite $F\subset\pos$, let $X_F$
+consist of the binary sequences with no two ones at any separation
+in $F$.
+
+\mh{The test} Given $T\subseteq\pos$, say that $\LP(T)$ holds
+if for every finite $F\subseteq T$, $r\ge1$ and $\epsilon>0$,
+there is $N$ such that
+\begin{equation}\label{dual}
+  \max_{a\in X_F}\sum_{i,n}\lambda_{in} S_i(n,a)
+  \ \ge\ \sum_{i,n}\lambda_{in}\big(b_i(n)-\epsilon W_i(n)\big)
+\end{equation}
+for every nonnegative finitely supported array $\lambda$ on
+$i\le r$, $n\ge N$. Only rational prices are needed, by continuity
+for each support. Each maximum uses finite words. An admissible
+word extends by zeros and no score in the objective uses coordinates
+at or beyond $\max_{\lambda_{in}>0}(n+h_i)$. A zero array imposes
+no condition.
+
+\begin{theorem}\label{main}
+There is a single set $A$ satisfying \eqref{rules} and
+$R(A)\cap T=\varnothing$ if and only if $\LP(T)$ holds.
+Consequently \eqref{rules} forces bounded gaps exactly when
+$\LP(T)$ fails for every thick set $T$ of positive integers.
+\end{theorem}
+\noindent Here thick means containing arbitrarily long intervals.
+For the last assertion use symmetry of recurring differences and
+the fact that zero recurs for infinite inputs.
+
+\begin{proof}[Necessity]
+Fix $F,r,\epsilon$. Remove an initial segment of the ones in $A$
+containing all endpoints of all pairs at distances in $F$. This
+leaves a member of $X_F$ and changes each row by a bounded amount
+at every prefix. Since each $W_i$ diverges, for large enough $N$
+this one sequence meets all the relaxed targets for $i\le r$ and
+$n\ge N$. Taking nonnegative linear combinations proves \eqref{dual}.
+\end{proof}
+\mh{Why the converse takes work}
+The maximizer in \eqref{dual} may depend on all the prices. Even
+after separation gives probability laws, replacing the laws at a
+sequence of cutoffs could lose a positive fraction along intermediate
+prefixes. We first distribute those changes over many stages. We
+then separate blocks where every active weight has little mass.
+\newpage
+\section{Choosing the laws}
+Assume $\LP(T)$. For $j\ge1$ put $F_j=T\cap[1,j]$ and take $M_j$
+from \eqref{dual} at $F=F_j$, $r=j$, $\epsilon=1/j$.
+
+\begin{lemma}\label{law}
+There is a probability law $\mu_j$ on $X_{F_j}$ such that
+\[
+ \E_{\mu_j}S_i(n,a)\ge b_i(n)-W_i(n)/j
+ \qquad(i\le j,\ n\ge M_j).
+\]
+\end{lemma}
+\begin{proof}
+For any finite list of these inequalities take the convex hull of
+the attainable vectors of scores. This is the convex hull of a
+finite set. If disjoint from the target vector plus the nonnegative
+orthant, the two sets are strictly separated since one is compact
+and the other closed and convex. Orient the separating linear
+functional to be smaller on the hull. Its coefficients are
+nonnegative, since it is bounded below on the translated orthant.
+This contradicts \eqref{dual}. Thus a probability law satisfies
+any finite list. Exhaust the constraints and take a diagonal
+subsequence of laws along which every finite word probability
+converges. The limiting consistent distributions give the desired
+law. Violating any forbidden separation is a countable union of
+cylinder events of probability zero.
+\end{proof}
+
+\mh{Stage lengths}
+For each $k\ge1$ put
+\[
+  R_k=\max(k,h_1,\ldots,h_k),\qquad L_k=k^2(2R_k+1).
+\]
+Choose increasing $N_k\ge M_k$ with $N_{k+1}-N_k$ a positive
+multiple of $L_k$, and
+\begin{align*}
+ W_i(N_k)&\ge (2L_k)^4 && (i\le k),\\
+ W_i(N_{k+1})&\ge 2W_i(N_k) && (i\le k).
+\end{align*}
+Finitely many divergent nondecreasing sums are constrained at
+each step, so this is possible.
+
+On $[N_k,N_{k+1})$ mix the laws equally for
+indices $j\in J_k=\{\lceil k/2\rceil,\ldots,k\}$.
+Write $c_j(x)$ for the weight of $\mu_j$ at $x$, and use zero
+weights before $N_1$. For each $j$ its weight begins at $N_j$ at
+most $2/j$, never increases thereafter, and vanishes at $N_{2j+1}$.
+\newpage
+\section{Control at all intermediate prefixes}
+Fix a row $i$. For $x\ge N_1$ let
+\[
+      p_i(x)=\sum_j c_j(x)\E_{\mu_j} f_{i,x}(a).
+\]
+We first show that the fractional scores satisfy
+\begin{equation}\label{fraction}
+  \sum_{N_1\le x<n} w_i(x)p_i(x)
+           \ \ge\ b_i(n)-o(W_i(n)).
+\end{equation}
+Set $D_j(n)=\E_{\mu_j} S_i(n,a)-b_i(n)$. Then
+$|D_j(n)|\le W_i(n)$ and, for $j\ge i$ and $n\ge N_j$,
+$D_j(n)\ge-W_i(n)/j$. For $n>N_j$, summation by parts gives
+\begin{align*}
+ &\sum_{x=N_j}^{n-1} c_j(x)\big(D_j(x+1)-D_j(x)\big)\\
+ &\quad=c_j(n-1)D_j(n)-c_j(N_j)D_j(N_j)\\
+ &\qquad\quad+\sum_{x=N_j+1}^{n-1}\big(c_j(x-1)-c_j(x)\big)D_j(x).
+\end{align*}
+All coefficients except the negative initial one are nonnegative,
+sum to $c_j(N_j)$ and use indices at most $U_j=\min(n,N_{2j+1})$
+when they are nonzero. Thus for $j\ge i$ the contribution is at least
+\[
+       -\frac{2}{j}W_i(N_j)-\frac{2}{j^2}W_i(U_j).
+\]
+
+Sum over $N_j<n$. The indices $j<i$ cost only a constant since
+their weights have finite support. For the first error,
+$\sum_{j\ge i,\, N_j<n} W_i(N_j)\le2W_i(n)$ by doubling.
+Split at a large fixed $j_0$. The finitely many early terms
+are bounded, and the remaining relative error is at most $4/j_0$.
+For the second error the normalized terms tend individually to zero,
+since $U_j\le N_{2j+1}$, and are dominated by $2/j^2$.
+Hence both total errors are $o(W_i(n))$.
+
+Finally the weights sum to one at each $x\ge N_1$. The sum of
+the left sides therefore subtracts exactly $b_i(n)-b_i(N_1)$
+from the fractional sum. This proves \eqref{fraction} even when
+the target oscillates.
+\newpage
+\section{Cuts chosen using all the active weights}
+Partition stage $k$ into bins of length $L_k$. In each bin $V$
+consider its $k^2$ consecutive strips of length $2R_k+1$.
+For a set $U$ write $w_i(U)=\sum_{x\in U}w_i(x)$.
+
+\mh{Choosing a strip} There is a strip $U$ in each bin such that
+\[
+      \sum_{i\le k}\frac{w_i(U)}{w_i(V)}\le \frac1k ,
+\]
+where $0/0=0$. The sum of the left sides over all strips is at most
+$k$. Thus $w_i(U)\le w_i(V)/k$ for every $i\le k$, including
+rows concentrated at very few sites.
+
+\mh{Cuts} Force zeros on the last $R_k$ positions of the chosen
+strip in each bin, and also the last $R_k$ positions of the stage.
+Put zeros before $N_1$. The remaining consecutive blocks within
+the stage have length at most $2L_k$. Fill them independently,
+using on each the marginal on those \emph{absolute coordinates}
+of the stage mixture $\nu_k=|J_k|^{-1}\sum_{j\in J_k}\mu_j$.
+
+Every such block avoids $F_{\lceil k/2\rceil}$ with probability
+one. Different blocks in stage $k$, and the nonzero part of stage
+$k$ and all later stages, have separations greater than $R_k$.
+Consequently any fixed $d\in T$ has only finitely many representations
+almost surely. This holds simultaneously for the countable set $T$.
+
+\mh{Scores near cuts} In row $i$ disregard anchors $x$ before $N_i$.
+For $k\ge i$ disregard the entire chosen strip in each bin and
+the last $2R_k$ positions of the stage. Every other anchor has
+its whole observation window in a single unforced block. Its
+expected reward is $p_i(x)$ from Section~4.
+
+The disregarded weight up to $n$ is $o(W_i(n))$. Indeed, completed
+bins lose at most a $1/k$ fraction for their strips. Split off
+any finite initial number of stages and let that number increase.
+The unfinished bin costs at most $L_k$ in stage $k$. The stage
+ends through $k$ cost at most $2k R_k$ in total. Both are negligible
+since $W_i(n)\ge(2L_k)^4$ there. Thus the loss estimate holds
+without any uniform growth rate across the rows.
+
+\newpage
+\section{A single realization}
+Let $Y_i(n)$ be the sum of rewards in row $i$ over the retained
+anchors $x<n$, including their weights. The previous two sections
+give
+\[
+       \E Y_i(n)\ge b_i(n)-o(W_i(n)).
+\]
+To pass from this inequality to one set meeting all the requirements,
+group the summands according to the blocks used to generate them.
+Dependence within a block is unrestricted. Different blocks give
+independent contributions.
+
+For $n$ in stage $k\ge i$, each block contributes a variable in
+$[0,u]$, where $u$ is the total anchor weight in that block below
+$n$. The $u$'s sum to at most $W_i(n)$ and each is at most
+$2L_k$ by monotonicity of $L_k$. It follows that
+\begin{equation}\label{var}
+       \var Y_i(n)\le\sum u^2
+       \le 2L_k W_i(n)\le W_i(n)^{5/4}.
+\end{equation}
+
+Let $n_s$ be the first $n$ with $W_i(n)\ge s^2$. The overshoot
+is less than one. At those indices Chebyshev's inequality gives,
+for each fixed $\eta>0$ and all large $s$,
+\[
+ \Pr\bigl(|Y_i(n_s)-\E Y_i(n_s)|>\eta W_i(n_s)\bigr)
+       \le \eta^{-2}s^{-3/2}.
+\]
+The bound is summable. Borel--Cantelli applied to countably many
+positive rational $\eta$ yields relative error tending to zero
+along these indices almost surely. Between consecutive $n_s$ both
+the random variable and its expectation are nondecreasing and can
+increase by at most $W_i(n_{s+1})-W_i(n_s)\le 2s+2$.
+This extends the estimate to every prefix.
+
+Intersect the probability-one events over all rows. For any
+realization in this intersection also satisfying the separation
+conclusion of Section~5, nonnegativity gives
+$S_i(n,A)\ge Y_i(n)\ge b_i(n)-o(W_i(n))$ in every row. This
+proves sufficiency and completes Theorem~\ref{main}. \hfill$\square$
+
+\mh{Critical targets} The construction has lost only sublinear
+mass measured in each row's own units. In particular it works for
+upper and lower demands pinning down exact limiting frequencies,
+even if the underlying weighted samples have zero ordinary density.
+\newpage
+\section{Two measurements that cannot be averaged away}
+Here is an example with two rows and no local pattern beyond
+membership. Partition the positive integers into $P$ and $Q$
+by alternating consecutive intervals of lengths $1,2,3,\ldots$.
+Both sets are thick. Make a list of quartets as in Section~5 of
+\cite{main}. Use the ordered pairs in $P\times Q$, repeating
+each infinitely often in stages that dominate the prefixes at their
+ends. In each quartet the first two sites have separation $p\in P$
+and the next two separation $q\in Q$. Separate successive pairs
+by distances tending to infinity.
+
+Give row one unit weight on both sites of every first pair, and row
+two unit weight on both sites of every second pair. Elsewhere the
+respective weights vanish. In each row require a lower proportion
+of $3/5$.
+
+\begin{proposition}
+Together the two requirements force $D(A)=\mathbb Z$. Every fixed
+convex combination of the two requirements, used alone, permits
+a set whose recurring differences have unbounded gaps.
+\end{proposition}
+
+\begin{proof}
+If $p\in P$ is missing, sufficiently late first pairs of separation
+$p$ contribute at most one hit each. At the ends of the corresponding
+stages the first row has proportion at most $1/2+o(1)$, a contradiction.
+The second row gives the same conclusion for $q\in Q$.
+
+Now fix a mixing coefficient $\theta\in[0,1]$ in the single inequality
+\[
+  \theta S_1+(1-\theta)S_2\ \ge\
+  \tfrac35\big(\theta W_1+(1-\theta)W_2\big)-o(W_1+W_2).
+\]
+Keep just the left endpoint in every pair of the less heavily
+weighted row, and both endpoints in the other row. Take no other
+sites. Since $|W_1(n)-W_2(n)|\le2$, the resulting combined
+proportion tends to at least $3/4$. Yet every distance in the
+thick set belonging to the thinned row is absent from $R(A)$.
+Only finitely many cross-pair representations are possible at any
+fixed distance.
+\end{proof}
+\noindent This example separates a family of requirements from any
+single constant mixture. The prices in \eqref{dual} may concentrate
+on different prefixes of different rows.
+\newpage
+\section{How to apply the dual criterion}
+For a finite price array in \eqref{dual} collect the coefficient
+of a reward at anchor $x$ in row $i$ as
+\[
+        w_i(x)\sum_{n>x}\lambda_{in}.
+\]
+Thus the finite maximum is an optimization on binary words.
+Extend the word one symbol at a time. Reject an appended one
+if an earlier one has separation in $F$. Add each weighted local
+reward as soon as its last symbol has been read. Of all contenders
+with the same final $H$ bits keep the largest score, where
+\[
+      H=\max\big(\{0\}\cup F\cup
+       \{h_i:\exists n,\lambda_{in}>0\}\big).
+\]
+Indeed every future validity decision and every unfinished
+reward use only that suffix and future bits. The prefix length
+determines which coefficients to use.
+
+For rational data a failed inequality over any \emph{fixed}
+finite set of prefix indices can also be found by finite linear
+programming. Normalize the nonnegative prices to have sum one
+and maximize their minimum deficit over all admissible words.
+A strictly positive optimum is precisely failure on that finite
+support. There is no bound here on the supports required to decide
+the infinite condition. The single-row obstruction in \cite{main}
+already rules out such a general decision procedure.
+
+\mh{Other objectives} The same argument as Theorem~3 of \cite{main}
+applies to any upward closed objective on the positive recurring set.
+Test the objective on $\pos\setminus T$ for every $T$ satisfying
+$\LP(T)$. The theorem here supplies the realizing set when that
+test fails. For several input sets use separate systems on the
+different inputs. Within each system all rows constrain the
+\emph{same} input.
+
+\begin{thebibliography}{1}
+\bibitem{main} J.~Lopez and Astra (OpenAI Codex),
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/main/quotas/QUOTAS.pdf}
+{Which sampling rules force bounded gaps in recurring differences?}
+31 December 2026.
+\end{thebibliography}
+\noindent This note makes no claim of independent verification or
+formalization. Javi Lopez coordinated the project with support
+from Magnific. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
