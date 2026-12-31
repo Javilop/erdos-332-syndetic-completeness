@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**31 December 2026 · Selecting a sufficient condition from finite prefixes** · [Lean declarations](selection/SelectAudit.lean#L8-L66) · [Guide](selection/README.md) · [Written argument](quotas/SELECT.pdf) · [Replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/selection.yml)
+
+One pointwise limit selects a list preserving every recurring difference under a strict lower majority. No countable family of continuous selectors on all good inputs can always supply sound lower quotas up to sublinear loss. These are selection results. Deciding the original question on arbitrary inputs remains distinct from selecting a reference list.
+
 **31 December 2026 · Which sampling rules force bounded gaps?** · [Main paper](quotas/QUOTAS.pdf) · [How to select the sample, with a matching obstruction](quotas/SELECT.pdf) · [Lean statements](quotas/QuotaAudit.lean#L8-L108) · [Finite decision and verification guide](quotas/README.md) · [Weighted companion](quotas/PRICES.pdf) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/quotas.yml)
 
 We classify all lower bounds on prefix counts along arbitrary increasing lists that suffice for every input. One fixed computable sparse list works after any deletion of one point per quartet, yet every finite optimal width occurs. A written finite test handles hypotheses given by Büchi automata. This is a proposed answer to an open-ended question. The guide separates the Lean results from the written arguments.
