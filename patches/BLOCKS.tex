@@ -241,10 +241,13 @@ each with no nonzero recurring difference.
 \end{proposition}
 
 \begin{proof}
-Use separated pairs, one sequence of copies for each positive distance
-outside $T$, and no other pairs. Colour left and right endpoints
-differently. The gaps between pairs tend to infinity. Every member of $T$
-is a multiple of ten, so $m(A)=2$. Two $x_i$ are congruent modulo any
+Build $A$ from successive pairs whose widths list precisely the positive
+integers outside $T$, each infinitely often. Leave gaps greater than ten
+between pairs and tending to infinity. Colour the left endpoints red and
+the right endpoints blue. In each colour the gaps tend to infinity, giving
+zero upper Banach density and no nonzero recurring difference. Across
+pairs each distance occurs only finitely often. Since $\min T=x_1-x_0=10$
+and $T\subseteq10\N$, we have $m(A)=2$. Two $x_i$ are congruent modulo any
 given $q$. Their difference is missing, which also proves the packing
 assertion as $i$ varies.
 
@@ -268,8 +271,8 @@ digits of $b-a$ and $c-b$ for points of $\C$ are the literal digit
 differences. The middle point $b$ cannot have digit both one and zero
 there. This proves the assertion. Consequently any triple in $\C$ has
 a pair with distance outside $T$, realized arbitrarily far in $A$.
-Every positive integer is a difference of two members of $\C$, so
-the two-point test fails.
+Yet $\{0,10\}\subset\C$ cannot translate into $A$. Distance ten
+occurs neither within nor between pairs. This proves failure at $H=2$.
 \end{proof}
 
 \mh{Comparison}
@@ -534,12 +537,12 @@ by looking digit by digit without carries. Thus neither positive upper
 Banach density nor even one nonconstant three-term arithmetic progression
 is needed for the sharp examples.
 
-The condition with a single $H$ in (1) is genuinely sufficient.
-It misses, for example, an input with exactly the odd positive recurring
-differences, realized by separated pairs. Samples in $2\N\cap\C$
-can be shifted arbitrarily high inside $\C$, ruling out (1) for every
-$H$. This is consistent with the intersection theorem, since the even
-integers pass (1).
+For a separated-pair set whose positive recurring differences are
+exactly the odd numbers, (1) fails for every $H$. Indeed, take
+$F=\{4\cdot3^j:0\le j<H\}$. For $k>H$, adding $4\cdot3^k$ puts
+$F$ arbitrarily far out in $2\N\cap\C$ using two fresh ternary digits.
+Two hits on each such sample would repeat some fixed positive even
+difference infinitely often. In contrast, the even integers pass (1) at $H=3$.
 
 \newpage
 \section{Schedules supplied by a finite graph}\label{sec:controller}

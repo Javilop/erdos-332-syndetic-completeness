@@ -14,6 +14,18 @@ Choose a fixed sample size H ≥ 2. From the integers with no digit two in base 
 
 The open-ended question asks for sufficient conditions. Whether these answer it is an editorial judgment. No claim is made to solve the separate optimization in terms of classical densities. Earlier work and comparisons are cited in the papers.
 
+### Clarifications, 31 December 2026
+
+Thanks to the reviewer at Erdős Problem a Day for two points of precision.
+[Page 4](BLOCKS.pdf#page=4) spaces consecutive pairs by more than ten
+from the outset, so the two-point sample {0, 10} has no translate in A.
+[Page 8](BLOCKS.pdf#page=8) shifts the even sample by two fresh ternary
+digits. All Lean files are unchanged from the [reviewed revision](https://github.com/Javilop/erdos-332-syndetic-completeness/tree/70ea42ced850dceda8397a54a5ed082d70677005/patches).
+The [standalone comparison](https://github.com/Javilop/erdos-332-two-hits/tree/13c6b823f2b17ba087d7320bf0890d96d3a33c65)
+covers Theorems 1 and 3 and the strict density comparison, with
+[a public Linux replay](https://github.com/Javilop/erdos-332-two-hits/actions/runs/52970605141).
+The two example arguments on pages 4 and 8 remain written proofs.
+
 ## How to verify
 
 The [pinned Formal Conjectures file](../reference/332.lean.txt) and [Criterion.lean](../Criterion.lean) supply the reference and the verbatim definitions. [PatchAudit.lean](PatchAudit.lean#L13-L58) supplies a new answer with the stated signature and the joint and universal theorems. In the formal classification a shape occurring arbitrarily far is expressed using a fixed span. There are finitely many normalized shapes of that span. [PatchIslands.lean](PatchIslands.lean) and [PatchUniversal.lean](PatchUniversal.lean) include the counterexample construction.
