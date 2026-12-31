@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**31 December 2026 · Common recurring differences** · [Paper](intersections/INTERSECTIONS.pdf) · [Lean audit](intersections/HallAudit.lean#L9-L92) · [Guide and scope](intersections/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/intersections.yml)
+
+We determine when reference lists can force bounded gaps in the intersection of several recurring difference sets. A single positive-fraction list works for every finite family whenever such a list exists for one input. At a strict lower fraction of one third on two inputs, rank six suffices and rank five can fail. The machine proof covers lists. The weighted and disjoint cases, including all possible separations between the two optimal thresholds, are written results.
+
 **31 December 2026 · Optimal relative density thresholds** · [Paper](erasure/ERASURE.pdf) · [Guide](erasure/README.md) · [Finite checks](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/erasure.yml)
 
 For each infinite reference set we determine the best strict lower fraction that suffices under the small-weight hypothesis on page 1. The thresholds are reciprocals of integers and zero. One common width has a separate sharp threshold of one half whenever the reference set itself has bounded gaps in its recurring differences. For the increasing-list theorem, the optimal common width and every level of the spectrum, see the [Lean statements](thresholds/EraseAudit.lean#L9-L69), [proof map](thresholds/README.md) and [fresh replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/thresholds.yml). The converse for arbitrary overlapping small-atom weights is a written proof.

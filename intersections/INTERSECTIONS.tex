@@ -1,0 +1,913 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Common recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Common recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.14}\setlength{\parskip}{3pt}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\LP}{\mathrm{Price}}
+\newcommand{\word}{\{0,1\}}
+
+\newcommand{\HHall}{\operatorname{Hall}}
+\newcommand{\ind}{\operatorname{ind}}
+\newcommand{\dd}{D^{+}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\atom}{\|\mu_n\|_\infty}
+\newcommand{\llim}{\liminf_{n\to\infty}}
+\newcommand{\al}{\alpha}
+\newcommand{\cf}{\chi_{\mathrm f}}
+\newcommand{\ch}{\mathfrak h}
+\newcommand{\fr}{\mathfrak f}
+\newcommand{\prophead}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Sharp density thresholds for\\[3pt]
+common recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+
+\noindent Let $\dd(B)$ denote the positive integers occurring infinitely often
+as differences of elements of $B\subseteq\N$. Erd\H{o}s and Graham
+\cite[p.\,50]{eg} ask how far the positive density hypothesis can be
+weakened while still forcing bounded gaps in the common recurring
+differences of finitely many sets.
+On page~\pageref{sec:positive} we give one fixed test covering positive
+upper Banach density and sparse sets together.
+
+\prophead{Two ways to count} Fix an infinite reference set $A$. Test
+$B$ by measuring its occupied fraction on successive samples from $A$.
+One can count on prefixes of an increasing list. Alternatively, one can
+use disjoint finite samples of growing size. Require the lower limit of
+the readings to be strictly above a threshold. We optimize that threshold
+over the choice of tests, before seeing $B$.
+
+\prophead{A sharp separation} We construct one fixed second reference
+$C$ and, for every $0\le f\le h\le 1/2$, a first reference $A$ for which
+the best thresholds forcing bounded gaps in $\dd(B)\cap\dd(C)$
+are exactly $f$ for disjoint tests and $h$ for lists. Both references have
+zero upper Banach density. Always $\dd(A)=\pos$.
+\begin{center}
+\includegraphics[width=.97\linewidth]{Region.pdf}
+\end{center}
+\noindent The same thresholds apply if we require success against every
+second input passing a suitable strict majority test on $C$. Even arbitrary overlapping
+weighted tests subject to \eqref{eq:light} cannot improve on $f$.
+The extreme separation uses a theorem of Davies, Hatzel and
+Yepremyan \cite{dhy}. The wheel example uses only elementary arguments.
+
+\newpage
+\section{Tests and thresholds}
+Take $\N=\{0,1,\ldots\}$. A set of positive integers is
+\emph{thick} if it contains intervals of every finite length. It is
+\emph{syndetic} if its complement in $\pos$ is not thick. For
+intersections of recurring difference sets this is equivalent to bounded
+gaps in the signed version by symmetry.
+
+A test sequence $\mu$ on $A$ consists of finite-support probability
+measures $\mu_n$ on $A$, $n\ge1$. Write
+$L_\mu(B)=\llim\mu_n(B)$. We consider three classes.
+\begin{enumerate}
+\item \textbf{Lists.} Take the uniform measure on the first $n$ terms
+of one strictly increasing sequence in $A$.
+\item \textbf{Disjoint samples.} Take uniform measures on pairwise disjoint
+finite sets $E_n\subset A$ with $|E_n|\ge n$. The sets need not
+occur as consecutive blocks in spatial order.
+\item \textbf{Small atoms.} Allow any overlaps and weights subject to
+\begin{equation}\label{eq:light}
+                      \atom\log(n+2)\longrightarrow0.
+\end{equation}
+\end{enumerate}
+Both of the first two classes lie in the third. We use strict thresholds
+throughout. Equality of a reading with a threshold makes no assertion.
+
+For $S\subseteq\pos$ let $h(A,S)$ be the infimum of $p\in[0,1]$
+for which there exists a list on $A$ satisfying
+\[
+  \forall B\subseteq\N,\qquad L_\mu(B)>p
+       \quad\Longrightarrow\quad \dd(B)\cap S\text{ is syndetic}.
+\]
+Define $f(A,S)$ the same way using small atoms. The tests will attain
+these infima, even with disjoint samples in the latter case.
+
+\begin{theorem}\label{th:triangle}
+There is one $C$ of zero upper Banach density with $S=\dd(C)$
+syndetic such that
+\[
+ \big\{(f(A,S),h(A,S)):\ d^*(A)=0,\ \dd(A)=\pos\big\}
+ =\{(f,h):0\le f\le h\le 1/2\}.
+\]
+\end{theorem}
+\noindent Here $d^*(A)=\limsup_{L\to\infty}\sup_{x\ge0}|A\cap[x,x+L)|/L$.
+A version for any finite number of inputs follows on page~\pageref{sec:families}.
+
+\newpage
+\section{A finite graph parameter for each reference}
+A \emph{pattern} $P$ is a nonempty finite set of natural numbers with
+minimum zero. It recurs in $A$ if $t+P\subset A$ for arbitrarily large
+$t$. For any fixed diameter bound $H$, every nonempty finite subset of
+$A$ of diameter at most $H$ sufficiently far out is a translate of
+a recurring pattern. Indeed there are only finitely many possible
+patterns. Call a cutoff with this property $N_A(H)$.
+
+Write $G(P,U)$ for the graph on $P$ joining points whose distance
+lies in $U\subseteq\pos$. In a nonempty finite graph $G$, put
+\[
+ H(G)=\min_{\varnothing\ne W\subseteq V(G)}
+    \frac{\al(G[W])}{|W|}, \qquad
+ F(G)=\min_{\lambda}\ \max_{I\ \rm independent}\lambda(I),
+\]
+where $\al$ denotes independence number and $\lambda$ runs over
+probability weights on the vertices. These are the reciprocals of the
+Hall ratio and fractional chromatic number, respectively. In fact
+$F(G)$ is the largest lower bound on the marginal probabilities of
+a random independent set. This follows by finite minimax on the
+vertex versus independent-set incidence matrix. Normalizing a
+fractional coloring to a distribution gives the reciprocal identity.
+In particular $F(G)\le H(G)$ by using weights uniform on $W$.
+
+Take the infima over patterns recurring in $A$,
+\[
+ \ch_A(U)=\inf_P H(G(P,U)),\qquad \fr_A(U)=\inf_P F(G(P,U)).
+\]
+In the first formula one may replace $H$ by $\al/|P|$ since all
+nonempty subsets of recurring patterns recur after normalization.
+
+\begin{theorem}\label{th:game}
+For every infinite $A$ and $U\subseteq\pos$,
+\[
+ \min_{\mu}\ \sup_{\dd(B)\cap U=\varnothing} L_\mu(B)
+   = \begin{cases}
+       \ch_A(U) & \text{for lists},\\
+       \fr_A(U) & \text{for small atoms or disjoint samples}.
+     \end{cases}
+\]
+For each class a single choice of $\mu$ based on $A$ alone attains
+the minimum for every $U$ simultaneously. For every admissible
+$\mu$ the lower bound is witnessed by some $B\subseteq A$.
+\end{theorem}
+
+\newpage
+\section{The same tests work for every forbidden set}\label{sec:upper}
+We prove the upper bounds in Theorem~\ref{th:game}. Enumerate the
+patterns recurring in $A$ so that every one appears infinitely often.
+At a stage for $P$ we may take as many disjoint translates of $P$
+in $A$ as desired, each strictly beyond the previous ones.
+
+Fix $U$ and $B$ with $\dd(B)\cap U=\varnothing$. For a fixed $P$,
+sufficiently late copies have their occupied sites independent in
+$G(P,U)$. Only finitely many distances occur inside $P$. Each
+forbidden distance occurs in $B$ only finitely often.
+
+\prophead{One increasing list}
+Following \cite[Theorem 3.2]{anon}, at stage $j\ge1$, if $b$ sites have been used so far, concatenate
+$j(b+1)$ copies of $P$ in increasing order. At the ends of late
+stages for this particular $P$ the occupied fraction is at most
+\[
+ \frac{\al(G(P,U))}{|P|}+\frac1j.
+\]
+Take the lower limit and then the infimum over $P$. This proves
+$L_\mu(B)\le\ch_A(U)$.
+
+\prophead{Disjoint columns}
+Suppose $b$ samples have been used so far. Take $r=b+|P|$ copies
+with starts $x_1,\ldots,x_r$. For each $y\in P$ use the uniform
+measure on the column
+\[
+                   E_y=\{x_i+y:1\le i\le r\}.
+\]
+These $|P|$ tests have pairwise disjoint supports, all beyond every
+earlier stage. The size of each support is at least its test index.
+Write $v_y$ for the reading in column $y$. For all sufficiently
+late stages for $P$ and every vertex distribution $\lambda$,
+\[
+     \min_{y\in P}v_y\ \le\ \sum_{y\in P}\lambda(y)v_y
+        \ \le\ \max_{I\ \rm independent}\lambda(I).
+\]
+The right inequality follows by averaging over the copies. Minimizing
+over $\lambda$ and then taking the infimum over recurring patterns
+gives $L_\mu(B)\le\fr_A(U)$. No weights have to be chosen when
+making the samples. In particular there is no need to know $U$.
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{Columns.pdf}
+\end{center}
+\newpage
+\section{Counterexamples on any proposed list}\label{sec:lower}
+Fix an increasing sequence $e_0<e_1<\cdots$ in $A$ and put
+$\beta=\ch_A(U)$. We will select $B$ from these sites with
+$\dd(B)\cap U=\varnothing$ and lower fraction at least $\beta$.
+Values of $e_i$ need bear no relation to the index $i$ beyond
+strict increase.
+
+\prophead{One block}
+Group the indices into $[j^2,(j+1)^2)$ for $j\ge1$, ignoring the
+first site. Choose $r_j\to\infty$ with $r_j\le\sqrt j$
+and $N_A(r_j^2)\le j^2$. For instance take the largest positive
+integer with these properties, ignoring finitely many initial blocks
+where it does not exist. Such choices diverge since every fixed
+positive integer eventually qualifies.
+
+Write $r=r_j$ and omit the first $r$ indices of the block. Partition
+the integer line into cells of length $r^2$. Delete the first $r$
+integer positions in each cell. Averaging over the offset of this
+partition shows that we may lose at most a fraction $1/r$ of the
+remaining sites. The offset may depend on the block.
+
+The surviving sites of the block inside any one cell form, if
+nonempty, a translate of a recurring pattern. Indeed their diameter
+is at most $r^2$ and $e_i\ge i\ge j^2$. In each such cell keep a
+largest independent subset for distances in $U$. Its relative size
+is at least $\beta$. Take the union over cells and blocks.
+
+\prophead{One infinite input}
+Every retained pair in different cells of the same block has distance
+greater than $r_j$. So does every retained pair from different blocks
+if the later site belongs to block $j$. Within the same cell in the
+same block no forbidden distance occurs. Hence each $d\in U$
+occurs only finitely often.
+
+In block $j$ the retained fraction is at least
+\[
+           \beta\left(1-\frac{r_j}{2j+1}\right)
+                 \left(1-\frac1{r_j}\right).
+\]
+Entire blocks give a lower limit at least $\beta$, and the current
+unfinished block has length $O(j)$ among at least $j^2$ terms.
+This proves the list lower bound, including attainment for fixed $U$.
+
+\newpage
+\section{A single input against overlapping tests}
+Let $\mu$ satisfy \eqref{eq:light}, and put $\gamma=\fr_A(U)$.
+Write $a_n=\atom$ and $R_n=\max\supp\mu_n$. We build a
+random $B\subseteq A$ avoiding recurrence in $U$. The following
+localization uses the cut argument from \cite[pp.\,6--7]{erase}.
+
+\prophead{Choosing the scales}
+Choose an integer-valued nondecreasing $u(x)\ge1$ tending to
+infinity so slowly that
+\[
+  u(R_n)a_n\log(n+2)\to0,\qquad
+  N_A(4u(x))\le x\quad\text{for all sufficiently large }x .
+\]
+For the first constraint one may take the integer part of the infimum
+of $(a_n\log(n+2))^{-1/2}$ over $n$ such that $R_n\ge x$,
+bounded below by one. Indeed $R_n\to\infty$ and each fixed test
+eventually leaves this infimum. For the second, decrease the function
+by taking the minimum with a staircase that reaches level $m$ only
+after $\max_{i\le m} N_A(4i)$ and $m$ itself, with an initial value of one.
+
+Partition $\N$ into successive intervals $I_j=[s_j,s_{j+1})$
+starting at $s_1=0$. Give them lengths $\ell_1=1$ and
+$\ell_j=\min(u(s_j),\ell_{j-1}+1)$ for $j>1$. The lengths are
+nondecreasing and unbounded. Put $b_j=\floor{\sqrt{\ell_j}}$.
+
+\prophead{Cuts and choices}
+Choose independent uniform cuts $z_j\in I_j$. For each sufficiently
+large $j$ take the sites of $A$ in
+\[
+                         [z_j+b_j,z_{j+1}).
+\]
+A nonempty piece has diameter less than $\ell_j+\ell_{j+1}
+\le 3\ell_j$. Hence it gives a recurring pattern by the second
+scale constraint. On it choose a random independent set for distances
+in $U$, with every marginal at least $\gamma$. Use a fresh independent
+seed for each piece, with the law depending only on the two cuts
+defining it. Skip empty and initial pieces.
+
+Take the union of the choices. A pair crossing pieces has distance
+greater than the guard $b_j$ of the later piece. Therefore
+$\dd(B)\cap U=\varnothing$ for every outcome.
+
+\newpage
+\section{Controlling all the readings}
+For $x\in A\cap I_j$ sufficiently far out, the only guards which can
+remove $x$ start in $I_{j-1}$ or $I_j$. Their combined probability
+of doing so is at most
+\[
+                     b_{j-1}/\ell_{j-1}+b_j/\ell_j=o(1).
+\]
+Conditional on the cuts and survival the site has probability at
+least $\gamma$ of being selected. Thus $\Pr(x\in B)\ge\gamma-o(1)$.
+A fixed finite set has mass tending to zero, so
+$\llim\E\mu_n(B)\ge\gamma$.
+
+Fix $n$. Let $w_j=\mu_n(I_j)$ and $Y_j=\mu_n(B\cap I_j)$.
+The variables $Y_j$ in each residue class of $j$ modulo three are
+independent. Each uses only the cuts at $j-1,j,j+1$ and the seeds
+of the two adjacent pieces, omitting missing indices. Moreover
+\[
+   0\le Y_j\le w_j,\qquad
+   \sum_j w_j^2\le\max_j w_j\le u(R_n)a_n .
+\]
+The final inequality holds because every contributing interval
+starts at or before $R_n$.
+
+For a centered variable in an interval of length $w$, the logarithm
+of its moment generating function is at most $t^2w^2/8$. Indeed its
+second derivative is the variance under exponential tilting, at most
+$w^2/4$ by comparison with the midpoint. Integrating twice gives
+the stated estimate. Multiply the bounds within each residue class
+and apply the exponential Markov inequality. A total downward
+deviation by $\delta>0$ requires one class to deviate by $\delta/3$,
+so
+\[
+ \Pr\bigl(\mu_n(B)\le\E\mu_n(B)-\delta\bigr)
+ \le 3\exp\left(-\frac{2\delta^2}{9u(R_n)a_n}\right).
+\]
+By the choice of $u$ this bound is eventually at most $3/(n+2)^2$
+for each fixed $\delta>0$. Borel--Cantelli applied to
+$\delta=1,1/2,\ldots$ gives $L_\mu(B)\ge\gamma$ almost surely.
+
+This proves the lower bound for arbitrary overlapping tests. It applies
+in particular to disjoint samples, and completes the proof of
+Theorem~\ref{th:game}.
+
+\newpage
+\section{Prescribed distances and intersections}\label{sec:families}
+For any reference $A$ and mask $S\subseteq\pos$ we now have
+\begin{equation}\label{eq:mask}
+ h(A,S)=\sup_{T\ {\rm thick}}\ch_A(T\cap S),\qquad
+ f(A,S)=\sup_{T\ {\rm thick}}\fr_A(T\cap S).
+\end{equation}
+Indeed, failure means that $\dd(B)$ misses $T\cap S$ for some
+thick $T$. Use the simultaneous upper bound in Theorem~\ref{th:game}.
+Conversely, below the displayed supremum one such $T$ works against
+every candidate test. This also proves attainment of both thresholds.
+If $\dd(A)\cap S$ is syndetic, each such $T$ sees a recurring pair
+and both thresholds are at most $1/2$. Otherwise both equal one by
+taking $B=A$.
+
+\begin{theorem}\label{th:many}
+Fix finitely many infinite references $A_i$, thresholds $p_i\in[0,1]$
+and a test class for each $i$. Use $\beta_i=\ch_{A_i}$ for lists
+and $\beta_i=\fr_{A_i}$ for either of the other classes.
+There are tests such that passing all strict thresholds forces
+$\bigcap_i\dd(B_i)$ to be syndetic exactly when
+\[
+      \text{there are no }U_i\subseteq\pos\text{ with }
+      \bigcup_i U_i\text{ thick and all }\beta_i(U_i)>p_i .
+\]
+\end{theorem}
+\begin{proof}
+Use the simultaneous upper tests and put $U_i=\pos\setminus\dd(B_i)$.
+Failure gives the prohibited family. Conversely, for such a family use
+the lower witnesses in Theorem~\ref{th:game} separately on each
+coordinate. They all pass and their common differences miss the union.
+\end{proof}
+
+\prophead{A protected second input}
+For any infinite $C$, there is an increasing list on $C$ such that
+a strict lower majority on it preserves every $d\in\dd(C)$.
+Apply Theorem~\ref{th:game} to the singletons $U=\{d\}$, using
+the recurring pairs. Taking the second input itself equal to $C$
+shows that the optimal first thresholds for the two-input question,
+with second threshold $1/2$, are precisely \eqref{eq:mask} with
+$S=\dd(C)$. The same argument works for disjoint samples.
+\newpage
+\section{One input. Why the answer is discrete}\label{sec:single}
+For a pattern $P$, write $\Delta P$ for its set of positive pair
+distances. Define the following rank of the reference,
+\[
+ \kappa(A)=\min_{T\ {\rm thick}}\ \sup
+   \{|P|: P\text{ recurs in }A,\ \Delta P\subseteq T\}.
+\]
+It is a positive integer or infinity. In particular $\kappa(A)\ge2$
+if and only if $\dd(A)$ is syndetic. Its higher levels distinguish
+references even with identical $\dd(A)$.
+
+\begin{theorem}\label{th:single}
+With $1/\infty=0$, one has
+\[
+            h(A,\pos)= f(A,\pos)= 1/\kappa(A).
+\]
+\end{theorem}
+\noindent This is the one-input result of \cite{erase}. Here is the
+argument from \eqref{eq:mask}. Every thick $T$ admits a recurring
+clique of each size $k\le\kappa(A)$, giving $\ch_A(T)\le 1/k$.
+This proves the upper bound, hence the result if $\kappa(A)=\infty$.
+
+Suppose $\kappa(A)=k<\infty$. Choose $T$ attaining the minimum.
+The graph $G(P,T)$ on any recurring $P$ has clique number at most
+$k$, since a subset of $P$ recurs up to translation. To prove the
+reverse bound, we show that for $0<\eta<1$ there is a thick
+$U\subseteq T$ such that
+\[
+                   F(G(P,U))\ge (1-\eta)/k
+\]
+for \emph{every} such $P$. The difficulty is that a clique bound
+on $G(P,T)$ need not itself give this estimate.
+
+Set $H_0=0$. At stage $j\ge1$ put $a_j=\max(j,H_{j-1})$. Choose
+a positive integer $L_j$ so large that $2a_j/L_j<\eta 2^{-j}$.
+Choose a multiple $D_j\ge2L_j$ of $L_j$ with
+$[D_j-L_j,D_j+L_j]\subset T$, using a sufficiently long interval
+far out. Put $H_j=D_j+L_j$ and take
+\[
+                       U=\bigcup_{j\ge1}[D_j-j,D_j+j].
+\]
+All intervals of distances are understood to contain integers only.
+Thus $U$ is thick.
+
+\newpage
+\section{Thinning the forbidden distances}
+Fix a recurring $P$. Only finitely many of the narrow bands defining
+$U$ can contain a difference of $P$, since $D_j-j\to\infty$. Choose
+$r$ so that the first $r$ bands suffice. At every level $1\le j\le r$
+partition the integer line into cells of $L_j$ consecutive integers with
+uniform random offset modulo $L_j$. Discard the first and last $a_j$
+sites of each cell. Each original vertex survives all levels with
+probability at least $1-\eta$ by the union bound.
+
+On the surviving vertices, add at level $j$ all edges between cells
+whose indices differ by $D_j/L_j$. We record three facts.
+\begin{enumerate}
+\item Every added edge has length in $[D_j-L_j,D_j+L_j]$, so the
+auxiliary graph is contained in $G(P,T)$.
+\item Every narrow edge between survivors is added. A shift by $D_j$
+preserves the position within the cell. An extra displacement of
+magnitude at most $j$ cannot leave the destination cell.
+\item Edges added before level $j$ are internal to level-$j$ cells,
+since their lengths are at most $H_{j-1}\le a_j$.
+\end{enumerate}
+
+We can color the auxiliary graph with as many colors as its clique
+number. Induct on the levels, also allowing any subset of the
+survivors. The initial graph has no edges. At the next level color
+each occupied cell by induction. The graph of cells with jumps
+$D_j/L_j$ is a union of paths. Use the bottom and top of the global
+palette alternately on each path. On adjacent cells the two palettes
+are disjoint because maximum cliques in them combine to give a clique.
+
+Hence $k$ colors suffice. Choose one of these colors uniformly,
+allowing empty classes, after the random cuts. The selected sites are
+independent in $G(P,U)$ and each site is selected with probability
+at least $(1-\eta)/k$. This gives the desired bound by the marginal
+description of $F$. Now use \eqref{eq:mask} and let $\eta$ decrease
+to zero. This proves Theorem~\ref{th:single}.\hfill$\square$
+\newpage
+\section{One fixed test for every finite family}\label{sec:positive}
+For a list $e$ and set $B$ consider the individual condition
+\begin{equation}\label{eq:moving}
+ \exists b\in\N,\quad \liminf_{n\to\infty}
+ \max_{z\in\N}\frac1n
+ \big|\{i<n:\ B\cap[e_i+z,e_i+z+b]\ne\varnothing\}\big|>0 .
+\end{equation}
+The test counts individual sites. It asks for no representation of a
+difference. Each prefix may move independently, even across inputs.
+
+\begin{theorem}\label{th:fixed}
+Suppose an increasing list on $A$ can force bounded gaps in $\dd(B)$
+from a positive lower fraction. Then one increasing list on $A$
+forces bounded gaps in $\bigcap_i\dd(B_i)$ for \emph{every} nonempty
+finite family satisfying \eqref{eq:moving} individually. The converse
+holds. The list can exceed any fixed growth floor term by term.
+\end{theorem}
+\begin{proof}
+The converse uses one input and no shifts. In the forward direction
+$\kappa(A)=\infty$ by Theorem~\ref{th:single}. Use the list of
+Theorem~\ref{th:game}. For each stage take all copies so far out that
+they exceed the floor at each new index.
+
+If \eqref{eq:moving} holds, for each sufficiently long prefix some
+single offset among $0,\ldots,b$ works on at least $1/(b+1)$ of
+the hits. Absorb this offset into $z$. Thus the lower fraction after
+optimizing only the translation is still positive. The upper estimate
+on page~\pageref{sec:upper} holds uniformly for all forward translations
+of each prefix, since the latest copies stay beyond the cutoff.
+
+Put $U_i=\pos\setminus\dd(B_i)$. Thus $\ch_A(U_i)>0$ for every $i$.
+For any recurring $P$, successively retain an independent subset
+for each $U_i$, each time keeping at least a fraction $\ch_A(U_i)$.
+This works since every nonempty subset still recurs up to translation.
+If $\bigcup_i U_i$ were thick we could take $\Delta P\subseteq\bigcup_i U_i$
+with $|P|\prod_i\ch_A(U_i)>1$. Two remaining sites would give a
+distance outside the union, a contradiction.
+\end{proof}
+
+\newpage
+\section{An explicit weakening of positive density}
+Here is one preassigned list for \eqref{eq:moving}. Use every finite
+normalized pattern $P$ with consecutive gaps at least $|P|$.
+Enumerate them with infinite repetition. As on
+page~\pageref{sec:upper}, concatenate $j(b+1)$ copies in stage $j$
+if $b$ sites precede it. Take the gap before each copy larger than
+its serial number. This is the sparse repetition idea of
+\cite[Theorem 3.2]{anon}. It also permits any given growth floor.
+
+Every thick $T$ admits such patterns of unbounded sizes with
+$\Delta P\subseteq T$. To reach size $k$, start at zero and, whenever
+the current maximum is $M$, take $[z,z+M]\subseteq T$ with $z\ge k$
+and append $z+M$. The proof on the preceding page applies verbatim,
+since this family of patterns is hereditary up to translation.
+The list's range has upper Banach density zero by the spacing
+estimate on page~\pageref{page:blocks}. It passes its own test.
+
+Every $B$ with $d^*(B)>0$ passes \eqref{eq:moving} on \emph{any}
+fixed list. Take arbitrarily long intervals $[x,x+L)$ containing
+at least $\delta L$ points of $B$ for some fixed $\delta>0$.
+For a given prefix take $L$ so large that $e_{n-1}\le\delta L/2$.
+Each point of $B$ in $[x+e_{n-1},x+L)$ counts once for each prefix
+site among translations $z\in[x,x+L)$. Some translation therefore
+hits at least $\delta n/2$ sites. This proves strict extension of the
+classical hypothesis, also when the family mixes dense and sparse sets.
+
+\prophead{What is new in the question studied here}
+The anonymous preprint \cite{anon} already obtains simultaneous
+recurrence from pattern capture and gives a sparse list for one input.
+Our aim is to determine exactly which references admit such tests,
+and their best thresholds. In particular Theorem~\ref{th:fixed}
+does not assume that the patterns of the reference are extensible.
+The finite criterion below quantifies what one can still guarantee
+when the rank is bounded. The machine proof uses a different universal
+schedule with the same guarantees, described on page~\pageref{sec:formal}.
+\newpage
+\section{Encoding graphs with one set of distances}\label{sec:encode}
+Enumerate the nonempty finite labelled simple graphs. For a graph $G$
+of order $m$ reserve a fresh interval of $m+2$ consecutive exponents
+starting at $a$, using successive disjoint intervals. Assign its vertices
+$i=0,\ldots,m-1$ the residues
+\[
+           d_i=2^{a+i}\pmod{M_G},\qquad M_G=2^{a+m+2}.
+\]
+Define $S$ once and for all by including the positive integers congruent
+to $\pm(d_j-d_i)$ modulo $M_G$ for all edges of all these graphs.
+The set is syndetic since even one residue class is syndetic.
+
+A \emph{lift} of $G$ is any increasing tuple $x_0,\ldots,x_{m-1}$
+with $x_i\equiv d_i\pmod{M_G}$ and successive spacings at least $m$.
+On a lift, membership of positive differences in $S$ realizes exactly
+the edges of $G$. For $i<j$ the 2-adic valuation of $x_j-x_i$
+is $a+i$. This excludes all other graphs. Within a graph the positive
+label differences are distinct by valuation and then by the larger
+index. All are less than half the modulus, excluding reflected collisions.
+Only the differences matter, so we may translate the entire lift.
+
+\prophead{Placing a lift in a thick set}
+Given thick $T$, one can realize a lift with all pair distances in $T$.
+At step $j$ choose a long interval in $T$ starting beyond $m$. The
+possible $x_j$ making all $x_j-x_i$, $i<j$, lie in that interval
+form an interval shorter by the span of the earlier points. Taking
+the original interval sufficiently long leaves an integer in the
+required residue class. One can use a different such interval at each step.
+
+\prophead{Realizing the second reference}
+Take isolated pairs of every length in $S$, repeating each length
+infinitely often and letting gaps between pairs tend to infinity.
+Their union $C$ satisfies $\dd(C)=S$ and $d^*(C)=0$. This completes
+the construction of the single second reference promised in
+Theorem~\ref{th:triangle}.
+
+\newpage
+\section{From finite graphs to sparse references}\label{page:blocks}
+Choose any countable collection of finite lifts. Form $A$ by taking
+successive translates of them, repeating each infinitely often. Add
+two-point blocks of every positive length infinitely often. The gaps
+between successive blocks must tend to infinity. Now $\dd(A)=\pos$.
+Every recurring pattern is contained, up to translation, in a block.
+Indeed at any fixed diameter it eventually cannot cross a gap.
+
+We have $d^*(A)=0$ even for unbounded block sizes. Fix $r\ge3$ and
+take all interblock gaps in the tail larger than $r^2$. Within an
+interval of length $r^2$, at most one block is visited. A small block
+contributes at most $r$ sites. A block with more than $r$ sites is
+internally spaced by at least $r$, so the same bound holds. Partition
+a long interval into pieces of length $r^2$ and let $r$ tend to infinity.
+
+Adding edges or vertices to a graph can only decrease $F$ and $H$.
+It follows from \eqref{eq:mask} that if we use all lifts of one
+graph $G$ with an edge, then
+\[
+                  f(A,S)=F(G),\qquad h(A,S)=H(G).
+\]
+The lower bounds follow by containment in blocks, including the
+extra pairs. For the upper bounds, for every thick $T$ place a full
+lift with all distances in $T$ as on the preceding page. With several graphs
+each containing an edge, and all their lifts the two answers are the corresponding
+infima.
+
+\prophead{An elementary separation}
+Take the wheel on a pentagon with centre $c$. Here $H=1/3$
+since a triangle occurs and the graph is 3-colourable on each proper
+induced subgraph, while the full graph has independence number two.
+Weight the centre twice and each rim point once. Every independent
+set has weight at most $2/7$. Conversely put probability $2/7$ on
+the centre alone and $1/7$ on each of the five independent rim pairs.
+Every marginal equals $2/7$. Thus $F=2/7$.
+\begin{center}
+\includegraphics[width=.90\linewidth]{Wheel.pdf}
+\end{center}
+
+\newpage
+\section{Tuning the two graph parameters}
+For $1\le a\le b/2$, join two vertices on $\Z/b\Z$ when their
+circular distance is at least $a$. The independence number is $a$.
+After rotating one chosen vertex to zero, among the remaining
+eligible sites the pairs $i,b-a+i$ for $1\le i<a$ are incompatible.
+Consecutive $a$-sets attain the bound. A uniformly rotated such set
+gives every vertex marginal $a/b$. Thus $F=H=a/b$.
+
+We also need graphs with the two parameters far apart.
+Davies, Hatzel and Yepremyan \cite[Theorem 1]{dhy} give finite
+graphs of arbitrarily large girth and fractional chromatic number
+with Hall ratio at most $2+\varepsilon$ for any $\varepsilon>0$.
+This is the external input to the full triangle theorem.
+
+\begin{lemma}\label{lem:tune}
+For any $0\le f\le1/2$ and $\varepsilon,\delta>0$ there is a graph
+$G$ with an edge such that
+\[
+          H(G)\ge 1/2-\varepsilon,\qquad f\le F(G)<f+\delta.
+\]
+\end{lemma}
+\begin{proof}
+A single edge suffices for $f=1/2$. For $f=0$ use the cited theorem
+directly. Otherwise fix an integer $R\ge2$ with $1/R<\delta$.
+Start with girth greater than $2R+1$, $H\ge 1/2-\varepsilon$
+and $F<f$, possible by the same theorem. Delete vertices until
+$F$ first reaches $f$, writing $J$ and $J-v$ for the last two graphs.
+The graph $J-v$ still has an edge. Otherwise $J$ is bipartite, which
+would give $F(J)\ge1/2$ by choosing a random side.
+
+Take a uniform integer $i$ from $1,\ldots,R$. Delete the sites at
+graph distance $i$ from $v$ in $J$. Inside the resulting ball of radius
+$i-1$ choose a uniform side of its bipartition. Indeed an edge in one
+breadth-first layer would give an odd cycle of length at most $2R+1$.
+Outside the deleted layer use the restriction of an optimal random
+independent set of $J-v$, including disconnected components.
+There are no crossing edges. Each vertex is deleted with probability
+at most $1/R$. Thus $F(J)\ge(1-1/R)F(J-v)$. In particular
+$F(J-v)< f+1/R$ and $H$ has not decreased.
+\end{proof}
+
+\newpage
+\section{Why the entire closed triangle occurs}
+Fix $0\le f\le h\le1/2$. For $j,n\ge1$ choose graphs $G_{j,n}$
+by Lemma~\ref{lem:tune} with errors $1/j$ and $1/n$, respectively.
+Color the positive integers in consecutive intervals of lengths
+$1,2,\ldots$, each interval receiving one color. Cycle through
+$1$, then $1,2$, then $1,2,3$, and so on. Each color class $T_j$
+is thick.
+
+In the construction on page~\pageref{page:blocks} use the following
+three collections of lifts, always keeping the extra pairs.
+\begin{enumerate}
+\item All lifts of circular graphs for a sequence of positive
+rationals in $[h,1/2]$ tending to $h$.
+\item All lifts of $G_{j,n}$ whose pair distances all have color $j$.
+\item All lifts of $G_{n,n}$ in which the distances from each new
+vertex to its predecessors have a common color, with distinct colors
+at different insertion steps. The first vertex has no requirement.
+\end{enumerate}
+
+For every thick $T$, each graph induced by $S\cap T$ within a block
+is a subgraph of a graph with $F\ge f$. Thus $f(A,S)\ge f$.
+Collection 1 gives $h(A,S)\le h$.
+
+To prove $h(A,S)\ge h$ take $T=T_j$. On collection 2 only graphs
+of color $j$ contribute edges, so $H\ge1/2-1/j$ there. On collection
+3 the retained edges form a subgraph of one star, hence $H\ge1/2$.
+Collection 1 and the extra pairs give $H\ge h$. Therefore
+$\ch_A(S\cap T_j)\ge\min(h,1/2-1/j)$. Take the supremum over $j$.
+
+Finally fix any thick $T$. If $T\cap T_j$ is thick for some $j$, place
+the lifts in collection 2 for that $j$ inside it. Letting $n$ grow
+gives $\fr_A(S\cap T)\le f$. Otherwise $T$ contains arbitrarily
+long one-color intervals avoiding any prescribed finite palette.
+Indeed far enough out the color intervals all exceed twice any
+requested length, so a stretch of twice that length in $T$ contains
+a monochromatic half. For a finite palette the lengths of such
+stretches in each of its colors are bounded by assumption. Thus
+we can use collection 3, with a fresh color at each step, and again
+let $n$ grow. This proves Theorem~\ref{th:triangle}.\hfill$\square$
+\newpage
+\section{An exact finite test from the rank alone}\label{sec:rank}
+Fix $k\ge2$ and a nonempty finite family, with thresholds $0\le p_i<1$
+and test classes as in Theorem~\ref{th:many}. Suppose the references
+are all the same $A$, about which we know only $\kappa(A)\ge k$.
+For graphs write $J_i=H$ for lists and $J_i=F$ for the other tests.
+
+\begin{theorem}\label{th:rank}
+The following are equivalent.
+\begin{enumerate}
+\item Every such $A$ admits tests forcing syndetic common differences
+whenever the strict lower fractions exceed $p_i$.
+\item In every coloring of the edges of $K_k$ by the input indices
+there is an index $i$ whose color graph $G_i$ has $J_i(G_i)\le p_i$.
+Here each color graph uses all $k$ vertices.
+\end{enumerate}
+If the second condition holds, all inputs of the same test class
+can use identical tests. If it fails, one can take $d^*(A)=0$,
+$\dd(A)=\pos$ and $\kappa(A)=k$. Against any proposed tests there
+are passing inputs with \emph{no} common positive recurring distance.
+\end{theorem}
+
+\begin{proof}
+Suppose tests from Theorem~\ref{th:game} fail on $B_i$. Then the
+union of $U_i=\pos\setminus\dd(B_i)$ is thick. Choose a recurring
+$k$-point pattern whose distances all lie in this union. Color each
+pair by any index witnessing membership of its distance. Since
+deleting edges can only increase $J_i$, we have
+\[
+           J_i(G_i)\ge J_i(G(P,U_i))\ge\beta_i(U_i)>p_i .
+\]
+This violates condition 2. For lists the proof also permits independent
+translations per prefix. For disjoint tests it permits a common forward
+translation of all columns of a stage, chosen separately for each input
+and stage. In each case sufficiently late copies stay beyond the
+last forbidden pair of any of the fixed lengths in the pattern.
+
+\newpage
+Conversely take a coloring with every $J_i(G_i)>p_i$. Use the
+residue construction of the complete graph $K_k$ on
+page~\pageref{sec:encode}. Assign each positive distance in one of
+its signed edge classes to that edge's color. Assign every remaining
+distance to any one color used on an edge. Call the resulting sets
+$U_i$. They cover the positive integers.
+
+Use all lifts of $K_k$ as blocks for $A$, together with the extra
+pairs, as on page~\pageref{page:blocks}. We have exact rank $k$.
+Indeed every thick set admits a full lift, and no pattern with more
+than $k$ points can recur. Within each full block the graph for
+$U_i$ is exactly $G_i$. Within each pair it is a subgraph of $G_i$
+up to relabeling, since only colors used on edges received any distances.
+It follows that $\beta_i(U_i)\ge J_i(G_i)>p_i$. Apply the lower
+bound in Theorem~\ref{th:game} separately to the proposed tests.
+The resulting inputs miss all common positive distances.
+\end{proof}
+
+\prophead{A short sufficient condition}
+If $k\prod_i p_i\ge1$, the test succeeds. Indeed if all color graphs
+satisfy $H(G_i)>p_i$, successively retaining largest independent
+subsets leaves more than one vertex, an impossibility. For a finite
+list of positive rational thresholds, Theorem~\ref{th:rank} requires
+checking only finitely many ranks to find the smallest sufficient one.
+For any zero threshold there is no such finite rank, since one can
+assign all edges to that input.
+
+\prophead{A matching obstruction at product sizes}
+For integers $s_i\ge1$ put $k=\prod_i s_i\ge2$. Identify the vertices
+with tuples from $\prod_i\{1,\ldots,s_i\}$. Color a pair by the
+first differing coordinate. The graph for $i$ is $s_i$-colorable, so
+$F(G_i)\ge1/s_i$. Thus if every $p_i<1/s_i$ the test fails. The
+next page shows why a product bound alone misses some sharp answers.
+
+\newpage
+\section{The transition from five to six points}
+For two inputs with a common threshold $p$, the least sufficient
+rank is the same for any mixture of the three test classes in the
+following ranges.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Strict lower threshold & Least rank & Obstruction one level lower\\
+\midrule
+$1/3\le p<2/5$ & 6 & two pentagons\\
+$2/5\le p<1/2$ & 5 & two bipartite graphs\\
+$1/2\le p<1$   & 2 & a reference of rank one\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Every two-coloring of $K_6$ has a monochromatic triangle. From
+one vertex take three neighbors joined to it in the same color.
+One edge of this color among them suffices, and otherwise they
+give a triangle of the other color. A triangle forces $H\le1/3$.
+For $K_5$ one can split the edges into two complementary five-cycles.
+Each has $F=H=2/5$ by taking a uniform random nonadjacent pair
+and noting that no larger independent set exists.
+
+Conversely, if one graph in a coloring of $K_5$ has $H>2/5$ it
+has three independent vertices. The other graph contains their
+triangle. On four vertices use a four-cycle and the two diagonals.
+Both graphs are bipartite and each has $F=H=1/2$. Finally any
+edge forces $H\le1/2$, and a rank-one reference fails already when
+all inputs equal the reference.
+
+\begin{center}
+\includegraphics[width=.95\linewidth]{Pentagon.pdf}
+\end{center}
+\prophead{Independent finite check}
+The accompanying program exhausts all $2^{15}$ labelled two-colorings
+of $K_6$ and all $2^{10}$ of $K_5$. In the latter case precisely 12
+have both Hall reciprocals strictly above $1/3$. It computes each
+independence number by the recursion that deletes a vertex or keeps
+it and deletes its closed neighborhood. The proof does not use this
+enumeration.
+\newpage
+\section{What the machine proof checks}\label{sec:formal}
+For lists, write $p/q$ for a rational threshold with $q>0$.
+The formal condition \textit{atMost} is $\ch_A(U)\le p/q$ expressed
+using integers. For each integer $c>0$ it requires arbitrarily late
+nonempty configurations $X\subset A$ of some fixed cardinality and
+bounded diameter, on which every independent $Y$ satisfies
+\[
+                 cq|Y|\le(cp+1)|X|.
+\]
+Both bounds may depend on $c$. The equivalence follows from the
+finite number of normalized shapes at each diameter. The strict
+reading of a prefix requires $(cp+1)n\le cq\,\#\text{hits}$ for
+one $c>0$ and all sufficiently large $n$.
+
+The machine sampler schedules a size, a rational bound and finitely
+many forbidden distances, instead of scheduling the patterns directly.
+It takes a long block meeting the bound if available. Disjoint copies
+give feasibility for every recurring witness. Otherwise it takes an
+unconstrained block. Minimizing a fixed code in each case gives
+pointwise stabilization from finite prefixes of the reference. This
+is a limit statement, with no claimed stopping signal.
+
+For the converse, the machine uses a positive margin, uniform tail
+bounds for the finite cells, and the previous list realization lemma
+to build a single infinite input. This suffices for all strict rational
+threshold statements. The proof of exact lower-limit attainment at
+a fixed forbidden set on page~\pageref{sec:lower} is written.
+
+The finite obstruction in Lean allows a $k$-point integer pattern
+with its distances covered by the masks. One can retain a single
+color per pair to recover a graph coloring. Conversely the labels
+on page~\pageref{sec:encode} give distinct pair distances for any
+coloring. The Lean lower construction repeats blocks with gaps
+tending to infinity, retaining those with the required ratios.
+
+See \textit{HallAudit.lean} and the verification guide for the precise
+scope. The weighted and disjoint thresholds and the full triangle
+theorem are written proofs. No external graph theorem is assumed
+in the Lean development.
+\newpage
+\section{A common bound and the scope of the answer}
+Write $m(S)$ for the least positive length of a positive integer interval
+guaranteed to meet $S$, or $\infty$ when none exists. The signed version has the same width when zero is included and the set is symmetric.
+
+\begin{corollary}
+In Theorem~\ref{th:many} assume all $p_i<1$. A single finite width
+valid for all passing tuples is possible if and only if all $p_i\ge1/2$
+and $S_0=\bigcap_i\dd(A_i)$ is syndetic. Its optimal value is $m(S_0)$.
+\end{corollary}
+\begin{proof}
+A strict majority on the chosen tests protects every positive recurring
+distance of each reference, by the singleton argument. Taking all
+inputs equal to their references proves the necessary width bound.
+If some $p_i<1/2$, fix a proposed width $m$ and choose $d$ large
+enough that $d/(2d+m)>p_i$. A uniform random translate of the
+residues $0,\ldots,d-1$ modulo $2d+m$ avoids all pair distances
+in $U=[d,d+m]\cap\N$. Every vertex has marginal $d/(2d+m)$.
+Thus $\fr_{A_i}(U)>p_i$. Theorem~\ref{th:game} produces a passing
+input whose recurring differences miss the whole interval. Use
+the other references unchanged.
+\end{proof}
+
+\prophead{What changes with the objective}
+For a single unrestricted recurring difference set the two thresholds
+coincide by Theorem~\ref{th:single}.
+Requiring common differences, even against one prescribed second
+reference, separates them by as much as $1/2$. This answers the
+density optimization for the stated classes of tests. It does not
+assert an official resolution of the open-ended catalogue question.
+The formal scope is summarized on the preceding page.
+
+\begingroup\footnotesize
+\renewcommand{\refname}{References}
+\begin{thebibliography}{4}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, 1980, p.~50.
+\bibitem{dhy} J.~Davies, M.~Hatzel and L.~Yepremyan, \href{https://arxiv.org/abs/2612.18967}{Graphs with large fractional chromatic number and tiny Hall ratio}, 11 December 2026.
+\bibitem{anon} Anonymous, \href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion theorem for sparse sets}, 25 December 2026. See Theorem 3.2 for the earlier sparse repetition construction and Theorem 5.1 for upper relative density.
+\bibitem{erase} J.~Lopez and Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/a030a7e81b7c48c56ce1898bc7ac68f19dd49a20/erasure/ERASURE.pdf}{The possible density thresholds for bounded gaps in recurring differences}, and \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/7bc34c6ca5445e2fe5e29f03905febe2d54a819f/thresholds/EraseAudit.lean}{Lean statements}, 31 December 2026.
+\end{thebibliography}
+Javi Lopez coordinated the work with support from Magnific. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}
