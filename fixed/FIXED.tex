@@ -1,0 +1,549 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A fixed density test for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}A fixed density test for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.14}\setlength{\parskip}{3pt}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\LP}{\mathrm{Price}}
+\newcommand{\word}{\{0,1\}}
+
+
+
+\newcommand{\gam}{\gamma}
+\newcommand{\sco}{\rho}
+\newcommand{\KT}{\overline K}
+\newcommand{\ee}{\leq_{\mathrm e}}
+\newcommand{\FS}{F_\sigma}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\nz}{\mathbb N_{>0}}
+\newcommand{\topline}{\par\smallskip{\color{teal}\hrule height .9pt}\smallskip}
+\newcommand{\nxt}{\newpage}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}A fixed density test for\\[2pt]recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+
+\noindent Which sets $A\subseteq\N=\{0,1,\ldots\}$ force bounded gaps in
+the set $D(A)$ of integers occurring infinitely often as differences
+of two elements of $A$? We propose the following sufficient condition
+for the main question of Erd\H{o}s problem~332 \cite{eg,fc}.
+
+\topline
+\noindent For each $t\ge0$ fix a finite list of panels. Each panel is
+a collection of disjoint finite sets of sites called cells.
+Take the fixed lists on pages~\pageref{geom}--\pageref{cols}. Require
+\[
+  \boxed{\quad\liminf_{t\to\infty}
+    \underbrace{\max_{R\text{ on list }t}\ {}
+       \min_{F\in R}\frac{\card{A\cap F}}{\card F}}_{H_t(A)}
+       >\frac12.\quad}
+\]
+\noindent Thus at every sufficiently large depth one panel must show
+a strict majority in every cell, with one common positive margin.
+All lists are specified before the input is known.
+\topline
+
+\mh{Guarantee} This condition suffices on every input. An eventual
+margin $\eta>0$ gives a gap bound $\floor{1/(2\eta)}$. The bound is
+sharp. The test is topologically simpler than the conclusion. It is
+a countable union of closed sets, whereas the conclusion is
+$\SSS$-complete \cite{barrier}.
+
+\mh{Reach} The condition is exact on every computably enumerable
+set. It is also exact almost surely under \emph{every} computable
+probability law on sets, including dependent laws. In both statements
+the scores converge and recover the optimal bound. Page~\pageref{app}
+gives a zero-density application where, almost surely, no infinite
+enumerable subset of the input exists.
+
+\mh{Cost} The lists are uniformly enumerable and individually
+finite. There is no computable rule announcing their completion.
+We prove that no effective countable union of closed sets could
+give these guarantees, even for decidable inputs. An upper-limit
+version has a separate sharp classification on pages~\pageref{max}--\pageref{inj}.
+
+\nxt
+\section{The samples and the deterministic bound}\label{geom}
+
+For infinite $A$, let $m(A)$ be the least $m\ge1$ for which every
+interval of $m$ consecutive integers meets $D(A)$, or $\infty$ if
+there is none. Write $\gam_m=(m+1)/(2m)$, $\gam_\infty=1/2$ and
+$\gam(A)=\gam_{m(A)}$. For finite $A$ put $\gam(A)=0$.
+
+\mh{Geometry} Use the placement code from \cite{one}. At index $t$
+let $r=t+1$. Use the first $r$ pairs $(z,k)$ of positive integers,
+ordered by $\langle z-1,k-1\rangle$ under the pairing below.
+For each request make one cell with $r$ copies of this block.
+\[
+ \underbrace{\bullet\quad\bullet}_{\text{arbitrary gap}}\quad
+ \underbrace{\bullet\ \cdots\ \bullet}_{z}\quad
+ \underbrace{\bullet\ \cdots\ \bullet}_{z+1}\quad
+ \cdots\quad
+ \underbrace{\bullet\ \cdots\ \bullet}_{z+k-1}
+\]
+The right part has exactly $k$ pairs, one at each required gap.
+Only the $2r(k+1)$ marked sites of the cell are counted. The sites
+of the entire panel are strictly increasing in order of use, starting
+at or above $r$. Their free offsets are coded by $c\in\N$. Write
+$R_{r,c}$ for the panel and $\sco(R,A)$ for its minimum cell fraction.
+
+\mh{Coding} Use $\langle x,y\rangle=y^2+x$ for $x<y$ and
+$x^2+x+y$ otherwise. Repeated unpairing takes the first component
+as the next code and continues with the second. Apply this to
+cells, to blocks inside each cell and to pairs inside each block.
+For a pair, the first digit adds slack after the least allowed site.
+For the free pair the second digit plus one is its gap. This
+primitive recursive map includes every legal placement.
+
+\begin{lemma}\label{bounds}
+At every depth $r$ some placement attains at least $\gam(A)$.
+The limiting upper bound is $\limsup_r\sup_c\sco(R_{r,c},A)\le\gam(A)$.
+\end{lemma}
+\begin{proof}
+For infinite $A$ fill the free pair, the left site of each required
+pair and both sites at each recurring distance, always beyond the
+last chosen site. For finite $m=m(A)$ this gives at least
+$k+2+\floor{k/m}\ge(k+1)(1+1/m)$ hits per block.
+For infinite $m$ the $k+2$ guaranteed hits suffice.
+
+Conversely, if a positive interval $[z,z+k)$ misses $D(A)$, then
+beyond a cutoff no pair there can be filled at any of these gaps.
+Every deep panel has that cell and scores at most
+$(k+2)/(2k+2)$. Take $k=m(A)-1$ for $1<m(A)<\infty$ or
+arbitrarily large $k$ for $m(A)=\infty$. Symmetry and $0\in D(A)$
+justify using positive intervals. The remaining cases are immediate.
+\end{proof}
+
+\nxt
+\section{The same finite list for every input}\label{cols}
+
+Use \href{https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Computability/PartrecCode.lean}{Mathlib's numbering} $\varphi_e$ of partial computable functions
+and its monotone bounded evaluation \mf{evaln}. If $\varphi_e(0)$
+halts, let $s_e+1$ be the first budget at which this is seen.
+Undefined quantities contribute nothing. Fix
+\begin{align*}
+ B_t=\max\big(&\{0\}\cup\{s_e:e\le t\}\\
+             &{}\cup\{\varphi_e(\langle t,j\rangle):
+                         e\le t,\ 0\le j\le 2^t\}\big).
+\end{align*}
+List $t$ consists of $R_{t+1,c}$ for $0\le c\le B_t$.
+Dovetail these finite batches of simulations. Whenever a larger
+number appears, release the new placements. Repeated releases
+are immaterial. A bounded computation certifies each release.
+An empty search over a finite time budget proves no negative.
+The definition permits every released code, regardless of which
+program produced it. It requires no program to work for the input.
+
+\begin{theorem}\label{all}
+For every $A$, $\limsup_t H_t(A)\le\gam(A)$. For every computably
+enumerable $A$, $H_t(A)\to\gam(A)$. In the latter case, whenever
+$\gam(A)\ge\gam_m$ with $m\ge1$, the inequality $H_t(A)\ge\gam_m$
+holds at every sufficiently large $t$.
+\end{theorem}
+\begin{proof}
+The first claim follows from Lemma~\ref{bounds}. For infinite
+computably enumerable $A$, fix the true target $\gam(A)$, a rational
+number. At each $t$ search all placements and enumeration stages
+in parallel for the first panel reaching this target on the sites
+already enumerated. The search terminates by Lemma~\ref{bounds}.
+Further enumeration cannot decrease any count. The resulting
+placement code $f(t)$ is a total computable function.
+
+One fixed program, on input $\langle t,0\rangle$, outputs $f(t)$.
+Once $t$ reaches its index, $B_t\ge f(t)$. The mechanism only uses
+the enumeration of $A$ in this proof of coverage. Neither the index
+nor the target need be given to the sampling rule. A finite input
+eventually has score zero.
+\end{proof}
+
+\mh{Sharpness} The upper bound proves the implication on page~1
+even for the upper limit. For $A=m\N$, the recurring differences
+are $m\Z$. The score tends to $\gam_m$ and eventually attains it.
+Thus every positive integer bound occurs. In fact for the integer
+$\floor{1/(2\eta)}\ge1$, the corresponding lattice attains that
+bound at margin at least $\eta$.
+
+\nxt
+\section{One test for all computable laws}\label{prob}
+
+Write $X$ for a random subset of $\N$ with measurable membership
+events. A positive finite event is a finite union of events $L\subseteq X$
+for finite $L$. Assume that strict lower bounds $j/2^t$ on the
+probabilities of these events are uniformly semidecidable. This holds
+for any computable law on binary sequences, by taking a finite
+disjoint union of cylinders and approximating its probability.
+It even holds for the point mass on any computably enumerable set.
+
+\begin{theorem}\label{law}
+For every such law, almost surely $H_t(X)\to\gam(X)$. For every
+fixed $u$ in $\{\gam_1,\gam_2,\ldots,1/2\}$, for all sufficiently
+large $t$,
+\[
+   \prb\{\gam(X)\ge u,\ H_t(X)<u\}\ \le\ 2^{-t}.
+\]
+\end{theorem}
+\begin{proof}
+The threshold events are measurable, since recurrence is a countable
+combination of membership tests. Fix $u$. Let $P_{t,z}$ be the positive finite event that some panel
+with code $c\le z$ already reaches $u$ on a finite support
+$L\subseteq X$ with $\langle c,\operatorname{code}(L)\rangle\le z$.
+These events increase with $z$. Their union covers $\{\gam(X)\ge u\}$
+by Lemma~\ref{bounds}.
+
+On input $\langle t,j\rangle$ a single program searches in parallel
+for any $y$ with $\prb(P_{t,y})>j/2^t$, returning $y$ on success.
+It may run forever. Once $t$ exceeds its index, every successful
+return with $j\le 2^t$ puts $y\le B_t$.
+
+Fix $z$. If $\prb(P_{t,z})\le2^{-t}$ we already have the desired
+error bound on this event. Otherwise choose the largest integer
+$j$ strictly below $2^t\prb(P_{t,z})$. The program returns a $y$,
+and $P_{t,y}$ is contained in $\{H_t(X)\ge u\}$. By nesting, the
+missed part of $P_{t,z}$ has probability at most $2^{-t}$.
+Let $z$ tend to infinity. The first Borel--Cantelli lemma now
+applies simultaneously at all countably many targets. Combine
+with the deterministic upper bound.
+\end{proof}
+
+\mh{Interpretation} This is an unconditional bound on the joint
+event, with a starting index depending on the law and the level.
+No independence or known convergence rate for $X$ is needed.
+The program just used proves coverage. The list definition never
+needs to identify which program works.
+
+\nxt
+\section{An application with no enumerable core}\label{app}
+
+Independently include $n$ with probability $p_n=(n+1)^{-a}$,
+where $a>0$ is any fixed computable real. The law is computable.
+For the \emph{same} lists, almost surely,
+\[
+ \lim_{t\to\infty} H_t(X)=
+ \begin{cases}
+  1 & 0<a\le 1/2,\\
+  1/2 & 1/2<a\le 1,\\
+  0 & a>1 .
+ \end{cases}
+\]
+In the first regime a panel is completely occupied at \emph{every}
+sufficiently large depth. Almost surely $X$ has upper Banach density
+zero and contains no infinite computably enumerable subset.
+
+\begin{proof}
+For each fixed $d>0$, the sum of $p_n p_{n+d}$ diverges exactly
+when $a\le1/2$. Group the pairs by the parity of $\floor{n/d}$.
+Within each group the events are independent, and in the divergent
+case at least one group has a divergent sum. Borel--Cantelli gives
+recurrence in that case, and only finitely many occurrences otherwise.
+Apply this simultaneously for all $d$, use $\sum p_n$ for infinitude
+of $X$, and apply Theorem~\ref{law}. Its estimate at $u=1$ gives
+eventual full occupancy.
+
+For an integer $b>1/a$ and any fixed $L$, the probability of at
+least $b$ points in $[n,n+L)$ is at most $\binom Lb(n+1)^{-ab}$.
+Almost surely every such interval far enough out has fewer than
+$b$ points, simultaneously for all $L$. Partitioning long intervals
+into lengths $L$ bounds the upper Banach density by $(b-1)/L$.
+Each fixed infinite set has probability zero of being contained
+in $X$. There are only countably many enumerable sets.
+\end{proof}
+
+\mh{Why the lists matter} Fix any predetermined alternative lists
+of at most $\exp(o(r^2\log r))$ legal panels of depth $r$.
+Each panel has at least $2r^2$ distinct sites beyond $r-1$. If all
+its cells reach half, at least half the sites are occupied. The
+probability for a panel of $N$ sites is at most
+$2^N r^{-aN/2}$. For large $r$ this is at most
+$\exp(-a r^2\log r/2)$. Even after summing over the list and the
+depths, the tail is summable. Consequently almost surely each
+such fixed scheme fails even at half at all large depths. This
+also holds simultaneously for any countable collection of schemes.
+
+\nxt
+\section{Which simplification is possible?}\label{top}
+
+View subsets of $\N$ as binary sequences with the product topology.
+For fixed $t,m$, the event $H_t(A)\ge\gam_m$ is clopen because the
+list is finite. Thus our condition is the $\FS$ set
+\[
+  \bigcup_{m\ge1}\ \bigcup_{k\ge0}\ \bigcap_{t\ge k}
+                    \{A:H_t(A)\ge\gam_m\}.
+\]
+This is a genuine relaxation of the demand for a full equivalence.
+The family with syndetic $D(A)$ has exact complexity $\SSS$
+\cite{barrier}. Here the sufficient condition is strictly simpler,
+and still agrees on all the inputs and laws of Theorems~\ref{all}
+and~\ref{law}.
+
+\begin{proposition}\label{fin}
+The displayed set is $\FS$-complete. No sufficient condition accepting
+all sets that contain a positive-modulus lattice can be $G_\delta$.
+\end{proposition}
+\begin{proof}
+For bits $b_0,b_1,\ldots$ put
+\[
+ A_b=\{n\in\N:\ \text{for all }j\le n,\ b_j=1
+                       \ \Longrightarrow\ j+1\mid n\}.
+\]
+The map is continuous. If all bits from $k$ on are zero, $A_b$
+contains $k!\N$. The score test accepts this lattice and all its
+supersets. If infinitely many bits are one, each positive $d$ is
+excluded from $D(A_b)$ by any such bit at $j\ge d$, since the
+tail then consists of multiples of $j+1$. Thus the preimage of
+any condition as in the proposition is exactly eventual zero.
+
+Eventual zero is countable and dense with no isolated points, so
+cannot be a $G_\delta$ by the Baire category theorem. For
+completeness, given a union of increasing closed sets $C_i$, at
+stage $s$ take the least $i\le s$ whose $C_i$ meets the input
+prefix cylinder of length $s$, defaulting to $s+1$. The guesses
+are nondecreasing. Their change bits are eventually zero exactly
+on the union. This is a continuous reduction.
+\end{proof}
+
+\mh{Size of the exception} Every closed subset of the desired
+conclusion has empty interior, since finite sets are dense.
+Every sound $\FS$ condition is therefore meagre. On the other
+hand sets with every integer recurring are comeagre, by forcing
+each prescribed distance arbitrarily late. The almost sure
+statement is fully compatible with this category distinction.
+
+\nxt
+\section{Why finite lists need a noncomputable cutoff}\label{effect}
+
+Each success on list $t$ has finite positive evidence. In
+\mf{FixIssue}, a primitive recursive predicate verifies that a
+placement has appeared. There is a sharp limit on what can be
+promised in the other direction.
+
+\begin{theorem}\label{effective}
+Suppose $\exists i\,\forall n\,R(i,n,A\cap[0,n))$ implies that
+$D(A)$ has bounded gaps, with $R$ uniformly computable.
+Some decidable $A$ with $D(A)=\Z$ fails this condition. It can
+consist of isolated pairs separated by gaps growing faster than
+any \emph{prescribed} computable bound.
+\end{theorem}
+\begin{proof}
+Start with the empty finite set $P$. At stage $i$, search for an $n$
+at which the $i$th test fails on $P$. This terminates since a finite
+set has no recurring differences. Place a new pair after all earlier
+points, beyond $n$ and the requested spacing. Give it difference
+$d_i=1+\pi_1(i)$, where $\pi_1$ is the first coordinate of
+unpairing. This preserves the failure permanently. The starts are
+strictly increasing and computable, so their pairs have decidable
+union. Every positive distance appears infinitely often. Symmetry
+and the zero difference give the result.
+\end{proof}
+
+A uniform computable bound on the sites in a list would not by
+itself announce whether every placement has appeared. A uniform
+procedure returning the entire list, however, would give a test as
+in Theorem~\ref{effective}, by checking all completed finite
+requirements within each prefix and time budget. Our lists also
+have no computable upper bound on the released codes. Indeed,
+every total computable function $f(t)$ is eventually bounded by
+$B_t$, by using one program on $\langle t,0\rangle$.
+
+\mh{A very sparse example} Take the union of the pairs
+$\{2^{2^{i+2}},\,2^{2^{i+2}}+d_i\}$ for $i\ge0$. This decidable set
+has every difference recurring. The gaps between consecutive pairs
+tend to infinity, giving zero upper Banach density. To see the
+latter, discard a fixed prefix so that distinct pairs have separation
+at least $L$. Every length-$n$ interval then contains at most
+$2+2n/L$ remaining sites. Let $n$ and then $L$ tend to infinity.
+Our fixed score converges to one and in fact is eventually one.
+
+\nxt
+\section{How far can fixed observations go?}\label{max}
+
+Consider tests of the form
+\[
+  \exists p\quad R(p,n,A)\ \text{for infinitely many } n.
+\]
+Assume the events are increasing in $A$, depend individually on
+finite prefixes, and have a uniform algorithm on finite inputs.
+All these tests must be sound on \emph{every} input. They may
+have arbitrary shapes and sizes. The parameter $p$ ranges over
+positive integers and may encode a choice of observer. Say a class is covered if even
+just its members with $D(A)=\Z$ are all accepted by one such test.
+
+Write $B\ee A$ for enumeration reducibility \cite{enum}. For some
+primitive recursive predicate $P$,
+\[
+  x\in B\ \Longleftrightarrow\
+    \exists c,L\quad L\subseteq A,\quad P(x,c,L),
+\]
+where $L$ is a finite list. The extra number can encode a
+computation witnessing an entry in an enumerable table.
+Write $\KT=\{e:\varphi_e(0)\text{ never halts}\}$.
+
+\begin{theorem}\label{class}
+The largest covered class closed downwards under $\ee$ is
+$\mathcal M=\{A:\KT\not\ee A\}$. On it the upper limit of $H_t$
+detects every finite width exactly. So does one primitive recursive
+stream of individual panels.
+\end{theorem}
+\begin{proof}[Proof of coverage]
+Assign date $n=\langle\langle r,e\rangle,\langle s,c\rangle\rangle$
+the panel $R_{r,c}$ when $e<r$, $s=s_e$ and $c\le s$. This only
+checks two bounded simulations. Otherwise display $R_{n+1,0}$.
+Every panel displayed belongs to the corresponding list. Each
+bounded depth occurs only finitely often. Lemma~\ref{bounds} gives
+soundness for the tests at thresholds $\gam_p$, $p\ge1$.
+
+Suppose $m(A)\le p$ but there are no successes after date $K$.
+For each $e$, put $r=e+K+1$. Every winning code $c$ at that depth
+must satisfy $s_e<c$ if $e$ halts. Otherwise its assigned date,
+at least $r$, would be a success. Therefore
+\[
+ e\in\KT\iff\exists c\quad
+ \varphi_e(0)\text{ unseen at budget }c,\quad \sco(R_{r,c},A)\ge\gam_p .
+\]
+For the forward implication use Lemma~\ref{bounds}. This is
+positive finite evidence, giving $\KT\ee A$. On $\mathcal M$ this
+cannot happen. Composition of finite evidence proves downward
+closure. Conversely, a downward-closed class containing $\KT$ must
+contain the counterexample in Theorem~\ref{bad}.
+\end{proof}
+
+\nxt
+\section{A counterexample by deletion}\label{inj}
+
+\begin{theorem}\label{bad}
+Every sound test of Section~\ref{max} misses some $A$ with
+$D(A)=\Z$ whose complement is computably enumerable. The example
+can satisfy $A\ee\KT\ee A$.
+\end{theorem}
+\begin{proof}
+Fix a finite base $P$, an index $p$ and a positive distance $d$.
+Write $P_x=P\cup\{x,x+d\}$. There is a $C$ such that
+$R(p,n,P_x)$ fails whenever $n,x\ge C$. Otherwise one could choose
+successes with increasing $n$ and starts $x$ so far apart that the
+gaps between the resulting pairs tend to infinity. By monotonicity
+the union with $P$ would pass, although its recurring differences
+are confined to $0,\pm d$. By locality at the remaining finitely
+many dates, for all sufficiently large $x$,
+\[
+   R(p,n,P_x)\ \Longrightarrow\ R(p,n,P)\qquad\text{for all } n.
+\]
+This holds simultaneously for any prescribed finite set of indices.
+
+Use markers $x_i$ starting at $i$, representing pairs with gap $d_i$
+from Section~\ref{effect}. At stage $s$ visit one $(p,n)$ under a
+computable schedule visiting each pair infinitely often. For marker
+$i$ take $P$ to be the earlier markers' pairs before this update.
+Move $x_i$ to $x_i+s+1$ if it violates the spacing requirement or
+if $p\le i$ and the displayed implication fails. Require the start
+to exceed every earlier endpoint by at least $i+1$, plus any
+prescribed computable extra spacing. Use simultaneous updates.
+Each finite prefix evolves computably from that prefix alone.
+
+Induct on $i$. Once earlier markers settle, all sufficiently large
+starts for marker $i$ are safe at all dates. It therefore settles too.
+In the limit the implication holds for all $p\le i,n$. Every
+success on the union already occurs on a sufficiently long finite
+prefix by locality. Remove the last pair repeatedly down to the
+first $p$ pairs. That fixed finite set passes at only finitely many
+dates for index $p$, by soundness.
+
+Every difference recurs. Absence of $u$ at any stage $s\ge u$
+is permanent, detectable using only markers through $u$. This
+enumerates the complement. To force both reductions, disjoin the
+test with the fixed stream of Section~\ref{max}, pairing the indices.
+The union is sound. A miss now gives $\KT\ee A$ by the preceding
+proof. Every co-enumerable set reduces to $\KT$ by hardwiring its
+input into a semidecision program for the complement.
+\end{proof}
+
+\nxt
+\section{Scope, comparison and verification}
+
+\mh{Why the two limits differ} All computably enumerable sets
+belong to $\mathcal M$, since positive effective search preserves
+enumerability. Even a set of Turing degree $0'$ may qualify, for
+example the halting set itself. Every set that cannot compute the
+halting problem belongs to $\mathcal M$, since an enumeration of
+$\KT$ together with the ordinary enumeration of halting would
+decide halting. The class theorem concerns downward-closed
+families. It does not say that every individual input outside
+$\mathcal M$ fails.
+
+\mh{Prior results} The placement estimate in Lemma~\ref{bounds}
+and the qualitative obstruction to fixed tests come from \cite{one}.
+The random example uses the standard Borel--Cantelli argument for
+recurrence. Its application here is eventual full panels despite
+the absence of an infinite enumerable subset. The present results
+address how much coverage remains without
+any feedback. Both the score lists and the stream are fixed on
+the natural numbers. The proof of Theorem~\ref{law} is related to
+almost everywhere domination \cite{dom}. We use explicit dyadic
+probability thresholds for positive finite events. We claim no
+novelty for the general phenomena of domination, enumeration
+reducibility, finite injury or the Borel hierarchy.
+
+\mh{Formal scope} \mf{FixAudit.lean} collects the statements.
+The development proves the main implication at the pinned
+signature, exact rational thresholds, the finite-column and
+topological statements, the continuous reduction of eventual
+zero, the effective obstruction, the almost sure claim with its
+joint error bound, and the classification including the negative
+enumeration construction. The real-limit notation, standard
+consequences about category and completeness, and the two
+sparse examples are explained in the text. The question
+of which sufficient conditions answer the original problem is a
+matter of mathematical judgement \cite{fc}.
+
+\begingroup\footnotesize
+\renewcommand{\refname}{References}
+\begin{thebibliography}{6}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, 1980, p.~50.
+\bibitem{fc} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}{Formal Conjectures, Erd\H{o}s 332}, main question, revision \mf{dcfa7ca}.
+\bibitem{barrier} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/a0f4047b7fef3976de205362b9b085ea607e6676/Results.lean}{Sparse separation and $\SSS$ completeness}, 27 December 2026.
+\bibitem{one} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/ea1467f403fe9a5383c60ddb4f8eca41dc75bf2f/absolute/ABSOLUTE.pdf}{One bit of feedback for recurring differences}, 31 December 2026.
+\bibitem{enum} M.~I.~Soskova, \href{https://people.math.wisc.edu/~soskova/talks/TheoryAndFragments.pdf}{The theory of the enumeration degrees and its fragments}, CiE 2024.
+\bibitem{dom} P.~Cholak, N.~Greenberg and J.~S.~Miller, \href{https://people.math.wisc.edu/~jsmiller8/Papers/aedominating.pdf}{Uniform almost everywhere domination}.
+\end{thebibliography}
+Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+
+\end{document}

@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**31 December 2026 · A fixed density test for recurring differences** · [Paper](fixed/FIXED.pdf) · [Lean statements](fixed/FixAudit.lean#L11-L83) · [Scope and checks](fixed/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/fixed.yml)
+
+One sequence of finite lists, fixed before seeing any input, gives a sufficient condition of lower Borel complexity than the conclusion. It is exact for every computably enumerable input and almost surely under every computable law. Each successful observation has finite evidence. The lists are uniformly enumerable, with no algorithm announcing when a list is complete. A separate theorem shows why this distinction is necessary. Proposed for the main question, subject to mathematical assessment.
+
 **31 December 2026 · One bit of feedback for recurring differences** · [Paper](absolute/ABSOLUTE.pdf) · [Lean statements](absolute/LawAudit.lean#L9-L92) · [Guide and code](absolute/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/absolute.yml)
 
 One fixed procedure uses finite membership counts on the input alone. A switch receives one comparison bit per date and keeps one of two preassigned panels. A strict majority with a uniform margin on infinitely many dates characterizes bounded gaps and determines the best width. The paper gives sharp limits on the number of simultaneous counts and on persistent memory. This is a proposed answer to the main question.
