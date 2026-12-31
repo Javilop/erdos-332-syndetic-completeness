@@ -1,0 +1,4 @@
+islpy==2026.2.2 \
+    --hash=sha256:24c1e716d0dfaa08cebaba231d3de07aeee9e1386d285f6f7678cf826dbdb3fd \
+    --hash=sha256:9c9ba278c1ae2dc4976195630a51303b434f6eccfe86bf94d49a42a43d678751 \
+    --hash=sha256:4f296f376a4a8a63ae6c32bea158aee75b0e71e6ea332d3b78c8e1966cfc7ee5

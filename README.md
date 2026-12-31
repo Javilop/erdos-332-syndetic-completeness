@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**31 December 2026 · Exact gaps from ternary digit counts** · [Paper](counts/COUNTS.pdf) · [Lean targets](counts/CountAudit.lean#L15-L65) · [Exact algorithm and checks](counts/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/counts.yml)
+
+For sets described by Presburger conditions on counts of ternary ones, compute the optimal width or certify that it is infinite. An example outside digit automata in every integer base has two-hit threshold 3 and exact width 2·3ʳ+5 for every r ≥ 3. This is a result for a class of sparse inputs.
+
 **31 December 2026 · Exact criterion for all inputs** · [Four-page paper](probes/ARITY.pdf) · [Lean statements](probes/ProbeAudit.lean#L10-L75) · [Proof and reproduction guide](probes/README.md) · [Combined public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/patches.yml)
 
 Choose a positive integer M. Test every sample of at most 2M ternary integers with digits zero or one whose positive differences include M consecutive integers. Ask for a single forward translate with any two entries in A. **Some M works exactly when D(A) is syndetic.** A sharp lower bound explains the 2M. This addresses the scope limitation of the earlier unfiltered sufficient condition. The status of the open-ended question is for readers to judge.

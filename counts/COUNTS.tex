@@ -1,0 +1,473 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Exact gaps from ternary digit counts},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Exact gaps from ternary digit counts}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathcal T}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\core}{\mathcal K}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\repo}{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/5dfc46782843a7a10701ea00c9da20350ef4ba07}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Exact gaps from ternary digit counts\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[2pt]
+{\small Mathematical development, drafting and Lean proofs by Astra (OpenAI Codex)}
+\end{center}
+\begin{abstract}
+A finite formula on counts of ternary ones can describe a set that no
+finite automaton recognizes in any base. We compute the least width
+meeting its recurring differences, with infinity allowed. The test reduces
+to a covering problem in the lattice of counts. The reduction holds even
+for arbitrary count predicates and simultaneous recurrence. We give
+examples with optimal two-hit parameter three and exact widths
+$2\cdot3^r+5$, and a three-branch example where the width jumps from
+infinity to $523$ on adding the last branch.
+\end{abstract}
+
+\section{The input and the question}
+Let $\N=\{0,1,\ldots\}$. For $U\subseteq\Z$ let $\gap(U)$ be the least
+positive $M$ such that every $[t,t+M)$, $t\in\Z$, meets $U$, or $\infty$.
+For $A\subseteq\N$ write
+\[
+ D(A)=\{n\in\Z:\#\{(a,b)\in A^2:a-b=n\}=\infty\},\qquad m(A)=\gap(D(A)).
+\]
+Erd\H{o}s and Graham ask for sufficient conditions for $m(A)<\infty$
+\cite{eg,fc}. Here is a class on which we can compute the optimum.
+
+Use the set $\C$ of integers with ternary digits in $\{0,1\}$. Colour
+position $j$, counted from the units digit, by $j\bmod r$, with $r\ge1$.
+Let $w(a)\in\N^r$ count the ones of $a\in\C$ in each colour.
+For $S\subseteq\N^r$ put
+\[
+ A_S=\{a\in\C:w(a)\in S\}.
+\]
+Each $A_S$ has upper Banach density zero. At most $2^k$ residue classes
+modulo $3^k$ occur, so the upper Banach density is at most $(2/3)^k$
+for every $k$. Also $a+c=2b$ in $\C$ forces $a=b=c$ digit by digit.
+
+\begin{theorem}\label{main}
+Given a finite list of filters $S_i$ in Presburger arithmetic, one can
+compute $\gap(\bigcap_i D(A_{S_i}))$ exactly, including infinity.
+For one input one can also compute the least successful parameter
+of the two-hit test of \cite{arity}, again allowing infinity.
+\end{theorem}
+
+Presburger arithmetic allows addition, order, Boolean operations,
+fixed congruences and quantifiers over integers. Different periods
+can be refined to a common multiple by summing the corresponding counts.
+For instance, take $r=3$, write $w=(x,y,z)$ and use
+\[
+   (x=y,\ x\equiv0\bmod 6)\quad\text{or}\quad(x=z,\ x\equiv1\bmod6).
+\]
+Each branch alone gives infinite width. Together they give $59$.
+Neither the input nor its positive recurring differences are automatic
+in any base. The first six widths as $r$ runs from three to eight are
+$59,167,491,1463,4379,13127$. Sections~\ref{family} and~\ref{automatic}
+prove the claims without a search cutoff.
+
+\mh{What is decided}
+The earlier \href{\repo/patches/BLOCKS.pdf}{Theorem~6 and Corollary~7}
+start with automata for tests and ask whether they suffice on every
+input. Here we start with a particular input given by its counts.
+A \href{https://github.com/google-deepmind/formal-conjectures/pull/12720}{separate two-colour criterion}
+expresses a covering radius using all colourings. Our calculation uses
+only the finite count formula.
+
+\newpage
+\section{A finite-pattern transfer}\label{transfer}
+Until the end of this section the colours may appear in any order
+in which each of the $r$ colours occurs infinitely often.
+Every $n\in\Z$ has a unique finite balanced ternary expansion in digits
+$-1,0,1$ (choose the residue modulo three and divide the rest by three).
+Write $P(n),Q(n)$ for the counts of $+1,-1$ by colour, and
+$\sigma(n)=P(n)-Q(n)$. If $n=a-b$ in $\C$, the digit differences
+are already balanced. The possible count pairs are exactly
+\[
+ (w(a),w(b))=(P(n)+u,Q(n)+u),\qquad u\in\N^r. \tag{1}
+\]
+Indeed the common ones can be placed at unused high positions.
+
+Define a subset of the count lattice and its pullback by
+\begin{align*}
+ \T(S)&=\{v\in\Z^r:\forall N\ \exists a,b\in S,\ a-b=v,\ a,b\ge N\one\},\\
+ \core(S)&=\{n\in\Z:\sigma(n)\in\T(S)\}.
+\end{align*}
+All vector inequalities are coordinatewise. We have
+$\core(S)\subseteq D(A_S)\subseteq A_S-A_S$ by (1), since sufficiently
+large count vectors contain all forced digits and give arbitrarily
+large representations. The first inclusion can be strict. For
+$S=\N\times\{0\}$ the lattice set is empty but zero recurs.
+
+\begin{theorem}\label{net}
+For any family $(S_i)$, even infinite, write $T=\bigcap_i\T(S_i)$.
+Then
+\[
+ \gap\Big(\bigcap_i (A_{S_i}-A_{S_i})\Big)
+ =\gap\Big(\bigcap_i D(A_{S_i})\Big)
+ =\gap\big(\sigma^{-1}T\big).
+\]
+These values are finite precisely when there exists $K\in\N$ such that
+each $x\in\Z^r$ has some $y\in T$ with $\|x-y\|_\infty\le K$.
+\end{theorem}
+\begin{proof}
+Suppose a finite set $F$ misses $\sigma^{-1}T$. For each $n\in F$,
+choose one failing filter $S_i$ and a depth $N_n$ at which its defining
+condition for $\sigma(n)$ fails. Above all digits used by $F$, place
+$N=\max(\{0\}\cup\{N_n:n\in F\})$ digits of each sign and colour,
+in distinct positions, to make a common shift $h$. Each $n+h$ has
+unchanged signature but both forced counts are at least $N\one$.
+By (1) it is absent even from $A_{S_i}-A_{S_i}$. Taking $F$ to be an
+interval proves the equalities, with no passage to a limit.
+
+Put $H_k=(3^k-1)/2$. The centered blocks
+$3^k z+[-H_k,H_k]$, $z\in\Z$, partition the integers. Their signatures
+are the signature of the high digits plus those of the low $k$ digits.
+Every high offset $x\in\Z^r$ occurs. If the width is $M$, take
+$3^k\ge M$. A hit in each block gives a lattice covering radius at most
+$k$. Conversely, given radius $K$, take $k$ large enough to have at
+least $K$ low digits of each colour. Their possible signatures contain
+$[-K,K]^r\cap\Z^r$. Every block then hits, and every window of length
+$2\cdot3^k-1$ contains a full block.
+\end{proof}
+
+\newpage
+\section{Computing the exact width}\label{compute}
+Return to cyclic colours. For finitely many Presburger filters the formula
+for $T$ in Section~\ref{transfer} is Presburger. So is
+\[
+ \exists K\ge0\quad\forall x\in\Z^r\quad
+ \exists y\in T\quad -K\one\le y-x\le K\one .
+\]
+This decides infinity by Theorem~\ref{net}. If true, find the least such
+$K$ by minimization or successive tests. These are standard effective
+operations \cite{gs}. We now compute the exact finite width.
+
+\mh{Blocks}
+Write $c_j=e_{j\bmod r}$ for the coordinate vector of position $j$.
+For offset $x$ let $W_j(x)$ be the binary word of hits of $T$ on
+$x+\sigma(u)$, in order $-H_j\le u\le H_j$. Splitting off the top digit
+gives
+\[
+ W_0(x)=[x\in T],\qquad
+ W_{j+1}(x)= W_j(x-c_j)\ W_j(x)\ W_j(x+c_j).
+\]
+Stop at the first $k$ for which every $W_k(x)$ has a hit. It exists
+by $k=rK$. The words need never be expanded.
+
+Keep the length $l$, the initial and final runs $p,s$ of misses, and
+the longest run $b$ of misses. For two summaries, the concatenation has
+\begin{align*}
+ l&=l_1+l_2,& b&=\max(b_1,b_2,s_1+p_2),\\
+ p&=p_1+[p_1=l_1]p_2,& s&=s_2+[s_2=l_2]s_1 .
+\end{align*}
+At any depth this partitions $\Z^r$ into finitely many Presburger cells,
+one per realized summary. Start with $T$ and its complement. At each
+step intersect the appropriate translated cells, discard empty cells
+and unite those giving identical summaries.
+
+\mh{Boundaries}
+Successive high offsets have the exact form
+\[
+ x,\qquad x+c_{k+j}-2\sum_{a=0}^{j-1} c_{k+a}-2t\one,
+ \qquad 0\le j<r,\quad t\in\N . \tag{2}
+\]
+Indeed, incrementing the high integer $z$ changes its $j+rt$ trailing
+balanced ones into minus ones, and raises the next digit by one.
+Every such transition occurs for every $x$. Prescribe the trailing
+ones followed by zero, and correct the starting signature using the
+remaining high positions. This works for signed $z$ as well.
+
+Compute $B$ as the maximum of all within-cell $b$ values and all
+$s_1+p_2$ for which (2) links the two cells. The latter is a Presburger
+feasibility test. Every block contains a hit, so a run of misses crosses
+at most one boundary. Every length counted occurs. The exact answer is
+$B+1$, also when $K=0$. This proves the first assertion of
+Theorem~\ref{main}. The dimension and the number of cells can be large.
+No polynomial time bound is asserted.
+\newpage
+\section{A geometric decision and a three-branch calculation}\label{geometry}
+For one input there is a second test of finiteness. Write its count
+set as a finite union of linear sets $S_i=b_i+M_i$ where $M_i$ is
+the monoid of nonnegative integer combinations of finitely many
+vectors in $\N^r$. This is the semilinear description \cite{gs}.
+Use ordered pairs of branches, including the diagonal.
+
+\begin{proposition}\label{cones}
+Retain $(i,j)$ exactly when $M_i\cap M_j$ contains a vector with every
+coordinate positive. Then
+\[
+  \T(S)=\bigcup_{\text{retained }(i,j)}
+             (b_j-b_i+M_j-M_i).
+\]
+The width is finite precisely when the real cones generated by
+$M_j-M_i$ for the retained pairs cover $\R^r$.
+\end{proposition}
+\begin{proof}
+A common positive vector lets us increase both counts without changing
+their difference. Conversely take representations of one fixed
+difference with all coordinates tending to infinity. Pass to fixed
+branches, then to a subsequence on which the counts increase strictly
+in every coordinate. Choose coefficient vectors in both monoids.
+There are two terms in order with both coefficient vectors nondecreasing. To see this, successively extract a nondecreasing subsequence in each of the finitely
+many coordinates. Subtracting these terms gives the common positive
+vector.
+
+If the cones cover, round down the nonnegative real coefficients of
+a representation in the signed generators. The rounding error and the
+branch offset have uniformly bounded norm. If they do not cover,
+a ray outside their finite closed union has distance growing linearly
+from it. Rounding points on that ray and allowing the finitely many
+offsets still leaves distances unbounded. Apply Theorem~\ref{net}.
+Both tests on cones are finite rational linear feasibility calculations.
+For common positivity clear denominators after requiring all coordinates
+to be at least one.
+\end{proof}
+
+\mh{Three faces}
+Let $r=3$ and $q\ge1$. Use the three branches
+\[
+ x=y\le z,\ x\equiv0;\qquad x=z\le y,\ x\equiv1;\qquad
+ y=z\le x,\ y\equiv2\pmod q .
+\]
+Here all congruences use modulus $q$. Each monoid contains $q\one$.
+Two branches give only two opposite ordering regions and the
+corresponding equality planes, hence infinite width. The third
+completes all six orderings. With all three, the answers for
+$q=1,2,3,4$ are respectively $1,19,37,523$.
+
+For an independent check let $\beta=(2,1,0)$, indexed by the free
+coordinate. In a cross difference with $u_i\le u_m\le u_j$, test
+$u_m\equiv\beta_j-\beta_i\bmod q$. Indeed the two free coordinates
+can absorb the deviations from the median. Also accept two equal
+coordinates divisible by $q$ from a single branch. Test all orders at
+ties. This is the entire rule. Section~\ref{verification} gives the
+finite check, including a run of $522$ misses.
+
+\newpage
+\section{Width versus the two-hit parameter}\label{family}
+Recall the test \cite{arity}. For each $F\subseteq\C$ of size at most
+$2M$ whose positive pair distances contain $M$ consecutive positive
+integers, ask that one translate by $t\in\N$ hit $A$ in at least two
+positions. Write $p(A)$ for the first successful $M\ge1$, or $\infty$.
+The earlier theorem says $p<\infty$ exactly when $m<\infty$, and
+$p\le m$. We determine both in a family.
+
+\begin{theorem}\label{pair}
+For every $r\ge3$ let $x,y,z$ denote the first three counts. Leave
+the others unrestricted. For the filter
+\[
+ (x=y,\ x\equiv0\bmod6)\quad\text{or}\quad
+ (x=z,\ x\equiv1\bmod6)
+\]
+we have $m(A_S)=2\cdot3^r+5$ and $p(A_S)=3$. Replacing $x=z$ in
+the second branch by $x=y+1$ makes both infinite.
+\end{theorem}
+\begin{proof}
+Write $(a,b,c)$ for the first three coordinates of $\sigma(n)$.
+All branch pairs admit a common positive increment $6\one$. Therefore
+$n\in D(A_S)$ exactly when
+\[
+ a\equiv\pm1\pmod6\quad\text{or}\quad
+ (a\equiv0\pmod6\text{ and }a\in\{b,c\}). \tag{3}
+\]
+Indeed cross pairs allow all first-coordinate differences of the
+indicated residues, with the two free counts absorbing arbitrary
+remaining differences. The second clause comes from self pairs.
+The common increment makes every ordinary difference recurrent.
+In the parallel variant all differences satisfy $a-b\in\{-1,0,1\}$,
+so the lattice test fails.
+
+For the width we can drop the equality planes in (3). Any finite
+interval missing the first clause translates off both planes by
+adding enough fresh high ones of colours $1,2$. Put $L=3^r$.
+On a centered block of length $L$ with high residue $u$, the
+first residues are $(u-1,u,u+1)$ repeated $L/3$ times. Only
+$u=3$ gives a completely missed block. Every other block has at
+most two initial or final misses. Among three consecutive high integers
+there is an adjacent step increasing the first residue by one
+(no carry at the units digit), so three whole missed blocks cannot
+occur. The maximum is $2L+4$. For $z=\sum_{i=0}^{2r}3^i$ the
+residues at $z-1,z,z+1,z+2$ are $2,3,3,4$. The two outside blocks
+give exactly two misses on each side.
+
+If a sample fails, its first count residues have no neighbours on
+the six-cycle, by (3) and recurrence. Indeed a recurring pair can be taken far enough
+out to give a forward translate. Such a residue set is contained either
+in a parity class or in an antipodal pair. Two residues of opposite parity
+would have to be antipodal, ruling out all the others. Thus all its distance
+signatures are even or all are divisible by three. Three consecutive
+distances preclude both possibilities by the same no-carry step.
+For sharpness take
+\[
+ H=3^{2r}+3^{2r+1}+3^{2r+2}+3^{3r+2},\qquad
+ F=\{0,L+10,H+1,H+L+12\}.
+\]
+The count triples are $(0,0,0),(2,0,1),(2,1,2),(2,2,3)$.
+No pair passes (3), while the two displayed pairs give $L+10,L+11$.
+The first pair alone rules out $M=1$.
+\end{proof}
+
+\newpage
+\section{Beyond digit automata}\label{automatic}
+\begin{proposition}
+For both variants in Theorem~\ref{pair}, neither $A_S$ nor the
+positive part of $D(A_S)$ is automatic in any integer base $b\ge2$.
+\end{proposition}
+\begin{proof}
+It suffices to treat the positive differences. From a digit automaton
+for $A_S$, the formula $\forall t\ \exists x>t:\ x,x+n\in A_S$
+gives one for its positive differences by automatic arithmetic
+\cite{crs}.
+
+Choose $n$ uniformly from $[0,N)$ and use $k=\lfloor\frac12\log_3 N\rfloor$.
+Discard at most two incomplete centered blocks of length $3^k$,
+at probability cost $O(N^{-1/2})$. In a full block the low signed
+digits are independent uniform trits. Conditional on the high part,
+the first residue modulo six is uniform up to $O(N^{-\epsilon})$
+for some $\epsilon>0$ depending on $r$. Each of its nonconstant
+Fourier coefficients is multiplied by a factor of modulus at most
+$2/3$ per active trit. The probability of any fixed difference
+between two coordinates is $O_r(1/\sqrt{\log N})$. Condition on
+all but the low trits of one colour. The largest atom of a sum of
+$h$ uniform signed trits is $O(1/\sqrt h)$ by Fourier inversion,
+since $|(1+2\cos t)/3|\le e^{-c_0 t^2}$ on $[-\pi,\pi]$ for
+some $c_0>0$.
+
+Thus the density is $1/3$ in (3) and zero in the parallel variant.
+In both cases the excess over the limit is at least $c_r/\log N$
+for all large $N$. Indeed choose the largest $d$ with $H_d<N$.
+On the symmetric block $[-H_d,H_d]$ the first two signed counts
+vanish together with probability $\gg_r 1/d$. Each has its mode at
+zero by symmetric unimodality (preserved by averaging three adjacent
+terms), and Chebyshev puts at least half the mass on $O(\sqrt d)$
+central values. The colours are independent. Half the nonzero
+witnesses are positive. All qualify by the first self pair and
+none by the cross residues in (3). This gain dominates the
+power-saving error.
+
+For a base-$b$ automaton ignoring initial zeroes, the proportions up to
+$b^j$ are entries of the form $uP^jv$ for a finite stochastic matrix.
+A convergent such sequence converges exponentially. In Jordan form
+the powers are bounded, and nonconstant unit-modulus terms must vanish
+by averaging against their inverse phases. This contradicts the excess
+just proved.
+\end{proof}
+
+\mh{Computing $p$ in general}
+If $m$ is finite, test $M=1,\ldots,m$. A failing sample can be reduced
+to the endpoints of its $M$ chosen distances $n,\ldots,n+M-1$ with
+$n>0$, allowing repeated endpoints. Their simultaneous ternary words
+satisfy regular constraints by addition. Annotate columns by their
+position modulo $r$ from the right. Their possible column multiplicities
+are effectively semilinear \cite{parikh}. For each distinct pair, read
+$P,Q$ from the two types of unequal bits. A forward hit exists exactly
+when (1) lands in $S^2$ with $u\ne0$, or it does so with $u=0$ and
+there are no common ones. Indeed a nonempty common part can be placed
+arbitrarily high, and an empty one deletes exactly the common digits.
+Distinctness, overlap and all these tests are Presburger. Excluding
+hits for every distinct pair decides failure. This completes
+Theorem~\ref{main}.
+\newpage
+\section{Verification}\label{verification}
+
+\mh{Checking the value $523$ without a solver}
+Use the median rule of Section~\ref{geometry}. For general $q$ put
+$h=\lfloor q/2\rfloor$ and take $k=3h$. Every block hits since translating
+all three coordinates by the same amount of magnitude at most $h$ can
+give the median the required residue. At ties pick any one sorting.
+List the $3^k$ low signatures in numerical order and scan them at the
+following finitely many offsets.
+\begin{enumerate}
+\item Choose an ordering of the first high offset, its minimum in
+$[0,q)$ and both successive gaps in $[0,2h+3+q]$.
+\item Try each next offset from (2) with $0\le j<3$, $0\le t<q$.
+Use the larger of the within-block runs and the joined final and
+initial runs, and maximize.
+\end{enumerate}
+This suffices because the rule depends only on order, equalities and
+residues. A comparison can change by at most $2h$ from the low digits and
+three more from the carry. Reduce larger gaps modulo $q$ while keeping
+them strictly above $2h+3$. A common multiple of $q$ can be subtracted
+from all coordinates. For $q=4$, $k=6$, the two offsets
+$(0,9,4)$ and $(-4,8,2)$ in (2) give $261$ final and $261$ initial misses.
+The maximum is $522$ in \mf{independent.py} and the separate symbolic
+calculation \mf{counts.py} returns $523$.
+
+\mh{Scope}
+\mf{CountAudit.lean} proves the transfer and all-width identities,
+the lattice characterization, its joint two-hit version and sparsity.
+The Presburger algorithm, cone calculation, two explicit families and
+nonautomaticity proof are written arguments. \mf{counts.py} implements
+the exact width calculation using integer sets in \href{https://documen.tician.de/islpy/}{islpy}.
+The separate decision argument for $p$ is not implemented.
+This answers the width question on these inputs. It does not settle the
+open-ended question for arbitrary subsets of the natural numbers.
+
+\begingroup\small
+\begin{thebibliography}{6}
+\bibitem{eg}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{Old and New Problems and Results in Combinatorial Number Theory}
+(1980), p.~50.
+\bibitem{fc}
+Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, main question, revision \mf{dcfa7ca}.
+\bibitem{arity}
+J.~Lopez, \href{\repo/probes/ARITY.pdf}{An exact two-hit test for recurring
+differences}, Theorem~1 (2026). See also
+\href{\repo/quantitative/BOUNDS.pdf}{What can two hits guarantee?}
+and the earlier \href{\repo/automatic/AUTOMATIC.pdf}{automatic case}.
+\bibitem{gs}
+S.~Ginsburg and E.~H.~Spanier,
+\href{https://msp.org/pjm/1966/16-2/pjm-v16-n2-p09-p.pdf}
+{Semigroups, Presburger formulas, and languages}, Pacific J. Math.
+\textbf{16} (1966), 285--296.
+\bibitem{crs}
+\'E.~Charlier, N.~Rampersad and J.~Shallit,
+\href{https://arxiv.org/abs/1102.3698}{Enumeration and decidable
+properties of automatic sequences}, Theorem~1.
+\bibitem{parikh}
+A.~W.~To,
+\href{https://arxiv.org/abs/1002.1464}{Parikh images of regular languages:
+complexity and applications} (2010).
+\end{thebibliography}
+\noindent Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}
