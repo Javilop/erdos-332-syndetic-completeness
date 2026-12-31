@@ -1,0 +1,391 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Aligned blocks and recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Aligned blocks and recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{\texttt{\small #1}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Aligned blocks and recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[2pt]
+{\small Mathematical development, drafting and Lean proofs by Astra (OpenAI Codex)}
+\end{center}
+\begin{abstract}
+Let $b_n$ count the different aligned blocks of length $3^{n+1}$ in
+the indicator of a set of natural numbers. With $b_n$ bounded, syndeticity
+of recurring differences admits a $\Pi^0_3$ test without a supplied bound.
+Any allowance for $b_n$ tending to infinity restores full $\Sigma^0_3$
+hardness, even inside the ternary Cantor integers. For a count of blocks
+with a short extension we determine the exact finite difference
+hierarchy, also for finite intersections. The tests are sufficient on
+unrestricted inputs.
+\end{abstract}
+
+\section{An elementary observation scheme}
+
+For $A\subseteq\N=\{0,1,\ldots\}$ let $D(A)$ consist of those integers
+occurring infinitely often as $a-b$ with $a,b\in A$. Write $m(A)$
+for the least $M\ge1$ such that $[z,z+M)$ meets $D(A)$ for every
+$z\in\Z$, taking the value $\infty$ when no bound exists.
+Erd\H{o}s problem 332 asks for sufficient conditions for $m(A)<\infty$
+\cite{eg,fc}. On all of Cantor space, this decision is
+$\SSS$-complete \cite{ours}. Here we ask which restrictions on block
+counts can genuinely lower the complexity.
+
+At level $n\ge0$ set $L=3^n$ and $B=3L$. Start with each block
+$[jB,(j+1)B)$, $j\ge1$, recording offsets from $jB$. If the last
+occupied offset in the block is $a$, continue recording occupied
+offsets through $a+L$, inclusive. Leave an empty block empty. Form a
+collection $\mathcal W_n$ of the resulting sets of offsets, keeping only
+those of size at least two and keeping each distinct set once. Put
+$w_n=\card{\mathcal W_n}$. Each such set will be called a \emph{patch}.
+
+For $\mathcal F\subseteq\mathcal W_n$, collect all positive differences
+at most $L$ between two offsets in the \emph{same} member of
+$\mathcal F$. Adjoin $0,L+1$ and let $g_n(\mathcal F)$ be the largest
+successive gap in the sorted list. Equivalently $g_n(\mathcal F)\le M$
+requires a difference in $(t,t+M]$ for every $t\ge0$ with $t+M\le L$.
+
+\begin{theorem}\label{th:patch}
+For $r\ge1$ consider the two requirements
+\[
+ \begin{aligned}
+ P_r&:\quad w_n\ge r\quad\text{for arbitrarily large }n,\\
+ Q_r&:\quad\exists M\ge1\quad \forall n\quad
+ \forall\mathcal F\subseteq\mathcal W_n,\quad
+ |\mathcal F|\ge r \ \Longrightarrow\ g_n(\mathcal F)\le M.
+ \end{aligned}
+\]
+If both hold then $m(A)\le M$. If eventually $w_n\le k$, the condition
+$m(A)<\infty$ is equivalent to $C_k=\bigvee_{r=1}^k(P_r\land Q_r)$.
+\end{theorem}
+
+Only samples of exactly $r$ patches need be tested, by monotonicity.
+A violation at a given $M$ has a finite witness even if one cannot
+tell whether all patches at a level have already appeared.
+
+\newpage
+\section{Proof and complexity of the test}
+
+\begin{proof}[Proof of Theorem~\ref{th:patch}]
+On the full collection the list before adjoining the endpoints contains
+precisely the positive differences at most $L$ with earlier point at least
+$B$. In fact the block of that point sees the later one through its
+extension. For example $5,6$ would be split at $B=3$ without the
+extension. Conversely each listed difference has both endpoints in
+the tail.
+
+If $P_r,Q_r$ hold, fix $t$. Infinitely many levels give a difference
+in $(t,t+M]$ with both endpoints at least $3^{n+1}$. Some difference
+in this fixed finite interval therefore recurs. By symmetry and the
+presence of zero, every signed window is covered.
+
+Suppose now that $m(A)<\infty$ and eventually $w_n\le k$.
+The full collection at every level works with $m(A)$, since a
+recurring difference has witnesses in every tail. Thus all sufficiently
+late collections are nonempty. Put $r=\limsup w_n$. At late levels
+every sample of size at least $r$ must be the full collection.
+Increase the bound to exceed $L$ at all exceptional early levels. This
+proves $Q_r$ and $P_r$ is automatic. The enlarged bound need not be
+optimal.
+\end{proof}
+
+Identify sets with characteristic streams in $2^\N$. An open test has
+a finite prefix witnessing success. Write $\LL_k$ for unions of $k$
+sets of the form $G\setminus H$, with $G,H$ countable intersections
+of open sets ($G_\delta$). As usual $\SSS$ permits countable unions
+of $G_\delta$ sets and $\PPP$ consists of their complements.
+
+\begin{theorem}\label{th:upper}
+$C_k$ belongs to $\LL_k$. There is a single $\PPP$ sufficient test
+exact on every input with bounded $w_n$, even if the bound is unknown.
+The same test is exact for every input with bounded $b_n$.
+\end{theorem}
+
+\begin{proof}
+For each $r,N$, the event that some $n\ge N$ has $w_n\ge r$ is
+open. Exhibit $r$ blocks with distinct patches. For each fixed $r,M$,
+failure of the control at some level is also open. Exhibit the patches
+and check their finite list. Thus $P_r$ and $\neg Q_r$ are $G_\delta$.
+
+Use the single test
+\[
+ \exists k,\qquad (w_n\le k\text{ eventually})\ \land\ C_k .
+\]
+Its complement consists of unbounded widths, a $G_\delta$ event, and
+a countable union of the following $G_\delta$ events. Fix $r,N$ and
+require $w_n\le r$ for all $n\ge N$, $P_r$, and failure of $Q_r$.
+For $r=0$ require only eventual emptiness from $N$ on. The preceding
+proof with $r=\limsup w_n$ gives both inclusions.
+
+An ordinary aligned block count $b_n$ includes the initial block at
+$j=0$ and all distinct words thereafter, including the empty support
+if present. A patch is read from two adjacent words. Hence $w_n\le b_n^2$.
+\end{proof}
+
+For example, every ternary automatic set has bounded $b_n$. Allow leading
+zeroes and read most significant digits first. The state reached on the
+prefix $j$ determines the entire block of suffixes of length $n+1$.
+
+\newpage
+\section{Sparse blocks encoding the entire hierarchy}
+
+\begin{theorem}\label{th:sharp}
+For every $k\ge1$ and every $R\in\LL_k$ on Cantor space, there is
+a continuous map $x\mapsto A_x$ with $w_n(A_x)\le k$ at every level
+and $m(A_x)<\infty$ exactly on $R$.
+
+For every function $g:\N\to\N$ tending to infinity and every
+$R\in\SSS$ there is such a reduction with $w_n(A_x)\le g(n)$ for
+all $x,n$. One can instead require $b_n(A_x)\le g(n)$ for all $x$
+and all sufficiently large $n$, with a common starting level.
+
+Each image is contained in the ternary integers $\C$ with digits zero
+and one. On positive instances $D(A_x)=3^q\Z$ for some $q\ge0$.
+On negative instances $D(A_x)\subseteq\{0\}$.
+\end{theorem}
+
+\mh{Geometry}
+Write $C[p,d)$ for the sums of zero or one times $3^j$ for $p\le j<d$,
+with $\{0\}$ for an empty range. At active indices $d$, choose integers
+$p_d\ge0$ and take
+\[
+ A=\bigcup_{d\ {\rm active}}\big(3^d+C[p_d,d)\big).
+\]
+Each summand set is in $[3^d,3^{d+1}/2)$. Thus each nonzero recurring
+difference comes infinitely often from individual blocks. It is
+divisible by $3^{p_d}$ on each such occasion, so some fixed $p_d$
+recurs. Conversely a recurring lower index $q$ yields every multiple
+of $3^q$. Indeed, differences of $C[q,d)$ realize all multiples of
+$3^q$ of absolute value at most $(3^d-3^q)/2$ when $d\ge q$, by
+balanced ternary. This proves the spectrum assertion, with $q$ the
+least recurring lower index.
+
+The first aligned block at level $n$ contains every contribution from
+$d\le n$. For $d>n$, strip off digits at positions at most $n$. Every
+occupied block with $j>0$ comes from one $d$, determined by its
+highest nonzero digit. Its offsets are exactly $C[p_d,n+1)$.
+Indeed, once the upper digits occur, all permitted lower digits can
+be chosen freely. The last offset is below $B/2$, so the extension
+sees no further block. This patch is retained exactly when $p_d\le n$.
+The only extra ordinary words are the initial word, the empty support
+and $\{0\}$. In particular
+\[
+ w_n\le \#\{p_d:d>n \ \text{active},\ p_d\le n\},\qquad
+ b_n\le w_n+3 .
+\]
+
+Every image has upper Banach density zero and contains no nonconstant
+three-term progression. There are only $2^j$ possible residues modulo
+$3^j$ in $\C$, giving at most $(L/3^j+1)2^j$ points in an interval
+of length $L$. Also $a+c=2b$ inside $\C$ is an equality digit by
+digit without carries.
+
+\newpage
+\section{Why only one shape per index survives}
+
+\begin{proof}[Proof of Theorem~\ref{th:sharp}]
+For $R=\bigcup_{i<k}(G_i\setminus H_i)$ choose continuous Boolean
+streams $X_i,Y_i$ having infinitely many ones on $G_i,H_i$
+respectively and only finitely many otherwise. Here and below a
+stream is a continuous function of $x$. To make such a stream for
+$\bigcap_j U_j$, at the coordinate coding $(t,s)$ place a one
+precisely when $s$ is the first prefix length certifying membership
+in $\bigcap_{j\le t} U_j$. This uses only the prefix of length $s$.
+Each $t$ contributes at most one mark.
+
+Use a bijection $\langle i,t\rangle$ from $\N^2$ to $\N$. Index
+$d=\langle i,t\rangle$ is active when $i<k$ and $X_i(t)=1$.
+Let $p_d$ be zero if $Y_i(s)=0$ for every $s<d$, and otherwise one
+plus the largest $s<d$ with $Y_i(s)=1$. Note that the second stream
+is read up to the actual position $d$.
+
+If $G_i$ holds and $H_i$ fails, infinitely many active $d$ from $i$
+eventually use a constant $p_d$. Conversely a repeated lower index
+on one $i$ requires infinitely many ones of $X_i$ but only finitely
+many of $Y_i$. Finite pigeonhole over the $k$ indices completes the
+spectrum argument.
+
+Fix a level $n$. For a retained patch we have $d>n$ and $p_d\le n$.
+There can be no one in $Y_i$ at times $n,\ldots,d-1$. Thus the lower
+index is already determined at the cut, independently of $d$. This
+gives at most one patch per $i$ and $w_n\le k$.
+
+For $R=\bigcup_{i\ge0}G_i$ use all indices and choose numbers $u_i$
+such that $g(n)>i$ whenever $n\ge u_i$. Set $p_d=u_i$ on active
+indices of type $i$, with the same rule for $X_i$ as above. At level
+$n$ only $i<g(n)$ can contribute a patch. For a fixed $q$ only
+$i<g(q)$ can have $u_i=q$, so an infinitely repeated lower index
+again implies some $G_i$. For ordinary blocks do the construction
+with $\max\{g(n)-3,0\}$ and use $b_n\le w_n+3$ once $g(n)\ge3$.
+
+All maps are continuous. A finite initial segment involves only
+finitely many $d$ and each such choice uses finitely many Boolean
+coordinates.
+\end{proof}
+
+\begin{corollary}
+On the promise $w_n\le k$ there is no exact test whose complement is
+in $\LL_k$. With a divergent allowance on $b_n$ even a $\PPP$ test is
+impossible.
+\end{corollary}
+\begin{proof}
+A universal $\LL_k$ predicate $U(e,x)$ is obtained by coding each open
+set by a list of cylinders. The diagonal set $\{x:U(x,x)\}$ belongs
+to $\LL_k$ but its complement cannot be a section of $U$, by
+substitution of its own code. Apply Theorem~\ref{th:sharp} and closure
+under continuous preimages. For $\SSS$ use countably many rows of
+open sets and the same diagonal argument \cite{kechris}.
+\end{proof}
+
+\newpage
+\section{The cost of simultaneous differences}
+
+\begin{theorem}\label{th:joint}
+Fix $s\ge1$ and $k_i\ge1$ for $1\le i\le s$. Suppose $w_n(A_i)\le k_i$
+eventually for each input. For syndeticity of $\bigcap_i D(A_i)$ the optimal
+level is
+\[
+             \LL_K,\qquad K=1+\sum_{i=1}^{s}(k_i-1).
+\]
+There is a sufficient test of that level exact under the promises, and
+every predicate of that level continuously reduces to the problem
+within the promises.
+\end{theorem}
+
+\begin{proof}
+At a given level choose a nonempty collection of distinct patches for
+each input. Count the total number chosen across the $s$ collections.
+Form the intersection of their $s$ positive difference lists before
+adjoining the endpoints. Use the same peak and control tests as in
+Theorem~\ref{th:patch}, with the peak requiring that choices of at least
+$r$ patches in total exist, and the control applying to all such
+choices. Use $r=s,\ldots,\sum_i k_i$, exactly $K$ alternatives.
+Finite witnessing works verbatim.
+
+On success some common difference recurs in each fixed window, since
+the same number occurs arbitrarily far in all inputs. Conversely, if
+the common differences are syndetic, each full collection is eventually
+nonempty. Choose $r$ the upper limit of the sum of widths. At all late
+levels a choice of size at least $r$ must use every patch available.
+Thus the control holds after enlarging the bound for finitely many
+early levels.
+
+For the converse reduction we record the finite Boolean accounting.
+Any union of $K$ differences of $G_\delta$ sets can be put in the
+nested form
+\[
+ (E_1\setminus E_2)\cup(E_3\setminus E_4)\cup\cdots\cup
+ (E_{2K-1}\setminus E_{2K}),\qquad E_1\supseteq\cdots\supseteq E_{2K}.
+\]
+Indeed, for the initial pairs $G_j,H_j$ let $a$ count satisfied $G_j$
+and $b$ count satisfied $G_j\cap H_j$. Take $E_{2j-1}$ to require
+$a\ge j$ and $b\ge j-1$, and $E_{2j}$ to require $b\ge j$.
+These are $G_\delta$ sets and the expression says exactly $a>b$.
+
+Begin with $E_1\setminus E_{2K}$. The unwanted internal layers are
+$E_{2j}\setminus E_{2j+1}$ for $1\le j<K$. Partition these $K-1$
+layers into groups of sizes $k_i-1$. For each $i$ remove only the
+assigned layers. The remaining set is a union of $k_i$ differences by
+nestedness. The intersection of all $s$ resulting predicates is the
+original one.
+
+Apply Theorem~\ref{th:sharp} to each predicate. When every input is
+positive the spectra all contain a common subgroup, by taking the
+largest exponent. A single negative input leaves at most zero in the
+intersection. Strictness follows as before. In particular the complement
+of any union of $K-1$ differences is a union of at most $K$ differences,
+by taking the complementary layers in the nested form.
+\end{proof}
+
+\newpage
+\section{What is checked}
+
+The distinction here concerns the number of open tests and Boolean
+operations needed on a raw stream, independent of how fast a witness
+appears. Even a single open witness need not have a known deadline. A
+finite procedure for deciding sufficiency of automatic sampling rules
+is given in the separate note \emph{Two hits suffice for recurring
+differences}. That note and this one use the same sparse construction.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & \mf{PatchAudit.lean} \\
+\midrule
+Theorem~\ref{th:patch} & \mf{sufficient}, \mf{exact\_at\_cap}\\
+Theorem~\ref{th:upper} & \mf{sharp\_level}, \mf{unknown\_cap}\\
+Theorem~\ref{th:sharp}, constant bound & \mf{all\_at\_cap}, \mf{sparse\_images}\\
+Theorem~\ref{th:sharp}, divergent allowance & \mf{all\_growing}, \mf{ordinary\_blocks}\\
+Corollary & \mf{sharp\_level}, \mf{impossible}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Theorem~\ref{th:joint}, the nested form and the elementary automatic-set
+example are written proofs. In Lean, \mf{spectrum}
+in file \mf{PatchSpectrum.lean} describes every nonzero recurring
+difference. The upper and lower tests use the definitions of bounded
+gaps and recurring differences in the pinned formal question.
+The Boolean pulse encoding uses \mf{Borel.lean} from the earlier work.
+To replay the proofs run \mf{python3 -uIBS patches/replay.py}
+from the repository root with the pinned Lean release.
+
+\mh{Authorship and verification}
+Javi Lopez coordinated the work. Astra (OpenAI Codex, GPT-6) developed
+the arguments, wrote the text, formalized the stated parts in Lean and
+prepared the experiments under his direction, with support from Magnific.
+The programs are checks of the implementations. No numerical experiment
+is used as a proof.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{eg}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc}
+Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question and
+separate progression variant.
+\bibitem{ours}
+J.~Lopez, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/tree/598418479bbf048ca9dc285c61b6d57ecb90f368}
+{Earlier work on recurrent differences}, including \emph{Alternate gaps and recurring
+differences} and the notes on thinning and deletion (2026).
+\bibitem{kechris}
+A.~S.~Kechris, \href{https://doi.org/10.1007/978-1-4612-4190-4}
+{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156,
+Springer (1995), especially Sections 22 and 27.
+\end{thebibliography}
+\end{document}

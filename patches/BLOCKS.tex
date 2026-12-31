@@ -1,0 +1,706 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two hits suffice for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Two hits suffice for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{\texttt{\small #1}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Two hits suffice for recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[2pt]
+{\small Mathematical development, drafting and Lean proofs by Astra (OpenAI Codex)}
+\end{center}
+\begin{abstract}
+Fix a sample size $H$. Suppose every choice of $H$ ternary integers with
+digits zero and one has a translate meeting $A$ in at least two places.
+The recurring differences of $A$ have bounded gaps, also in common for
+any finite list of such inputs. A uniform bound across all inputs requires
+strictly more than $\ceil{H/2}$ hits. More generally, we characterize
+\emph{all} families of finite samples for which the two-hit condition
+suffices. For pairs the classification is Borel. For triples it is
+coanalytic-complete. For automatic families of bounded sample size we
+give a finite decision procedure. The inputs $A$ themselves need no
+regularity.
+\end{abstract}
+
+\section{A condition on the entries}
+
+Let $\N=\{0,1,\dots\}$. For $A\subseteq\N$ put
+\[
+ D(A)=\{z\in\Z:\#\{(a,b)\in A^2:a-b=z\}=\infty\}.
+\]
+Write $m(A)$ for the least integer $M\ge1$ such that every integer interval
+$[u,u+M)$ meets $D(A)$, or $\infty$ if none exists. A set of integers
+meeting every interval of some fixed length is \emph{syndetic}.
+Erd\H{o}s and Graham asked how far one can weaken the positive-density
+hypothesis, also for finite intersections \cite{eg}. The formal question
+\cite{fc} asks for sufficient conditions on $A$.
+
+Write $\C=\{0,1,3,4,9,10,12,13,\dots\}$ for the integers in $\N$ with no digit
+two in base three. The following test only looks for
+entries. The shift and the two successful positions may change at every test.
+
+\begin{theorem}[Two hits]\label{th:main}
+For each of finitely many sets $A_i\subseteq\N$, suppose there is an
+integer $H_i\ge2$ such that
+\[
+ \forall F\subseteq\C,\quad |F|=H_i\ \Longrightarrow\
+ \exists t\in\N,\quad \card{(t+F)\cap A_i}\ge2 .
+ \tag{1}
+\]
+Then $\bigcap_i D(A_i)$ is syndetic.
+\end{theorem}
+
+Positive upper Banach density $\delta$ suffices for (1) with any $H>1/\delta$.
+Average the hit count over shifts ranging through a long interval of
+density near $\delta$. For a fixed $F$ each translation by $x\in F$
+costs at most $x$ points at the boundary. The mean exceeds one. Yet
+$\C$ itself has upper Banach density zero and passes with $H=2$. In
+Section~\ref{sec:sep} we give an input passing with $H=3$ despite having
+an infinite family of pairwise almost disjoint translates. It can be
+split into two sets with no nonzero recurring difference in either.
+
+The proof below also explains why meeting just one position never
+suffices, and why two hits usually yield no common numerical bound.
+Our more general result, Theorem~\ref{th:arb}, decides exactly which
+sampling hypotheses of this type suffice. Neither result requires an
+infinite sequence of pairs as input.
+
+\newpage
+\section{An exact threshold for sums of finite sets}\label{sec:sum}
+
+Take finite $B_j\subseteq\N$ containing zero. Suppose the union of the
+$B_j$ is unbounded. Write $P$ for the sums of one choice from each $B_j$,
+all but finitely many choices zero. No uniqueness of expansion is required.
+For a set of integers $S$ write $\gamma(S)$ for its least syndeticity bound
+with the same convention as for $m$.
+
+\begin{theorem}\label{th:sum}
+Fix $1\le J\le H$. Require a translate meeting $A$ in at least $J$ points
+for each $H$-element subset of $P$.
+\begin{enumerate}
+\item Every admissible $A$ has $m(A)<\infty$ exactly when $J\ge2$ and
+$P-P$ is syndetic. In this case any finite list with the same $P$ and
+possibly different $H,J$ has syndetic common recurring differences.
+\item The supremum of $m(A)$ is $\gamma(P-P)$ if $J>\ceil{H/2}$ and
+$\infty$ otherwise.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Every finite $F\subset P$ can be shifted inside $P$ arbitrarily far by
+using a fresh summand. Thus even a one-time hit requirement gives hits
+at arbitrarily large shifts. In particular $D(P)=P-P$. With just one
+hit, powers of three work for every sample and have no nonzero recurring
+difference. This proves necessity in the first assertion.
+
+Suppose $J\ge2$. Every $H$-point sample has an edge whose difference
+belongs to $D(A)$, by pigeonholing the pair at arbitrarily late shifts.
+On $P$ this graph has independence number less than $H$. The common
+graph of any finite list still has finite independence number. Otherwise
+colour each pair of a large independent set by one input missing its edge
+and apply finite Ramsey.
+
+Suppose the common differences have arbitrarily large gaps. They
+are symmetric, so their positive complement $T$ contains arbitrarily
+long intervals. Starting at $\{0\}$, double a finite $F\subset P$ with
+every positive difference in $T$. Choose $j$ beyond all digits used by
+$F$. For the tail sumset $U$ on indices at least $j$, the set $U-U$
+is syndetic, since adding a finite set to it gives $P-P$. Hence one
+can choose $a,b\in U$ with $a-b$ more than $\max F$ inside an interval
+of $T$. Then $(a+F)\cup(b+F)$ doubles the size and still has every
+positive difference in $T$. This contradicts the independence bound.
+
+For the second assertion take $d\in P-P$, $d\ne0$. At arbitrarily
+large offsets, make $\ceil{H/2}$ disjoint copies in $P$ of a pair at
+distance $|d|$ by using fresh summands. Choose any $H$ points of their
+union. More than $\ceil{H/2}$ hits force one entire pair, so $d\in D(A)$.
+Equality is attained by $P$.
+
+For $J\le\ceil{H/2}$ take a rational $\rho$ strictly between $(J-1)/H$
+and $1/2$. In each period $L$ occupy the first $\rho L$ positions,
+with $L$ a large multiple of the denominator. The mean over a period is
+$\rho H>J-1$ for every sample. Differences omit the residues from
+$\rho L$ through $L-\rho L$. Their gap tends to infinity.
+\end{proof}
+
+Taking $B_j=\{0,3^j\}$ proves Theorem~\ref{th:main} by balanced ternary.
+For the same example, even among subsets of $\C$, pinning digit $n$
+to one gives at least half the sample at shift zero or $3^n$ and misses
+all differences in $[3^n,2\cdot3^n)$. This works at all sample sizes at once.
+
+\newpage
+\section{Which sampling rules work?}\label{sec:rules}
+
+We now remove the common $P$, all digit assumptions, and even the size
+bound on the samples. For $F\subseteq\N$ write
+$\Delta F=\{y-x:x,y\in F,\ x<y\}$. A set of positive integers is
+\emph{thick} if it contains intervals of every finite length.
+
+Let $\PP$ be any family of finite subsets of $\N$, each of size at least
+two. Say $A$ \emph{passes} $\PP$ if each $F\in\PP$ has a nonnegative
+translate meeting $A$ at least twice. A \emph{repeated shape} is a
+finite set $E$ with $\min E=0$ such that $a+E\in\PP$ for arbitrarily
+large $a$. The repetition is a property of the questions being asked.
+
+\begin{theorem}[All two-hit rules]\label{th:arb}
+Every set passing $\PP$ has syndetic recurring differences if and only if
+\[
+  \text{every thick }T\text{ contains }\Delta E
+  \text{ for some repeated shape }E\text{ of }\PP. \tag{2}
+\]
+More generally, give each index $i$ its own family $\PP_i$.
+All choices of passing inputs have syndetic common differences if and only
+if for every collection of sets $T_i$ with thick union, some $T_i$ contains
+$\Delta E$ for a repeated shape of $\PP_i$. Failure can always be
+witnessed by inputs of upper Banach density zero.
+\end{theorem}
+
+\begin{proof}
+A repeated shape has two hits arbitrarily far out in its corresponding
+input, hence a positive recurring difference by finite pigeonhole.
+If the common differences are not syndetic, take $T_i$ to be the positive
+integers absent from $D(A_i)$. Their union is thick by symmetry,
+contradicting the condition.
+
+Conversely, fix the obstructing $T_i$ and construct each input separately,
+suppressing $i$. For a span $d>0$ there are only finitely many normalized
+shapes with largest point $d$. Among the actual tests of that span with
+$\Delta F\subseteq T$, the starting points must be bounded, since
+otherwise one shape repeats. Call any such bound $b(d)$.
+
+Make an infinite sequence of two-point sets, in increasing order and
+with the gaps between consecutive sets tending to infinity. Use each
+distance $d\notin T$ infinitely often. For each positive $d\in T$ use
+one pair at distance $d$, starting at or beyond $b(d)$. These instructions
+are countable and the placements have no upper constraint. Let $A$ be
+the union. If a test has any distance outside $T$, translate that pair
+onto a sufficiently late copy. Otherwise translate the two endpoints
+onto the one reserved pair for its span.
+
+A fixed positive distance occurs between different pairs only finitely
+often, so the positive recurring differences are exactly the complement
+of $T$. For any $K$, beyond a finite initial segment successive pairs are
+separated by at least $K$. An interval of length $L$ thus contains at most
+$2(L/K+2)$ points there. Letting $K$ grow proves the density assertion.
+\end{proof}
+
+This proof also works for infinitely many indices. Disjointness of the
+$T_i$ is unnecessary. The counterexample uses the separated pairs of
+\cite{st,epad}, with one additional copy for each excluded distance.
+Omitting those copies would wrongly impose late hits on tests asked
+only once.
+
+\newpage
+\section{Three entries can suffice where packing fails}\label{sec:sep}
+
+Choose
+\[
+  x_i=2\sum_{t<i}9^t+9^i=\frac{10\cdot9^i-2}{8},\qquad
+  X=\{x_0,x_1,\ldots\},\qquad T=\Delta X .
+\]
+The following example distinguishes (1) from several ways of obtaining
+the conclusion by a density argument.
+
+\begin{proposition}\label{th:ex}
+There is a set $A$ of upper Banach density zero such that
+$D(A)\cap\N=\N\setminus T$. It passes (1) with $H=3$ and fails with $H=2$.
+It has $m(A)=2$, no subgroup $q\Z$ with $q>0$ in $D(A)$, and
+$A+x_i$ meet pairwise finitely. One can partition $A$ into two sets
+each with no nonzero recurring difference.
+\end{proposition}
+
+\begin{proof}
+Use separated pairs, one sequence of copies for each positive distance
+outside $T$, and no other pairs. Colour left and right endpoints
+differently. The gaps between pairs tend to infinity. Every member of $T$
+is a multiple of ten, so $m(A)=2$. Two $x_i$ are congruent modulo any
+given $q$. Their difference is missing, which also proves the packing
+assertion as $i$ varies.
+
+No three points $a<b<c$ of $\C$ have all differences in $T$. To see
+this, first note that any $u,v,u+v\in T$ are the successive differences
+and the total difference of three $x_i$, up to exchanging $u,v$. Indeed,
+cancel $10/8$ and expand as a relation between three powers of nine on
+each side. Base-nine uniqueness gives equality of the two multisets
+of exponents, since multiplicities are at most three. Equivalently, two
+forward arrows and one backward arrow on the indices form a directed
+triangle, by equality of the indegrees and outdegrees and absence of loops.
+
+For $i<j$ the expansion
+\[
+ x_j-x_i=9^i+2\sum_{i<t<j}9^t+9^j
+\]
+has balanced ternary digit $+1$ at positions $2i$ and $2j$. Each interior
+coefficient two gives $-1,+1$ in a separate pair of places. Thus $u$ and
+$v$ above share a digit $+1$ at the middle index. But the balanced
+digits of $b-a$ and $c-b$ for points of $\C$ are the literal digit
+differences. The middle point $b$ cannot have digit both one and zero
+there. This proves the assertion. Consequently any triple in $\C$ has
+a pair with distance outside $T$, realized arbitrarily far in $A$.
+Every positive integer is a difference of two members of $\C$, so
+the two-point test fails.
+\end{proof}
+
+\mh{Comparison}
+A fixed bounded pattern in a sufficiently late translate meets at most
+two points of $A$. This rules out late positive-fraction capture of
+arbitrarily large patterns as in \cite[Section 2]{anon} and the
+near-full subset sums in \cite[Theorem 5]{af}. The dense pair test
+of \cite[Theorem 7]{af} would give sets $U_N\subseteq[1,N]$ of
+positive relative size on which every pair translates into $A$, by
+the independent-set bound used there. Fix $r$. Remove a bounded
+initial segment of $U_N$ beyond the last occurrences of all distances
+among $x_0,\ldots,x_{r-1}$. The $r$ translates of the remainder by
+these offsets are disjoint in an interval of length $N+O_r(1)$. This
+contradicts positive relative size on taking $r$ large.
+
+\newpage
+\section{The jump from two to three}\label{sec:jump}
+
+In this section a family is specified by a set of normalized shapes. For
+each shape ask all its nonnegative translates as tests. Give the
+collection of these families the product topology, with one bit per
+shape. A family is \emph{sufficient} if every passing input has
+syndetic recurring differences.
+
+\begin{theorem}\label{th:jump}
+For two-point shapes sufficiency is $\Sigma^0_2$-complete. For three-point
+shapes it is $\Pi^1_1$-complete, even for shapes $\{0,x,x+y\}$ given by
+a symmetric rule on $x,y$. The reductions are continuous.
+\end{theorem}
+
+\begin{proof}
+For pairs, (2) says exactly that the allowed distances are syndetic.
+This is a countable union of closed conditions, one for each bound.
+To reduce the standard finite-support test, partition the positive
+integers into consecutive blocks of lengths $1,2,\ldots$ and delete
+a whole block for each one bit. Infinitely many ones produce
+unbounded gaps.
+
+For triples write $E(x,y)$ for the rule on two positive integers.
+Failure means that some thick $T$ contains no $x,y,x+y$ with $E(x,y)$.
+For fixed $T$, avoidance is closed in the joint pair of codes, and
+thickness is Borel. Hence failure is analytic.
+
+Let $R$ be a symmetric reflexive relation on $\N$. Take
+\[
+  E(x,y)\quad\Longleftrightarrow\quad
+     \neg R(\floor{\sqrt x},\floor{\sqrt y}).
+ \tag{3}
+\]
+If $R$ has an infinite clique, take the union of the intervals
+$[j^2,(j+1)^2)$ for its vertices $j$, omitting zero. This thick set
+avoids every forbidden triple.
+
+Conversely, from a thick avoiding $T$ choose $u_0,u_1,\ldots\in T$
+with strictly increasing integer square roots and
+$u_i+u_j\in T$ for every $i<j$. At each step take an interval in $T$
+well past the previous square-root class and longer than the largest
+previous choice. Its left endpoint works. The integer square roots
+form an infinite clique in $R$.
+
+Finally code the finite sequences of naturals by the vertices. Connect
+two distinct vertices precisely when both belong to a given tree and
+are comparable under initial segment. Add all loops. Infinite cliques
+correspond exactly to infinite branches, and each output bit depends
+on finitely many membership bits. Well-foundedness is
+$\Pi^1_1$-complete \cite{kechris}.
+\end{proof}
+
+The distinction is between checking an input and judging the sufficiency
+of a proposed rule. For one fixed family, passing is just a countable
+intersection of open tests on the input. Theorem~\ref{th:jump} concerns
+the entire space of possible rules. The graph equivalence (3), including
+both directions with integer square roots, is formalized in Lean.
+
+\mh{A small instance}
+Requiring $x=y$ fails. Intervals $[2\cdot4^i,4\cdot4^i)$ form a thick
+union avoiding $x,2x$. By contrast, requiring $x$ odd and $y$ even
+suffices. Pick an odd $x$ in a thick set, then find an even $y$ and
+$y+x$ inside a long interval of the same set.
+
+\newpage
+\section{A finite decision when the samples are automatic}\label{sec:finite}
+
+Fix a base $b\ge2$. A synchronous automaton reads the digits of a tuple
+in parallel from least to most significant, padding shorter numbers with
+high zeros and ending at the last nonzero column. Its relation is called
+\emph{automatic}. We use no hypothesis about an automaton for $A$.
+
+\begin{theorem}[A regular obstruction]\label{th:cone}
+Given an automatic relation $G$ on $r\ge1$ positive integers one can decide
+whether there is a thick set $T$ with $G\cap T^r=\varnothing$. If there is,
+one can return integers $v\ge1$, $m\ge0$, $s\ge1$ for which
+\[
+  T=\bigcup_{j\ge0}\left[v b^{m+js},(v+1)b^{m+js}\right)\cap\N
+  \tag{4}
+\]
+works. The algorithm also works for a finite list of relations, with a
+common $T$.
+\end{theorem}
+
+\begin{proof}
+A thick set contains intervals $[v b^n,(v+1)b^n)$ with $v\ge1$ and
+arbitrarily large $n$. An interval of length $2b^n$ contains such an
+aligned block. On the digit tapes, the low $n$ digits are free and the
+next word $w$ is the fixed expansion of $v$, ending in a nonzero digit.
+
+Use relations on states to allow nondeterminism. For a nonempty set $S$
+of coordinates, let $U_S$ advance one column with arbitrary digits on $S$
+and zero elsewhere. For $\varnothing\ne B\subseteq S$, let $V_{S,B}(w)$
+advance through $w$ simultaneously on $B$, with free digits on $S\setminus B$
+and zeros outside $S$. The latter maps compose under word concatenation.
+For all $S$ and all given automata choose a common preperiod $a$ and
+period $p\ge1$ of $U_S^n$ by iterating finite binary relations.
+
+From a thick avoiding set thin the aligned blocks so that all have the
+same
+\[
+ n\bmod p,\qquad |w|\bmod p,\qquad
+ \bigl(V_{S,B}(w)\bigr)_{S,B}.
+ \tag{5}
+\]
+These data have finite range. Also require $n_1\ge a$ and
+$n_{i+1}\ge n_i+|w_i|+a$, possible by further thinning.
+
+Choose a tuple from the union. Its coordinates split into an ordered
+partition $B_1,\ldots,B_k$ by increasing block index, with ties in one
+part. Start with all coordinates in $S$. Up to the first fixed word
+apply $U_S^{n_i}$, then $V_{S,B_1}(w_i)$, and remove $B_1$ from $S$.
+Before the next selected block $j$ the free step is
+$U_S^{n_j-n_i-|w_i|}$. Continue in this way. The product describes
+\emph{exactly} the possible runs for that partition. Each free choice is
+an independent digit and every fixed word ends at a nonzero column.
+
+Every free exponent is in the periodic range. The first exponent has
+the first residue in (5), and all further ones have the negative of the
+second residue. Thus acceptance depends only on the ordered partition
+and (5). Repeat a single representative word, take $m\ge a$ of the first
+residue, and let $s$ be a multiple of $p$ at least $|w|+a$. This gives
+(4) with exactly the same tests.
+
+
+Enumerate the reachable profiles of words by starting at the empty word,
+appending one digit at a time and storing the length modulo $p$ together
+with all the $V$ relations. Test every transition ending in a nonzero digit,
+including transitions to an already visited state. For each profile try
+every first residue. Accept an obstruction exactly when no ordered
+partition reaches a final state in any automaton. This search is finite.
+\end{proof}
+
+\newpage
+\begin{corollary}\label{co:auto}
+For families of finite samples of bounded size given by synchronous
+automata, it is decidable whether two hits suffice on every input. This
+includes families given by the actual positions of the samples, without
+a promise that they repeat.
+\end{corollary}
+
+\begin{proof}
+For each size $h$ encode a sample by its increasing tuple. Repeated
+normalized shapes $0=e_1<\cdots<e_h$ are defined by
+\[
+  \forall N\ \exists a>N,\qquad
+       (a+e_1,\ldots,a+e_h)\in\PP .
+\]
+Addition and order are automatic by finite carry and comparison.
+Synchronous relations are closed under first-order definitions. In
+particular, to project out a track, guess its digits, allowing further
+steps with zeros on retained tracks after they finish. Complement
+relative to valid encodings gives universal quantification.
+
+Form the automatic relation on the $\binom h2$ coordinates $d_{ij}$
+obtained by guessing such an $e$ and enforcing $d_{ij}=e_j-e_i$
+for $i<j$. Apply Theorem~\ref{th:cone} simultaneously to these finitely
+many relations and use (2). For $h=3$ the tuple can simply be
+$(x,y,x+y)$.
+\end{proof}
+
+\mh{More than two hits}
+For patterns requested arbitrarily late one can prescribe any quota
+$J(F)\in[2,|F|]$ per shape. The exact test becomes
+\[
+  \forall T\ \text{thick}\quad \exists F\quad
+  \forall W\subseteq F,\quad |W|=J(F)\ \Longrightarrow\
+              \Delta W\cap T\ne\varnothing.
+ \tag{6}
+\]
+Indeed, for each fixed $F$ some successful $W$ repeats infinitely often.
+Conversely, if (6) fails, choose an avoiding $W$ for every $F$, and put
+copies of each chosen set arbitrarily far out in disjoint blocks with
+gaps tending to infinity. No fixed member of $T$ recurs. With automatic
+bounded-size shapes and automatic quotas this is again a finite decision.
+For each $F$ choose one pair inside each candidate $W$ in all possible
+ways, and make the list of the chosen distances a tuple. The existence
+of such a tuple in $T$ is exactly the inner condition in (6). The late
+qualification here matters. Three hits on every $\{n,n+1,3n\}$ for
+$n\ge1$ force distance one to recur although no whole shape repeats.
+
+\mh{Reproduction}
+The routine \mf{ConeTest.obstruction} in \mf{cones.py} takes the relation
+on distance tuples. For arithmetic progressions it returns $(1,1,2)$ in
+base two. For triples translatable into $\C$ it returns no obstruction.
+Here the two balanced digit strings must never show the same nonzero
+sign in one place. Conversely that digit test is sufficient, by choosing
+the three zero-one digits independently in each position. The program
+also handles the rules $x$ odd and $y$ even, and $2^{1+\floor{\log_2 x}}$
+dividing $y$. Both suffice. The cost of the general profile enumeration
+can be large.
+
+\newpage
+\section{Changing lists and a sharp numerical bound}\label{sec:changing}
+
+A schedule chooses active times $d\in\N$ and an arbitrary lower digit
+position $p_d$ at each such time. At $d$ present the finite list
+\[
+  C[p_d,d)=\left\{\sum_{p_d\le j<d}\epsilon_j3^j:
+                          \epsilon_j\in\{0,1\}\right\}.
+\]
+The list is $\{0\}$ if $p_d\ge d$. Fix $1\le J\le H$. For every
+$H$-element subset of every presented list, require some nonnegative
+shift giving at least $J$ hits. Small lists place no demand.
+
+\begin{theorem}\label{th:quota}
+Every passing $A$ has finite $m(A)$ if and only if $J\ge2$ and some
+lower position occurs infinitely often at active times. For $M\ge1$ a
+single bound $m(A)\le M$ holds for every passing $A$ if and only if
+\[
+ J>\ceil{H/2}\qquad\text{and}\qquad
+ \exists q,\quad 3^q\le M,\qquad
+ \#\{d\ \text{active}:p_d=q\}=\infty .
+ \tag{7}
+\]
+Individual success for finitely many such schedules implies syndetic
+common recurring differences on arbitrary choices of passing sets.
+\end{theorem}
+
+\begin{proof}
+A recurring lower position $q$ presents every finite subset of $3^q\C$
+eventually along those times. This gives both upper bounds by
+Theorem~\ref{th:sum}. For several schedules use the largest of the
+finitely many chosen $q$'s, since the sets $3^q\C$ are nested.
+The one-hit example and the pinned-digit examples on page~2 work for
+every schedule.
+
+For the other direction take
+\[
+     A_*=\bigcup_{d\ {\rm active}}\big(3^d+C[p_d,d)\big).
+\]
+It passes even with full lists. Points of the $d$-th block lie in
+$[3^d,3^{d+1}/2)$. Only pairs inside the same block can give a fixed
+nonzero recurring difference. Such a difference $z$ is divisible by
+$3^{p_d}$ whenever realized inside this block. Only finitely many
+$p_d$ are possible for fixed $z\ne0$, so one recurs. Conversely a
+recurring $q$ realizes every multiple of $3^q$ infinitely often by
+balanced ternary. Thus if $q_*$ is the least recurring lower position,
+$D(A_*)=3^{q_*}\Z$. Without one, $D(A_*)\subseteq\{0\}$.
+\end{proof}
+
+All these negative examples can be taken inside $\C$. Reduction modulo
+$3^k$ leaves just $2^k$ residues, giving at most $(L/3^k+1)2^k$ points
+in an interval of length $L$. Also $a+c=2b$ inside $\C$ entails $a=b=c$
+by looking digit by digit without carries. Thus neither positive upper
+Banach density nor even one nonconstant three-term arithmetic progression
+is needed for the sharp examples.
+
+The condition with a single $H$ in (1) is genuinely sufficient.
+It misses, for example, an input with exactly the odd positive recurring
+differences, realized by separated pairs. Samples in $2\N\cap\C$
+can be shifted arbitrarily high inside $\C$, ruling out (1) for every
+$H$. This is consistent with the intersection theorem, since the even
+integers pass (1).
+
+\newpage
+\section{Schedules supplied by a finite graph}\label{sec:controller}
+
+Let a finite directed graph have a start vertex and finitely many labels.
+An edge may emit one label or none. It also resets any subset of labels.
+An infinite walk gives a schedule. If the edge at time $d$ emits $i$, use
+$p_d=0$ if $i$ has never been reset before $d$, and otherwise one plus
+the last earlier reset time of $i$. Resets on this edge take effect at
+$d+1$. An input passes the graph if for every $n$ it passes the questions
+on some walk of length $n$ from the start. Walks need not be supplied
+consistently. The tree of successful prefixes is finitely branching, so
+this is equivalent to passing some infinite walk. Assume there is an
+infinite walk and $2\le J\le H$.
+
+\begin{theorem}\label{th:walk}
+Every passing input has finite $m$ exactly when every infinite walk
+emits some label infinitely often and resets that label only finitely
+often. This is decidable in polynomial time. For $J>\ceil{H/2}$ the
+existence of a uniform bound is coNP-complete, even among graphs with
+individual success. The least such bound, if finite, is $3^s$ for some
+$s$ at most the number of reachable vertices.
+\end{theorem}
+
+\begin{proof}
+With finitely many labels, a lower position recurs precisely when some
+label behaves as stated. Apply Theorem~\ref{th:quota} path by path.
+A bad walk has a reachable strongly connected set of recurrent edges
+in which every emitted label also resets. Conversely, tour all edges
+of such a set repeatedly. To find one, retain the original reachability
+region. In each cyclic strongly connected component delete internal
+edges emitting a label never reset internally. Recompute components and
+repeat. A possible recurrent support survives each deletion. Any
+nonempty surviving cyclic component at stabilization works. This is the
+usual Streett emptiness argument \cite{streett}.
+
+Call a vertex bad for a tail if it starts some infinite walk in which
+each infinitely emitted label resets at least once. Record the set of
+labels reset so far, starting empty. It only grows. Look for a reachable
+cycle on which every emission belongs to this set. This is exact since
+the set eventually stabilizes. For a bound $3^s$ to work, no vertex
+reachable at exactly time $s$ may be bad for a tail, by (7). Badness
+passes backwards along any edge. A path of length $|V|$ ending at a bad
+vertex has a cycle, so pumping gives arbitrarily long failures. Hence
+testing $s=0,\ldots,|V|$ suffices. Failure has a polynomial certificate.
+The path to the recorded cycle can be shortened between successive
+strict increases of the set, of which there are at most the number of
+labels. The final cycle can be simple.
+
+For hardness, given a CNF with at least one clause, allow an arbitrary
+wait in a loop emitting a spare label. Then choose each variable in turn,
+resetting the labels of clauses satisfied by that choice. End in a
+cycle emitting all clause labels in turn with no resets. Every path
+succeeds individually. An unsatisfiable formula always leaves a clause
+untouched, giving bound one. For a satisfying assignment every clause
+resets after the arbitrary wait. The exact examples in (7) preclude
+a uniform bound. This uses the multiple-target idea of \cite{reach}.
+\end{proof}
+
+\newpage
+\section{Scope and reproducibility}
+
+\mh{Prior results}
+The separated-pair device is classical \cite{st,epad}. The digit argument is
+related to the subset-sum conditions of AfwAllah \cite{af}, the
+extensible-pattern and simultaneous selection arguments of \cite{anon}
+and our earlier work \cite{ours}. Those density and partition results
+have stronger conclusions in their domains. Here the sample size can
+be fixed and only two hits are required. Theorem~\ref{th:arb} classifies
+all such families. The regular obstruction in Theorem~\ref{th:cone}
+uses independent low digits of intervals, in contrast to seeking a clique
+of individual words as in the automatic Ramsey literature \cite{automatic}.
+
+\mh{What can be decided}
+For an automatic description, Section~\ref{sec:finite} decides whether
+the rule always suffices. It does not certify membership of an arbitrary
+infinite input from a finite prefix. In the graph examples, the worst
+bound in \mf{controllers.py} is for the full-list or strict-majority
+regime. For instance, take two loops at one vertex, each emitting one of
+two labels and resetting the other. Each loop alone succeeds, while
+alternating fails. A single optional late reset before entering a final
+reset-free emission loop instead gives individual success without any
+uniform bound.
+
+\mh{Formal scope}
+In \mf{PatchAudit.lean}, \mf{erdos\_332} and \mf{together} prove
+Theorem~\ref{th:main}. Theorems \mf{every\_family} and
+\mf{several\_families} express Theorem~\ref{th:arb} using arbitrarily
+late tests with one fixed span. This is equivalent to a repeated shape
+by finite pigeonhole. Theorems \mf{graph} and \mf{classification}
+prove the graph equivalence (3) and both parts of (7).
+\mf{quota\_joint} in file \mf{PatchQuotas.lean} is the joint
+schedule assertion. The arbitrary summand version, the example in
+Section~\ref{sec:sep}, the descriptive-set-theoretic consequences of (3),
+Section~\ref{sec:finite} and the finite graph algorithms are written
+proofs. See the accompanying note for the aligned-block theorems.
+No claim is made to solve the separate optimization in terms of the
+classical densities \cite{eg}.
+
+Run \mf{python3 -uIBS patches/replay.py} from the repository root with
+the pinned Lean release. The driver checks hashes, small independent
+models, the axioms of every theorem in the new modules, deliberately
+altered targets and a fresh kernel replay. The main sources are
+\mf{PatchSample.lean} through \mf{PatchTriples.lean}. In
+\mf{cones.py} the input is the automaton on distance tuples. Forming it
+from the chosen rule is the mathematical construction on page~7.
+\mh{Authorship and verification}
+Javi Lopez coordinated the work. Astra (OpenAI Codex, GPT-6) developed
+the arguments, wrote the text, formalized the stated parts in Lean and
+prepared the experiments under his direction, with support from Magnific.
+The programs are checks of the implementations. No numerical experiment
+is used as a proof.
+
+\newpage
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{eg}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc}
+Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question and
+separate progression variant.
+\bibitem{st}
+C.~L.~Stewart and R.~Tijdeman,
+\href{https://doi.org/10.4153/CJM-1979-085-6}{On infinite-difference sets},
+Canadian Journal of Mathematics 31 (1979), 897--910.
+\bibitem{epad}
+Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/332}{Working report on problem 332}
+and \href{https://erdosproblemaday.com/submission/fpe3zm}{review of fpe3zm} (2026).
+\bibitem{af}
+F.~AfwAllah, \href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}
+{A Sidon packing criterion for recurrent differences},
+revision \texttt{e89eb71} (2026).
+\bibitem{anon}
+Anonymous, \href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion
+theorem for sparse sets}, v1, 25 December 2026.
+\bibitem{ours}
+J.~Lopez, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/tree/598418479bbf048ca9dc285c61b6d57ecb90f368}
+{Earlier work on recurrent differences}, including \emph{Alternate gaps and recurring
+differences} and the notes on thinning and deletion (2026).
+\bibitem{kechris}
+A.~S.~Kechris, \href{https://doi.org/10.1007/978-1-4612-4190-4}
+{Classical Descriptive Set Theory}, Graduate Texts in Mathematics 156,
+Springer (1995), especially Sections 22 and 27.
+\bibitem{automatic}
+P.~Bergstr\"a{\ss}er, M.~Ganardi, A.~W.~Lin and G.~Zetzsche,
+\href{https://arxiv.org/abs/2205.09015}{Ramsey Quantifiers over Automatic
+Structures, Complexity and Applications to Verification}, arXiv:2205.09015 (2022).
+\bibitem{streett}
+K.~Chatterjee, W.~Dvo\v{r}\'ak, M.~Henzinger and A.~Svozil,
+\href{https://doi.org/10.4230/LIPIcs.CONCUR.2019.7}
+{Near-Linear Time Algorithms for Streett Objectives in Graphs and MDPs},
+CONCUR 2019, article 7.
+\bibitem{reach}
+N.~Fijalkow and F.~Horn,
+\href{https://arxiv.org/abs/1010.2420}{The surprizing complexity of
+generalized reachability games}, arXiv:1010.2420 (2010).
+\end{thebibliography}
+\end{document}

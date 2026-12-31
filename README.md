@@ -1,4 +1,12 @@
-# Alternate gaps and recurring differences · Erdős 332
+# Sufficient conditions for recurring differences · Erdős 332
+
+**31 December 2026** · [Two hits suffice for recurring differences](patches/BLOCKS.pdf) · [Lean targets](patches/PatchAudit.lean#L13-L58) · [How to verify](patches/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/patches.yml)
+
+Choose a fixed H. If every H-element sample of the ternary integers with digits zero and one has a translate meeting A in at least two places, recurring differences have bounded gaps. This applies to finite intersections. The paper classifies all families of finite samples for the two-hit rule and gives a decision procedure when the family is automatic and the sizes bounded. The input A can be arbitrary.
+
+[Aligned blocks and recurring differences](patches/NOTES.pdf) gives a separate, sharp complexity threshold. Both notes specify which parts are written proofs and which are formalized. The new proofs were developed by OpenAI Codex (Astra) under Javi Lopez's direction.
+
+## Alternate gaps and recurring differences
 
 [Main paper (9 pages)](ALTERNATE.pdf) · [Two power branches (6 pages)](POWERS.pdf) · [Short Lean statement](Answer332.lean) · [Expanded version](AuditCore332.lean) · [Full checks](Audit332.lean)
 
