@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**31 December 2026 · Optimal relative density thresholds** · [Paper](erasure/ERASURE.pdf) · [Guide](erasure/README.md) · [Finite checks](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/erasure.yml)
+
+For each infinite reference set we determine the best strict lower fraction that suffices under the small-weight hypothesis on page 1. The thresholds are reciprocals of integers and zero. One common width has a separate sharp threshold of one half whenever the reference set itself has bounded gaps in its recurring differences. This paper is a written proof.
+
 **31 December 2026 · Selecting a sufficient condition from finite prefixes** · [Lean declarations](selection/SelectAudit.lean#L8-L66) · [Guide](selection/README.md) · [Written argument](quotas/SELECT.pdf) · [Replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/selection.yml)
 
 One pointwise limit selects a list preserving every recurring difference under a strict lower majority. No countable family of continuous selectors on all good inputs can always supply sound lower quotas up to sublinear loss. These are selection results. Deciding the original question on arbitrary inputs remains distinct from selecting a reference list.

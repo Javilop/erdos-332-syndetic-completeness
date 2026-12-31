@@ -1,0 +1,26 @@
+name: Erdős 332 optimal density thresholds
+on:
+  push:
+    paths:
+      - 'erasure/**'
+      - '.github/workflows/erasure.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Check out verification files
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check manuscript, programs and guide
+        working-directory: erasure
+        run: sha256sum --strict --check SHA256SUMS
+      - name: Verify the finite interpolation and probability examples
+        run: |
+          python3 -IBS erasure/levels.py
+          python3 -IBS erasure/fractions332.py

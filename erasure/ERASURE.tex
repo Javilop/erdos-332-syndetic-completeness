@@ -1,0 +1,420 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Optimal relative density thresholds},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Optimal relative density thresholds}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.14}\setlength{\parskip}{3pt}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\LP}{\mathrm{Price}}
+\newcommand{\word}{\{0,1\}}
+\newcommand{\K}{\kappa}
+\newcommand{\test}{\mathcal{M}}
+\newcommand{\Bden}{d^*}
+\newcommand{\dif}{\Delta}
+\newcommand{\lo}{\underline d}
+\newcommand{\st}{\mathsf}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}The possible density thresholds for\\[4pt] bounded gaps in recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+
+\noindent Given an infinite reference set $A\subseteq\N$, how small
+a fraction of a sample from $A$ can one require of an input $B$ and
+still guarantee bounded gaps in its recurring differences? The test
+on $B$ uses only weighted counts of individual sites. We optimize even
+over overlapping tests on arbitrary finite subsets of $A$.
+
+A sequence of tests $\test=(\mu_n)_{n\ge1}$ consists of finitely supported
+probability measures on $A$. Require
+\begin{equation}\label{light}
+       \|\mu_n\|_\infty\log(n+2)\longrightarrow0.
+\end{equation}
+Ask for the least $p$ attainable by choosing such tests so that
+\begin{equation}\label{statement}
+  \liminf_n\mu_n(B)>p\quad\Longrightarrow\quad
+  D(B)\ \text{has bounded gaps},\qquad \text{for every } B\subseteq\N .
+\end{equation}
+Here $D(B)$ consists of the signed integers with infinitely many
+representations as differences in $B$.
+
+\mh{Answer} The only possible thresholds are
+\[
+           1,\quad \frac12,\quad\frac13,\quad\frac14,\quad\ldots,\quad 0.
+\]
+We give the exact value for every $A$. Uniform counting on prefixes
+of one increasing list in $A$ attains the optimum. The list can have
+zero upper Banach density. All values below one occur even with
+$D(A)=\Z$ and zero upper Banach density. An exponential family of
+tests can break the conclusion at the big-$O$ boundary of \eqref{light}.
+
+If a single gap bound must work for all passing inputs, the threshold
+is always $1/2$ whenever $A$ itself has bounded gaps in $D(A)$. The
+best bound there is the optimal one for $A$.
+
+\mh{Status} This is a self-contained written proof. The companion
+Lean work concerns the selection problem described on page 9.
+\newpage
+\section{The invariant}
+Write $m(B)$ for the least positive integer $m$ such that every integer
+interval $[z,z+m)$ meets $D(B)$, or $\infty$ when no such $m$ exists.
+A set of positive integers is thick if it contains intervals of every
+finite length. A nonempty finite set $P$ of natural numbers is a shape
+if $\min P=0$. It recurs in $A$ if $x+P\subseteq A$ for infinitely many
+$x\in\N$. Put $\dif P=\{y-x:x,y\in P,\ x<y\}$. Define
+\begin{equation}\label{kappa}
+  \K(A)=\min_{T\ {\rm thick}}
+      \sup\{\,|P|: P\text{ recurs in }A,\ \dif P\subseteq T\,\}.
+\end{equation}
+This is an integer or infinity. Singletons ensure $\K(A)\ge1$.
+We use $1/\infty=0$.
+
+\begin{theorem}\label{main}
+Let $A$ be infinite and let $0\le p<1$. A sequence satisfying
+\eqref{light} and \eqref{statement} exists exactly when
+$p\ge 1/\K(A)$. More precisely,
+\[
+ \min_{\test\text{ satisfying }\eqref{light}}\quad
+   \sup_{\substack{B\subseteq A\\m(B)=\infty}}\liminf_n\mu_n(B)
+        = 1/\K(A).
+\]
+The minimum is attained by a single increasing list with uniform
+weights on its prefixes. No attainment of the supremum over $B$ is needed.
+\end{theorem}
+
+\noindent At $\K=1$, $A$ itself is a counterexample for every $p<1$.
+Indeed $m(A)<\infty$ is equivalent to $\K(A)\ge2$, by symmetry,
+the presence of zero and the definition of thickness. This first
+step alone rewrites the question. The content is the optimal guarantee
+at every level and the fact that no test satisfying \eqref{light}
+can beat it. Requiring exactly the critical fraction, replacing $>$
+by $\ge$ in \eqref{statement}, is a different question.
+
+For instance, condition \eqref{light} allows testing every member
+of a family of $\exp(o(n))$ many different $n$-point samples at
+stage $n$, listed in successive finite stages. The cumulative count
+through stage $n$ still has logarithm $o(n)$. No nesting, separation
+or regularity in the locations is assumed in the lower bound.
+\newpage
+\section{One list serving every level}
+We prove the upper bound in Theorem~\ref{main}. Fix any growth floor
+$g:\N\to\N$. Schedule every shape $P$ of size $k$ with minimum
+pair separation at least $k$ infinitely often, including the singleton.
+This is a fixed effective enumeration. At stage $s\ge1$ suppose
+$h$ sites have been appended. Put $q=s(h+1)$.
+
+Look for $q$ successive translates of the scheduled shape contained
+in $A$, using the earliest available starts. Require the first site
+of each copy to be at least $s$ beyond the last site already used,
+and at least $\max_{i\le h+kq}g(i)$. If successful, append all the
+copies. Otherwise cancel the tentative choices and append just the
+first available site of $A$ subject to the same floor and separation
+from the preceding stages.
+
+This gives an increasing list $e_i\in A$ with $e_i\ge g(i)$. It can
+be chosen by stabilization from finite prefixes. Apply the same
+procedure to $A\cap[0,N)$ and stop when even the fallback is impossible.
+Given stabilization of the previous stages, a success eventually has
+its earliest finite witnesses visible, and in the absence of success
+the first available singleton stabilizes. Induction proves coordinatewise
+convergence. This gives no stopping rule for detecting stabilization.
+
+For any $R$, sufficiently late copies are separated by gaps at least $R$.
+A copy of size at least $R$ is internally $R$-separated. Smaller
+copies have at most $R$ sites. To obtain zero upper Banach density,
+use the following two cutoffs. Fix $R$, then take all intercopy gaps
+in the tail at least $R^2$. In any interval of length $L$ the small
+copies contribute at most $R(1+L/R^2)$ sites. The large ones together
+contribute at most $1+L/R$. Divide by $L$, let $L$ tend to infinity
+uniformly in position, then let $R$ grow.
+
+Suppose $k\le\K(A)$ is finite and $k\ge2$. For any thick $T$, remove
+$[1,k)$ from it and use \eqref{kappa} to find a recurring $k$-point
+shape with all distances in the remainder. Take a normalized subset
+if necessary. Every scheduled trial of this shape succeeds. Its new
+block occupies a proportion tending to one along these trials.
+\newpage
+\section{From counts to gaps}
+Suppose the lower density on prefixes of the list is strictly above
+$1/k$. More generally we may use the rule
+\begin{equation}\label{mobile}
+ \liminf_n\max_{t\in\N}\frac1n
+ \#\{i<n:B\cap[t+e_i,t+e_i+b]\ne\varnothing\}>1/k
+\end{equation}
+for a fixed nonnegative integer $b$. With $t=b=0$ this is the
+fixed counting rule, omitting the maximum.
+
+Put $B'=\{z\in\N:B\cap[z,z+b]\ne\varnothing\}$. At sufficiently
+late trial endpoints for the shape in question, more than one site
+per copy is hit on average, using the maximizing shift. Thus $B'$
+contains a pair with separation in the fixed finite set $\dif P$,
+arbitrarily far out. Some such separation recurs. We have shown
+$D(B')\cap T\ne\varnothing$ for every thick $T$. The result follows
+for $B'$ and for $B$, since every recurring difference of $B'$ is
+within $b$ of one of $B$. Indeed the witnesses for infinitely many
+pairs give differences among finitely many offsets and have unbounded
+endpoints. In particular $m(B)\le m(B')+2b$ by trimming the two ends
+of each interval.
+
+For infinite $\K(A)$ and positive liminf choose $k$ sufficiently large.
+If $\K(A)$ is finite and at least two use $k=\K(A)$. This proves
+all the claimed nonvacuous upper bounds in Theorem~\ref{main}.
+When $\K(A)=1$ every list attains the value one.
+
+\mh{One explicit test for each $k$} Fix $k\ge2$.
+Enumerate $k$-point shapes by increasing diameter, then lexicographically,
+cycling through longer and longer initial lists. At stage $s$ append
+$s(h+1)$ copies of that shape with gaps $s$ between copies and from
+the past, starting at zero. Here $h$ is the prior length. On
+this list a lower fraction above $1/k$ suffices for arbitrary $B$.
+Indeed every thick $T$ contains the differences of a $k$-point shape
+(page 9), so the same intact-pair argument applies. The lower bound
+below shows that even changing to arbitrary tests on this reference
+set cannot reduce the threshold.
+
+\mh{Why the converse requires more} A thick set $T$ obstructing
+$(k+1)$-point shapes gives a bound on clique sizes, while we need
+a large subset avoiding edges. In general a graph with clique number
+$k$ need not have an independent set of relative size $1/k$.
+The next lemma narrows $T$ to another thick set on which we can
+overcome this difficulty. We need inclusion probabilities at every
+site, since different tests can put their weight on different sites.
+\newpage
+\section{Interpolating between two distance graphs}
+For a set $U$ of positive integers the distance graph on finite $X$
+joins distinct points of $X$ whose absolute difference is in $U$.
+
+\begin{lemma}\label{color}
+Given a thick $T$ and $0<\eta<1$, one can choose positive integers
+$L_j,D_j$, $j\ge1$, with $L_j$ dividing $D_j$ and
+\[
+ U_j=[D_j-j,D_j+j]\subseteq V_j=[D_j-L_j,D_j+L_j]\subseteq T.
+\]
+For integers $r\ge0$, $k\ge1$ and finite $X$, if the graph on $X$ for
+$\bigcup_{j\le r}V_j$ has no clique of size $k+1$, there is a random
+subset of $X$ independent for $\bigcup_{j\le r}U_j$, containing
+each $x\in X$ with probability at least $(1-\eta)/k$.
+\end{lemma}
+\begin{proof}
+Set $H_0=0$. Choose $L_j$ so large that, for $a_j=\max(j,H_{j-1})$,
+$2a_j/L_j<\eta\,2^{-j}$. Choose $D_j\ge 2L_j$ a multiple of $L_j$
+with the indicated broad interval in $T$. Thickness allows this by
+taking a long enough interval far out. Set $H_j=D_j+L_j$.
+
+At each level $j\le r$ partition $\Z$ into cells of $L_j$ consecutive
+integers with a uniformly random offset modulo $L_j$. Discard the
+first and last $a_j$ sites of every cell. Each original point survives
+all levels with probability at least $1-\eta$ by the union bound.
+
+On the survivors form an auxiliary graph, adding at level $j$ all
+edges between cells whose indices differ by $D_j/L_j$. Each new
+edge lies in the broad band. Every narrow edge between survivors is included, since a
+shift by $D_j$ preserves position in the cell and an extra displacement
+of at most $j$ cannot cross its boundary from a surviving position.
+Every earlier edge is internal to a level-$j$ cell, since its length
+is at most $H_{j-1}$.
+
+We can color the auxiliary graph with as many colors as its clique
+number. Induct on the levels, also allowing any subset of the survivors.
+At a new level color within each occupied cell by induction. The graph
+of cells with jumps $D_j/L_j$ is a union of paths. On alternate cells
+of each path use the lowest and highest colors of the global palette.
+\newpage
+The two palettes on adjacent cells are disjoint, since maximum
+cliques in them combine to give a clique. The induction starts with
+the edgeless graph. Pick one of $k$ colors uniformly, allowing empty
+classes. This proves the lemma.
+\end{proof}
+
+\section{One set for all the tests}
+Suppose $\K(A)=k<\infty$ and choose a witnessing $T$ in
+\eqref{kappa}. Take the bands of Lemma~\ref{color}. For each $r$ there
+is a cutoff $C_r$ past which no subset of $A$ contains a $(k+1)$-clique
+for the first $r$ broad bands. Otherwise one of the finitely many
+shapes of diameter at most $H_r$ would recur. Take $C_0=0$.
+Put $c=(1-\eta)/k$.
+
+We build a random $B\subseteq A$ with no positive recurring difference
+in the thick set $\bigcup_j U_j$ and $\liminf_n\mu_n(B)\ge c$
+almost surely. Write $a_n=\|\mu_n\|_\infty$ and
+$R_n=\max\operatorname{supp}\mu_n$. Choose a nondecreasing unbounded
+positive integer function $u$ such that
+\begin{equation}\label{slow}
+             u(R_n)a_n\log(n+2)\longrightarrow0.
+\end{equation}
+For instance take the integer part of the infimum of
+$(a_n\log(n+2))^{-1/2}$ over $n$ with $R_n\ge x$, bounded below by
+one, to define $u(x)$. The radii tend to infinity by \eqref{light}.
+Every fixed finite list of tests eventually drops out of this infimum.
+
+Starting from zero, partition $\N$ into successive intervals
+$I_j=[s_j,s_{j+1})$ of lengths $\ell_j=u(s_j)$, for $j\ge1$.
+Pick a cut $z_j$ uniformly and independently in $I_j$. Set
+$h_j=\lfloor\sqrt{\ell_j}\rfloor$. Use the largest $r_j\le j$ with
+$H_{r_j}\le h_j$ and $C_{r_j}\le s_j$. Then $r_j\to\infty$.
+On the sites of $A$ in
+\[
+                    [z_j+h_j,z_{j+1})
+\]
+apply Lemma~\ref{color} for $r_j$ using fresh independent randomness.
+An empty interval contributes nothing. Use no other sites.
+\newpage
+\section{Uniform lower readings}
+Across two selected pieces a pair has distance greater than the guard
+$h_j$ of the later piece. Within each late piece all the first $r_j$
+narrow bands are excluded. Thus no difference in $\bigcup_j U_j$
+recurs, for every outcome. This already implies $m(B)=\infty$.
+
+For $x\in A\cap I_j$, $j>1$, the chance of being lost to the cuts
+and guards is at most
+\[
+             h_{j-1}/\ell_{j-1} + h_j/\ell_j .
+\]
+Indeed only cuts in the current and preceding intervals can start
+a guard covering $x$. Conditional on surviving, the inclusion probability
+is at least $c$. Consequently $\Pr(x\in B)\ge c-o(1)$ as $x\to\infty$
+along $A$. Since each fixed finite set has test mass tending to zero,
+$\liminf_n\E\mu_n(B)\ge c$.
+
+For a fixed $n$, the random variables
+$Y_j=\mu_n(B\cap I_j)$ within each residue class of $j$ modulo three
+are independent. Each needs only the cuts at $j-1,j,j+1$ and the
+seeds for the two adjacent pieces, with the evident first-interval
+convention. Put $w_j=\mu_n(I_j)$. Then $0\le Y_j\le w_j$ and
+\[
+       \sum_j w_j^2\le\max_j w_j\le u(R_n)a_n.
+\]
+For $\delta>0$ the lower deviation probability for $\mu_n(B)$ by
+$\delta$ from its expectation is at most
+\[
+          3\exp\!\left(-\frac{2\delta^2}{9u(R_n)a_n}\right).
+\]
+Indeed one class must deviate by $\delta/3$. For a centered variable
+in an interval of length $w$, the log moment generating function
+is at most $t^2w^2/8$, by integrating its second derivative, the
+tilted variance bounded by $w^2/4$. Multiply the bounds within a
+class and optimize the exponential Markov bound.
+
+By \eqref{slow} this is summable for every fixed $\delta>0$. Apply
+Borel--Cantelli to a sequence of positive $\delta$ tending to zero.
+Thus one $B$ meets the claimed liminf. Letting $\eta$ decrease proves
+the lower bound of Theorem~\ref{main}.
+\newpage
+\section{One common width and the logarithmic boundary}
+\begin{theorem}
+If $m(A)<\infty$, the smallest $p$ in \eqref{statement} allowing
+one common bound for $m(B)$ is $1/2$. At this threshold one can
+take the optimal common bound $m(A)$.
+\end{theorem}
+\begin{proof}
+Use the list on page 3. Every positive recurring distance $d\ge2$
+is protected by the two-point trials. To include $d=1$, interleave
+the additional shape $\{0,1\}$ infinitely often. This does not affect
+the sparsity argument. A strict lower majority then preserves every
+recurring difference. Taking $B=A$ shows optimality.
+
+Fix any proposed width $m$, admissible tests and $p<1/2$.
+Choose $\eta>0$ with $(1-\eta)/2>p$. Take just one band
+$[D-m,D+m]$ with $D=4L$ and $2m/L<\eta$. The broad band
+$[3L,5L]$ has triangle-free distance graph since two such lengths
+sum to at least $6L$. Use the one-level proof of Lemma~\ref{color}
+with boundary margin $m$, so $k=2$. Repeat pages 6--7 with only this
+band, using it from the first guard large enough. This produces
+$B\subseteq A$ passing the tests with no recurring difference
+in that interval, contradicting the proposed width.
+\end{proof}
+
+\mh{Why little-$o$ matters} Form successive isolated pairs with
+gaps between pairs tending to infinity. In block $s$ take $s$
+pairs of length $1+\nu_2(s)$, where $\nu_2$ counts factors of two.
+Let $A$ be their union. Here $D(A)=\Z$ and no three-point shape
+recurs. Thus the threshold is $1/2$. Now list as tests the uniform
+measures on \emph{all} $s$-point subsets of each block, block by
+block. The largest atom is $1/s$ and the number of tests in the
+block is $\binom{2s}{s}$. The product in \eqref{light} is bounded
+but does not tend to zero, since $2^s\le\binom{2s}{s}\le4^s$. A positive liminf forces every late
+block to contain more than $s$ occupied sites. Some pair survives
+intact in each, so all differences recur. The threshold drops
+to zero with the weakened test restriction.
+\newpage
+\section{Examples and scope}
+\mh{Every finite level} For $k\ge1$ take successive translates of
+all $k$-point shapes, repeating each infinitely often, with gaps
+between copies tending to infinity. The resulting set has zero
+upper Banach density, and no $(k+1)$-point shape recurs. Every thick
+set $T$ contains all the positive differences of a $k$-point shape.
+Start at zero, and given a shape of diameter $a$, place the next
+point at the far end of an interval of $a+1$ integers in $T$ beyond
+$a$. Thus $\K=k$. If $k\ge2$ then $D(A)=\Z$.
+
+\mh{An infinite level} Take the numbers with only zeros and ones
+in base three. Each aligned cell of length $3^h$ contains at most
+$2^h$ such numbers, so upper Banach density is zero. Given thick
+$T$, choose positive integers $v_j$ successively with all nonempty
+finite sums in $T$ and with mutually disjoint supports in balanced
+ternary. Indeed choose a multiple of a sufficiently large power of
+three at the start of a run of $T$ long enough to contain that
+multiple plus all previous sums. This is possible by thickness.
+Balanced ternary uses digits $-1,0,1$, obtained by taking successive
+centered remainders modulo three. On each support start with ones
+at the negative digits and zeros at the positive digits. Adding $v_j$
+swaps these choices on its support. Thus a starting point and the
+successive partial sums give arbitrarily large configurations in the
+set with all positive differences in $T$. An unused high digit
+gives infinitely many translates. Also every positive integer is
+a difference by balanced ternary, with the same translation argument.
+
+\mh{Relation to the question} Erd\H{o}s and Graham ask how far
+density conditions can be relaxed \cite{eg}. The preprint \cite{anon}
+already exhibits a sparse list where every positive lower fraction
+works and classifies upper relative density tests. Our question is
+the optimum lower fraction for each reference set, allowing arbitrary
+tests under \eqref{light}. Neither $D(A)$ nor upper Banach density
+determines this optimum. The separate Lean proof \cite{sel} covers
+a majority selector and the obstruction for continuous selection.
+The discrete spectrum and the weighted converse above are written proofs.
+\begingroup\footnotesize
+\renewcommand{\refname}{References}
+\begin{thebibliography}{3}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, 1980, p.~50.
+\bibitem{anon} Anonymous, \href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion theorem for sparse sets}, 25 December 2026.
+\bibitem{sel} J.~Lopez and Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/tree/773ec942427ca4b1b302681217249640e9722089/selection}{Selection from finite prefixes}, 31 December 2026.
+\end{thebibliography}
+Javi Lopez coordinated this project with support from Magnific. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}
