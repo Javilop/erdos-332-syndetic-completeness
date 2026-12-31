@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Which two-hit tests are forced?},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Which two-hit tests are forced?}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{\texttt{\small #1}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Which two-hit tests are forced?\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[2pt]
+{\small Mathematical development, drafting and Lean proofs by Astra (OpenAI Codex)}
+\end{center}
+\begin{abstract}
+A one-shot observation asks whether some forward translate of a finite
+sample hits $A$ twice. We determine every such observation forced by
+a prescribed gap bound for recurring differences. Even a countable
+choice of rules and an input-dependent spacing cutoff collapse to
+one common rule and cutoff. An explicit example shows why testing a
+sample can succeed while all the distances that made it eligible are
+absent from the input.
+\end{abstract}
+
+\section{An observation and its range}
+Let $\N$ start at zero and let $D(A)\subseteq\Z$ consist of the integers
+with infinitely many representations as a difference from $A\subseteq\N$.
+Write $m(A)$ for the least $M\ge1$ such that $[z,z+M)$ meets $D(A)$
+for every $z\in\Z$, or $\infty$ when no such $M$ exists.
+Let $\C$ consist of the finite sums of distinct powers of three, including
+the empty sum. We write $\Delta F=\{y-x:x,y\in F,\ x<y\}$.
+
+For a finite sample $F\subseteq\N$ consider the observation
+\[
+  H_F(A)\quad\Longleftrightarrow\quad
+  \exists t\in\N,\quad \card{(t+F)\cap A}\ge2.
+\]
+A positive answer is certified by two entries. There is no restriction
+on how far out the witnessing shift may be. We use \emph{local} only in
+this one-sided sense. A negative answer need not have a finite certificate.
+
+\begin{theorem}[All forced samples]\label{forced}
+For $M\ge1$ and any finite $F$, the following are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Every $A\subseteq\C$ with $m(A)=M$ satisfies $H_F(A)$.
+\item $\Delta F$ contains $M$ consecutive positive integers.
+\item Every $A\subseteq\N$ with $m(A)\le M$ satisfies $H_F(A)$.
+\end{enumerate}
+\end{theorem}
+
+This derives the sample filter in \cite{exact} from a requirement on
+what each individual observation must preserve. That paper proves that
+$D(A)$ is syndetic exactly when, for some $M$, $A$ passes all the
+forced samples in $\C$ of size at most $2M$. Here the classification of
+the observations themselves has neither a size nor a location restriction.
+
+\mh{Why the pair matters}
+For $M=2$ take $F=\{0,4,9\}$. It qualifies by $4,5$. There is an
+$A\subseteq\C$ which passes \emph{all} eligible samples at $M=2$, yet
+none of $4,5,6,7$ occurs even once between its entries. Every success
+on $F$ uses $0,9$. Its least true gap bound is five. Page~2 gives the
+construction at arbitrary scales.
+
+\mh{A limit on locality} Suppose each condition implies syndeticity of $D(A)$,
+and failure on a finite input is certified by a finite prefix. No countable
+list of such conditions covers every input with syndetic $D(A)$. In fact one can force every condition to fail with
+$A\subseteq\C$ and $D(A)=\Z$. Start with the empty set. At step $n$ the
+current finite set fails condition $n$ because it has no recurring length.
+Freeze a prefix certifying failure, including all entries so far. Beyond it
+insert a pair in $\C$ at the next prescribed positive distance, using
+balanced ternary as on page~2. Prescribe each length infinitely often.
+All failures persist and all lengths recur. Thus an exact countable list cannot use only tests
+decided by finite windows, even of different sizes. For $H_F$ the search
+for two entries may be unbounded.
+
+\newpage
+\section{Realizing omissions inside the ternary set}
+
+\begin{lemma}\label{space}
+Let $T$ be a set of positive integers. Suppose that for each radius $r$
+there is $k\ge r$ with $[3^k-r,3^k+r]\cap T=\varnothing$.
+There exists $A\subseteq\C$ such that
+\[
+        \Delta A=D(A)\cap\N_{>0}=\N_{>0}\setminus T .
+\]
+In particular this works for every finite $T$.
+\end{lemma}
+\begin{proof}
+List all positive integers outside $T$ with infinite repetition,
+using the empty set if the list is empty. For a required length $d$,
+write $d=y-x$ with $x,y\in\C$ using the two signs of balanced
+ternary digits. Take $r$ larger than $y$ and all earlier entries.
+Use the hypothesis to insert $3^k+x,3^k+y$ into $A$. There is no
+carry, the new pair lies beyond the earlier entries, and all cross
+distances lie in the stated interval. This proves both equalities.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{forced}]
+If $\Delta F$ contains the run and $m(A)\le M$, one of the lengths
+recurs. Realize it far enough out to translate its two positions in
+$F$ by a nonnegative amount. This proves (2) implies (3), and (3)
+implies (1).
+
+If $\Delta F$ contains no such run, start $T$ with $\Delta F$ and
+add an isolated run of $M-1$ positive integers far beyond it, leaving
+at least one vacant position. For $M=1$ add nothing. Apply
+Lemma~\ref{space}. Symmetry and $0\in D(A)$ give $m(A)=M$.
+Since $\Delta A$ misses every distance in $\Delta F$, even one
+successful shift is impossible. This contradicts (1).
+\end{proof}
+
+\begin{proposition}[A forced exterior pair]\label{outer}
+Let $k\ge2$ and $L=(3^k-1)/2$. There is an input $A\subseteq\C$
+with $m(A)=L+1$ for which the least successful parameter in the test
+of \cite{exact} is two. On $F=\{0,L,2L+1\}$ only the outside pair can
+succeed.
+\end{proposition}
+\begin{proof}
+Take $T=[L,2L)\cap\N$ in Lemma~\ref{space}. Its $L$ consecutive
+omissions give the asserted least bound. The two-point test $\{0,L\}$
+fails, and both points are in $\C$. Every sample with two consecutive
+distances contains at least three points. Their three distances cannot
+all lie in $T$, since the largest is the sum of the other two. Thus
+some length outside $T$ recurs and gives a forward shift.
+
+Finally $L=1+3+\dots+3^{k-1}$, so $F\subseteq\C$. The lengths $L$
+and $L+1$ qualify the sample but neither occurs in $A$. The only
+successful pair has length $2L+1=3^k$.
+\end{proof}
+
+\mh{Sparsity}
+Every such input has upper Banach density zero. Modulo $3^r$ it meets
+at most $2^r$ residues, giving at most $(N/3^r+1)2^r$ entries in any
+interval of length $N$. Also $a+c=2b$ inside $\C$ forces equality by
+ternary digits.
+
+\newpage
+\section{One rule suffices for all inputs}
+
+Let $\PP_i$ be a countable list of families of finite samples, with no
+bound on sizes. Let $\PP_i[R]$ retain only the samples whose positive
+distances all exceed $R$. Write $A\models\PP$ when $H_F(A)$ holds for
+all $F\in\PP$.
+
+\begin{theorem}[Uniform choice]\label{choice}
+For every $M\ge1$ the following are equivalent.
+\begin{align*}
+ &\forall A\subseteq\C\quad m(A)=M \implies
+                      \exists i,R\quad A\models\PP_i[R], \tag{a}\\
+ &\exists i,R\quad \forall F\in\PP_i[R]\quad
+                 \Delta F\text{ contains an }M\text{-term run}, \tag{b}\\
+ &\exists i,R\quad \forall A\subseteq\N\quad m(A)\le M
+                 \implies A\models\PP_i[R]. \tag{c}
+\end{align*}
+No sufficiency assumption is needed on these rules.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{forced} gives (b) implies (c), and (c) gives (a). Suppose
+(b) fails. Enumerate the pairs $(i,R)$ of indices and cutoffs. We
+construct $T$ in Lemma~\ref{space}, starting with $1,\dots,M-1$.
+At stage $n$ take the next pair and choose a sample $F$ from
+$\PP_i$ with all distances above $R$ and above the previous bound
+plus $M$, whose distances contain no $M$-term run. This is possible
+by failure of (b) at the larger cutoff. Add $\Delta F$ to $T$.
+
+Choose $k\ge n$ with $3^k-n$ above everything so far and increase
+the running bound beyond $3^k+n$. This protects the interval of
+radius $n$ permanently. No $M$-term run can cross stages. Thus
+Lemma~\ref{space} produces an $A\subseteq\C$ with $m(A)=M$ and with
+a failed sample in each $\PP_i[R]$, contradicting (a).
+\end{proof}
+
+\mh{Soundness survives a cutoff}
+Suppose every sample has at least two positions. A rule is sound if
+every passing input has syndetic recurring differences. By the
+sound-family theorem \cite{two}, for every thick $T$ a sound rule
+has samples arbitrarily far out with one fixed span and with all
+distances in $T$, and conversely. Here thick means containing arbitrarily
+long runs. Replacing $T$ by $T\cap(R,\infty)$ preserves thickness,
+so discarding samples with short distances preserves soundness.
+
+\mh{Sharp cost even with individual cutoffs}
+If all rules are sound, the common tail in (b) must contain samples of
+size at least $2M$ at arbitrarily large spacings. Indeed apply soundness
+to the thick set of separated bands on page~3 of \cite{exact}, above
+any prescribed spacing. Two distinct lengths less than $M$ apart
+in those bands have neither sum nor positive difference in the bands.
+The $M$ edges of the run therefore have disjoint endpoints.
+The bound is attained by the single rule in \cite{exact}.
+
+\begingroup\small
+\noindent\textbf{Lean.} The six statements and their checks are in
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/main/locality/CoreAudit.lean}{\mf{CoreAudit.lean}}. Text under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\begin{thebibliography}{2}
+\bibitem{exact} J.~Lopez, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/499e7e1dfabf0ca7e0362479c22f5edb7d02594f/probes/ARITY.pdf}
+{An exact two-hit test for recurring differences} (2026).
+\bibitem{two} J.~Lopez, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/296c5ce5157339c915c877c7cccc9f3878bcbb82/patches/BLOCKS.pdf}
+{Two hits suffice for recurring differences}, Theorem~3 (2026).
+\end{thebibliography}
+\endgroup
+\end{document}

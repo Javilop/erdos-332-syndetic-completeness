@@ -4,6 +4,10 @@
 
 Choose a positive integer M. Test every sample of at most 2M ternary integers with digits zero or one whose positive differences include M consecutive integers. Ask for a single forward translate with any two entries in A. **Some M works exactly when D(A) is syndetic.** A sharp lower bound explains the 2M. This addresses the scope limitation of the earlier unfiltered sufficient condition. The status of the open-ended question is for readers to judge.
 
+[Which two-hit tests are forced?](locality/LOCALITY.pdf) · [Lean statements](locality/CoreAudit.lean#L10-L92) · [Locality and verification](locality/README.md)
+
+A supplementary result derives the filter for every finite sample. Even when each input chooses among countably many rules and picks its own spacing cutoff, one common choice suffices. For the sample {0, 4, 9} the only successful pair can lie outside both qualifying lengths. This happens at arbitrarily large scales.
+
 **31 December 2026** · [Two hits suffice for recurring differences](patches/BLOCKS.pdf) · [Lean targets](patches/PatchAudit.lean#L13-L58) · [How to verify](patches/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/patches.yml)
 
 Choose a fixed H. If every H-element sample of the ternary integers with digits zero and one has a translate meeting A in at least two places, recurring differences have bounded gaps. This applies to finite intersections. The paper classifies all families of finite samples for the two-hit rule and gives a decision procedure when the family is automatic and the sizes bounded. The input A can be arbitrary.
