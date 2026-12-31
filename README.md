@@ -4,6 +4,10 @@
 
 Choose a positive integer M. Test every sample of at most 2M ternary integers with digits zero or one whose positive differences include M consecutive integers. Ask for a single forward translate with any two entries in A. **Some M works exactly when D(A) is syndetic.** A sharp lower bound explains the 2M. This addresses the scope limitation of the earlier unfiltered sufficient condition. The status of the open-ended question is for readers to judge.
 
+[Which two-hit rules give a gap bound?](quantitative/BOUNDS.pdf) · [Lean statements](quantitative/WallAudit.lean#L10-L64) · [Finite algorithm](quantitative/regular.py) · [Checks](quantitative/README.md)
+
+A countable list covering all inputs of least bound two necessarily includes one rule admitting every sufficiently large bound as an exact value. We classify the rules that do give a uniform bound. For samples encoded by a regular language of finite position words, a finite algorithm computes the optimum or distinguishes the two ways a uniform bound can fail.
+
 [Which two-hit tests are forced?](locality/LOCALITY.pdf) · [Lean statements](locality/CoreAudit.lean#L10-L92) · [Locality and verification](locality/README.md)
 
 A supplementary result derives the filter for every finite sample. Even when each input chooses among countably many rules and picks its own spacing cutoff, one common choice suffices. For the sample {0, 4, 9} the only successful pair can lie outside both qualifying lengths. This happens at arbitrarily large scales.

@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={What can two hits guarantee?},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}What can two hits guarantee?}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{\texttt{\small #1}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}What can two hits guarantee?\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[2pt]
+{\small Mathematical development, drafting and Lean proofs by Astra (OpenAI Codex)}
+\end{center}
+\begin{abstract}
+A countable list of two-hit rules can characterize syndeticity of recurring
+differences. Can the successful rule also give an upper bound on the gaps?
+Even covering just the inputs with least bound two forces one rule to
+admit every sufficiently large gap bound as an exact value. We classify
+the rules that do give bounds, determine all possible values, and give
+a finite algorithm when a machine describes the samples.
+\end{abstract}
+
+\noindent
+For $A\subseteq\N=\{0,1,\ldots\}$ let $D(A)\subseteq\Z$ consist of the integers
+with infinitely many representations $a-b$ from $A$. Write $m(A)$ for
+the least positive $m$ such that every integer interval $[z,z+m)$ meets
+$D(A)$, or $\infty$ if none exists. A \emph{rule} $\PP$ is a family
+of finite subsets $F\subset\N$ with $|F|\ge2$. The input $A$ passes when
+\[
+  \forall F\in\PP\quad\exists t\in\N\qquad |(t+F)\cap A|\ge2.
+\]
+Let $\C$ consist of the integers whose ternary digits are all zero or one.
+In the
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/499e7e1dfabf0ca7e0362479c22f5edb7d02594f/probes/ARITY.pdf}{exact criterion}
+some rule passes precisely when $m(A)<\infty$.
+The next result allows \emph{any} countable list, without requiring that equivalence.
+
+\begin{theorem}\label{cofinite}
+Fix $M\ge2$. Suppose every $A\subseteq\C$ with $m(A)=M$ passes
+at least one rule in a countable list. Then one fixed rule in the list
+admits, for every sufficiently large $k$, a passing $A\subseteq\C$
+with $m(A)=k$. Thus no finite bound per rule can work, even under the
+ternary promise. At $M=1$ the single rule of all two-point samples works
+with bound one.
+\end{theorem}
+
+\begin{proof}
+A finite nonempty list may be repeated. Suppose each rule contains
+two-point samples of unbounded length.
+Start by forbidding lengths $1,\ldots,M-1$. At stage $i$ (skip this prohibition for an empty list), forbid the
+length of one pair in rule $i$, choosing it more than $M$ beyond
+all previously forbidden lengths and all points already placed.
+Also visit one positive integer $r$, visiting each infinitely often.
+If allowed, plant a pair at distance $r$ in $\C$ beyond all earlier
+points, with all new cross distances above every current prohibition.
+This is possible since balanced ternary writes $r$ as a difference of
+two elements of $\C$, and a common fresh high digit shifts both as far
+as needed.
+
+No forbidden length occurs even once. All others recur. The longest
+missing positive run has length $M-1$, so by symmetry and $0\in D(A)$
+we have $m(A)=M$. Yet every rule fails.
+
+Thus one rule has its two-point lengths bounded by $R$, allowing
+$R=0$ if absent. For each $L>R$ plant pairs in the same way, now
+forbidding only $[L,2L)$. The exact gap bound is $L+1$. Every
+two-point sample in the rule has an allowed distance. So does every
+larger sample, since two consecutive steps of size at least $L$ add
+to at least $2L$. An allowed distance recurs late enough to hit the
+sample. Finally, all two-point samples force every positive distance
+arbitrarily far out, which gives the claim for $M=1$.
+\end{proof}
+
+\newpage
+\section*{Computing the best bound from the samples}
+Write $\Delta F$ for the positive distances of $F$. A shape is \emph{late}
+if it occurs up to translation in $\PP$ at arbitrarily large starting
+positions. Let $S$ be the lengths of late two-point samples. A distance
+appearing only inside larger samples need not belong to $S$.
+
+\begin{theorem}\label{value}
+For $B\ge1$, every passing input has $m(A)\le B$ if and only if
+\[
+  \forall n\ge1\quad \exists \text{ a late shape } F
+            \qquad \Delta F\subseteq[n,n+B).                     \tag{1}
+\]
+If (1) fails, there is a passing input of upper Banach density zero with
+$m(A)=B+1$. In particular the finite values form an initial segment.
+\end{theorem}
+
+\begin{proof}
+An arbitrarily late copy of a fixed shape forces one of its finitely
+many distances to recur. Thus (1) gives the bound on positive intervals,
+and symmetry and zero give the rest.
+
+Conversely, fix a failing interval $I$. Only finitely many normalized
+shapes have all distances in $I$, since their spans are bounded. Their
+occurrences in $\PP$ therefore all lie below a common cutoff. Place
+one pair beyond that cutoff for each distance in $I$, and infinitely
+many for each positive distance outside $I$. Separate successive pairs
+by gaps tending to infinity. Every sample with all its distances in $I$
+hits a reserved pair. Every other sample hits a sufficiently late pair at a distance outside $I$.
+Cross distances give only finitely many representations of any fixed
+length. This realizes exactly the required gap, and beyond a finite
+prefix there are at most $2(N/K+2)$ points per interval of length $N$
+for any fixed separation $K$. For the value one use the same construction
+with no prohibited interval.
+\end{proof}
+
+\noindent
+More generally, any set $T$ of forbidden positive lengths is realizable
+as the exact complement of the positive recurring lengths of a passing
+input if and only if no late shape has all distances in $T$. To see
+this, use a separate cutoff for each fixed span in $T$. A sample with all its distances in $T$ can use the single reserved pair for its span.
+
+\begin{theorem}\label{range}
+A uniform bound exists exactly when some $b\ge1$ satisfies
+\[
+      S\cap[n,n+b)\ne\varnothing\qquad\text{for all } n\ge b.       \tag{2}
+\]
+For the least such $b$ the optimal bound $Q$ satisfies $b\le Q\le2b-1$.
+Even with all the two-point samples fixed, every integer in this interval
+can be the optimum.
+\end{theorem}
+
+\begin{proof}
+For $n\ge B$ only a two-point sample fits (1). Conversely,
+$[n,n+2b-1)$ contains $[u,u+b)$ for $u=\max(n,b)$ and $n\ge1$.
+For sharpness take all translates of the pairs of lengths at least
+$2b-1$. Fix $b\le q\le 2b-1$ and add all translates of
+$\{0,j,j+q-1\}$ for $1\le j<q$. The least value in (2) is $b$.
+If $n+q-1\ge 2b-1$ use that pair length. Otherwise $n<q$ and
+the triple with $j=n$ works in (1). No span is below $q$, so
+$[1,q)$ contains no full distance set. This proves $Q=q$.
+\end{proof}
+
+\noindent
+For instance, take exactly the pairs of lengths at least eleven, at all
+offsets. The triples can move the optimum to any of $6,7,8,9,10,11$.
+
+\newpage
+\section*{A finite decision for samples of unbounded size}
+A complete deterministic automaton with $N$ states reads the characteristic
+word of $F$ from position zero through its last one. Ignore words with
+fewer than two ones. The intervening zeros here count actual positions.
+This differs from reading the digits of a fixed number of coordinates in
+parallel. There is no bound on sample size and no promise on $A$.
+
+\begin{theorem}\label{machine}
+One can decide which of three cases holds. Either some passing input
+has $m(A)=\infty$, or every passing input has finite $m(A)$ but the
+values are unbounded, or a uniform bound exists. In the third case the
+least bound is computable and is at most $N$.
+\end{theorem}
+
+\begin{proof}
+The states reached after arbitrarily many leading zeros are exactly
+the cycle of the initial zero orbit. Read a one from each, producing
+the start set $U$. An edge $p\to q$ means that from $p$ the word
+$0^{d-1}1$ reaches $q$ for arbitrarily large $d$. These edges are
+read off the cycles of the zero orbits, followed by one transition
+on a one.
+
+\mh{No positive-length path from $U$ to acceptance}
+There is no late shape with all steps greater than $N$. Such steps
+would all give edges, and a late copy would start on the initial cycle.
+By the arbitrary-$T$ observation on page~2 with $T=(N,\infty)$ there is
+a passing input with only finitely many positive recurring distances.
+
+\mh{A positive-length path to acceptance}
+For any thick set $T$ of positive integers, realize this fixed path
+one edge at a time so that all pairwise distances lie in $T$. Each edge
+allows an infinite arithmetic progression of steps. For current span $s$,
+take an allowed step $d$ with $[d,d+s]\subseteq T$. Arbitrarily long
+intervals in $T$ permit this. Every new distance lies in that interval.
+The completed shape is late since its first one comes from the initial
+cycle. If $m(A)=\infty$ for a passing input, the missing positive lengths
+are thick, contradicting this shape.
+
+\mh{One edge suffices}
+This occurs precisely when $S$ is infinite. In that case $S$ contains an
+arithmetic progression with first term and period at most $N$, by
+following one zero orbit after the first mark. Thus every interval of
+length $N$ meets $S$ on the positive side. If one edge does not suffice,
+$S$ is finite and (2) fails.
+
+\mh{The exact optimum}
+Test $B=1,\ldots,N$ in order. At $n\ge B$, (1) is a test of the
+ultimately periodic set $S$, so a transient and one period suffice.
+At $1\le n<B$ enumerate accepted normalized shapes starting from $U$
+with all steps at least $n$ and span below $n+B$. This is finite.
+The first successful $B$ gives the optimum.
+\end{proof}
+
+\noindent
+\textbf{Scope and verification.} The machine decides what a rule guarantees.
+It does not decide membership in its class from a finite prefix of an
+arbitrary input. The first three theorems have Lean proofs
+(\mf{WallAudit.lean}). The machine theorem is a written proof with
+\mf{regular.py} and finite checks in \mf{examples.py}. The Lean proof
+of Theorem~1 uses the
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/2cf3bcd6e28c37e1ff5eac6d03a43a3a0ef9de16/locality/LOCALITY.pdf}{earlier uniform selection lemma}.
+Javi Lopez coordinated this project with support from Magnific.
+Astra (OpenAI Codex) developed the mathematics, text, Lean proofs and tests.
+\end{document}
