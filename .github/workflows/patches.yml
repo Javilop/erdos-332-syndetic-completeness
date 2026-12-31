@@ -1,4 +1,4 @@
-name: Erdős 332 two-hit rules and aligned blocks
+name: Erdős 332 two-hit rules and optimal sample size
 on:
   push:
   workflow_dispatch:
@@ -24,5 +24,5 @@ jobs:
           tar --zstd -xf lean.tar.zst
           rm lean.tar.zst
           echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Replay 33 modules, check 155 axiom reports and reject 21 altered targets
-        run: python3 -uIBS patches/replay.py
+      - name: Replay 41 modules, check 199 axiom reports and reject 36 altered targets
+        run: python3 -uIBS probes/replay.py

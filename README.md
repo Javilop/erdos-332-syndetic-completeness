@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**31 December 2026 · Exact criterion for all inputs** · [Four-page paper](probes/ARITY.pdf) · [Lean statements](probes/ProbeAudit.lean#L10-L75) · [Proof and reproduction guide](probes/README.md) · [Combined public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/patches.yml)
+
+Choose a positive integer M. Test every sample of at most 2M ternary integers with digits zero or one whose positive differences include M consecutive integers. Ask for a single forward translate with any two entries in A. **Some M works exactly when D(A) is syndetic.** A sharp lower bound explains the 2M. This addresses the scope limitation of the earlier unfiltered sufficient condition. The status of the open-ended question is for readers to judge.
+
 **31 December 2026** · [Two hits suffice for recurring differences](patches/BLOCKS.pdf) · [Lean targets](patches/PatchAudit.lean#L13-L58) · [How to verify](patches/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/patches.yml)
 
 Choose a fixed H. If every H-element sample of the ternary integers with digits zero and one has a translate meeting A in at least two places, recurring differences have bounded gaps. This applies to finite intersections. The paper classifies all families of finite samples for the two-hit rule and gives a decision procedure when the family is automatic and the sizes bounded. The input A can be arbitrary.

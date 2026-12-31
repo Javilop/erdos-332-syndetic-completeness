@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={An exact two-hit test for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}An exact two-hit test for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{\texttt{\small #1}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}An exact two-hit test for recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[2pt]
+{\small Mathematical development, drafting and Lean proofs by Astra (OpenAI Codex)}
+\end{center}
+\begin{abstract}
+One countable list of rules detects exactly the sets with syndetic recurring
+differences. Each rule asks for two entries in a single translate of each
+prescribed finite sample. All samples come from one set of upper Banach
+density zero containing no nonconstant three-term progression. For inputs
+with gap bound $M$, samples of at most $2M$ points suffice. Even allowing
+countably many alternative rules and arbitrary sample locations, this cost
+is optimal on sparse inputs. The exact criterion extends to common recurring
+differences for arbitrary collections of sets.
+\end{abstract}
+
+\section{A test on the entries}
+Use $\N=\{0,1,\dots\}$. For $A\subseteq\N$ let $D(A)$ be the set of
+$z\in\Z$ with infinitely many representations $z=a-b$ in $A^2$.
+Call $S\subseteq\Z$ \emph{syndetic} if some $M\ge1$ has
+$S\cap[u,u+M)\ne\varnothing$ for all $u\in\Z$. Write $m(A)$ for
+the least such $M$ for $D(A)$, or $\infty$ in its absence.
+We address the sufficient-conditions question of Erd\H{o}s and
+Graham \cite{eg,fc}.
+
+Take the fixed set
+\[
+  \C=\Big\{\sum_{i\in E}3^i:E\subseteq\N\text{ finite}\Big\}
+  =\{0,1,3,4,9,10,12,13,\ldots\}.
+\]
+For a finite set $F$ let $\Delta F=\{y-x:x,y\in F,\ x<y\}$.
+For $M\ge1$, call $F$ \emph{eligible} if $F\subseteq\C$,
+$\card{F}\le2M$ and $\Delta F$ contains $M$ consecutive positive
+integers. This is a finite calculation independent of $A$.
+
+\begin{theorem}\label{main}
+For every $A\subseteq\N$, the set $D(A)$ is syndetic if and only if
+there exists a positive integer $M$ for which
+\[
+  \forall F\text{ eligible for } M,\quad
+  \exists\, t\in\N,\quad \card{(t+F)\cap A}\ge2 .
+  \tag{1}
+\]
+If $m(A)\le M$, then (1) holds at that $M$.
+\end{theorem}
+
+Only one translate is required per sample. Any two positions may succeed,
+even a pair whose distance lies outside the chosen run. For instance,
+$\{0,1,3\}$ is eligible at $M=2$ via lengths $1,2$, and a hit at $0,3$
+already suffices for this sample. At fixed $M$, (1) need not give
+\emph{any} bound on $m(A)$ in terms of $M$ alone (page~4).
+
+\mh{The odd-differences example} If the positive members of $D(A)$
+are precisely the odd integers, (1) holds at $M=2$. One of any two
+consecutive lengths is odd. Take the corresponding pair far enough out
+in $A$ to translate the two positions forward. This input escaped every
+uniform sample size in the earlier sufficient condition \cite{two}.
+
+\mh{An application with arbitrary choices} Enumerate the eligible samples
+for any fixed $M$. From each choose any two positions, independently of
+all earlier choices, and put that pair into $A$ after adding a fresh
+power of three larger than the sample and all earlier entries.
+Take $A$ to consist of just these pairs. Then $A\subseteq\C$ and
+(1) holds by construction. Thus $D(A)$ is syndetic for \emph{every}
+choice strategy, without first identifying a single positive recurring
+length.
+
+\newpage
+\section{Putting all tests inside one sparse set}
+The set $\C$ has at most $2^k$ residues modulo $3^k$. An interval of
+length $N$ contains at most $(N/3^k+1)2^k$ members. First let $N$ and
+then $k$ tend to infinity to get upper Banach density zero. In
+$x+z=2y$ with $x,y,z\in\C$ there are no ternary carries. Comparing
+digits gives $x=y=z$.
+
+Call $T\subseteq\N_{>0}$ \emph{thick} if it contains arbitrarily long
+runs of consecutive integers. Every positive integer is a difference of
+members of $\C$. Indeed, expand in balanced ternary by taking the
+remainder $-1,0$ or $1$ at each division by three, and separate the
+positive and negative digits.
+
+\begin{lemma}\label{glue}
+If $T$ is thick and $B\subseteq T$ is finite and nonempty, some finite
+$F\subseteq\C$ satisfies
+\[
+  B\subseteq\Delta F\subseteq T,\qquad \card F\le2\card B.
+\]
+Moreover $\min F$ can be taken arbitrarily large.
+\end{lemma}
+\begin{proof}
+Start with one two-point realization of each length in $B$. Suppose
+two configurations $F_1,F_2$ with all lengths in $T$ are ready.
+Take $Q=3^k$ large enough that their entries are below $Q/2$.
+Choose $[s+1,s+4Q]\subseteq T$ and a multiple $v$ of $Q$ in
+$(s+Q,s+2Q]$. Balanced ternary applied to $v/Q$ gives $v=a-b$
+with $a,b\in\C$ supported in digit positions at least $k$.
+Thus $(b+F_1)\cup(a+F_2)$ stays inside $\C$. Every cross length is
+$v+y-x$ with $y\in F_2$, $x\in F_1$, hence belongs to $T$.
+All old lengths survive. Iterate, and finally add an unused high
+power of three to the entire configuration.
+\end{proof}
+
+\begin{theorem}\label{joint}
+For any collection $(A_i)_{i\in I}$ of subsets of $\N$, the intersection
+$\bigcap_i D(A_i)$ is syndetic if and only if for some $M\ge1$, every
+eligible $F$ contains $x<y$ such that
+\[
+     \forall i\in I \quad \exists t_i\in\N,\qquad
+       t_i+x,\ t_i+y\in A_i .
+\]
+The two positions are shared by all inputs. The shifts may differ.
+\end{theorem}
+\begin{proof}
+If the intersection has gap bound $M$, it meets the run in $\Delta F$.
+Choose a pair at this distance. Its infinitely many realizations in
+each input give nonnegative shifts.
+
+Conversely, if the intersection fails to be syndetic, the set $T$ of
+positive integers outside it is thick by symmetry. Take a run of $M$ terms in $T$
+and apply Lemma~\ref{glue} to it. Shift the resulting $F$ by successive
+fresh high powers of three. Each sample is eligible. A fixed pair of
+positions in the original $F$ succeeds for infinitely many such shifts.
+In every input the left entries are then unbounded, so that one length
+recurs in every input, contrary to $\Delta F\subseteq T$.
+Taking a singleton collection proves Theorem~\ref{main}.
+\end{proof}
+
+\newpage
+\section{Why $2M$ positions are needed}
+A \emph{rule} is any family $\PP$ of finite subsets of $\N$, each of size
+at least two. An input passes if each member of $\PP$ has a nonnegative
+translate meeting the input at least twice. A rule is \emph{sound} if
+passing implies syndetic recurring differences for all inputs.
+
+\begin{theorem}\label{cost}
+Fix $M\ge1$. There is a countable list of sound rules using samples of
+at most $K$ points such that every $A$ of upper Banach density zero with
+$m(A)=M$ passes at least one rule if and only if $K\ge2M$.
+\end{theorem}
+\begin{proof}
+For sufficiency use just (1) at $M$. For necessity let
+$(\PP_i)_{i\in\N}$ be any list of sound rules with sizes below $2M$.
+We construct a single sparse input defeating all of them.
+
+\mh{A uniform cutoff} Enumerate the positive integers with infinite
+repetition, say $(d_n)$. Plant disjoint ordered pairs
+$\{a_n,a_n+d_n\}$ with gaps of more than $n+1$ to the next pair.
+For $T\subseteq\N_{>0}$ keep just the pairs with $d_n\notin T$,
+calling the union $A_T$. Its positive recurring differences are exactly
+$\N_{>0}\setminus T$. Indeed, any cross-pair occurrence at distance $d$
+starts in one of the first $d+1$ pairs. Thus for $d\in T$ all occurrences
+start at or before a cutoff $b(d)$ independent of $T$. Also every $A_T$
+has upper Banach density zero. Beyond a fixed prefix, the gaps between
+pairs exceed any prescribed $L$, giving at most $2(N/L+1)$ points there
+in an interval of length $N$.
+
+\mh{Forcing a sample} If $\PP$ is sound and $U$ is thick, there is some
+$F\in\PP$ such that for every $x<y$ in $F$,
+\[
+                     y-x\in U,\qquad x>b(y-x).             \tag{2}
+\]
+Otherwise plant widely separated pairs as above, this time including
+each distance outside $U$ infinitely often and each distance $d$ in $U$
+once with start at least $b(d)$. Every sample has a pair violating (2)
+and therefore has two hits by a forward shift. Yet the positive
+recurring differences miss $U$ since the inter-pair gaps tend to infinity. This contradicts soundness.
+
+\mh{Expensive runs} Given a threshold $R$, put $s_0=R+M+1$,
+$s_{n+1}=4(s_n+n+M+1)$ and $U=\bigcup_{n\ge0}[s_n,s_n+n]\cap\N$.
+This set is thick. Two distinct lengths in $U$ differing by less than
+$M$ belong to the same band. Their difference is too small to lie in $U$,
+and their sum falls strictly between that band and the next.
+If $\Delta F\subseteq U$, edges of these lengths cannot share an
+endpoint. Thus a run of $M$ lengths would require $2M$ vertices.
+
+\mh{Diagonal step} Start $T$ with $1,\ldots,M-1$. At step $i$ take $R$
+at least $M$ and above all earlier lengths, and use (2) for $\PP_i$ in
+the resulting $U$. Add $\Delta F_i$ to $T$. No stage contains a run of
+$M$ lengths and none can cross stages. Thus every $M$ consecutive positive
+integers include a recurring length. Symmetry and $0\in D(A_T)$ give the
+same assertion on $\Z$. The initial $M-1$ omissions give $m(A_T)=M$. Each $F_i$ fails on $A_T$ by the uniform cutoff
+and (2).
+\end{proof}
+
+\newpage
+\section{Scope and checks}
+\mh{The parameter is not a gap estimate}
+Fix any $K\ge1$, put $L=K+2$, and use $T=[L,2L)\cap\N$ in the
+construction of $A_T$ on page~3. The $L$ consecutive missing positive
+lengths give $m(A_T)>K$. Nevertheless (1) holds at $M=2$.
+Two consecutive lengths require at least three points. Among any three
+points, all three distances cannot belong to $[L,2L)$, since the
+largest is the sum of the other two. An outside length recurs and gives
+a forward shift. Thus Theorem~\ref{cost} concerns universal coverage of
+a class, not the cost for every single input.
+
+\mh{Why the quantifier over rules matters}
+For fixed $F$ the existence of two hits is open in the product topology
+on $\{0,1\}^{\N}$. Two positive coordinates certify success. A fixed rule
+therefore gives a $G_\delta$ condition. The separation result in
+\cite{sep} precludes a single such sound rule covering every
+$A$ with $D(A)$ syndetic. Theorem~\ref{main} takes a countable union, with the integer $M$
+chosen before any samples. Its rules are explicit and use only entries
+of $A$. There is no termination claim for arbitrary infinite inputs.
+
+\mh{Relation to the previous condition}
+The earlier result \cite{two} permits each of finitely many sets to
+pass its own unfiltered test and concludes syndeticity in common.
+Theorem~\ref{joint} instead requires a shared pair in each filtered
+sample. Syndeticity of each $D(A_i)$ separately is insufficient.
+For example, the sparse pairs construction realizes respectively the odd
+and the even positive lengths. Their signed recurring sets meet only at
+zero. We thank the Erd\H{o}s Problem a Day reviewer \cite{rev} for
+highlighting the distinction between classifying rules and covering
+inputs.
+
+\mh{Verification}
+The file \mf{ProbeAudit.lean} exposes the statements. Theorem~\ref{main}
+is \mf{full\_answer} and \mf{covers\_all}, Theorem~\ref{joint} is
+\mf{all\_collections}, and Theorem~\ref{cost} is \mf{sample\_cost}.
+The two independent checks on the catalogue and on the absence of a
+gap estimate are \mf{catalogue} and \mf{no\_bound}. The formal proof
+may retain one pair of each excluded length, still subject to a uniform
+cutoff. The earlier theorem on sound families supplies (2).
+The mathematical scope of the answer to \cite{fc} remains a matter for
+the reader.
+
+\begingroup\small
+\begin{thebibliography}{5}
+\bibitem{eg}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc}
+Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question and
+separate progression variant.
+\bibitem{two}
+J.~Lopez, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/296c5ce5157339c915c877c7cccc9f3878bcbb82/patches/BLOCKS.pdf}
+{Two hits suffice for recurring differences}, especially Theorem~3 and
+Section~7 (2026).
+\bibitem{sep}
+J.~Lopez, \href{https://erdosproblemaday.com/submission/lvhk4u}
+{Separation on sparse inputs}, proof and review, submission \texttt{lvhk4u} (2026).
+\bibitem{rev}
+Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/submission/fpe3zm}
+{Review of submission \texttt{fpe3zm}}, 31 December 2026.
+\end{thebibliography}
+\noindent\small This note is released under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}
