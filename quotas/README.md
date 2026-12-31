@@ -21,6 +21,14 @@ print(forces(2, [(0, 0b1010, 0), (0, 0b1100, 1), (1, 0b0011, 0)], [1]))
 
 Even in the first machine, with exactly half of each quartet, every finite width occurs. The second machine illustrates an accepting excursion from a bad cycle. Theorem 7 on page 10 is a written proof.
 
+## Selecting a list from the input
+
+[Seven-page supplement](SELECT.pdf) · [TeX](SELECT.tex) · [Finite passes](sampler.py)
+
+The coverage proof on page 5 of the main paper chooses the list using the recurring differences. For any infinite input the supplement gives a uniform alternative. Recompute from finite prefixes. Each site of the list stabilizes. Any strict lower majority on the resulting list preserves every recurring difference of the original set. The selector can respect any computable nondecreasing unbounded budget for the number of revisions per site. Even a countable menu of continuous selectors cannot always produce sound lower quotas up to sublinear loss on the full domain. There is no finite stopping rule here.
+
+The supplement is a **written proof**. Its program checks finite passes against exhaustive search, delayed trials, sparse selection and sharpness examples. It has no role in the Lean replay.
+
 ## What is classified
 
 Choose any increasing list e and lower target L(n) for the number of hits in the first n positions, up to sublinear loss. Draw distance graphs on finite prefixes of **the reference list only**. Theorem 1 specifies exactly which (e,L) are sound for every input A, without prescribing a common width. A finite optimum at each scale does not give a single witness for an infinite sequence of scales for free. Theorem 2 builds that witness. The same soundness test works when positions can move as on page 1.
@@ -48,10 +56,11 @@ Run the following from the repository root with the pinned Lean 4.36.0 on PATH.
 python3 -IBS quotas/independent.py
 python3 -IBS quotas/machines.py
 python3 -IBS quotas/pricing.py
+python3 -IBS quotas/sampler.py
 python3 -IBS quotas/replay.py --checks-only
 python3 -uIBS quotas/replay.py
 ```
 
-The first three programs use only the standard library. The replay uses the existing pinned reference and Mathlib bootstrap. It checks the answer signature against the pinned question, builds 21 modules including Criterion from source, checks 127 new theorem axiom reports, rejects 27 altered targets and runs leanchecker --fresh on QuotaAudit. For offline use add --local-cache with the prebuilt library layout in the root guide. The weighted and automaton programs are finite checks separate from the kernel replay.
+The first four programs use only the standard library. The replay uses the existing pinned reference and Mathlib bootstrap. It checks the answer signature against the pinned question, builds 21 modules including Criterion from source, checks 127 new theorem axiom reports, rejects 27 altered targets and runs leanchecker --fresh on QuotaAudit. For offline use add --local-cache with the prebuilt library layout in the root guide. The weighted and automaton programs are finite checks separate from the kernel replay.
 
 Javi Lopez coordinated this project with support from Magnific. Astra (OpenAI Codex) developed the mathematical arguments, Lean proofs, text and programs. Manuscripts and their TeX sources are [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the main paper for prior work, particularly the anonymous December 25 paper on sparse sets and upper relative density.

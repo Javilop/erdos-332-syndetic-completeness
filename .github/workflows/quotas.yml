@@ -22,6 +22,7 @@ jobs:
           python3 -IBS quotas/independent.py
           python3 -IBS quotas/machines.py
           python3 -IBS quotas/pricing.py
+          python3 -IBS quotas/sampler.py
       - name: Install pinned Lean release
         shell: bash
         run: |

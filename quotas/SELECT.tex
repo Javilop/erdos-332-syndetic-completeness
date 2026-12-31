@@ -1,0 +1,372 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Selecting a sample from the input},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Selecting a sample from the input}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.14}\setlength{\parskip}{3pt}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\LP}{\mathrm{Price}}
+\newcommand{\word}{\{0,1\}}
+\newcommand{\low}{\underline{d}}
+\newcommand{\rng}{\mathrm{ran}}
+\newcommand{\TailCap}{\gamma}
+\newcommand{\rec}{\mathcal{R}}
+\newcommand{\Good}{\mathcal{G}}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Selecting the sample without knowing\\[4pt] the recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+
+\noindent An existence argument on page 5 of \emph{Which sampling rules
+force bounded gaps in recurring differences?} \cite{quota} uses knowledge
+of the positive recurring differences. Can the list instead be selected
+from observations of the input? We give a single algorithm with
+eventually stable guesses and prove that the revisions are essential.
+
+For $A\subseteq\N=\{0,1,\ldots\}$ write $D(A)\subseteq\Z$ for the
+differences with infinitely many representations in $A$. Let $m(A)$
+be the least positive integer $m$ such that every integer interval
+$[z,z+m)$ meets $D(A)$, or $\infty$ in the absence of such a bound.
+Write $\Good=\{A:m(A)<\infty\}$. For an increasing list $e$ put
+$E_n=\{e_0,\ldots,e_{n-1}\}$ and
+$\low_e(B)=\liminf_n |B\cap E_n|/n$.
+
+\begin{theorem}\label{main}
+From any infinite $A$ one can select an increasing list $e=e(A)$
+in $A$, uniformly by a limit of finite prefix computations, such that
+\[
+  \low_e(B)>1/2\quad\Longrightarrow\quad D(A)\subseteq D(B)
+  \qquad(B\subseteq\N).
+\]
+Consequently $m(A)=\max\{m(B):\low_e(B)>1/2\}$, including infinity.
+The constant is best possible even for $D(A)=\Z$.
+\end{theorem}
+
+\noindent There is no continuous selection even for the weaker task
+of giving each $A\in\Good$ a sound lower quota that it meets.
+This remains true for countably many lists, translations and bounded
+location errors (page 4). If a valid upper bound on $m(A)$ is supplied,
+continuous selection for that bound is possible (page 5). A second
+selector can be arbitrarily sparse, with a sharp stability bound even
+when the sample shifts afresh at every length (page 7).
+
+One list also minimizes, simultaneously for every set of forbidden
+distances, the relative density attainable while avoiding their
+recurrence. This uses the single-witness theorem of \cite{quota}.
+
+\mh{Scope} Every coordinate of our list eventually stops changing.
+On page 6 we allow any computable, nondecreasing and unbounded
+budget for the number of changes at site $i$. We give no deadline
+for stabilization or finite decision of syndeticity on arbitrary
+inputs. These are written results.
+\newpage
+\section{An algorithm with a single limit}
+A shape is a finite nonempty subset of $\N$ with minimum zero.
+List all shapes with infinite repetition. To be concrete, at stage
+$s=1,2,\ldots$ remove the powers of two dividing $s$, and take
+$P_s$ to be the positions of the ones in the resulting odd number,
+starting at position zero.
+
+\mh{One pass on a finite prefix} Use $A\cap[0,N)$.
+Start with an empty list. At stage $s$, with $h$ sites already output,
+look in the unused suffix strictly after the last output site for
+\[
+                  k=s(h+1)
+\]
+successive copies of $P_s$ contained in the input. Take the earliest
+possible start each time. Each copy must start after the end of the
+last. If successful, append all the sites of these copies in increasing
+order. If the search fails, discard the tentative copies and append
+only the first input site of the unused suffix. Stop when that suffix
+is empty. Recompute from the start when the prefix grows.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For an infinite input each fixed stage stabilizes by induction. Once
+the preceding stages are fixed, a successful search has a finite
+witness and its earliest choices are final once visible. If there are
+too few copies even in the infinite suffix, the fallback is stable as
+soon as its first site appears. Each stage adds at least one site.
+Thus the $i$th output is eventually defined and constant for every
+$i$. Padding a finite output with successive integers gives a literal
+pointwise limit of continuous maps, of Baire class one.
+
+Every shape with infinitely many translates in $A$ succeeds at each
+of its scheduled stages in the limit. The new block then occupies
+at least $1-1/(s+1)$ of the enlarged prefix. Take a positive
+$d\in D(A)$ and the shape $\{0,d\}$. If $d\notin D(B)$, sufficiently
+late such blocks can have at most half their sites in $B$. The liminf
+is at most one half. Symmetry and infinitude give the claim.
+Equality for the maximum follows by taking $B=A$.
+
+For sharpness let $A$ consist of successive pairs separated from one
+another by gaps tending to infinity. Give the pairs lengths running
+through every positive integer infinitely often. For any increasing
+list in $A$, keep just its first site in each pair that it meets.
+This keeps at least half of every prefix and no positive difference
+recurs.
+\end{proof}
+\newpage
+\section{The same list solves all the deletion problems}
+For a finite family $H$ of shapes let $\alpha_H(C)$ be the largest
+size of a subset of a finite set $C$ containing no translate of any
+member of $H$. For infinite $A$, define
+\[
+ \TailCap_H(A)=\lim_{u\to\infty}
+      \inf_{\varnothing\ne C\subseteq A\cap[u,\infty),\ C\ \text{finite}}
+        \frac{\alpha_H(C)}{|C|}.
+\]
+The limit is increasing in the cutoff. Write $\rec(A)$ for the shapes
+having infinitely many translates in $A$.
+
+\begin{theorem}\label{density}
+For the single list of Theorem~\ref{main}, simultaneously for all $H$,
+\[
+ \liminf_n\frac{\alpha_H(E_n)}n
+   =\TailCap_H(A)=\inf_{P\in\rec(A)}\frac{\alpha_H(P)}{|P|}.
+\]
+Every other increasing list in $A$ gives at least this liminf.
+\end{theorem}
+\begin{proof}
+Deleting a fixed initial interval costs only $O(1)$ sites on any list.
+This gives the first lower bound. On our list, the blocks for a recurring
+$P$ give the last upper bound by summing the separate optima over the
+copies. To close the chain call the rightmost infimum $c$. Let $r$
+bound the diameters in $H$. Fix $L>r$. Beyond a fixed cutoff every
+nonempty subset of $A$ of diameter below $L$ has shape in $\rec(A)$,
+since there are only finitely many such shapes. For finite $C$ beyond
+this cutoff, cut $\Z$ into cells of length $L$ and discard the last
+$r$ positions of each cell. Averaging the offset loses at most
+$r|C|/L$ points for some cut. Keep an optimal subset in each remaining
+piece. Their union is admissible and retains at least
+$c(1-r/L)|C|$ sites. Let $L$ grow.
+\end{proof}
+
+\mh{Even an infinite forbidden set} Write $\TailCap_F$ for the family
+of pairs $\{0,d\}$ with $d\in F$. For any $T\subseteq\N_{>0}$,
+\[
+ \max_{B:\ D(B)\cap T=\varnothing}\low_e(B)
+       =\inf_{r\ge1}\TailCap_{T\cap[1,r]}(A).
+\]
+Indeed Theorem 2 of \cite{quota} for $L(n)=\lfloor pn\rfloor$
+says density at least $p$ is attainable exactly when each finite
+liminf on the left of Theorem~\ref{density} is at least $p$ for the
+corresponding pairs. This includes equality at the infimum.
+The same reasoning on any other list gives a weakly larger maximum.
+\newpage
+\section{Why provisional choices are necessary}
+Give sets the topology of agreement on finite initial bits and
+increasing lists that of agreement on finite initial entries.
+An input $A$ belongs to $\Good$ if its recurring differences have
+bounded gaps. Here a list need not lie inside its input.
+
+\begin{theorem}\label{barrier}
+For every countable collection of continuous maps $e^i$ from
+$\Good$ to increasing lists, there exist $B\subseteq A$ with
+$D(A)=\Z$, $D(B)=\{0\}$, and for each $i$ and fixed $b\in\N$,
+\[
+ \sup_{t\in\N}\frac1n
+ \#\{j<n:[t+e^i_j(A),t+e^i_j(A)+b]\cap(A\setminus B)\ne\varnothing\}
+                 \longrightarrow 0.
+\]
+\end{theorem}
+
+\begin{proof}
+Use stages $s\ge1$. Extend the current finite prefix temporarily
+by infinitely many pairs of lengths ranging over all integers
+$\ge s$, each infinitely often. Require gaps at least $s$ between
+these pairs and from the prefix, increasing to infinity. This
+temporary extension belongs to $\Good$, since it realizes all
+sufficiently large differences.
+
+By continuity on $\Good$, freeze a finite prefix of this extension
+fixing the first $s^2$ sites of the first $s$ lists. Include at least
+one new pair and end between pairs. Let $L_s$ be the largest frozen
+site of those lists. Retain the new pairs as ordinary pairs. Append
+a special pair beyond a gap greater than $L_s+s$ from the whole
+prefix. Its length is $1+\nu_2(s)$, where $\nu_2$ is the exponent
+of two. Continue with this enlarged prefix.
+
+Take $A$ to consist of all pairs and $B$ of just the ordinary pairs.
+Every positive length occurs infinitely often among the special pairs,
+so $A\in\Good$ and all frozen values hold. In $B$ the successive gaps
+tend to infinity.
+
+For $(s-1)^2<n\le s^2$, $s\ge i$ and $s>b$, all $n$ probes for any
+one translation lie inside an interval of diameter at most $L_s+b$.
+It contains at most $2(s-1)$ earlier special sites and meets at most
+one special pair from stage $s$ onwards, because the $L_s$ are
+nondecreasing. Each special site affects at most $b+1$ probes by
+strict increase. Thus the quotient is at most $2s(b+1)/n$.
+\end{proof}
+\newpage
+\section{What the barrier rules out}
+Suppose for each good input we want a system of lower prefix quotas
+which holds for that input and suffices for every set that meets it.
+Errors $o(n)$ are allowed separately in each row. A row can use fixed
+sites, or optimize over shifts separately at each length, with its own
+fixed tolerance as on page 1 of \cite{quota}.
+
+\mh{No continuous menu} Even if the quotas, tolerances and choice
+of rows are arbitrary functions of $A$, the lists cannot all come
+from a countable menu of maps continuous on $\Good$. Freeze all
+data chosen for the input $A$ of Theorem~\ref{barrier}. For each row
+replacing $A$ by $B$ changes the count by $o(n)$ uniformly in the
+shift. Thus $B$ meets the very same system, a contradiction.
+This also rules out a continuous menu for strict lower majority.
+Exact constraints need separate treatment. For instance, the list
+enumerating $A$ is continuous on $\Good$ and requiring all $n$ hits
+at every $n$ just asks the new set to contain $A$.
+
+\mh{One limit suffices} Theorem~\ref{main} supplies a single list.
+For each good $A$ take even the fixed quota $\lfloor 3n/4\rfloor$
+up to sublinear loss on $e(A)$. It is met by $A$, and all sets
+meeting it are good. The paper \cite{quota} tests the soundness of
+such a list independently. This is a sharp distinction between
+continuous and Baire class one selection. It concerns selection
+of sufficient conditions, not the complexity of deciding the answer.
+
+\mh{If an upper bound is given} Fix $m\ge1$ and restrict the domain
+to $m(A)\le m$. Visit every positive $z$ infinitely often. With $h$
+sites already chosen at stage $s$, wait for $s(h+1)$ successive
+disjoint pairs of $A$ beyond them with separation in $[z,z+m)$.
+Use the first available right endpoint each time, breaking ties by
+the least left endpoint. Append all the pairs. The search terminates
+and each choice uses only finitely many input bits. Any strict
+lower majority on this list must contain infinitely many intact
+pairs at distances in each such window. Finiteness of the window
+gives a recurring difference. Symmetry gives width at most $m$.
+
+\newpage
+\section{An arbitrarily slowly growing revision bound}
+Let $f\colon\N\to\N$ be any computable nondecreasing unbounded
+function. The selector in Theorems~\ref{main} and \ref{density} can
+be chosen with the following additional property. Once a guess for
+site $i$ has first been issued, its value changes at most $f(i)$
+times. We do not bound how much input must be read between changes.
+
+\mh{Delaying trials} Before stage $s$ of page 2, pad the output to
+at least
+\[
+             a_s=\min\{i:f(i)\ge 2^s-1\}
+\]
+sites using the earliest still unused input sites in order. Never go
+back before the current endpoint. If there are insufficient sites,
+append the available padding and end the pass. Use $h$ \emph{after}
+padding in the formula for $k$. A finite amount of padding at each
+stage leaves the stabilization and dominance proofs intact. In
+particular no uniform lower bound on $f(i)$ for small $i$ is needed.
+
+\mh{Reporting guesses} Run a pass on each successive prefix. Report
+the longest output seen to date, preferring the newest in a tie.
+The reported lengths increase without bound on an infinite input.
+This convention avoids withdrawing a site when a later successful
+trial temporarily shortens the output. It does not change any limiting
+coordinate.
+
+\mh{Counting the changes} Fix $i$ and let $r$ be the greatest $s$
+with $a_s\le i$, or zero if none exists. A pass reaching $i$ uses
+at most $r$ trial decisions relevant to this site. Encode failure
+by $0$ and success by $1$, stopping once the site has been emitted
+and padding the code to length $r$ with zeros. Two passes reaching
+$i$ and agreeing on all decisions up to a stage have identical
+output through that stage, or through site $i$ if reached earlier.
+This follows from the earliest choices in both the padding and the
+search. At the first differing decision a success on a shorter prefix
+cannot be lost on a longer one. The codes are thus lexicographically
+nondecreasing and equal codes give equal sites. The reported guesses
+use a subsequence of these passes. At most $2^r-1\le f(i)$ changes
+follow.
+
+\noindent For example, delaying trial $s$ until site $2^s-1$ gives
+at most $i$ revisions at site $i$. The case of no revisions for
+any site would give a continuous selector, excluded on page 4.
+
+\newpage
+\section{Arbitrary sparsity and a sharp stability law}
+There is a second selector $e\subseteq A$ in the same limit model.
+It has zero upper Banach density. For any prescribed $g\colon\N\to\N$
+it can satisfy $e_i\ge g(i)$, using $g$ as an extra input. For every
+nonnegative integer $b$ and every $B\subseteq\N$ it satisfies
+\[
+  \liminf_n\max_{t\ge0}\frac1n
+     \#\{j<n:B\cap[t+e_j,t+e_j+b]\ne\varnothing\}>\tfrac12
+   \quad\Longrightarrow\quad m(B)\le m(A)+2b.
+\]
+Here $t$ is integral. Taking $b=0$ and $B=A$ attains the original
+width. This variant needs only pairs and makes no claim to the
+simultaneous optima of Theorem~\ref{density}.
+
+\mh{Construction} At stage $s$ use the pair of length $1+\nu_2(s)$.
+In the search of page 2, require each pair to begin at least $s$
+beyond the preceding output or pair, and at least at
+$\max_{i\le h+2k}g(i)$. Apply the same restrictions to a fallback
+singleton. Stop the finite pass if even the singleton is unavailable.
+The stabilization proof still works. Far enough out, groups of at
+most two sites are separated by any prescribed $R$. Hence the number of
+sites in any interval of length $L$ is at most $O_R(1)+2L/R$, proving
+the zero-density assertion by taking $L$ and then $R$ to infinity.
+
+\mh{Proof and sharpness} For any positive $d\in D(A)$ the corresponding
+blocks eventually contain an intact pair of hits at their terminal
+prefixes, using the maximizing shift for each prefix. Their witnesses
+in $B$ go to infinity and have signed difference between $d-b$ and
+$d+b$. Some such difference recurs. By symmetry and infinitude this
+works for all $d\in D(A)$. Trim $b$ positions at each end of a
+window of length $m(A)+2b$ when $m(A)$ is finite.
+
+For equality take isolated pairs of lengths all positive multiples of
+$m$, each repeated infinitely, with interpair gaps tending to infinity.
+Then $m(A)=m$. Fix a multiple $x>2b$ of $m$. In pairs of length at
+most $x$ move the left site right by $b$. In longer pairs move the
+right site right by $b$. Every original site is hit with $t=0$.
+The consecutive recurring differences $x-b$ and $x+m+b$ force equality.
+
+\medskip\hrule\smallskip
+\begingroup\small
+\renewcommand{\refname}{Reference}
+\begin{thebibliography}{1}
+\bibitem{quota} J. Lopez with Astra, \emph{Which sampling rules force
+bounded gaps in recurring differences?}
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/f3c459c31836832a6b2f555cf45b19398901dc0b/quotas/QUOTAS.pdf}{31 December 2026, Sections 1--5}.
+\end{thebibliography}
+Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}

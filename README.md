@@ -1,6 +1,6 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
-**31 December 2026 · Which sampling rules force bounded gaps?** · [Main paper](quotas/QUOTAS.pdf) · [Lean statements](quotas/QuotaAudit.lean#L8-L108) · [Finite decision and verification guide](quotas/README.md) · [Weighted companion](quotas/PRICES.pdf) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/quotas.yml)
+**31 December 2026 · Which sampling rules force bounded gaps?** · [Main paper](quotas/QUOTAS.pdf) · [How to select the sample, with a matching obstruction](quotas/SELECT.pdf) · [Lean statements](quotas/QuotaAudit.lean#L8-L108) · [Finite decision and verification guide](quotas/README.md) · [Weighted companion](quotas/PRICES.pdf) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/quotas.yml)
 
 We classify all lower bounds on prefix counts along arbitrary increasing lists that suffice for every input. One fixed computable sparse list works after any deletion of one point per quartet, yet every finite optimal width occurs. A written finite test handles hypotheses given by Büchi automata. This is a proposed answer to an open-ended question. The guide separates the Lean results from the written arguments.
 
