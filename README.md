@@ -2,7 +2,7 @@
 
 **31 December 2026 · Optimal relative density thresholds** · [Paper](erasure/ERASURE.pdf) · [Guide](erasure/README.md) · [Finite checks](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/erasure.yml)
 
-For each infinite reference set we determine the best strict lower fraction that suffices under the small-weight hypothesis on page 1. The thresholds are reciprocals of integers and zero. One common width has a separate sharp threshold of one half whenever the reference set itself has bounded gaps in its recurring differences. This paper is a written proof.
+For each infinite reference set we determine the best strict lower fraction that suffices under the small-weight hypothesis on page 1. The thresholds are reciprocals of integers and zero. One common width has a separate sharp threshold of one half whenever the reference set itself has bounded gaps in its recurring differences. For the increasing-list theorem, the optimal common width and every level of the spectrum, see the [Lean statements](thresholds/EraseAudit.lean#L9-L69), [proof map](thresholds/README.md) and [fresh replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/thresholds.yml). The converse for arbitrary overlapping small-atom weights is a written proof.
 
 **31 December 2026 · Selecting a sufficient condition from finite prefixes** · [Lean declarations](selection/SelectAudit.lean#L8-L66) · [Guide](selection/README.md) · [Written argument](quotas/SELECT.pdf) · [Replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/selection.yml)
 
