@@ -1,0 +1,607 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A rearrangement law for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}A rearrangement law for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{D^{+}}
+\newcommand{\V}{\mathrm V}
+\newcommand{\U}{\mathrm U}
+\newcommand{\repo}{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/4ab0c3fc06d3c449afc06b456f46d85e614f58b8}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\Large\bfseries\color{navy}A rearrangement law for recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[2pt]
+{\small Mathematical development, drafting and Lean proofs by Astra (OpenAI Codex)}
+\end{center}
+\begin{abstract}
+A set of integers can be listed in many orders. We ask whether three
+sliding count statistics of its initial segments can oscillate at bounded
+cost. This gives a necessary and sufficient condition in Erd\H{o}s
+problem 332. The minimum asymptotic cost is exactly the square of the
+largest gap. The same value is the limiting cost of connecting samples
+by single point exchanges. For paths defined by height increments we
+obtain a sharp step versus cost law. The unit-step formula,
+including every rational cost threshold, is proved in Lean. We compute the width on a family in
+which the recurring set itself can be undecidable.
+\end{abstract}
+
+\section{An experiment on one ordering}
+For $A\subseteq\N=\{0,1,\dots\}$ write $D(A)$ for the integers having
+infinitely many representations $a-b$ with $a,b\in A$. Erd\H{o}s and
+Graham \cite{eg,fc} ask for conditions ensuring bounded gaps in $D(A)$.
+Write $m(A)$ for the least positive integer $M$ such that every
+$[z,z+M)$, $z\in\Z$, meets $D(A)$, or $\infty$ if none exists.
+
+Take a finite nonempty $F\subseteq A$, put $L=|F|$, and choose a scale
+$H\ge1$. Record only the three numbers
+\[
+  C=E_F(H),\qquad C'=E_F(H+1),\qquad B=\sum_{h=1}^H E_F(h),
+  \qquad
+  E_F(h)=\sum_{n\in\Z}|F\cap(n-h,n]|^2 .
+\]
+Set $Z=C'-C$, $X=HZ-C$ and $Y=2B+H^2 Z-(2H+1)C$. Call a
+sample admissible if $Z\le2L$. Its height and cost are
+\[
+  \U=X/L,\qquad \V=4\big(Y/L-\U^2\big).
+\]
+The cost is nonnegative on admissible samples (Lemma~\ref{mom}).
+
+\begin{theorem}[One ordering]\label{order}
+For an enumeration of $A$ without repetition, use \emph{every}
+prefix of size $L$ with $H=\floor{L^{1/4}}$. Keep orderings for which
+the samples are eventually admissible and
+$\liminf\U=0$, $\limsup\U=\infty$. Then
+\[
+  \boxed{\displaystyle \inf_{\text{such orderings}}\ \limsup_{L\to\infty}
+          \V=m(A)^2.}
+\]
+The infimum is attained if finite. The empty infimum is $\infty$.
+\end{theorem}
+\noindent Thus one oscillating ordering of bounded cost suffices. No
+spacing, density or definability assumption on $A$ is required.
+For a criterion using only single point exchanges see Corollary~\ref{test}.
+\newpage
+\section{Finite paths}
+We give a second answer using only finite witnesses. Take $H=L$.
+For $N\in\N$ use as vertices the admissible samples $F\subseteq A$
+with $L>N$. Join $F$ to $G$ when their heights differ by at most
+$\delta>0$. Ask for a finite nondecreasing path from height zero to
+height at least $N$. The path cost is the maximum of $\V$ on it.
+Neither nestedness nor disjointness is required.
+
+\begin{theorem}[Sharp path law]\label{paths}
+The infimum cost bound that works for every $N$ is
+\[
+  \boxed{\displaystyle \max\{0,m(A)^2-\delta^2\}.}
+\]
+It is attained when finite and $\delta$ is rational.
+At step one we may require at most $N+1$ edges. In particular, for
+$p,q\in\N$, $q>0$, paths with $1+\V\le p/q$ at every vertex exist
+for all $N$ at step one if and only if $m(A)^2\le p/q$.
+\end{theorem}
+
+\noindent This tests the geometry of the available triples $(C,C',B)$.
+It gives both the optimal width and a quantitative obstruction when a
+path cannot be built. For example, unit steps require cost $15$ for
+$m=4$, and cost $24$ for $m=5$.
+
+\begin{lemma}[Count identity]\label{mom}
+Let $d$ run with multiplicity over distances at most $H$ between two
+distinct points of $F$, each unordered pair counted once. Write $r$
+for their number. Then
+\[
+          Z=L+2r,\qquad X=2\sum d,\qquad Y=2\sum d^2.
+\]
+\end{lemma}
+\begin{proof}
+A point belongs to $h$ windows. A pair at distance $d$ belongs to
+$(h-d)_+$ windows, where $x_+=\max(x,0)$. Thus for $0\le h\le H+1$,
+\[
+  E_F(h)=hL+2\sum (h-d)_+ .
+\]
+Subtract the two endpoint values and use
+$2\sum_{h=1}^H(h-d)_+=(H-d)(H-d+1)$.
+\end{proof}
+An admissible sample defines a probability distribution. Give each
+listed distance mass $2/L$ and place the remainder at zero. Write $T$
+for the resulting random variable. Its mean is $\U$ and four times its
+variance is $\V$. The individual distances cannot in general be recovered
+from the three measurements (Section~\ref{compute}).
+\newpage
+\section{A lower bound that survives old observations}
+Finite $A$ cannot supply arbitrarily large samples or an infinite
+ordering, so assume $A$ infinite. By symmetry and the recurring zero,
+$m(A)$ is the supremum of the successive spacings in
+$\D=D(A)\cap\N$, with value $\infty$ if $\D$ is bounded.
+Indeed, a spacing $g$ leaves $g-1$ consecutive integers uncovered.
+For bounded $\D$ there are arbitrarily long uncovered intervals in
+the positive tail.
+
+Fix integers $b\ge0$, $g\ge1$ with
+$(b,b+g)\cap\D=\varnothing$, and set $w=b+g/2$.
+There are only finitely many pairs in the \emph{whole} set $A$
+whose distance lies in this open interval. Write $K$ for their
+total number. Neither endpoint has to recur.
+
+\begin{lemma}[Barrier]\label{barrier}
+At any admissible sample, at any scale,
+\[
+       \V+4(\U-w)^2 \ \ge\ g^2(1-2K/L).
+\]
+\end{lemma}
+\begin{proof}
+At most $2K/L$ mass of $T$ is in $(b,b+g)$. Off that interval,
+$4(T-w)^2\ge g^2$. Take expectations and expand around the mean.
+\end{proof}
+
+\mh{Paths}
+Take $N>w$. A path has a vertex with $|\U-w|\le\delta/2$, by
+considering the edge on which it crosses $w$. Hence the cost is at
+least $g^2(1-2K/N)-\delta^2$. First let $N$ grow for the fixed
+interval. Then take the supremum over $g$. Nonnegativity gives the
+remaining lower bound in Theorem~\ref{paths}.
+
+\mh{Orderings}
+Both $F_L$ and $H_L$ increase by inclusion or in size. Lemma~\ref{mom}
+shows that $X_L$ cannot decrease. Hence
+\[
+           \U_{L+1}\ \ge\ \frac{L}{L+1}\U_L .
+\]
+There are arbitrarily late downward crossings
+$\U_L\ge w>\U_{L+1}$, since $w>0$ and the heights oscillate.
+At those crossings $0\le \U_L-w<w/L$. The barrier now gives
+$\limsup\V_L\ge g^2$, even when the upward jumps are uncontrolled.
+This proves the lower bound in Theorem~\ref{order}.
+
+The order of limits matters. The number $K$ can be enormous, and
+different missing intervals may have entirely different values of $K$.
+\newpage
+\section{Matching paths and the parity correction}
+Suppose $m=m(A)<\infty$ and write $\D=\{0=d_0<d_1<\cdots\}$.
+All spacings are at most $m$. We first explain what can be done
+with a single vertex of the path.
+
+\begin{lemma}[Exact mixtures]\label{mixture}
+Every rational probability distribution of finite support on $\D$
+is the distribution in Lemma~\ref{mom} for some $F\subseteq A$ at
+scale $H=L$. One may impose arbitrary lower bounds on both $L$ and
+the least element.
+\end{lemma}
+\begin{proof}
+Take $L=2k$ larger than every support value, with $k$ divisible by
+all denominators. Use $k$ slots of two elements each. For label $d>0$
+choose a pair of distance $d$ in $A$. For label zero choose two
+elements separated by more than $L$. Use each label in the prescribed
+proportion of slots. Keep each slot more than $L$ past all preceding
+ones, which is possible by recurrence or infinitude. Exactly the
+positive labels contribute to the list in Lemma~\ref{mom}.
+\end{proof}
+
+Between consecutive $u,v$ in $\D$, any rational $x\in[u,v]$ is now
+available as a height. Take probabilities $(v-x)/(v-u)$ and
+$(x-u)/(v-u)$ at the endpoints. Direct expansion gives
+\[
+  \V=4(x-u)(v-x)=(v-u)^2-4\left(x-\frac{u+v}{2}\right)^2 .
+\]
+For rational $\delta$, cross a spacing of length at most $\delta$
+in one step. In each longer spacing skip the central open interval
+of length $\delta$, using its endpoints and subdividing both sides
+into rational steps of size at most $\delta$. The displayed cost
+proves the upper bound in Theorem~\ref{paths}. For irrational
+$\delta$, approach from below by positive rationals.
+
+\mh{Only $N+1$ steps at $\delta=1$}
+For odd $m$, use $0,1,2,\ldots,N+1$. For even $m$, use
+$0,\frac12,\frac32,\ldots,N+\frac12$. Every midpoint of a spacing of
+length $m$ is missed by at least $1/2$. Shorter spacings cost at most
+$(m-1)^2\le m^2-1$. This proves the claimed length bound.
+
+If one prescribes \emph{all} half-integral heights instead, the least
+uniform cost at arbitrarily large sample sizes is exactly $m^2$.
+The mixture gives the upper bound. Testing the midpoint in
+Lemma~\ref{barrier} gives the lower bound, including the unbounded case.
+\newpage
+\section{Replacing one point at a time}\label{swap}
+There is a version with no restriction at all on height increments.
+The edges are just the usual exchanges of elements of a finite set.
+
+Fix $n\ge1$ and put $H=L=2n^3$. Take the graph of admissible
+$L$-element subsets of $A$, joining two samples if one element is
+replaced. Let $J_n$ be the minimum possible maximum cost $\V$ on a
+path from height zero to height at least $n$. Use $\infty$ when no
+path exists. A minimum exists whenever a path exists, since at fixed
+$L$ the statistics take only finitely many values.
+
+\begin{theorem}[Exchange law]\label{exchange}
+For every $A\subseteq\N$ one has
+\[
+                    \lim_{n\to\infty}J_n=m(A)^2 .
+\]
+This stays true if paths are restricted to at most $2n^4$ exchanges.
+In particular, paths of uniformly bounded cost for an unbounded
+sequence of $n$ suffice. No chain of prescribed heights is required.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+Suppose $J_n\le T<\infty$ along a subsequence and choose minimizing
+paths there. A point of a sample has at most $\sqrt L$ neighbours
+within distance $H$ to its left. Indeed, those $k$ neighbours and
+the point itself form $\binom{k+1}{2}$ short pairs, so $k(k+1)\le L$
+by admissibility. The same holds to the right.
+
+Two adjacent samples therefore have distributions in
+Lemma~\ref{mom} with a common submeasure of mass $1-\eta$, where
+$\eta\le4/\sqrt L$. To see this, retain all pairs among the shared
+points and the smaller of the two masses at zero. Each side
+discards at most the larger of the two masses of incident pairs.
+
+For large $L$, let $w_0$ be the mean of this common part after
+normalization. In a distribution of variance at most $T/4$, the
+distance from its mean to $w_0$ is at most
+$\tfrac12\sqrt{T\eta/(1-\eta)}$. This follows by retaining just the
+variance of the two conditional means. Thus the two heights differ
+by at most $\sqrt{T\eta/(1-\eta)}=o(1)$, uniformly along the path.
+
+Cross a fixed $w$ from Lemma~\ref{barrier}. Some vertex has height
+$w+o(1)$, whence $T\ge g^2$. Taking all $g$ proves
+$\liminf J_n\ge m(A)^2$, including the case $m(A)=\infty$ for
+infinite $A$. For finite $A$ the graphs are eventually empty.
+\end{proof}
+\newpage
+\begin{proof}[Upper bound in Theorem~\ref{exchange}]
+Assume $m<\infty$ and $n\ge m$. Follow the consecutive members of
+$\D$ from zero to the first one at least $n$. There are at most $n$
+transitions and every label used is at most $n+m\le2n\le H$.
+
+For each label prepare a row of $k=n^3$ slots as in
+Lemma~\ref{mixture}. In the zero row the two entries of each slot are
+far apart. Separate all slots, including those in different rows,
+by more than $H$. A full row has $L=2k$ elements and zero cost.
+
+To go from label $u$ to the next label $v$, replace the slots one by
+one. Each replacement takes two exchanges, first one point and then
+the other. Between full slots the law is a mixture on $\{u,v\}$ with
+cost at most $(v-u)^2\le m^2$. Halfway through a replacement the
+two unmatched points are isolated, so that slot contributes mass
+$1/k$ at zero instead. All vertices remain admissible. Testing the
+second moment about $(u+v)/2$ shows
+\[
+  \V\le (v-u)^2+\frac{(u+v)^2}{k}
+        \le m^2+\frac{16}{n}.
+\]
+Thus $2kn=2n^4$ exchanges suffice, proving both versions.
+\end{proof}
+
+\mh{A finite observation scheme}
+Let $J_n(R)$ use only $A\cap[0,R]$ and at most $2n^4$ exchanges.
+This is a finite connectivity problem. At fixed $n$ its value eventually
+stabilizes as $R$ increases. A finite minimizing path uses only finitely
+many points, and an impossible path stays impossible. Consequently
+\[
+       m(A)^2=\lim_{n\to\infty}\lim_{R\to\infty}J_n(R).
+\]
+When $m(A)$ is finite, rounding the stabilized values to the nearest
+integer eventually gives $m(A)^2$. There is no uniform stopping rule.
+
+\begin{corollary}[A test with only exchange edges]\label{test}
+Fix an integer $M\ge1$. At \emph{all} sizes $L=H$ keep only vertices
+with $Z\le2L$ and $\V\le M^2+1$. Consider the components of the
+exchange graph that touch $Z=L$. Then
+\[
+  \boxed{\quad m(A)\le M\quad\Longleftrightarrow\quad
+         Y/L\text{ is unbounded on their union}.\quad}
+\]
+\end{corollary}
+\begin{proof}
+The row construction works for large $n$ since $16/n\le1$. Conversely
+$Z=L$ means height zero. Since $Y/L=\U^2+\V/4$ and $0\le\U\le L$,
+unbounded $Y/L$ forces arbitrarily high paths of growing sample size.
+The lower bound proof used only these facts and a uniform cost bound.
+It gives $m(A)^2\le M^2+1<(M+1)^2$.
+\end{proof}
+\newpage
+\section{One ordering, with control at every prefix}\label{schedule}
+The matching construction in Theorem~\ref{order} requires a different
+argument. Once a point has been listed, it remains in every larger
+sample. A pair that is invisible today can enter at a later scale.
+
+\mh{An ideal schedule}
+Walk back and forth along $\D$ starting at zero. Visit $d_1$ and
+return to zero, then $d_2$ and return, and so on, using all intermediate
+points. Write $a_s$ for the successive labels, $s\ge1$. Thus
+$a_s\le ms$ and $|a_s-a_{s-1}|\le m$. Put $K_0=0$ and $K_s=2^{s^2}$.
+Assign label $a_s$ to ordinary slots $K_{s-1}<i\le K_s$.
+
+For $K_{s-1}<k\le K_s$, the empirical law of the first $k$ labels
+has all but at most $K_{s-2}/k$ of its mass on $a_{s-1},a_s$ when
+$s\ge2$. The exceptional mass times $(ms)^2$ tends to zero.
+Testing the mean square deviation about $(a_{s-1}+a_s)/2$ shows
+that four times the variance is at most $m^2+o(1)$.
+At $k=K_s$ the mean differs from $a_s$ by at most
+$ms K_{s-1}/K_s=o(1)$.
+
+\mh{Listing the elements}
+Process the ordinary slots in order. Place every ordinary slot
+entirely above all points listed earlier, leaving a gap greater than
+$2^i$ before slot $i$. Use the following rules.
+\begin{enumerate}
+\item At a perfect square $i$, insert a single point regardless of the
+label. This creates room in the mass budget.
+\item At other $i$, insert two points with the assigned positive
+distance. For label zero, insert two points more than $2^i$ apart.
+\item After each slot whose index is a power of two, append the least
+point of $A$ still unused. Call these additional points fillers.
+\end{enumerate}
+The first two rules are possible by the same reasoning as in
+Lemma~\ref{mixture}. The last ensures that the list is a bijection.
+It is allowed to jump back to small unused elements.
+
+At the end of $k$ full slots, or part way through the next slot,
+$L=2k-\floor{\sqrt{k}}+O(\log(k+2))$. In particular $L\sim2k$.
+The estimates below hold uniformly within each stage.
+\newpage
+\section{Controlling the errors}
+Take $k$ complete ordinary slots. Use the actual prefix scale
+$H=\floor{L^{1/4}}$. We account separately for intended and unintended
+pairs at distance at most $H$.
+
+\mh{Intended contributions}
+If $K_{s-1}<k\le K_s$, all positive labels among the first $k$ are
+at most $ms=O_m(1+\sqrt{\log k})$. This is less than $H$ for all
+sufficiently large $k$. Each positive label outside the square slots
+therefore contributes exactly one intended observation. There are
+at most $k-\floor{\sqrt{k}}$ such observations.
+
+\mh{Extra contributions}
+Set $J=\floor{\log_2 H}$. Two points in different ordinary slots can
+interact at scale $H$ only if the later slot has index at most $J$.
+The same restriction holds for a pair placed with label zero.
+Together these give $O((J+1)^2)$ possible extras.
+
+There are $O(\log k)$ fillers. A filler can have at most $2J$ ordinary
+neighbours from the early slots. Among later slots the interval of
+radius $H$ around the filler meets at most two slots, since their
+separations exceed $H$. This contributes at most four further ordinary
+neighbours per filler. Even including every filler pair, the total
+number of extra observations is $O(\log^2 k)$. A partial ordinary
+slot at the end obeys the same separation rule and supplies no
+intended pair until complete.
+
+It follows that
+\[
+      2r\le 2k-2\floor{\sqrt{k}}+O(\log^2 k)\le L
+\]
+eventually. Thus the mass budget holds at every sufficiently large
+prefix.
+
+\mh{Moments}
+Let $b_\ell$ be the empirical moment of order $\ell=1,2$ of the first
+$k$ ideal labels. For the actual variable $T$,
+\[
+ |\mathbb E T^\ell-b_\ell|
+ = O\left(\frac{(ms)^\ell}{\sqrt{k}}
+        +\frac{H^\ell\log^2 k}{k}\right).
+\]
+The first term includes both the omitted square slots and the change
+of normalization from $1/k$ to $2/L$. The second covers all extras.
+The second moment error tends to zero, and the first moment error
+still tends to zero after multiplication by $1+ms$. The variances
+therefore differ by $o(1)$. The endpoint means oscillate as required,
+and the cost bound holds over \emph{all} prefixes. This proves
+Theorem~\ref{order}.
+\newpage
+\section{What the observations determine}\label{compute}
+\begin{corollary}[One ordering realizes the entire lower boundary]\label{profile}
+Suppose $m(A)<\infty$. The ordering constructed in Section~\ref{schedule} works
+simultaneously for all real $x\ge0$. If $u\le x\le v$ are consecutive
+in $\D$, there are prefixes tending to infinite size with
+\[
+        \U\longrightarrow x,\qquad
+        \V\longrightarrow 4(x-u)(v-x).
+\]
+No sequence of admissible samples of increasing size, at any choice of
+scales, with heights tending to $x$ can have smaller limiting cost.
+\end{corollary}
+\begin{proof}
+For the lower bound apply Lemma~\ref{barrier} with $b=u$, $g=v-u$.
+The construction crosses from $u$ to $v$ infinitely often. In such
+a stage the current label fraction $(k-K_{s-1})/k$ goes from near
+zero to near one, with successive increments at most $1/K_{s-1}$.
+Take fractions tending to $(x-u)/(v-u)$. The preceding two sections
+give convergence of both moments to those of the corresponding mixture.
+At an endpoint one can simply take completed stages.
+\end{proof}
+Thus every finite height has a well defined minimum asymptotic cost.
+The highest point on this lower boundary recovers the optimal width.
+The answer does not require the ordering to be computable.
+
+\mh{Loss of information in one sample}
+At $L=H=8$ consider
+\[
+ \{0,1,20,25,40,46,60,80\},\qquad \{0,2,20,23,40,47,60,80\}.
+\]
+Both give $(C,C',B)=(88,102,362)$. The short distances are respectively
+$1,5,6$ and $2,3,7$, with no overlap. In particular a measurement
+does not specify which distances a witness must realize.
+
+\mh{Cost of evaluating a vertex}
+For sorted input, keep the count $c$, sum $s$ and sum of squares $t$
+of the preceding points in $[y-H,y)$ as the right endpoint $y$ runs
+over the input. Accumulate $c$, $cy-s$ and $cy^2-2ys+t$ to obtain
+$r,\sum d,\sum d^2$. Each point enters and leaves at most once.
+This takes $O(L)$ arithmetic operations irrespective of the diameter
+or the number of short pairs. The number of bits in each operation
+still depends on the input.
+\newpage
+\section{An exact answer with undecidable recurrence}\label{hidden}
+Here is an application where computing the recurring differences
+individually can be impossible. We give one fixed set of count data
+that works even when the tail of $D(A)$ carries an arbitrary signal.
+
+\begin{proposition}\label{undec}
+There is a computable set $A$ of upper Banach density zero with
+undecidable $D(A)$, for which a uniform algorithm produces count
+certificates of $m(A)=4$. Even the certificate triples can be fixed
+independently of the encoded bits.
+\end{proposition}
+
+\begin{proof}
+Use isolated slots of two elements. Number them $i=1,2,\ldots$,
+starting at zero and leaving a gap of $i+10$ from the right point of
+slot $i$ to the left point of slot $i+1$. Stage $s\ge7$ first uses
+one slot of each length $4,5,6$. Then for each $7\le j\le s$ it uses
+one of two triples of slot lengths:
+\[
+      (j-3,j+1,j+2)\qquad\text{or}\qquad(j-2,j-1,j+3).
+\]
+Each has mean $j$ and variance $14/3$. All slots have length at
+least four. The growing separation implies zero upper Banach density:
+beyond any fixed separation $R$ an interval of length $t$ meets at most
+$2+t/R$ slots, and the discarded prefix is finite.
+
+For a sample floor $N$, set $L=24(N+1)$. Use slots far enough out
+that all separations exceed $L$. For height $7\le j\le N$ take the
+$L/6$ successive occurrences of the triple for $j$ starting at any
+sufficiently late stage. For heights $4,5,6$ use only slots of that
+length. For $0\le j<4$ use $jL/8$ slots of length four and complete
+the sample with isolated singletons from other slots. All designated
+lengths are at most $L$. Thus the observations for every $j$ fulfill
+\[
+  Z\le2L,\qquad X=jL,\qquad 3Y\le(3j^2+14)L .
+\]
+In fact their values depend only on $j,N$. Lemma~\ref{mom} gives
+$Z,X,Y$, from which $C,C',B$ follow by inversion. Consecutive integer
+heights give a unit path with $1+\V\le59/3<25$, so
+Theorem~\ref{paths} gives $m(A)\le4$. Distances one to three are absent,
+proving equality. All these conclusions hold for every choice of triples.
+
+\newpage
+\mh{Encoding a signal}
+Take $b_e=20+10e$ for $e\in\N$. Only the six indices
+$j=b_e\pm1,b_e\pm2,b_e\pm3$ can produce $b_e$ as a slot length.
+At each such index exactly one of the two triples contains it.
+The six-index sets for different $e$ are disjoint.
+
+Given any binary array $\alpha(e,s)$, use the containing triple
+at those six indices precisely when $\alpha(e,s)=1$, whenever the
+index occurs at stage $s$. Use the first triple at all other indices.
+Since the distances between slots tend to infinity,
+\[
+  b_e\in D(A)
+    \quad\Longleftrightarrow\quad
+  \alpha(e,s)=1\ \text{for infinitely many }s .
+\]
+For a computable example let $\alpha(e,s)$ record whether program
+$e$ on input $e$ has halted by step $s$ in a fixed effective enumeration.
+All stages can be produced by finite computation. Membership in $A$
+is decidable by running the construction until passing the query.
+Deciding $D(A)$ would decide the halting problem.
+\end{proof}
+
+\mh{Example}
+At $N=8$ one has $L=216$. To reach height seven, take 36 triples
+of slots. The available triples are $(4,8,9)$ or $(5,6,10)$, with
+no slot length shared. Both give
+\[
+  (Z,X,Y)=(432,1512,11592),\qquad \V=56/3 .
+\]
+No frequencies of occurrence of these choices are needed. The same
+count test applies even to a stream of samples with no supplied
+description of its slot structure.
+
+\mh{What can be certified}
+The effective rule for this family takes $N$ and the computable
+stage generator, returns the $N+1$ samples, and terminates regardless
+of future choices. No oracle deciding recurrence is required.
+The lower bound follows directly from the spacing rule. In Lean,
+\mf{SignalBlind.lean} proves the deduction from the count certificates
+and spacing to the exact answer. The separated construction and
+undecidability argument are written proofs.
+\newpage
+\section{Scope and verification}
+The conditions concern the original set $A$, including arbitrarily
+sparse and noncomputable sets. They involve neither a prescribed
+list of distances to hit nor a test of a particular translation.
+The proof uses recurring differences in both directions. The unit
+step law yields finite experiments for each sample floor, with no
+bound on how far out a witness lies. For example, a finite positive
+observation can always be extended by a tail with no recurring
+positive differences. No decision procedure on unrestricted inputs
+or reduction of Borel complexity is claimed \cite{earlier}.
+
+\mh{Lean}
+The directory \mf{signals} accompanies this note. With the signed
+definitions of \cite{fc}, \mf{SignalAudit.lean} exposes the following
+results.
+\begin{itemize}
+\item \mf{raw\_statistics} gives the count identities at $H=L$.
+\item \mf{critical\_value} and \mf{least\_cost} prove the rational
+threshold and optimality statements of Theorem~\ref{paths} at unit
+step. The code compares $1+\V$ against $p/q$ by cross multiplication.
+\item \mf{short\_path} gives the $N+1$ bound. \mf{fixed\_means} gives
+the equivalent experiment with prescribed half-integral heights.
+\item \mf{census\_formula} and \mf{main\_question} give the equivalence
+and the requested sufficient direction, respectively.
+\end{itemize}
+The other step sizes, Theorems~\ref{order} and~\ref{exchange}, and Corollaries~\ref{test} and~\ref{profile}
+are written proofs. For Proposition~\ref{undec} the code checks the implication from the observations and minimum spacing. The independent program checks finite examples,
+including the parity choice, against direct optimization.
+
+\begingroup\small
+\begin{thebibliography}{5}
+\bibitem{eg}
+P.~Erd\H{o}s and R.~L.~Graham,
+\href{https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf\#page=46}
+{Old and New Problems and Results in Combinatorial Number Theory}
+(1980), p.~50.
+\bibitem{fc}
+Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, main question, revision \mf{dcfa7ca}.
+\bibitem{earlier}
+J.~Lopez, \href{\repo/README.md}{Earlier work on problem 332}
+(2026), including the completeness theorem and two-hit questions.
+See also the \href{https://erdosproblemaday.com/submission/fpe3zm}
+{EPAD discussion}.
+\bibitem{col}
+For a different proposal using colourings see
+\href{https://github.com/google-deepmind/formal-conjectures/pull/12720}
+{Formal Conjectures, proposed documentation change 12720} by
+\mf{kgwdonkey}. No result from that proposal is used here.
+\end{thebibliography}
+\noindent Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}

@@ -1,0 +1,218 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Local synthesis by unweighted powers},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Local synthesis by unweighted powers}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\newcommand{\R}{\mathbb R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\W}{\mathcal W}
+\newcommand{\ee}{\mathrm e}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Local synthesis by unweighted powers\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 31 December 2026\\[2pt]
+{\small Mathematical development and drafting by Astra (OpenAI Codex)}
+\end{center}
+
+\noindent Can one list a prescribed set of frequencies so that the powers
+of its partial sums can reproduce \emph{every} local signal of a given
+class? This is a different condition for the main question of
+\href{https://www.erdosproblems.com/332}{Erd\H{o}s problem 332}.
+There is no choice of amplitudes or phases on the input frequencies.
+
+On $\TT=\R/2\pi\Z$ use $d\sigma=dt/(2\pi)$. Write $\W_1$ for the
+real continuous functions $f$ with absolutely summable Fourier series
+and $\|f\|_{\W}=\sum_{n\in\Z}|\widehat f(n)|\le1$.
+For any list $\pi$ of distinct elements of $A\subseteq\N$, set
+\[
+  P_L(t)=\frac1L\left|\sum_{j=1}^L \ee^{i\pi_j t}\right|^2 .
+\]
+This is a nonnegative function of integral one. A global weak limit
+means convergence of $P_{L_k}\,d\sigma$ against every continuous
+function on the circle. Local weak convergence on an open arc tests
+only continuous functions supported there. Always $L_k\to\infty$.
+
+\begin{theorem}\label{main}
+The following are equivalent for arbitrary $A$.
+\begin{enumerate}
+\item Every interval of some fixed positive integral length $M$ in
+$\Z$ contains a difference with infinitely many representations in
+$A$. Use the convention $[z,z+M)$.
+\item There is one enumeration of $A$ and one open arc $I$ of positive
+length such that for every $f\in\W_1$ some global weak limit has a
+continuous density $p$, with $0\le p\le2$ everywhere and
+$p=1+f/2$ on $I$.
+\item On a common open arc of positive length, for every $f\in\W_1$
+one can obtain $(1+\epsilon_f f)\,d\sigma$ as a local weak limit,
+allowing an arbitrary $\epsilon_f>0$ and a separate list for each $f$.
+\end{enumerate}
+For (1) to (2) one can take half-length $a=1/(512M)$ in radians.
+Condition (2) with half-length $a$ implies a least width at most $1+8/a$.
+\end{theorem}
+
+\noindent This note proves the theorem on paper. The separate Lean
+development concerns the count statistics in the accompanying article.
+\newpage
+\section{The attainable densities}
+Write $S$ for the positive integers recurring as differences in $A$.
+Assume $A$ infinite. The global weak limits with densities bounded
+by two, allowing all lists, are exactly the measures with densities
+\begin{equation}\label{simplex}
+      p(t)=1+\sum_{d\in S} r_d\cos(dt),\qquad
+      r_d\ge0,\quad\sum r_d\le1.
+\end{equation}
+One enumeration realizes this entire family.
+
+\mh{Necessity}
+The coefficient of $P_L$ at $n$ counts pairs of list entries with
+difference $n$, divided by $L$. It lies in $[0,1]$ and tends to zero
+at every nonrecurring frequency. Thus any weak limit has nonnegative,
+even Fourier coefficients supported on $D=\{0\}\cup S\cup(-S)$,
+with constant coefficient one. If its density is bounded by two,
+the Fej\'er means at zero are bounded by two, since the averaging
+kernels are nonnegative of integral one. Monotone convergence of
+the weights $(1-|n|/(k+1))_+$ gives a sum of coefficients at most
+two. Their absolutely convergent series represents the density, by
+uniqueness against trigonometric polynomials. This gives
+\eqref{simplex} with $r_d=2\widehat p(d)$.
+
+\mh{Realization}
+First fix finite rational coefficients in \eqref{simplex}. Extend
+an arbitrary prefix of length $s$ by $B$ entries, with $B$ arbitrarily
+large and each $Br_d/2$ integral. Make $Br_d/2$ disjoint pairs at
+distance $d$ and fill the remaining slots with singletons. Place every
+new group more than a prescribed cutoff $K$ beyond all earlier entries.
+This is possible since every positive label used recurs arbitrarily far
+out. Take $K$ above all desired labels.
+
+For $0<|n|\le K$, the new Fourier coefficient of the entire prefix
+is $B/(B+s)$ times the desired coefficient plus a contribution bounded
+by $s/(B+s)$ from the old prefix. No cross term enters.
+
+Run this extension repeatedly, visiting each finite rational profile
+infinitely often, with $K\to\infty$ and $s/(B+s)\to0$. Before each
+extension append the least unused member of $A$ and include it in
+$s$. This gives a bijection. Each selected subsequence converges weakly
+by uniform approximation of continuous functions by trigonometric
+polynomials. The cluster set of a sequence of probabilities on this
+compact metric space is closed in the weak topology. Density of the
+finite rational profiles gives the assertion for all of \eqref{simplex}.
+\newpage
+\section{Producing arbitrary phases using only positive weights}
+Assume (1). Take $c=1/(4M)$, $a=1/(512M)$ and $I=(c-a,c+a)$.
+We first approximate one real atom $\cos(nt+\phi)$, $n\ge0$ integral,
+on $I$ by a \emph{single} $\cos(dt)$ with $d\in S$. The error must
+admit an extension to the circle with Wiener norm below $1/2$.
+
+Choose $u\in[0,2\pi/c)$ such that $cu\equiv\phi\bmod 2\pi$. Among
+the next $M$ integers strictly above $n+u$ choose $d\in S$.
+Writing $h=d-n$ gives
+\[
+  1\le h\le 27M,\qquad
+  |\ee^{ihc}-\ee^{i\phi}|\le cM=1/4 .
+\]
+Let $U,V$ be the indicators of $[-2a,2a]$ and $[-a,a]$ respectively.
+With convolution relative to $\sigma$ set $\chi=(\pi/a)U*V$.
+Then $\chi=1$ on $[-a,a]$. Moreover,
+\[
+   \|(\ee^{ihx}-1)\chi(x)\|_{\W}\le 3\sqrt2\, |h|a .
+\]
+Indeed, by Cauchy--Schwarz and Parseval,
+$\|F*G\|_{\W}\le\|F\|_2\|G\|_2$. Modulation of a convolution
+modulates both factors. Subtract the unmodulated convolution,
+changing one factor at a time. The changes have $L^2$ norms at most
+$2a|h|\|U\|_2$ and $a|h|\|V\|_2$, while
+$(\pi/a)\|U\|_2\|V\|_2=\sqrt2$.
+
+The required error extension is the real part of
+\[
+  \ee^{int}\big[
+   \ee^{i\phi}-\ee^{ihc}+
+   \ee^{ihc}(1-\ee^{ih(t-c)})\chi(t-c)\big].
+\]
+Its norm is at most $1/4+3\sqrt2\cdot27/512<1/2$.
+
+Group conjugate Fourier coefficients. Every real Wiener function
+is a nonnegative sum of these real atoms with total weight equal to
+its norm, using phase zero or $\pi$ for the constant. Summing the
+extensions gives a new real residual of at most half the old norm.
+Repeat on that residual. Starting with $f\in\W_1$ gives on $I$ an
+absolutely convergent positive combination of $\cos(dt)$, $d\in S$,
+of total weight at most $1+1/2+1/4+\cdots=2$. Halve the coefficients
+and add one. Section~1 realizes the resulting density with the same
+enumeration for every $f$. This proves (2).
+\newpage
+\section{An obstruction that works at arbitrary contrast}
+Clearly (2) implies (3). Assume (3), which in particular requires
+an infinite set. Take a closed subarc $[c-a,c+a]$ of the common
+arc, $0<a<\pi$. Let $\psi(x)$ be the tent on $[-a,a]$ with
+$\int\psi\,d\sigma=1$, extended by zero. Its coefficients are
+\[
+  w(k)=\left(\frac{\sin(ak/2)}{ak/2}\right)^2,\quad
+  w(0)=1,\qquad 0\le w(k)\le\frac4{a^2 k^2}\quad(k\ne0).
+\]
+For an integer $n$ test $P_L-1$ against
+$\psi(t-c)\ee^{-in(t-c)}$. If $R=\operatorname{dist}(n,D)>1$,
+the limiting absolute value on any convergent subsequence is at most
+\begin{equation}\label{ob}
+   \sum_{|k|\ge R} w(k)\le \frac{8}{a^2(R-1)} .
+\end{equation}
+Indeed, every one of the finitely many coefficients with index less
+than $R$ away from $n$ vanishes in the limit. The remaining Fourier
+coefficients of $P_L-1$ are bounded by one. This argument uses no
+information about convergence off the arc.
+
+If (1) fails, there are positive integers $n_j$ with distance from
+$D$ at least $4^j+1$, $j\ge1$. Use the single target
+\[
+     f(t)=\sum_{j\ge1}2^{-j}\cos(n_j(t-c)).
+\]
+It belongs to $\W_1$. For the limit supplied by (3), the test at
+$n_j$ gives at least $\epsilon_f 2^{-j}/2$, as every contribution is
+nonnegative by the formula for $w$. This contradicts \eqref{ob}
+for large $j$. The use of a single target keeps the contrast fixed.
+
+\mh{Quantitative converse under (2)}
+Use the individual target $\cos(n(t-c))$. The test gives at least
+$1/4$. The nonconstant coefficients of the limiting density have
+total mass at most one by Section~1, so the test is at most
+$4/(a^2R^2)$ for $R>0$. Thus every integer lies within $4/a$ of
+$D$. A spacing $g$ contains an integer at distance $\floor{g/2}$
+from $D$, so $g\le1+8/a$. Let the closed subarc exhaust the open
+one. This finishes the proof.
+
+\bigskip
+\noindent\small Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
