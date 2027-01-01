@@ -1,0 +1,569 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Finite inspections for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Finite inspections for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.14}\setlength{\parskip}{3pt}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\LP}{\mathrm{Price}}
+\newcommand{\word}{\{0,1\}}
+
+
+
+\newcommand{\gam}{\gamma}
+\newcommand{\sco}{\rho}
+\newcommand{\KT}{\overline K}
+\newcommand{\ee}{\leq_{\mathrm e}}
+\newcommand{\FS}{F_\sigma}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\nz}{\mathbb N_{>0}}
+\newcommand{\topline}{\par\smallskip{\color{teal}\hrule height .9pt}\smallskip}
+\newcommand{\nxt}{\newpage}
+
+\newcommand{\mfun}{M}
+\newcommand{\T}{\mathcal{T}}
+\newcommand{\Good}{\mathcal{G}}
+\newcommand{\ok}{\mathrm{Pass}}
+\newcommand{\width}{\operatorname{width}}
+\newcommand{\FI}{\mathcal E}
+\newcommand{\prc}{\mathsf{PR}}
+\newcommand{\ra}{\operatorname{rk}}
+\newcommand{\prompt}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\titlepageone}{\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Finite inspections for recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 1 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}}
+\begin{document}
+\titlepageone
+\noindent Let $D(A)$ be the set of integers represented infinitely often as
+$a-b$ with $a,b\in A\subseteq\N=\{0,1,\dots\}$. What conditions on $A$
+force bounded gaps in $D(A)$ \cite{eg,fc}? We propose one comparison
+of two integers on each finite prefix of prescribed length. It applies
+to a single input, with no choice of reference set, width or program.
+Pages 2--4 give optimal bounds and an application at zero upper Banach
+density. Pages 5--9 classify the reach of finite inspections.
+
+\prompt{The two integers} Fix $R\ge1$ and inspect $A$ below
+$N_R=(4R^2+2)^3$. A \emph{strip} of length $t$ consists of pairs
+\[
+  t\le x_1<x_1+1<x_2<x_2+2<\cdots<x_t<x_t+t<N_R
+\]
+with every $x_i\in A$. It is \emph{full} if all right endpoints belong
+to $A$. It has \emph{tolerance $m$} if every run of $m$ consecutive
+pairs contains an occupied right endpoint. Thus each run has at
+least $m+1$ occupied sites among its $2m$ sites. We write $t$-strip for a strip of length $t$. Set
+\begin{align*}
+ j_R&=\min\{t\in[1,R]:\text{no full strip of length }t\},\\
+ \delta_R&=\min\{m\in[1,R]:\text{an }R\text{-strip has tolerance }m\}.
+\end{align*}
+Both minima default to $R+1$. Say $D(A)$ has width $m$ if it hits
+every interval of $m$ consecutive integers. We allow larger widths. A length is \emph{permanently missing}
+if no full strip of that length exists anywhere in $A$.
+
+\topline
+\begin{theorem}\label{simple}
+A sufficient condition for bounded gaps in $D(A)$ is
+\[
+ \boxed{\quad\delta_R\le M(j_R)\quad\text{for every }R\ge1,\qquad
+ M(j)=4j^2(4j^2+1).\quad} \tag{1}
+\]
+If full strips of every length exist somewhere then $D(A)=\Z$.
+Otherwise, for any permanently missing length $r$, (1) gives width $M(r)$.
+\end{theorem}
+\begin{proof}
+A full strip of length $t\ge d$ realizes $d>0$ beyond any cutoff below
+$t$. In the second case take $m=M(r)$. For every $R\ge m$ we have
+$j_R\le r$, so an $R$-strip has tolerance $m$. In any fixed positive
+interval $[z,z+m)$ some gap is realized with both sites at least $R$
+for each $R\ge z+m-1$ with $R\ge m$. One of these $m$ gaps therefore
+recurs. Symmetry and $0\in D(A)$ give the signed assertion.
+\end{proof}
+
+\nxt
+\section{What the comparison guarantees}
+
+For fixed $R$, (1) is equivalent to the following finite collection
+of alternatives, one for each $r\ge1$ with $M(r)\le R$.
+\[
+ \text{A full }r\text{-strip exists, or an }R\text{-strip has tolerance }M(r).
+ \tag{2}
+\]
+If the first option fails, then $j_R\le r$, and tolerance is monotone.
+Conversely take $r=j_R$ when $M(j_R)\le R$. Otherwise (1) holds by
+the default. In particular, adding points preserves the test. The set
+of passing inputs is closed in the topology of finite agreement.
+Failure has a finite witness. A pass at one radius gives only that test.
+
+\begin{theorem}\label{attain}
+For each $r\ge1$ some $A$ passes (1), has no full $r$-strip,
+and has $j_R=r$, $\delta_R=M(r)$ for every $R\ge M(r)$.
+Its least width is exactly $M(r)$.
+\end{theorem}
+\begin{proof}
+Put $L(t)=t(t+5)/2$, $m=M(r)$ and
+\[
+ A=[0,L(r-1))\ \cup\ \{m,2m,3m,\ldots\}.
+\]
+Packing the pairs consecutively from $t$ shows that $L(t)$ is the
+least possible exclusive end of a $t$-strip. For $t<r$ and $R\ge M(t)$,
+the initial interval gives a full $t$-strip since $L(t)<N_R$.
+A full $r$-strip would have to end there too, as $L(r-1)+r<m$
+and the last gap is $r$. This contradicts the minimum length.
+
+For $R\ge m$ choose $x_i=m(R+1)i$ for $1\le i\le R$.
+These are legal since $m(R+1)R+R<N_R$. Every $m$ consecutive indices
+include a multiple of $m$. Smaller tolerances fail since all left
+sites are past the initial interval and the first $m-1$ gaps are
+impossible there. This proves (2) also for $t\ge r$ whenever
+$R\ge M(t)$. The infinite tail gives exactly $D(A)=m\Z$.
+\end{proof}
+
+\prompt{What is sharp} The width bound for a missing length is best
+possible for the stated condition. The polynomial itself is a choice
+that permits the application on page 3. We make no minimality claim
+for that choice. For example $21\N$ has width $21$ and fails (1) at
+$R=20$, where $j_R=1$ and $\delta_R=21$.
+
+\prompt{The first nontrivial comparison} At $R=20$ take as the entire
+occupied prefix the twenty sites $420i$ for $1\le i\le20$ and the
+site $8420$. There is no gap $1$. A strip with $x_i=420i$ has exactly
+one occupied right endpoint, the last. No earlier offset can hit.
+Thus $(j_R,\delta_R)=(1,20)$ and the comparison passes at equality.
+Delete $8420$ and it fails at $(1,21)$. Only 21 sites need to be listed
+even though $N_{20}=4\,111\,379\,208$.
+
+\nxt
+\section{A sparse family with arbitrary switching}
+
+Use the pairing $\langle x,y\rangle=y^2+x$ if $x<y$ and $x^2+x+y$
+otherwise. Put $g(\langle x,y\rangle)=x+1$. In particular
+$g(v^2+i)=i+1$ for $0\le i<v$, and $g(n)\le n+1$.
+
+Choose any binary sequence $b=(b_n)_{n\ge0}$. Write $j_n$ for the
+number of ones before $n$. In slot $n$ occupy exactly the two sites
+\[
+  p_n=(n+2)^3,\qquad p_n+d_n,\qquad
+  d_n=\begin{cases}
+  g(j_n)& b_n=1,\\
+  (j_n+2)g(n)& b_n=0.
+  \end{cases}
+\]
+Call their union $A_b$. Since $d_n\le(n+2)^2$,
+$p_n+d_n+n+1<p_{n+1}$. These sets have upper Banach density zero.
+Indeed the separating gaps eventually exceed any prescribed constant,
+and each slot has two points.
+
+\begin{theorem}\label{lanes}
+Every $A_b$ and every superset passes (1). When $b$ has infinitely
+many ones, $D(A_b)=\Z$. When $b$ has exactly $k$ ones,
+$D(A_b)=(k+2)\Z$.
+\end{theorem}
+\begin{proof}
+The formula for $D(A_b)$ follows because $g$ takes every positive
+value infinitely often and no fixed difference between slots recurs.
+We prove the stronger finite assertion (2) directly. Set $H=4r^2$,
+$R\ge H(H+1)$. Consider slots $0\le n<4R^2$, all below $N_R$.
+
+If there are at least $H$ ones, use the slots where $b_n=1$ and
+$j_n=(r+i)^2+i$, for $0\le i<r$. These counts are increasing and
+less than $H$. Their indices are at least $j_n\ge r$, and the corresponding
+second sites have offsets $i+1$, giving a full strip.
+
+Otherwise, for $0\le i<R$, set $s=R+i$ and choose
+\[
+ n_i=s^2+\max\left(0,\floor{\frac{i+1}{j_{s^2}+2}}-1\right),
+ \qquad x_{i+1}=p_{n_i}.
+\]
+The added term lies between $0$ and $i<s$. Hence these slots are in
+successive shells $[s^2,(s+1)^2)$ and the required pairs are ordered.
+Split any $H(H+1)$ consecutive indices into $H$ groups of $H+1$.
+Some group's shells have no ones. There $j_n$ is constant, say $j<H$.
+Some index $i$ in the group satisfies $j+2\mid i+1$. Then
+$g(n_i)=(i+1)/(j+2)$ so $d_{n_i}=i+1$, as required.
+\end{proof}
+
+\nxt
+\section{Why a width cannot be supplied in advance}
+
+Identify a set with its membership sequence in Cantor space.
+A class is closed if nonmembership is always witnessed by some finite
+prefix, without any requirement that the witnesses be computable.
+A width may depend on the class.
+
+\begin{theorem}\label{escape}
+Let $K_0,K_1,\dots$ be closed classes. Suppose that for each $i$
+there is $m_i\ge1$ giving width $m_i$ for every member of $K_i$.
+For a dense $G_\delta$ set of switch sequences $b$,
+\[
+  A_b\ \text{passes (1)},\qquad D(A_b)=\Z,\qquad
+  A_b\notin\bigcup_i K_i .
+\]
+\end{theorem}
+\begin{proof}
+The map $b\mapsto A_b$ is continuous because a finite prefix sees
+only finitely many slots. The inverse image of $K_i$ is closed with
+empty interior. Indeed any prefix of $b$ can be continued by $m_i$
+ones and then only zeros. The resulting least width exceeds $m_i$
+by Theorem~\ref{lanes}. Intersect the open dense complements with
+the open dense requirements of at least $k$ ones, for every $k$.
+Baire's theorem \cite{marker} and Theorem~\ref{lanes} give the result.
+\end{proof}
+
+Consequently even a countable list of closed tests with assigned
+widths cannot cover (1). This includes the fixed lists in \cite{fixed},
+split by width and starting date. That earlier test conversely
+includes $21\N$. The two tests have different strengths. Moreover
+no finite prefix of an $A_b$ determines an upper bound valid for
+all passing continuations, even when the actual width is one.
+
+\prompt{Computing the integers} For a proposed $t,m$, mark some
+occupied right endpoints, allowing at most $m-1$ unmarked consecutive
+pairs. Keep the earliest achievable last endpoint for each trailing
+unmarked length $h$. Start with endpoint $t-1$ and $h=0$. At gap $i$
+the earliest admissible occupied left site gives a transition to
+$h+1<m$. From the earliest state overall, the earliest complete
+pair gives a transition to $0$. Discard endpoints at or above $N_R$.
+Earlier endpoints permit every continuation of later ones at the same
+state, proving the recurrence by induction. A full strip truncates to
+every shorter length. The two minima therefore admit binary search.
+The accompanying \mf{scanner.py} works with a sorted list of occupied
+sites, without allocating $N_R$ bits. For $s$ occupied sites each step
+uses at most $s+m+1$ binary searches. Thus after sorting, both statistics
+take $O(R(s+R)\log(s+2)\log(R+2))$ comparisons.
+
+\nxt
+\section{How far can finite inspections reach?}
+
+Call a condition \emph{effectively closed} if some algorithm, reading
+membership bits of $A$, eventually rejects precisely the inputs failing
+it. Call a condition \emph{sound} when every accepted set has bounded
+gaps in its recurring differences. Condition (1) has both properties. We now describe the largest union obtainable from
+sound conditions of this kind. Its tests involve only positive counts,
+even when the original conditions also test absence. The main cost
+will be in validating a proposed test scheme once, before applying it.
+
+\prompt{One request} At depth $t+1$ take the first $t+1$ pairs
+$(z,k)$ of positive integers ordered by $\langle z-1,k-1\rangle$.
+For each make one cell with $t+1$ copies of the following block
+of $k+1$ pairs, specified by their gaps, in order \cite{one,fixed}.
+\[
+  \text{one arbitrary positive gap},\quad z,\ z+1,\ \ldots,\ z+k-1.
+\]
+Use strictly increasing sites across the whole panel, starting at
+or above $t+1$. A code $c\in\N$ specifies a placement. Successive
+unpairings read the first component and continue with the second,
+at the cell, block and pair levels. At a pair the first digit adds
+slack to the next available site and the second digit plus one gives
+the free gap when applicable. Thus every placement has a code.
+
+Request $(i,t)$, for width $m=i+1$, succeeds if some placement has
+at least $\gamma_m=(m+1)/(2m)$ of the sites occupied in \emph{each}
+cell. With budget $b$, also require $c\le b$ and count only sites of
+$A\cap[0,b)$, keeping all denominators unchanged. An unbudgeted
+success is equivalent to success at some finite budget.
+
+\begin{lemma}\label{request}
+$D(A)$ has width $m$ if and only if request $(m-1,t)$
+succeeds for every $t\ge0$ without a budget.
+\end{lemma}
+\begin{proof}
+With width $m$, fill the free pair, every left site and the right
+site at every recurring gap, always past the sites already chosen.
+Each block has at least $k+2+\floor{k/m}\ge(k+1)(1+1/m)$ hits.
+Conversely, if width $m$ fails, some positive interval $[z,z+m)$
+is missed. Indeed a positive recurring gap gives zero and its negative
+also. Beyond a common cutoff no pair at any of the $m$ gaps can
+be filled. At every sufficiently large depth, the cell $(z,m)$
+then has fraction at most $(m+2)/(2m+2)<\gamma_m$.
+\end{proof}
+
+\nxt
+\section{A positive form for any finite rejection test}
+
+A \emph{plan} is a primitive recursive table $T(L,b)\in\{0,1\}$ on
+finite lists of requests $L$ and budgets $b$. Input $A$ passes the
+plan if, whenever $T(L,b)=1$, at least one request in $L$ succeeds
+with budget $b$. The empty list has no successes. Call $T$ \emph{stopping}
+if
+\[
+  \forall f:\N\to\N\quad\exists L,b\quad
+  T(L,b)=1\quad\text{and}\quad (\forall(i,t)\in L)\ t=f(i).
+  \tag{3}
+\]
+This is a property of the table alone.
+
+\begin{theorem}\label{plan}
+Every input passing a stopping plan has bounded gaps in $D(A)$.
+For every effectively closed condition $P$ there is a specific
+plan $T_P$ passed by all its inputs. This plan is stopping if and
+only if $P$ is sufficient.
+\end{theorem}
+\begin{proof}
+If all widths fail, choose for each $i$ a depth index $f(i)$ at which
+the request fails by Lemma~\ref{request}. The listed batch in (3)
+cannot succeed at any budget.
+
+Write $P$ as a sequence of primitive recursive tests of the first $n$
+bits, all of which must pass. Indeed at date $n=\langle u,v\rangle$
+we can simulate $v$ steps of a rejection procedure on a prefix of
+length $u\le n$, ignoring computations that need more bits. A rejection
+ever witnessed is eventually seen. Conversely such tests give a
+rejection procedure by searching for the first failure.
+
+Set $T_P(L,b)=1$ exactly when every $b$-bit word surviving all tests
+through date $b$ succeeds on $L$ at budget $b$. This finite truth table
+is primitive recursive. Any member of $P$ passes. If $P$ is sufficient,
+fix $f$ and use $L_b=((i,f(i)):i<b)$. The sets of inputs which by $b$
+either fail a test or succeed on $L_b$ are open and increasing.
+They cover Cantor space since each survivor has some width, and its
+selected request has a finite witness. Compactness gives a single $b$
+covering all inputs. Thus $T_P(L_b,b)=1$, proving (3).
+\end{proof}
+
+Each plan defines an effectively closed class. Enumerate its entries
+and check their finite demands. Thus an arbitrary class is covered
+by a sound effectively closed condition precisely when it is covered
+by one stopping plan. No reference set occurs in these tests.
+
+\nxt
+\section{The largest union and the bounded case}
+
+Let $\FI$ denote all sets passing at least one primitive recursive
+stopping plan. Equivalently, by Theorem~\ref{plan}, $\FI$ is the union
+of all sound effectively closed conditions. Quantifying over a finite
+piece of advice before checking a condition gives a countable union
+of such rows, so every sound effective $F_\sigma$ condition is included.
+The construction on a given row is uniform. Enumerating just the
+stopping plans is a different matter.
+
+\begin{theorem}\label{agg}
+The class $\FI$ is $F_\sigma$. It agrees with bounded gaps in $D(A)$ on every
+computably enumerable input, and strictly contains each sound
+effective $F_\sigma$ condition.
+\end{theorem}
+\begin{proof}
+There are countably many programs and each passing class is closed.
+If $A$ is computably enumerable, the class of supersets of $A$ is
+effectively closed. Reject as soon as the enumeration outputs a
+missing site. If $D(A)$ has bounded gaps, all supersets inherit that
+property, so $A\in\FI$.
+
+To see strictness, fix uniformly effective closed rows $K_i$, all
+sound. At stage $i$ feed the finite set of points already constructed
+to the rejection test for $K_i$. It must reject, since finite sets
+have empty $D$. Freeze the prefix it used, then place a pair with
+gap $g(i)$ past all frozen sites and previous pairs. The separations
+can exceed any prescribed computable function of $i$. The resulting
+set is decidable, has $D=\Z$ and avoids all $K_i$ \cite{fixed}.
+\end{proof}
+
+\begin{theorem}\label{common}
+For any class $L$ and fixed $m=i+1$, the following are equivalent.
+\begin{enumerate}
+\item Some effectively closed class containing $L$ guarantees width $m$.
+\item A single total computable function $b(t)$ suffices for every
+$A\in L$ to succeed on request $(i,t)$ at budget $b(t)$ for all $t$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Given the class, search $T_P$ for the first budget listing the
+singleton request. Compactness as on page 6, with that same request
+at every budget, guarantees termination. Conversely the budgeted
+tests themselves define the required class by Lemma~\ref{request}.
+\end{proof}
+
+Theorem~\ref{escape} distinguishes these two levels. Each computable
+budget function with a width gives one closed class with that width.
+Even together, all such classes miss some inputs of (1). Thus allowing
+the width to vary inside a single closed hypothesis adds coverage
+beyond allowing it to vary between countably many hypotheses.
+
+\nxt
+\section{An exact measure of the stopping requirement}
+
+For a plan $T$, call $w=(t_1,\ldots,t_h)$ \emph{pending} if no listed
+batch at any budget uses only the requests
+\[
+  (0,t_1),(1,t_2),\ldots,(h-1,t_h).
+\]
+These strings form a tree. Condition (3) means it has no infinite
+branch. Use the usual rank of a node in a well-founded tree, the
+supremum of the ordinals $\ra(u)+1$ over its children $u$, with zero at a leaf.
+We measure rank at the empty string, adjoining it if necessary.
+
+\begin{theorem}\label{least}
+Among plans passed by all inputs of $P$, the tree for $T_P$ is least
+by inclusion. A string is pending for $T_P$ precisely when one input
+in $P$ fails every indicated request even with unlimited budgets.
+For $m\ge1$ there is no pending string of length $m$ precisely when
+$P$ guarantees width $m$.
+\end{theorem}
+\begin{proof}
+A common failure witness forces the string to be pending for any
+covering plan. In the absence of such a witness every input in $P$
+wins some indicated request. By compactness, as on page 6, the list
+of those requests is listed by $T_P$ at a finite budget. This includes
+the case of an empty list when $P$ has no inputs.
+
+An input of width $m$ succeeds on the $m$th request whatever its
+depth. If an input lacks that width it lacks every smaller width as
+well. Lemma~\ref{request} supplies a failing choice at each of the
+first $m$ coordinates.
+\end{proof}
+
+\prompt{Which ranks can occur?} Let $W$ be any tree of finite
+strictly increasing sequences of natural numbers, containing the
+empty string. This representation imposes no restriction on tree
+shape since successive waiting times can encode arbitrary entries.
+For a switch sequence $b$ let $s_n$ list its one positions below $n$.
+Define
+\[
+ \ell_n=\begin{cases}|s_n|&s_n\in W,\\0&s_n\notin W,\end{cases}
+ \quad B_b=\bigcup_{n\ge0}\{p_n,p_n+(\ell_n+1)g(n)\}.
+\]
+Let $P_W$ accept the supersets of the $B_b$. At prefix length $u$ try
+all $u$-bit words $b$, demanding just the prescribed sites below $u$.
+Compactness gives one infinite witness if every test passes. These
+tests are primitive recursive whenever $W$ is.
+
+\nxt
+\section{Every tree occurs at its exact rank}
+
+\begin{theorem}\label{ordinal}
+For a primitive recursive $W$, $P_W$ is sound if and only if $W$
+is well-founded. In that case the minimum root rank of a stopping
+plan covering $P_W$ is exactly the root rank of $W$.
+\end{theorem}
+\begin{proof}
+A branch gives a sequence with unbounded $\ell_n$ tending to infinity.
+The within-slot distances and the separations both tend to infinity,
+so $D(B_b)=\{0\}$. Without a branch each sequence either becomes
+illegal, after which $\ell_n=0$, or eventually stays at a node of
+some length $k$, giving $\ell_n=k$. In either case the tail distances
+give a lattice, inherited by every superset.
+
+Write $U$ for the pending tree of $T_{P_W}$. To get the lower bound,
+for each legal sequence of switch times $(x_1,\ldots,x_h)$ choose
+\[
+  t_j=p_{x_j+1+j}+\langle 0,j-1\rangle,\qquad 1\le j\le h .
+\]
+After the $j$th switch, any continuation remaining legal has all
+within-slot distances $>j$. From site $p_{x_j+1+j}$ on, the
+separations too exceed $j$, by the estimate on page 3. The cell
+$(1,j)$ occurs at depth $t_j+1$ and fails the required fraction.
+Stopping the switches after $x_h$ gives a common failure witness.
+Thus the chosen strings lie in $U$ and preserve child steps.
+
+For the other direction, take a pending string $w$ of length $h$.
+Some $B_b$ witnesses the failures by Theorem~\ref{least} and
+monotonicity. The set of such $b$ is compact since success with
+a fixed placement is open and $b\mapsto B_b$ is continuous.
+For $h>0$ each witness remains legal and has at least $h$ switches.
+Otherwise a tail lattice gives width at most $h$ and one indicated
+request succeeds. Reading the first $h$ switch times is continuous
+on this compact set, hence has finite nonempty range $F(w)$ in $W$.
+Take $F(\varnothing)=\{\varnothing\}$.
+
+Each node in a child's range extends one in the parent's range by
+one step. Hence $\max_{s\in F(w)}\ra_W(s)$ strictly decreases at every
+step in $U$, bounding its rank by that of $W$. The lower bound and
+Theorem~\ref{least} give equality and optimality.
+\end{proof}
+
+\prompt{Example of rank $\omega$} Allow a nonempty sequence starting
+at $x$ to have length at most $x+1$. Every first step imposes a finite
+bound on the remaining length, and the bounds are unbounded. Thus
+one sound effective test has optimal rank $\omega$. Letting the stream
+have exactly $x+1$ ones starting at $x$ gives least width $x+2$.
+
+\nxt
+\section{Scope and verification}
+
+\prompt{What can be checked} Condition (1) is one explicit closed
+test. Each failed comparison can be checked on the given input with
+a specified polynomial prefix. It takes infinitely many comparisons
+to impose the whole condition. The general form on pages 5--9
+includes all such sound tests. It has a real cost. Deciding whether
+an arbitrary primitive recursive table satisfies (3) is
+$\Pi^1_1$-complete. Membership follows from (3). For hardness use
+well-foundedness of computable trees \cite{rec}. One can first
+replace each entry by the pair of its value and a time bound for
+acceptance of the prefix ending there. Simulating for that many
+steps makes the tree primitive recursive and preserves existence of
+a branch. Include a root and encode the resulting entries as successive
+positive increments to get $W$. Apply the uniform construction
+$W\mapsto T_{P_W}$ and Theorems~\ref{plan} and~\ref{ordinal}.
+
+\prompt{Limits} The union $\FI$ has a topological bound strictly
+below the general target, which is $\SSS$-complete \cite{barrier}.
+Thus $\FI$ cannot give a necessary condition on arbitrary inputs.
+Theorem~\ref{agg} also rules out a uniformly effective list of closed
+rows for $\FI$. The elementary comparison (1) requires no decision
+about programs.
+
+\prompt{Lean and independent checks} \mf{BarAudit.lean} collects
+the statements. The finite comparison, its sharpness for every $r$,
+the switch test, the dense separation, the two class characterizations,
+the strict effective separation, and exact rank comparison are formalized.
+The signatures in \mf{BarDirect} and \mf{BarSound} use the definitions
+in \cite{fc}. The scanner, the upper Banach density calculation, the
+lattice descriptions, rank-$\omega$ example and deductions about complexity classes
+are given separately. Whether these sufficient conditions settle the
+main question remains a matter of mathematical judgement.
+
+\begingroup\footnotesize
+\renewcommand{\refname}{References}
+\begin{thebibliography}{7}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, 1980, p.~50.
+\bibitem{fc} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}{Formal Conjectures, Erd\H{o}s 332}, main question, revision \mf{dcfa7ca}.
+\bibitem{barrier} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/a0f4047b7fef3976de205362b9b085ea607e6676/Results.lean}{Sparse separation and $\SSS$ completeness}, 27 December 2026.
+\bibitem{one} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/ea1467f403fe9a5383c60ddb4f8eca41dc75bf2f/absolute/ABSOLUTE.pdf}{One bit of feedback for recurring differences}, 31 December 2026.
+\bibitem{fixed} J.~Lopez with Astra,
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/d13cea05b0318d1da74cf2680404a347a9c62542/fixed/FIXED.pdf}{A fixed density test for recurring differences}, 31 December 2026.
+\bibitem{marker} D.~Marker, \href{https://www.math.uic.edu/~marker/math512/dst.pdf}{Descriptive Set Theory},
+Theorem 2.52 and Section 5.
+\bibitem{rec} \href{https://plato.stanford.edu/entries/recursive-functions/}{Recursive Functions},
+Stanford Encyclopedia of Philosophy, Proposition 3.12.
+\end{thebibliography}
+Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+
+\end{document}

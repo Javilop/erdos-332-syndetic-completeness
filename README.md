@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**1 January 2027 · Finite inspections for recurring differences** · [Paper](inspections/INSPECTIONS.pdf) · [Numerical test](inspections/BarDirect.lean#L53-L61) · [Main theorems](inspections/BarAudit.lean#L10-L97) · [Scanner and reproduction](inspections/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/inspections.yml)
+
+A single comparison of two integers on each prescribed finite prefix suffices. Its width guarantee for a missing length is attained at every length. A family at zero upper Banach density passes even though no countable collection of closed classes with assigned widths can cover it. The second part gives a normal form for all effectively closed sufficient conditions. Proposed for the main question, subject to mathematical assessment.
+
 **31 December 2026 · A fixed density test for recurring differences** · [Paper](fixed/FIXED.pdf) · [Lean statements](fixed/FixAudit.lean#L11-L83) · [Scope and checks](fixed/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/fixed.yml)
 
 One sequence of finite lists, fixed before seeing any input, gives a sufficient condition of lower Borel complexity than the conclusion. It is exact for every computably enumerable input and almost surely under every computable law. Each successful observation has finite evidence. The lists are uniformly enumerable, with no algorithm announcing when a list is complete. A separate theorem shows why this distinction is necessary. Proposed for the main question, subject to mathematical assessment.
