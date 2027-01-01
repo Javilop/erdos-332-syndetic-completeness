@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**1 January 2027 · When digital differences recur** · [Paper](unions/UNIONS.pdf) · [Lean targets](unions/MixAudit.lean) · [Review map](unions/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/unions.yml)
+
+An exact test for finite unions of digital sets under a top-omission condition. Every ordinary difference set between the two pieces of the octal example stays fixed, yet the recurring differences range from all of ℤ to a set of zero upper Banach density. A separate sufficient condition works for arbitrary sets containing moving finite grids with bounded errors. This supplements [sx98i4](https://erdosproblemaday.com/submission/sx98i4).
+
 **1 January 2027 · Two circles for integer Cantor sets** · [Paper](radix/RADIX.pdf) · [Digit classification](radix/RadBridge.lean) · [Factorial threshold](radix/RadFactorial.lean) · [Review map](radix/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/radix.yml)
 
 A named class decided using the ordinary block graph. Three single-digit tests classify all mixed-radix products. For the factorial digits up to a fraction of their maximum, the threshold is strictly above one half. The optimal gap is 8 at 60% and 128 at 59%. The sufficient condition extends to arbitrary sets containing the finite tiles up to translation. This is a new application of the graph theorem reviewed under [sx98i4](https://erdosproblemaday.com/submission/sx98i4). The general status is a separate question.

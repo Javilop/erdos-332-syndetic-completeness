@@ -1,0 +1,437 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={When digital differences recur},pdfauthor={Javi Lopez},pdfsubject={Recurring differences, Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}When digital differences recur}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\g}{\operatorname{gap}}
+\newcommand{\cw}{\mathrm{C}}
+\newcommand{\uw}{\mathrm{U}}
+\newcommand{\jw}{\mathrm{J}}
+\newcommand{\vw}{\mathrm{V}}
+\newcommand{\oo}{\mathbf{0}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\io}{\operatorname{io}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\linespread{1.14}
+\newcommand{\live}{\mathsf H}
+\newcommand{\full}{\mathsf F}
+\newcommand{\DD}{D(A)}
+\newcommand{\BA}{d^{*}}
+\newcommand{\tile}[2]{S_{#1,#2}}
+\newcommand{\ww}{\operatorname{wd}}
+\newcommand{\betaN}{\mathcal B}
+\newcommand{\gapline}[1]{\par\medskip{\color{teal}\hrule height .65pt}\smallskip\noindent\small #1\par}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}When digital differences recur\par}
+\vspace{3pt}
+{\large Finite unions of integer Cantor sets and Erd\H{o}s problem 332\par}
+\vspace{6pt}
+Javi Lopez \quad $\cdot$ \quad 1 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+\barline
+\noindent
+For $A\subseteq\N=\{0,1,\ldots\}$ write
+\[
+  \DD=\{d\in\Z:\#\{(x,y)\in A^2:x-y=d\}=\infty\}.
+\]
+Erd\H{o}s~\cite{erdos} asks for sufficient conditions on $A$ for $\DD$ to have
+bounded gaps. We give an exact digit test on finite unions, and a sufficient
+condition on arbitrary sets using finite patterns with bounded errors. The test
+separates sets with identical ordinary difference sets, even when those
+differences are recorded separately for every ordered pair of pieces.
+
+\field{The example.} Pick any binary sequence $w_0,w_1,\ldots$.
+Let $X_w$ and $Y$ consist of nonnegative integers with the following
+allowed octal digits, starting at the units place.
+\[
+\begin{array}{c@{\qquad}ccc}
+\toprule
+ &X_w&Y&\text{shared positive digits}\\
+\midrule
+ w_n=0&\{0,1,3\}&\{0,2,4,6\}&\varnothing\\
+ w_n=1&\{0,2,3\}&\{0,2,4,6\}&\{2\}\\
+\bottomrule
+\end{array}
+\]
+Put $A_w=X_w\cup Y$. For \emph{every} $w$ we have $X_w-Y=\Z$.
+Neither $X_w-X_w$ nor $Y-Y$ depends on $w$. Yet
+\[
+ D(A_w)=
+ \begin{cases}
+ \Z & \text{if $w_n=1$ infinitely often},\\
+ (X_w-X_w)\cup(Y-Y)& \text{otherwise}.
+ \end{cases}
+\]
+In the second line the set has zero upper Banach density. There are
+arbitrarily long gaps repeated periodically. Both conclusions follow on
+pages 2--5.
+
+\field{Check by hand.} For $w\equiv0$ we have $29=65-36$, in decimal,
+with $65\in X_w$ and $36\in Y$. Two members of $Y$ have even difference.
+Two members of $X_w$ would need units difference $-3$, then difference
+$4$ modulo $8$ in the next place, which is impossible. The mixed pairs
+cannot recur by Lemma~\ref{split}. For $w\equiv1$ we can add $2\cdot8^n$
+to both numbers for every $n\ge3$.
+
+\gapline{The result addresses the recurrence objection in the review of
+\href{https://erdosproblemaday.com/submission/sx98i4}{sx98i4}. Its role in the
+interpretation of the general problem is left to the reader.}
+
+\sect{The digit test}
+For a finite set $I$, take a common sequence of integer bases $b_n\ge2$,
+put $P_0=1$, $P_{n+1}=b_nP_n$, and choose masks
+$0\in E_{i,n}\subseteq\{0,\ldots,b_n-1\}$. Define
+\[
+  \tile i n=\left\{\sum_{k<n} e_kP_k:e_k\in E_{i,k}\right\},
+  \qquad A_i=\bigcup_{n\ge0}\tile i n,\qquad A=\bigcup_{i\in I} A_i .
+\]
+An integer belongs to one piece when all its digits satisfy that piece's
+masks. The index is held fixed across the digits. Throughout the
+classification assume
+\begin{equation}\label{top}
+\text{for each $i$, infinitely many $n$ satisfy }b_n-1\notin E_{i,n}.
+\end{equation}
+The times need not coincide. The bases may grow without bound. At each
+position read the two bits
+\[
+\begin{aligned}
+\live_{ij}(n)&:\quad (E_{i,n}\cap E_{j,n})\setminus\{0\}\ne\varnothing,\\
+\full_{ij}(n)&:\quad E_{i,n}-E_{j,n}\pmod {b_n}=\Z/b_n\Z .
+\end{aligned}
+\]
+Call an ordered pair \emph{live} if $\live_{ij}(n)$ holds infinitely often.
+Diagonal pairs are included. Write $\ww(A)$ for the least positive
+integer $m$ such that $\DD$ meets every $[t,t+m)$ with $t\in\Z$, or
+$\infty$ when no such $m$ exists.
+
+\begin{theorem}\label{main}
+Under~\eqref{top}, $\ww(A)<\infty$ if and only if
+\begin{equation}\label{test}
+\exists i,j\in I\quad
+  \underbrace{\forall N\ \exists n\ge N\ \live_{ij}(n)}_{\text{a live pair}}
+ \quad\text{and}\quad
+  \underbrace{\exists r\ \forall n\ge r\ \full_{ij}(n)}_{\text{eventual coverage by that pair}} .
+\end{equation}
+For such a pair $P_r\Z\subseteq\DD$ and the ordinary block graph
+passes at width $P_r$ at every resolution. Otherwise, for each $m$
+some $k,r$ satisfy
+\[
+ \bigl(k+\{0,\ldots,m\}+P_r\Z\bigr)\cap \DD=\varnothing.
+\]
+\end{theorem}
+\noindent
+The quantifier over pairs matters. Coverage supplied by one pair and
+infinitely many matches supplied by another can fail, as on page 1.
+
+\field{A margin used throughout.}
+For every $H$ and all sufficiently large $n$,
+\begin{equation}\label{margin}
+ a+H<P_n\qquad (i\in I,\ a\in \tile i n).
+\end{equation}
+Indeed, an omitted top digit at $k$ creates at least $P_k$ empty positions
+at the right of that piece's prefix of length $P_{k+1}$. A higher digit
+cannot shorten that blank suffix. Take a maximum over the finite family.
+
+\sect{Which pairs recur, and why the graph works}
+\begin{lemma}\label{split}
+For a live pair every difference in $A_i-A_j$ has infinitely many
+representations by that pair. For any other pair each difference has
+only finitely many. In particular
+\begin{equation}\label{dec}
+ D(A)=\bigcup_{\text{live }(i,j)}(A_i-A_j).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Given $x-y=d$, add the same positive allowed digit times $P_n$ to
+both numbers at any matching place past their supports.
+Conversely, fix $d$ and take $n$ past the last match with~\eqref{margin}
+for $H=|d|$. Write $x=P_nu+a$, $y=P_nv+b$ in their two pieces.
+If $u\ne v$ then $|x-y|>H$. If $u=v$, expansion of this common quotient
+would require a shared positive digit at or beyond $n$ unless it is zero.
+Thus both numbers are below $P_n$. A finite union of finite sets of
+representations is finite, proving~\eqref{dec}.
+\end{proof}
+
+\field{The lift.} Suppose $\full_{ij}(t)$ for $r\le t<n$. Then
+\begin{equation}\label{lift}
+ P_r\Z\subseteq \tile i n-\tile j n+P_n\Z .
+\end{equation}
+At $n=r$ use both zero prefixes. To go from $n$ to $n+1$ write the
+remaining integer coefficient of $P_n$ as $a-b+b_nc$ with digits
+$a\in E_{i,n}$, $b\in E_{j,n}$. Append them. Under eventual coverage,
+any fixed target $d\in P_r\Z$ lifts to an actual difference for large $n$.
+Indeed a nonzero wrap in~\eqref{lift} contradicts~\eqref{margin} with
+$H=|d|$. This proves $P_r\Z\subseteq A_i-A_j$ even for a dead pair.
+Liveness gives the recurrent conclusion by Lemma~\ref{split}.
+
+\field{The ordinary block graph.}
+Fix a resolution $h$. In the graph with length-$h$ words as vertices
+and length-$(h+1)$ factors of $1_A$ as edges, take $n\ge r$ with
+$P_n>h$, margin~\eqref{margin} for $H=h$, and a shared digit $q>0$.
+Repeat the \emph{actual} length-$P_n$ word starting at $qP_n$.
+Every length-$(h+1)$ window crossing a seam occurs across $qP_n$ in
+$1_A$, since both the preceding tile and the repeated one end in $h$
+zeros. All other windows are ordinary factors as well. This gives a
+closed walk without asking whether a word recurs.
+
+Its marked positions contain both $\tile i n$ and $\tile j n$.
+By~\eqref{lift} their circular differences meet every $P_r$ consecutive
+residues. Thus the walk passes the row test. The period reduction
+of~\cite{orbit} gives the capped test and hence width at most $P_r$.
+This is the positive proof used in \mf{Family.decide\_union}.
+
+\field{How an ordinary occurrence yields recurrence.}
+Here is the direct implication without any period bound. Fix $t,N\ge0$
+and take $h\ge N+t+P_r$. The circle for resolution $h$ has marks at some distance
+$d\in[t,t+P_r)$ in its infinite repetition. Shift both marks right by
+whole periods until the second ends a window of length $h+1$. That window
+occurs somewhere in $1_A$, even if only once. Its first chosen mark
+has offset $h-d\ge N$. As $N$ increases, one of the $P_r$ possible
+distances must occur arbitrarily far out. This proves the positive
+interval test. Reflection and the recurrent zero handle all of $\Z$.
+
+\sect{Simultaneous periodic gaps and the exact width}
+\field{The obstruction.}
+For a pair $i,j$ suppose $\full_{ij}(n)$ fails. Choose a missing residue
+$d\in[0,b_n)$. If $b+H<P_n$ for every $b\in\tile j n$, then
+\begin{equation}\label{miss}
+ P_nd+e+P_{n+1}q\notin A_i-A_j
+ \quad(0\le e\le H,\ q\in\Z).
+\end{equation}
+Indeed, reducing a putative representation modulo $P_n$ gives $a-b\equiv e$
+for low prefixes $a,b$. The margin implies $H<P_n$ and
+$e-P_n<a-b<e+P_n$. Thus $a-b=e$. After removing it, division by $P_n$
+and reduction modulo $b_n$ would realize $d$.
+
+\field{Combining the obstructions.}
+Suppose~\eqref{test} fails. Each live pair misses residues at arbitrarily
+late positions. Fix $m$. Maintain a block
+$k+\{0,\ldots,m\}+P_r\Z$ avoided by all live pairs processed so far.
+Initially take $k=r=0$. For the next pair, choose a failing $n\ge r$
+late enough for~\eqref{miss} with $H=k+m$. Replace
+\[
+             (k,r)\ \longleftarrow\ (k+P_nd,\ n+1).
+\]
+The new block avoids that pair by~\eqref{miss}, and lies inside the old
+block because $P_r\mid P_n$. Finish after finitely many steps and
+apply~\eqref{dec}. This proves Theorem~\ref{main}. In particular one
+cannot fill the gaps by alternating which pair covers a single digit.
+
+\field{Exact widths.}
+Define a periodic subset of $\Z$ by
+\[
+ R_n=\bigcup_{\text{live }(i,j)}
+        \bigl(\tile i n-\tile j n+P_n\Z\bigr).
+\]
+Let $\gamma_n$ be its largest cyclic gap in one period, with $\gamma_n=\infty$
+for the empty set and $\gamma_n=P_n$ for a single residue.
+\begin{proposition}\label{width}
+$\gamma_n$ is nondecreasing and $\ww(A)=\sup_n\gamma_n$.
+\end{proposition}
+\begin{proof}
+Reduction of prefixes gives $R_{n+1}\subseteq R_n$. By~\eqref{dec},
+$\DD\subseteq R_n$. Conversely, if all $\gamma_n\le m$, fix a target
+$[t,t+m)$. Choose $n$ for~\eqref{margin} with $H=|t|+m$. A point
+of $R_n$ in that interval cannot involve a nonzero wrap, so it belongs
+to $\DD$ by~\eqref{dec}.
+\end{proof}
+The formula presupposes the live pairs. Equation~\eqref{test} supplies a
+separate yes/no test without computing any widths.
+
+\field{Why require top omissions?}
+In base $9$, take one constant mask $\{0,3,5,8\}$. It shares a positive
+digit with itself and its differences cover all residues. Yet distinct words whose
+highest differing position is $k$ differ by at least
+$2\cdot9^k-(9^k-1)>1$. Neither $6$ nor $7$ can occur as a difference,
+since their only possible units differences are $-3$ and $-2$, respectively,
+requiring $1$ higher up. Hence every interval
+$[6\cdot9^n,7\cdot9^n)$ is missed. A difference there would force
+a difference of $6$ or $7$ between the high quotients.
+
+\sect{The octal separation and a finite decision}
+Write $X=X_w$. A direct count gives the following local data for
+page 1. In the last column the subtraction is taken modulo $8$.
+\[
+\begin{array}{c@{\qquad}ccc}
+\toprule
+\text{pair}&\text{shared positive digit}&
+  \text{missing residue if any}&\text{size of difference set}\\
+\midrule
+X,X & \text{always} &4&7\\
+Y,Y & \text{always} &1,3,5,7&4\\
+X,Y\text{ or }Y,X &w_n=1&\text{none}&8\\
+\bottomrule
+\end{array}
+\]
+Indeed $X$ has both parities while $Y$ uses every even digit.
+Both masks for $X$ have the exact same integer difference set
+$\{-3,-2,\ldots,3\}$. The allowed signed digit differences for $Y$ are
+$\{-6,-4,\ldots,6\}$. Digit choices are independent, hence both
+pure difference sets are fixed, including for finite prefixes.
+Every ordered cross-difference set is $\Z$ by~\eqref{lift} and
+\eqref{margin}. Lemma~\ref{split} and Theorem~\ref{main} now give
+both alternatives on page 1. Thus even knowing \emph{all four}
+ordinary difference sets does not determine the answer.
+
+\field{Sparsity.}
+The numbers of residues modulo $8^n$ hit by $A_w$ and by
+$(X-X)\cup(Y-Y)$ are at most $3^n+4^n$ and $2\cdot7^n$ respectively.
+A set meeting at most $K$ residues modulo $M$ has upper Banach density
+at most $K/M$ by partitioning an interval into blocks of length $M$
+and one remainder. Both density bounds therefore tend to zero.
+This also rules out arbitrarily long intervals in either set.
+For $w\equiv0$ the first missing positive recurrent difference is $29$.
+Every even number in $[0,28]$ has a representation using $Y$ alone,
+and $X-X$ contains $8a+[-3,3]$ for $0\le a\le3$.
+
+\field{When a finite check suffices.}
+Suppose the table of bits $\live_{ij},\full_{ij}$ and the top omissions
+repeats from $r$ with period $p>0$. Check that each piece omits a top digit
+somewhere in the period. If this fails, the theorem is inapplicable.
+Otherwise accept precisely if a pair has at least one match and no missed
+residue in this period. Repetition of the bits suffices, even with unbounded
+bases. For an arbitrary directive one cannot in general decide by reading
+a finite prefix. In the octal example every prefix has both a perpetually
+zero and a perpetually one continuation, with opposite verdicts.
+
+\field{A strict reduction in logical complexity.}
+On the space of mask sequences with fixed finite index set,
+\eqref{test} is a finite union of intersections of a $G_\delta$
+and an $F_\sigma$ set. It lies in both $\Sigma^0_3$ and $\Pi^0_3$.
+For the octal directives the test is precisely $G_\delta$-complete.
+In fact, for any intersection $\bigcap_k U_k$ of open sets in binary
+sequence space, at stage $n$ count the largest $k\le n$ for which the
+length-$n$ cylinder lies in all $U_j$ with $j<k$. This count never
+decreases. Output a one at each increase, starting from count zero.
+The map is continuous, and infinitely many ones are produced exactly
+on the intersection. This reduction keeps every ordinary difference
+spectrum fixed. Thus even supplying those spectra cannot remove the
+recurrence question.
+
+\sect{A sufficient condition using moving finite grids}
+This version applies to \emph{any} $A\subseteq\N$. The grids need not be
+nested, come from a fixed base, or share any pieces from scale to scale.
+Extra points of $A$ are allowed.
+
+\begin{theorem}\label{moving}
+Fix positive $B$ and nonnegative $R$, both integers. Suppose that for
+every $H\in\N$ one can find two finite digit systems on the same bases
+through position $n$, with $0$ allowed in every mask, and integers
+$0\le r\le n$, $u\ge0$, such that
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item $P_r\le B$ and $\full_{01}(t)$ for all $r\le t<n$,
+\item $b+H<P_n$ for every $b\in\tile 1 n$, and $\live_{01}(n)$ holds,
+\item for every $x\in \tile 0 {n+1}\cup\tile 1 {n+1}$, the interval
+$[u+x,u+x+R]$ meets $A$.
+\end{enumerate}
+Then $\ww(A)\le B+2R$.
+\end{theorem}
+\begin{proof}
+Fix $t,N\in\N$ and use a grid with $H=N+t+R+B$.
+The least multiple $d$ of $P_r$ at least $t+R$ satisfies
+$d<t+R+P_r\le H$. By~\eqref{lift}, $d=a-b+P_nc$ for low prefixes
+$a,b$. A positive wrap gives $d\ge P_n-b>H$, a negative one gives
+$d<0$. Hence $d=a-b$.
+
+Take a shared positive digit $q$ at position $n$ and use condition 3
+at $qP_n+a$ and $qP_n+b$. Both resulting marks are at least
+$P_n>H\ge N$. Their difference is in $[d-R,d+R]$, hence in
+$[t,t+B+2R)$. One of these finitely many values occurs arbitrarily
+far out. Symmetry covers intervals on the negative side, and $0$ is
+recurrent. This proves the claimed width.
+\end{proof}
+
+\field{The role of the match.}
+For $A=A_w$ the hypothesis at $(B,R)=(1,0)$ is equivalent to infinitely
+many ones. Take $r=u=0$ and use a sufficiently late one for the forward
+construction. The other implication follows from the theorem and page 1.
+Removing the shared digit requirement makes $w\equiv0$ a counterexample.
+
+\field{Two-sided errors.}
+If each member of $A$ lies within $R$ of a member of $A'$,
+then $\ww(A')\le\ww(A)+4R$ by the same finite-interval argument, now
+allowing $2R$ of error on each side. Thus the octal decision survives
+an arbitrary bounded Hausdorff perturbation. More precisely, for any $A'$
+at finite Hausdorff distance from $A_w$,
+\[
+  \ww(A')<\infty\quad\Longleftrightarrow\quad
+  \forall N\ \exists n\ge N\ (w_n=1).
+\]
+Here the extra points need not follow any base expansion rule. The
+test remains valid if neighboring marks merge.
+
+\sect{Scope, independent checks and references}
+\field{Scope.}
+The question in~\cite{review} concerns the role of recurrence. The signed formulation here is that of Formal Conjectures~\cite{fc}.
+The classification is for the finite unions on page 2. Top omission is
+needed in that theorem, as shown on page 4.\par
+For background on integer Cantor sets and cyclic difference bases
+see~\cite{burgin,bg}. The two-circle argument for a single
+product~\cite{radix} faces no recurrence obstruction on an infinite
+piece. Our new step is the simultaneous control of several pieces,
+including the pairs that contribute to ordinary differences alone.
+Theorem~\ref{moving} uses finite membership tests on $A$ without any
+hypothesis about a prescribed difference occurring infinitely often.
+
+\field{Formal statements.}
+Run \mf{python3 -uIBS unions/replay.py} from the root of the
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness}{repository}.
+The audit retypes the target with the infinitude of the set of ordered
+pairs. Lean verifies the classification, decomposition, graph implication,
+periodic gaps, width equivalence at each $m$, periodic signal test, octal
+dichotomy and identical pure spectra, Theorem~\ref{moving} and the
+bounded displacement statement. The density estimates, topological argument, base-nine example, first missing value
+and auxiliary automaton checks are separate from the formal proof.
+
+\field{Independent check.}
+For ultimately periodic inputs we also subtract digits directly, with a
+borrow. Once the output has only zeros left, a representation can extend
+arbitrarily far precisely when a cycle can be traversed before a nonzero
+input step and eventual termination. Forgetting the first $n$ output digits
+tests whether every aligned interval of size $P_n$ contains an accepted
+difference. Such an $n$ exists exactly when gaps are bounded.
+The verifier compares this procedure with the digit rule in 12,651 trials.
+Details and the exact module map are in \mf{unions/README.md}.
+
+\begingroup\small
+\setlength{\parskip}{1pt}
+\begin{thebibliography}{10}\setlength{\itemsep}{1pt}
+\bibitem{erdos} P.~Erd\H{o}s and R.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, 1980, p.~50.
+\bibitem{fc} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}{Formal Conjectures, Erd\H{o}s 332}, revision \mf{dcfa7ca}.
+\bibitem{burgin} A.~Burgin, A.~Fragkos, M.~T.~Lacey, D.~Mena and M.~C.~Reguera, \href{https://arxiv.org/abs/2602.15292}{Integer Cantor Sets: Arithmetic Combinatorial Properties}, 2026.
+\bibitem{bg} T.~Banakh and V.~Gavrylkiv, \href{https://arxiv.org/abs/1702.02631}{Difference bases in cyclic groups}, 2017.
+\bibitem{orbit} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/6e6f49938a2b0a171adb706a123c761447fff1dd/orbit/ORBIT.pdf}{Periodic models for recurring differences}, 2027.
+\bibitem{review} Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/submission/sx98i4}{review of sx98i4}, 1 January 2027.
+\bibitem{radix} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/34a5fadb62c01a33da78d429916922a280c8a366/radix/RADIX.pdf}{Two circles for integer Cantor sets}, 2027.
+\end{thebibliography}
+Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}
