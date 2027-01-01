@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**1 January 2027 · A density threshold for recurring differences** · [Paper](tail/TAIL.pdf) · [Proposed sufficient condition](tail/TailAnswer.lean#L14-L22) · [Main theorems](tail/TailAudit.lean#L9-L87) · [Scanner and reproduction](tail/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/tail.yml)
+
+A moving start makes the finite test invariant under finite changes when applied at all sufficiently large radii. At depth k ≥ 2, a fraction 2⁻ᵏ in one interval suffices in that interval, sharply. Allowing translations covers all sets of positive upper Banach density and some of density zero. Page 9 gives a separate exact version with a free endpoint. Proposed for the main question, subject to mathematical assessment.
+
 **1 January 2027 · Finite inspections for recurring differences** · [Paper](inspections/INSPECTIONS.pdf) · [Numerical test](inspections/BarDirect.lean#L53-L61) · [Main theorems](inspections/BarAudit.lean#L10-L97) · [Scanner and reproduction](inspections/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/inspections.yml)
 
 A single comparison of two integers on each prescribed finite prefix suffices. Its width guarantee for a missing length is attained at every length. A family at zero upper Banach density passes even though no countable collection of closed classes with assigned widths can cover it. The second part gives a normal form for all effectively closed sufficient conditions. Proposed for the main question, subject to mathematical assessment.

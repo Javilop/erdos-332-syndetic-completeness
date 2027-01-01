@@ -1,0 +1,509 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A density threshold for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}A density threshold for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.14}\setlength{\parskip}{3pt}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\LP}{\mathrm{Price}}
+\newcommand{\word}{\{0,1\}}
+
+
+
+\newcommand{\gam}{\gamma}
+\newcommand{\sco}{\rho}
+\newcommand{\KT}{\overline K}
+\newcommand{\ee}{\leq_{\mathrm e}}
+\newcommand{\FS}{F_\sigma}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\nz}{\mathbb N_{>0}}
+\newcommand{\topline}{\par\smallskip{\color{teal}\hrule height .9pt}\smallskip}
+\newcommand{\nxt}{\newpage}
+
+\newcommand{\B}{\mathcal B}
+\newcommand{\U}{\mathcal U}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\T}{\mathcal T}
+\newcommand{\scr}[1]{\mathsf{#1}}
+\newcommand{\prompt}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\titlepageone}{\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}A density threshold for recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 1 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}}
+\begin{document}
+\titlepageone
+\noindent For $A\subseteq\N=\{0,1,\dots\}$, let $D(A)$ be the set of
+integers with infinitely many representations as $a-b$, $a,b\in A$.
+Erd\H{o}s and Graham ask for conditions on $A$ forcing bounded gaps
+in $D(A)$ \cite{eg,fc}. We give a finite window test with a sharp
+density threshold at each depth. Its simplest nontrivial instance
+addresses the finite-change objection in \cite{review}.
+
+\prompt{One window}
+Fix $R\ge1$, put $N_R=(4R^2+2)^3$, and choose $u\ge0$. Use only the
+sites in $[u+R,u+N_R)$. A strip of length $t\le R$ consists of pairs
+\[
+ u+R\le x_1<x_1+1<x_2<x_2+2<\cdots<x_t<x_t+t<u+N_R
+\]
+with every $x_i\in A$. For tolerance $m$, each run of $m$ consecutive
+pairs must have at least one right endpoint in $A$.
+
+Set $M(0)=1$ and $M(s)=4s^2(4s^2+1)$ for $s>0$. Start at $s=0$.
+In each round, look for the \emph{least} length
+$t\in[M(s),R]$ lacking a strip of tolerance $M(s)$.
+If there is none, stop successfully. Otherwise set $s=t$ and continue.
+Write $P_k(R,u)$ for success within $k$ rounds, including the final round.
+
+\topline
+\begin{theorem}\label{main}
+A sufficient condition for bounded gaps in $D(A)$ is
+\[
+ \boxed{\quad\exists k\quad\text{for every sufficiently large }R
+       \quad\exists u\ge0\quad P_k(R,u).\quad} \tag{1}
+\]
+It is unchanged by finite edits to $A$. For every $k\ge2$,
+\[
+ 2^k\card{A\cap[u,u+N_R)}\ge N_R
+ \quad\Longrightarrow\quad P_k(R,u). \tag{2}
+\]
+The fraction $2^{-k}$ cannot be decreased, even for periodic sets.
+\end{theorem}
+
+Thus (1) covers every set of positive upper Banach density. It also
+accepts sets of upper Banach density zero. At $k=2$ the threshold
+is exactly $1/4$. The proof uses a spare site left by two forbidden
+distances. That site is what lets us include equality in (2).
+
+\prompt{Context} Positive density is a classical source of bounded
+gaps \cite{st}. Our question is how much density forces a specified
+\emph{finite arrangement} in that very interval. The two-progression
+hypothesis in \cite{yu} concerns a different type of arrangement.
+
+The proof of (2) is on pages 3--4. Page 6 gives a terminating
+decision for every eventually periodic input. Page 7 shows why
+even a sufficient condition can require the full Borel complexity
+of the problem. Page 9 states the exact extension.
+
+\nxt
+\section{What the finite calculation implies}
+
+An obstruction of depth $k$ is a chain
+\[
+  0=s_0<s_1<\cdots<s_k\le R,\qquad s_{i+1}\ge M(s_i),
+\]
+where no $s_{i+1}$-strip of tolerance $M(s_i)$ exists in the window.
+The calculation fails within $k$ rounds exactly when such
+a chain exists. Its successive missing lengths are at most
+those in any obstruction, by induction. A smaller previous length
+asks for a smaller tolerance, so any failure at the larger tolerance
+still applies. Conversely, $k$ successive failures form a chain.
+
+\prompt{Proof of sufficiency}
+Say $D(A)$ has width $m$ if every $m$ consecutive integers meet it.
+If for some fixed $m>0$ arbitrarily long strips of
+tolerance $m$ exist with first site at least their length, every
+fixed run of $m$ positive distances gets a hit arbitrarily late.
+One distance in that finite run recurs. Symmetry and $0\in D(A)$
+give width $m$.
+
+Suppose instead that no width works. For each $m$ there is some
+$t\ge m$ such that even on $[t,\infty)$ no such $t$-strip exists.
+Starting with $s_0=0$, choose this $t$ for $m=M(s_i)$ and set
+$s_{i+1}=t$. Once $R\ge s_k$, this same obstruction works for
+\emph{every} translate. This proves (1), even for arbitrarily large
+radii in place of all sufficiently large radii. Any finite edit
+is invisible once $R$ exceeds all edited positions.
+
+\prompt{The original two numbers}
+At $u=0$ let $j_R$ be the first length up to $R$ lacking a full
+strip (tolerance one), and $\delta_R$ the least tolerance up to $R$
+for an $R$-strip. Use $R+1$ for either empty minimum. Truncation gives
+\[
+       P_2(R,0)\quad\Longleftrightarrow\quad \delta_R\le M(j_R).
+\]
+The only change to \cite{old} is that short strips now also start
+at $R$ or later. This can only decrease $j_R$, and leaves $\delta_R$
+unchanged. Thus (2) also proves the original comparison at that radius.
+For $21\N$ and $21\N\cup\{1000,1001\}$, the tests with this moving
+start both fail at depth two and pass at depth three for every $R\ge1002$.
+The first two failures are $1,20$. At the next tolerance,
+multiples of 21 supply a hit every 21 steps whenever a third search is needed.
+For instance take $x_i=21(R+1)i$. The original comparison behaves
+differently on these two inputs, as shown on page 6.
+
+\nxt
+\section{How a missing strip limits density}
+
+Fix an obstruction as on page 2. Write $w(0)=1$ and $w(s)=2s+2$
+for $s>0$. At stage $i$ call a finite set $X$ rich if every run of
+$w(s_i)$ positive distances up to $s_{i+1}$ contains a positive difference
+of two members of $X$. We first show that if $k\ge2$,
+$X\subseteq[a,b)$ and
+\[
+  (2R+1)2^k\card X>2R(b-a+R),                                      \tag{3}
+\]
+then $X$ is rich at some stage.
+
+\prompt{Doubling} Otherwise, at each stage we have a run of missing
+distances. Start with $Y=X$. Before stage $i$, $Y$ is the disjoint
+union of $2^i$ translates of $X$ with shifts in $[0,s_i]$.
+Put $s=s_i$. If a missing run starts at $z+1$, then $z+s+1$
+cannot occur as a distance in $Y$. Indeed the corresponding distance
+in $X$ would lie in $[z+1,z+2s+1]$. Adjoin $Y+(z+s+1)$.
+The union is disjoint and every new shift is at most
+$z+2s+1\le s_{i+1}$. Do this through the first $k-1$ stages.
+
+\prompt{The final step} At stage $k-1$ we have $s\ge1$.
+Now the missing run has length $2s+2$, so both $d-1$ and $d$
+are absent from the distances of $Y$, where $d=z+s+2$.
+The disjoint union $Z=Y\cup(Y+d)$ lies in $I=[a,b+R)$,
+since $s+d\le R$.
+
+For each $y\in Y$ take the first site $v>y$ outside $Y$.
+Then $v\le y+d$. Also $v\notin Y+d$, since $v-1\in Y$ and
+$(v-1)-(v-d)=d-1$. Thus $v$ is a hole in $Z$ inside $I$.
+Each hole is assigned to at most $d\le R$ different $y$. Consequently
+\[
+ \card Y\le R(\card I-2\card Y).
+\]
+Using $\card Y=2^{k-1}\card X$ gives exactly the negation of (3).
+This proves the assertion. The second missing distance supplies the extra
+term on the left of (3).
+
+\nxt
+\section{From one interval to an ordered strip}
+
+Put $p=2R$, $q=(2R+1)2^k$, $L=N_R$ and $C=pR+q+qR$.
+We may suppose an obstruction exists. Then $R\ge2^k\ge k$,
+since the first two lengths are at least 1 and 20, and later
+lengths at least double. Hence
+\[
+ (2kR+2) C\ \le\ 4R^2\cdot8R^3\ <\ L.
+\]
+Under the hypothesis of (2) the surplus
+$q\card{A\cap[u,u+L)}-pL$ is at least $L$.
+
+\prompt{Cutting} Discard the first $R$ sites. Then cut off the shortest
+prefix $[a,b)$ of the remaining interval whose surplus exceeds $pR$.
+Its surplus is at most $pR+q$. Keep its occupied sites $X$ and skip
+the next $R$ sites. Each cut and skip costs at most $C$ in surplus.
+This produces $2kR+1$ ordered pieces satisfying (3). In detail,
+the initial skip costs at most $qR$. Before each cut the remaining
+surplus exceeds $pR+C$. Thus the cut exists, and the surplus after
+the cut still exceeds $qR$, so the skip fits. The skipped sites ensure
+that even the largest right endpoint stays inside the window.
+
+\prompt{Assembly} Some stage $i$ is rich on at least $2R$ pieces.
+Put $t=s_{i+1}$, $w=w(s_i)$ and reserve $2t$ of those pieces in order.
+Group the distances $1,\ldots,t$ in runs of $w$, using $2w$ pieces
+per complete group. In the $w$-th piece of the group find a realized
+distance belonging to that group. Use this pair at its required
+position. There are enough pieces before and after it for arbitrary
+occupied left endpoints at all other positions. In fact there are
+$w-1$ earlier and $w$ later pieces, and each required endpoint
+comes from a different piece. Treat any final
+incomplete group using arbitrary left endpoints. The $R$ skipped
+sites between pieces ensure strict ordering.
+
+Every run of $2w-1$ positions contains a complete group.
+As $2w-1\le M(s_i)$, we have built the forbidden strip. This proves
+(2). For $k=1$ the endpoint claim would be false, as $2\N$ shows.
+
+\nxt
+\section{Sharpness and what density predicts}
+
+Upper Banach density is
+$d^*(A)=\inf_{n\ge1}\sup_{u\ge0}|A\cap[u,u+n)|/n$.
+For each fixed $n$ the supremum is attained. If $d^*(A)\ge2^{-k}$
+with $k\ge2$, take $n=N_R$ in this formula. By (2), a translate
+passes at depth $k$ at \emph{every} radius. Thus positive upper
+Banach density implies (1). If instead
+$\liminf_n |A\cap[0,n)|/n>2^{-k}$ we may fix $u=0$ at all large
+radii. In particular, above $1/4$ in this lower-density sense, the
+original comparison of \cite{old} has only finitely many possible
+failures. A supplied cutoff for the density inequality makes this
+a finite check of the remaining radii.
+
+\prompt{Periodic obstructions}
+For any $q\ge1$ take the even residues $0,2,\ldots,2q-2$
+modulo $4q+40$. The density is $q/(4q+40)$. No two points are
+at distance one or at any distance in $[2q+1,2q+20]$.
+Thus $1,2q+20$ obstruct depth two in every window of radius
+$R\ge2q+20$, regardless of the right endpoint. The densities
+approach $1/4$.
+
+For arbitrary depth begin with the even numbers, obstructed at
+$s_1=1$. Given a periodic set of period $P$ with a chain ending at
+$s$, take $m=M(s)$. Let $m'$ be the least multiple of $P$ at least
+$m$. Choose $H$ a large multiple of $P$ and keep only the first $H$
+residues modulo $2H+m'$. Both the period and the retained block
+length are divisible by $P$.
+Deletion preserves the old missing distances. The new missing
+distances include $H,\ldots,H+m-1$, giving the next length
+$H+m-1$. The density is multiplied by $H/(2H+m')$, as close to
+$1/2$ as desired. After $k-1$ such steps we approach $2^{-k}$
+from below. This proves sharpness in Theorem~\ref{main}. It also
+separates each successive depth, by (2).
+
+The thresholds give guarantees, not necessary density conditions.
+For example $21\N$ passes at depth three despite its density $1/21$.
+
+\nxt
+\section{A finite decision for eventually periodic inputs}
+
+Suppose membership from $T$ on is periodic of period $p\ge1$ with
+a nonempty set $S$ of occupied residues. Put $B=\max(T,p)$,
+$C=S-S\bmod p$. Let $g$ be the largest cyclic spacing of $C$
+(including the wrap, with spacing $p$ for a singleton). If there
+is a missing residue, let $h$ be the first missing positive integer.
+
+\begin{proposition}\label{periodic}
+For $R\ge B$ the anchored test $P_2(R,0)$ passes exactly when
+$C$ is full or $g\le M(h)$. For the original all-radii test of
+\cite{old}, it suffices to check only $1\le R\le B$.
+\end{proposition}
+\begin{proof}
+For $R\ge B$, any distance $i\le R$ with residue in $C$ admits
+a pair with left endpoint among the next $p$ sites past any lower
+bound at least $R$. Otherwise choose just a left endpoint there.
+Placing the pairs in order fits below $N_R$, since the final right
+endpoint is at most $R+R(p+R+1)$. Thus all eligible distances can be
+hit simultaneously. No others can be hit there. The run from one
+through $R$ includes the first complete period, ending in residue
+zero, so $\delta_R=g$. Likewise $j_R=h$ unless $C$ is full, when
+$j_R=R+1$. This proves the moving-start assertion.
+
+For the original test the short strips can use the exceptional
+prefix. If $C$ is full, a full $R$-strip still exists. Otherwise
+length $B$ is permanently missing, since it must start at least at
+$B$ and cannot realize $h$. For each $t\le B$, greedily place the
+leftmost possible full pair at each step from $t$ on. Earlier choices
+only increase the room left for subsequent pairs. A search from a
+lower bound $v$ either fails forever or finds a left site below
+$\max(T,v)+p$. Hence every such successful strip fits below $N_B$
+by the same bound as above. The original first missing length
+therefore stabilizes by $B$, as does $\delta_R$.
+\end{proof}
+If the periodic tail is empty, both eventual and original tests fail
+for all sufficiently large $R$ by lack of left endpoints. For $21\N$ we have $g=21,h=1$. Adding $1000,1001$ raises the
+original first missing length to at least two for every $R\ge20$.
+For those radii $\delta_R\le21$, and smaller radii pass automatically.
+
+\nxt
+\section{The cost of allowing translations}
+
+Identify a set with its binary sequence, with the product topology.
+Here completeness means completeness under continuous preimages.
+Fixed-window calculations are clopen. At any fixed depth $k\ge1$,
+eventual success at $u=0$ is therefore $\FS$ ($\Sigma^0_2$), as is
+eventual success at some fixed depth. Both are $\Sigma^0_2$-complete,
+even with a promise of arbitrarily long intervals in $A$.
+
+Indeed set $b_0=1$, $b_{i+1}=N_{b_i}+i+1$. From a binary sequence
+delete $[b_i,N_{b_i})$ from $\N$ whenever bit $i$ is one. The gaps
+between deleted windows contain arbitrarily long intervals.
+Finitely many ones give a cofinite set and eventual full strips.
+Infinitely many give empty windows at unbounded radii, defeating
+each fixed depth. This reduces eventual zero. For completeness,
+if $E=\bigcup K_j$ with $K_j$ closed, output a one whenever the
+number of consecutive initial $K_j$ excluded by the current prefix
+increases, looking at just the first $n$ sets at step $n$.
+This count is bounded exactly on $E$.
+
+\begin{theorem}\label{lower}
+Every sufficient condition that accepts all sets containing arbitrarily
+long arithmetic progressions with some fixed positive step is
+$\SSS$-hard. In particular this holds if it accepts all sets of
+positive upper Banach density. Condition (1) is $\SSS$-complete.
+\end{theorem}
+\begin{proof}
+Reduce the property of a binary matrix having some row with infinitely
+many ones, a universal $\SSS$ test \cite{barrier}. Enumerate entries
+$(m,n)$ by $j=n^2+m$ if $m<n$, and $j=m^2+m+n$ otherwise.
+In particular $j\ge m,n$.
+For each one put the $j+1$ points
+$(j+2)^3+(m+1)\ell$, $0\le\ell\le j$, in $A$. The map is continuous.
+The gap to the next block exceeds $j$, since the span of a block
+is at most $j(j+1)$. An infinite row gives
+arbitrarily long progressions of its fixed step $m+1$ and hence
+upper Banach density at least $1/(m+1)$. Otherwise
+all sufficiently late points have arbitrarily large separation and
+$D(A)\subseteq\{0\}$. This proves hardness. For (1), the choice
+of translate is open, followed outwards by a countable intersection
+and a countable union.
+\end{proof}
+
+\nxt
+\section{At exactly one quarter on prefixes}
+
+Ordinary density $1/4$ alone does not give eventual success at the
+origin. In fact the following holds even with $d^*(A)=1$.
+
+\begin{proposition}\label{crit}
+Among inputs of ordinary density $1/4$ containing arbitrarily long
+intervals, eventual success at the origin at depth two is
+$\Sigma^0_2$-complete. This holds both with the moving left endpoint
+and with the original start for short strips. Requiring the original
+comparison at \emph{all} radii is closed-complete on the same promise.
+\end{proposition}
+
+\begin{proof}
+Use the auxiliary set $E$ consisting of pairs $(j+2)^3$,
+$(j+2)^3+g(j)$, $j\ge0$. With $v=\floor{\sqrt j}$ put
+$g(j)=1+\min(v,j-v^2)$. In particular $E$ contains the pairs
+\[
+  (v^2+i+2)^3,\quad (v^2+i+2)^3+i+1
+      \qquad(v\ge1,\ 0\le i<v).
+\]
+Its upper Banach density is zero. Each slot $j=v^2+i$ has two sites
+between consecutive cubes, and an interval of length $l^3$ meets
+at most $l+1$ such slots. Choosing $v=R+i$ for $0\le i<R$
+gives a full $R$-strip in $[R,N_R)$, in increasing order.
+
+Start with $4\N\cup E$. At stage $n\ge1$ put in the $n$ sites
+immediately before $S=S_n$, where $S_1=10$. Set
+\[
+ m=M(S),\qquad q=m^2,\qquad P=4q+2m,\qquad R=P^2,
+ \qquad S_{n+1}=N_R+n+2 .
+\]
+For a zero bit leave $[S,N_R)$ alone. For a one bit replace
+$[S,R)$ by multiples of four below $R-1$, and $[R,N_R)$ by
+residues $0,2,\ldots,2q-2$ modulo $P$, measured from $R$.
+There are no neighbours in $[S,N_R)$, so both versions have
+$j_R\le S$. In $[R,N_R)$ no distance from $2q+1$ to $2q+m$
+occurs. Thus $\delta_R>m$ and the comparison fails.
+
+The density is $1/4$ for every input. In the replacement part each
+partial period costs at most $P=o(R)$ sites and $q/P\to1/4$.
+Earlier errors stay negligible by the growth of $S_n$. Details follow
+on the next page. Finitely many ones leave $E$ intact on a tail.
+No ones give full strips at all radii. Thus the same continuous map
+reduces eventual zero and the all-zero test, respectively.
+\end{proof}
+
+\nxt
+\section{What changes without a fixed horizon}
+
+\prompt{Density detail for Proposition~\ref{crit}}
+The total error on the $n$-th stage from a proportion $1/4$, up to
+any point $x\in[S_n,N_R]$, is bounded by
+\[
+    3+2(\ceil{x^{1/3}}+1)+n+
+     \mathbf 1_{x\ge R}\bigl(2P+x\,|q/P-1/4|\bigr).
+\]
+This covers rounding, $E$, the added interval and the mask.
+It is $o(x)$ uniformly as $n\to\infty$. At $S_n$ the total previous
+error is $o(S_n)$ by applying the bound to stage $n-1$, bounding
+all earlier errors by $O(S_{n-1})$. The short intervening intervals
+change this by $O(n)$. This proves the claimed density. To reduce
+an arbitrary closed set to the all-zero test, mark precisely those
+prefixes whose cylinders miss the closed set.
+
+\prompt{No prescribed horizon suffices}
+Replace $N_R$ by any nondecreasing function $F(R)$ in (1). There is
+a set with $D(A)=\Z$ that fails. Let $p_0=0$,
+$r_j=p_j+j+2$, $p_{j+1}=r_j+F(r_j)$. Use the pairs
+$p_j,p_j+g(j)$, where $g(j)$ is the function on page 8. Thus $1\le g(j)\le j+1$ and every positive value
+recurs. Each window $[u+r_j,u+F(r_j))$ meets at most one pair.
+At unbounded radii $r_j$ this precludes even a strip of length three.
+Take the fixed obstruction starting at three and repeatedly apply
+$M$ until reaching the desired depth. All those lengths are at most
+$r_j$ for large $j$.
+
+\prompt{Exact form}
+Keep $u=0$ and allow the right endpoint $N$ to vary freely with
+$R$. Then the very same calculation gives
+\[
+ \exists k\ \forall R\ \exists N\ P_k(R,0;N)
+    \quad\Longleftrightarrow\quad D(A)\ \text{has bounded gaps}. \tag{4}
+\]
+Here $P_k(R,0;N)$ uses $[R,N)$. The proof on page 2 still applies. Conversely, given width $m$, for each
+$R$ build an $R$-strip beyond $R$, using a complete pair when the
+index is in $D(A)$ and a fresh left site otherwise. The strip has
+tolerance $m$. Every obstruction has successively increasing tolerances,
+so cannot reach a stage of tolerance at least $m$ in this window.
+
+\nxt
+\section{How to use the result}
+
+For $A$ of known upper Banach density at least $\alpha>0$ choose
+$k\ge2$ with $2^{-k}\le\alpha$. Theorem~\ref{main} then certifies
+that depth without having to classify any recurring distances.
+For example at density $1/5$ one can take $k=3$. For the mask on
+page 5 with $q=40$ the density is $1/5$ and two rounds fail for all
+$R\ge100$. At the other extreme the set $E$ on page 8 passes in
+one round despite having zero upper Banach density.
+
+Membership in an infinite class is not decidable from one prefix.
+Theorem~\ref{lower} explains why expecting a test simpler than
+$\SSS$ that still accepts all sets of positive upper Banach density
+is impossible, even if necessity is dropped. We propose (1) with
+its optimal finite thresholds as a sufficient condition for the
+main question in \cite{fc}. Equation (4) records the exact extension
+and the cost of dropping the horizon. Counting these results as
+an answer is a matter of mathematical judgement.
+
+\prompt{Verification}
+The accompanying Lean 4 sources prove the finite inequalities including
+equality at $2^{-k}$, the periodic sharpness family for $1/4$,
+the moving-start criteria, the density inclusions, the complexity
+bounds under continuous reductions, the cubic example, the obstruction
+to prescribed horizons and (4). See \mf{TailAudit.lean}. The iteration
+of the periodic construction beyond depth two, Propositions~\ref{periodic}
+and~\ref{crit} and the Python implementation are separate from Lean. The scanner evaluates individual windows and decides the original and
+moving-start comparisons for eventually periodic inputs.
+
+\begingroup\footnotesize
+\begin{thebibliography}{8}
+\bibitem{st} C.~L.~Stewart and R.~Tijdeman, \href{https://doi.org/10.4153/CJM-1979-085-6}{On infinite-difference sets}, Canadian J. Math. 31 (1979), 897--910.
+\bibitem{yu} Y.~Yu, \href{https://aixiv.online/abs/2612.00804}{Erd\H{o}s problem 332 and two-progression cross-differences}, aiXiv 2612.00804, 2026.
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, 1980, p.~50.
+\bibitem{fc} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}{Formal Conjectures, Erd\H{o}s 332}, main question, revision \mf{dcfa7ca}.
+\bibitem{old} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/36f23aee2aabe3fa1fa7a07ef47c57b4c3c0b60e/inspections/INSPECTIONS.pdf}{Finite inspections for recurring differences}, 1 January 2027.
+\bibitem{review} Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/submission/fpe3zm}{review of fpe3zm}, 1 January 2027. The two questions on density and finite changes motivated this paper.
+\bibitem{barrier} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/a0f4047b7fef3976de205362b9b085ea607e6676/Borel.lean}{Universal binary matrix reduction}, 27 December 2026.
+\end{thebibliography}
+Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+
+\end{document}
