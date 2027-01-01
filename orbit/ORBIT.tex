@@ -1,0 +1,555 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=12mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,graphicx,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Periodic models for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Periodic models for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\mh}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\SSS}{\Sigma^0_3}
+\newcommand{\PPP}{\Pi^0_3}
+\setlength{\emergencystretch}{1.3em}
+\setlength{\parindent}{1.25em}
+\raggedbottom
+\widowpenalty=9000\clubpenalty=9000
+\linespread{1.14}\setlength{\parskip}{3pt}
+\newcommand{\pos}{\mathbb N_{>0}}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\LP}{\mathrm{Price}}
+\newcommand{\word}{\{0,1\}}
+
+
+
+\newcommand{\gam}{\gamma}
+\newcommand{\sco}{\rho}
+\newcommand{\KT}{\overline K}
+\newcommand{\ee}{\leq_{\mathrm e}}
+\newcommand{\FS}{F_\sigma}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\blk}{\mathcal B}
+\newcommand{\nz}{\mathbb N_{>0}}
+\newcommand{\topline}{\par\smallskip{\color{teal}\hrule height .9pt}\smallskip}
+\newcommand{\nxt}{\newpage}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\mwu}{\mathrm{w}}
+\newcommand{\dd}{\mathcal D}
+\newcommand{\cp}{\mathrm{c}}
+\newcommand{\om}{\omega}
+\newcommand{\prompt}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\titlepageone}{\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Periodic models for recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 1 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}}
+\begin{document}
+\titlepageone
+
+\noindent Which sets $A\subseteq\N=\{0,1,\ldots\}$ force bounded gaps in the integers
+that occur infinitely often as $a-b$ with $a,b\in A$? Here is a proposed answer
+to Erd\H{o}s problem~332 \cite{eg,fc}. It uses finite words. At each resolution
+we discard the order of the blocks, their positions and all multiplicities.
+
+\prompt{Input.} Write $x=1_A$. For $k\ge1$ let $\LL_k(x)$ be the set of length-$k$
+blocks that occur \emph{even once} in $x$. A circle is a nonempty binary word
+$b$ of length $P$, read periodically in both directions. It is legal at resolution
+$k$ if all its length-$k$ blocks belong to $\LL_k(x)$. This includes blocks
+through the seam and applies even when $k>P$.
+
+\prompt{Row test.} Make the $P$ rotations of $b$ into the rows of a matrix.
+In each row, broaden each 1 to cover its place and the preceding $m-1$
+places, cyclically. Ask whether the original first row meets every broadened
+row in a 1. In symbols, with indices reduced modulo $P$,
+\[
+  \forall\, 0\le j<P \quad \exists\,0\le i<P,\;0\le t<m
+        \qquad b_i=b_{i+j+t}=1.                                  \tag{1}
+\]
+\topline
+\noindent\textbf{Condition on $A$.} For some positive integer $m$, at every
+resolution $k\ge1$ there is a legal circle of length at most $2^{25+20k}$
+passing the row test~(1).
+\topline
+
+Let $D(A)$ denote the set in the question. A width $m$ means that $D(A)$
+meets $[z,z+m)$ for every integer $z$. Write $\mwu(A)$ for the least width
+and $\cp_k(x)$ for the least $m$ passing the test at scale $k$, using
+$\infty$ when no such integer exists.
+
+\begin{theorem}\label{main}
+The condition is sufficient and necessary, with the same $m$. In fact
+\[
+  \cp_1(x)\le\cp_2(x)\le\cdots,\qquad
+  \boxed{\ \mwu(A)=\sup_{k\ge1}\cp_k(x)\ } .                       \tag{2}
+\]
+Dropping the period cap does not change any $\cp_k$.
+\end{theorem}
+
+In particular a finite value is attained eventually. At any one scale
+$\cp_k$ also equals the smallest width achievable by \emph{any infinite
+tape} using only the allowed blocks, periodic or otherwise. The test at fixed $k,m$ asks
+whether the ordinary dictionary contains a member of a finite, precomputable
+list of dictionaries. Each success has a finite prefix witness.
+We give a polynomial algorithm in the size of the supplied dictionary.
+There is no uniform stopping rule here for an arbitrary infinite input.
+
+\nxt
+\section{Why a single occurrence works}
+
+Assume for arbitrarily large $k$ a legal circle passes~(1) with the same
+$m$. Fix $j\ge0$ and a desired starting position $N$ in the input. Take
+$k>N+j+m$. Using $j$ modulo the period in~(1) gives a pair of ones
+at separation $d=j+t$ in the repeated word. The actual separation can be
+larger than the period. Take the $k$-block \emph{ending} at the second one.
+
+\begin{center}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Block index & $0$ & $\cdots$ & $k-1-d$ & $\cdots$ & $k-1$\\
+\midrule
+Circle & $*$ & $\cdots$ & \textcolor{teal}{\textbf{1}} & $\cdots$ & \textcolor{teal}{\textbf{1}}\\
+Copy in $x$ & $n$ & $\cdots$ & $n+k-1-d$ & $\cdots$ & $n+k-1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Legality gives a copy somewhere, say at $n\ge0$. Both ones then lie at
+positions at least $N$. The diagram allows the two marked columns to
+coincide when $d=0$. Since $[j,j+m)$ is finite, some $d$ in it has
+witnesses arbitrarily far out. Thus $d\in D(A)$. Reflect intervals entirely
+below zero and use $0\in D(A)$ for intervals crossing zero. This proves
+sufficiency. The period cap was irrelevant.
+
+\prompt{Why exact blocks?}
+For a fixed $k$ one could ask for a different block witnessing each
+short distance. Here the finite object must pass a global check. It
+can use only words from one compatible cycle, and every window in
+the cycle must match both the zeros and the ones of an actual block.
+
+\prompt{The other direction needs a construction.}
+Taking large pieces of $x$ and joining their ends can destroy legality.
+Even an admissible periodic approximation containing all the required
+blocks can have long stretches of bad rotations. For example, at scale
+$k=1$ the circle $10^{P-1}$ has both symbols but needs $m=P$.
+
+We will build just one walk in a finite graph which works simultaneously
+for every choice of marked vertices. We then read one bit from each
+vertex. This converts the existence of many unrelated paths into a
+single circle that passes \emph{all} the rotation tests, including shifts
+much larger than $k$.
+
+\prompt{A small illustration.}
+The circle $\mathrm{001010011}$ has marked positions $2,4,7,8$.
+Their unsigned separations on the shorter arc include $1,2,3,4$,
+so every rotation meets the original row. At scale four its eight
+different blocks form a dictionary for which no shorter circle passes
+with $m=1$. We return to this example on page~\pageref{examples}.
+
+\nxt
+\section{Realizing many lengths in one walk}
+
+Let $G$ be a directed graph on $q\ge1$ vertices. Assume every ordered
+pair admits a walk of positive length, including a vertex paired with
+itself. Write $u\xrightarrow{d}v$ for a walk of $d$ edges, allowing
+$d=0$ when $u=v$. A periodic walk $z$ has edges $z_i\to z_{i+1}$
+at every step, including through the seam.
+
+\begin{theorem}[Simultaneous realization]\label{walk}
+There exists a periodic walk of even period $2M\le2^{25}q^{20}$,
+$M\ge1$, with the following properties.
+\begin{enumerate}
+\item For every $0\le d\le M$ and every $u\xrightarrow{d}v$,
+some $i$ has $z_i=u$ and $z_{i+d}=v$.
+\item Every vertex $u$ occurs at antipodal positions
+$z_i=z_{i+M}=u$ for some $i$.
+\end{enumerate}
+The displayed period need not be the least period.
+\end{theorem}
+
+\noindent To see how this helps, give any subset of the vertices the label 1
+and the rest 0. Put
+\[
+ L=\{d\ge0:\ u\xrightarrow{d}v\text{ for some two marked vertices}\},
+\]
+allowing the same vertex twice. For \emph{each} marking, the binary circle
+read along the walk passes~(1) if and only if $L$ meets every interval
+$[j,j+m)$ with $j\ge0$.
+
+Indeed, (1) gives paths of the indicated lengths in the repeated walk,
+for arbitrary $j$. Conversely such an $L$ implies that some vertex is
+marked. The circular differences include $0$ and $M$ by the second
+property. Every interval lying in $[0,M)$ is hit by the first property.
+An interval crossing $M$ or wrapping through $2M$ contains a hit. For
+an interval of integers $[j,j+m)$ lying strictly between $M$ and $2M$,
+reflect it to $[2M-j-m+1,2M-j+1)$. The hit there gives one in the
+original interval by interchanging the marked positions.
+
+\prompt{The point of simultaneity.}
+The circle is chosen before the marking and before $m$. It is optimal
+among \emph{all} closed walks for every marking at once. In particular it works for every
+Boolean observable on the vertex set without rebuilding the walk. The graph may
+have a nontrivial period, so we must preserve walk-length residues when
+joining the pieces.
+
+\nxt
+\section{A colouring for all nonzero shifts}
+
+\begin{lemma}\label{colours}
+For $s\ge1$ there is a cyclic string of $W=16s^3$ colours from
+$\{0,\ldots,s-1\}$ such that for every $0<r<W$ and every ordered
+pair $(i,j)$, some position $t$ has colour $i$ and $t+r$ has colour $j$.
+\end{lemma}
+
+\begin{proof}
+Put $g=s^2$. Lay the string out in $s$ rows of length $16g$, in reading
+order. Mark as special the following columns, with zero-based indices.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Column& Row 0 & Other rows\\
+\midrule
+$i$ for $0\le i<s$ & $i$ & $i$\\
+$3g+si+j$ for $0\le i,j<s$ & $i$ & $j$\\
+$6g+si$ for $0\le i<s$ & $i$ & $i$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every other column displays the row number. A nonzero shift that is
+a multiple of $16g$ takes the top cell of the middle column for $(i,j)$
+to another row of the same column, as required.
+
+For every other shift, at least one of the two constant columns for
+colour $i$ lands in a nonspecial column. To see this, suppose they
+both land in special columns $a,b$ respectively. Then
+\[
+             a+6g+si\equiv b+i\pmod{16g}.
+\]
+All special indices lie below $7g$, so both sides are below $16g$
+and equality holds. Now $b\ge 6g-i>4g$, hence $b=6g+su$ for
+some $u<s$. This gives $a=i+s(u-i)<s+s(s-1)=g$.
+Since $a$ is special, $a<s$. Reducing modulo $s$ yields $a=i$,
+contradicting a nonzero column shift.
+
+Choose the successful constant column. Translation by $r$ bijects its
+rows with the rows of its destination column, even with a carry. Thus
+one can choose a starting row whose destination has colour $j$.
+\end{proof}
+
+We will use colours to select loops. Distinct slots in the string can
+therefore supply any two required loops at any prescribed nonzero
+separation. Within one slot a single loop must handle both visits.
+
+\nxt
+\section{Proof of Theorem~\ref{walk}}
+
+Choose a vertex $o$ and a shortest positive loop there, of length
+$p\le q$. Put $H=qp$ and $K=8H$. Shorten any walk while preserving
+its length modulo $p$ by deleting stretches between repeated pairs
+(vertex, time modulo $p$). A shortened walk has length below $H$: otherwise two of the first $H+1$ pairs coincide.
+If an endpoint is $o$, we may then attain \emph{any} length at least
+$H$ in this residue by inserting copies of its $p$-loop.
+
+Given $o\xrightarrow{n}u$, there is a return $u\xrightarrow{a}o$ with
+$n+a\equiv0\bmod p$. Take any return, repeat the resulting loop $p$
+times and omit the first outward trip. Hence a $K$-loop at $o$ can
+visit $u$ at any $i\equiv n\bmod p$ in $[H,K-H]$. If also
+$u\xrightarrow{d}v$ and $i+d\le K-H$, use this walk after the first
+visit and pad the return from $v$ for the phase $n+d$.
+
+\prompt{Make the loop list.}
+A request specifies two (slot, vertex) pairs, with slots in $[0,K)$.
+For each of the $s=(Kq)^2$ requests select a $K$-loop fulfilling it
+if possible, and a repeated $p$-loop otherwise. A repeated pair requests
+just one visit. Concatenate the loops in the order of Lemma~\ref{colours},
+identifying successive endpoints. The period is $KW=2M$.
+
+\prompt{Fit the phases.}
+For $u\xrightarrow{d}v$ with $0\le d\le M$, choose $o\xrightarrow{n}u$.
+Set $a=n\bmod p$, $\delta=d\bmod K$, and write $i+d=Kb+j$ with
+$0\le j<K$ after choosing
+\[
+ i=\begin{cases}
+ H+a&\delta\le4H,\\
+ 5H+a&\delta>4H .
+ \end{cases}
+\]
+In each case $i,j\in[H,K-H]$ and their residues are $n,n+d$ modulo $p$.
+Also $b<W$ since $d\le KW/2<K(W-1)$. If $b=0$, a single two-visit
+request works, and every colour occurs by the lemma at shift one. Otherwise request the two visits
+separately and apply the lemma at shift $b$. For antipodal occurrences
+use the same single-visit request twice, $W/2$ slots apart. Finally
+\[
+  KW=16K^7q^6\le16(8q^2)^7q^6=2^{25}q^{20}.\qquad\square
+\]
+
+\nxt
+\section{From one tape to finite graphs and back}
+
+Given any dictionary $\dd$ of $k$-bit words, form the graph $G(\dd)$
+with a vertex for each word. Draw an edge from $v$ to $w$ if the last
+$k-1$ bits of $v$ are the first $k-1$ bits of $w$. For $k=1$ all edges
+are present. Mark a vertex if its first bit is 1.
+
+Reading first bits along a walk yields the prescribed vertex words:
+the bit at offset $i<k$ in a vertex moves to offset zero after $i$
+steps, by overlap. Thus legal circles correspond exactly to periodic
+walks in $G(\dd)$. No occurrence of the whole circle in $x$ is needed.
+
+\prompt{Necessity in Theorem~\ref{main}.}
+For the proof only, take the subdictionary $\dd'$ of $k$-blocks
+occurring arbitrarily late in $x$. Past a finite initial segment the
+successive blocks of $x$ all belong to $\dd'$. They visit every vertex
+there infinitely often, so $G(\dd')$ meets the hypotheses of
+Theorem~\ref{walk}. Every nonnegative $d\in D(A)$ gives a walk of
+length $d$ between marked vertices in this graph: take a witnessing
+pair past that initial segment.
+
+If $m$ is a width of $D(A)$, the set $L$ of page 3 therefore meets
+every length-$m$ interval in $\N$. Apply Theorem~\ref{walk}. We obtain
+one circle passing~(1), with period at most
+$2^{25}|\dd'|^{20}\le 2^{25+20k}$. In fact its length-$k$ dictionary
+is \emph{exactly} $\dd'$, since the walk visits every vertex.
+This stronger assertion is a conclusion of the proof. Only ordinary
+occurrence is required in the test.
+
+\prompt{No loss at a fixed scale.}
+Suppose some circle of arbitrary period is legal for $\dd$ and passes
+at $m$. Its walk lies within one strongly connected component containing
+a cycle. Within that component $L$ must meet every length-$m$ interval.
+Conversely any such component supplies a circle by Theorem~\ref{walk},
+of period at most $2^{25}|\dd|^{20}$. Hence the bound costs nothing,
+even for a supplied dictionary unrelated to $A$.
+
+For $\LL_k(x)$ the uncapped tests can only get harder as $k$ grows,
+since every legal circle remains legal after decreasing $k$. Passing
+is monotone in $m$. Combining this with page 2 proves~(2).\hfill$\square$
+
+\prompt{A finite obstruction.}
+Among all infinite tapes using only words from $\dd$ at scale $k$,
+the best achievable width equals the circle optimum. Indeed the
+necessity proof applies to any such tape. Conversely a legal circle
+repeated forever realizes its own width, since every marked pair can
+be copied arbitrarily late. In particular if a tape fails at a given
+$m$, some \emph{finite list of forbidden blocks} already prevents
+every tape avoiding that list from having width $m$. Take all missing
+blocks at a scale where the test fails.
+
+\nxt
+\section{An exact finite algorithm}
+
+Given the dictionary, use its graph from page 6. Work separately in
+each strongly connected component with a cycle and a mark. Write $q$
+for its order. Fix a marked vertex $o$, take a shortest positive loop
+there of length $p\le q$, and put $B=2qp$. We are free to choose this
+new anchor independently for each component.
+
+\begin{lemma}\label{scan}
+If $u\xrightarrow{d}v$, then $u\xrightarrow{e}v$ for every $e\ge B$
+with $e\equiv d\bmod p$.
+\end{lemma}
+\begin{proof}
+Choose an outward walk $o\to u$ and a return $u\to o$ whose combined
+length is divisible by $p$, as on page 5. Take the return, then the
+outward walk, then the given walk to $v$. Shorten the two parts
+$u\to o$ and $o\to v$ separately modulo $p$. Their lengths are both
+below $qp$. The sum is below $B$ and congruent to $d$, so padding
+at $o$ gives the claim.
+\end{proof}
+
+Start at time zero with the entire marked set. Replace the active set
+at each step by its out-neighbours in the component. Record a hit
+whenever the active set meets the marked set. This generates exactly
+$L$, beginning with a hit at zero. Record through time $B+2p$.
+
+\begin{proposition}\label{algo}
+The minimum, over the retained components, of the largest gap between
+consecutive recorded hits equals the minimum width of a legal circle.
+The empty minimum is $\infty$.
+\end{proposition}
+\begin{proof}
+All multiples of $p$ are hits, so the width is at most $p$.
+By Lemma~\ref{scan} every test interval starting at $t\ge B+p$
+is covered if the one starting at $t-p$ is covered, for the same width.
+For $t<B+p$ the next hit is seen within the recorded range.
+Both endpoints of that range are hits. Thus the largest recorded gap
+is exact. Apply the component criterion on page 6.
+\end{proof}
+
+With $Q=|\dd|$, a binary overlap graph has outdegree at most two.
+After building it, the scan uses $O(Q^3)$ operations and $O(Q)$
+additional storage with vertices indexed by integers. It never writes
+down the long universal walk. A component with no mark or no cycle
+cannot supply a witness.
+A partial dictionary from a prefix gives an upper bound on this
+scale's optimum, with no bound implied at later scales. For example
+the tape $1^a0^\infty$ passes with $m=1$ through scale $a$. At scale
+$a+1$ the only cycle is the zero loop.
+
+\nxt
+\section{Why the finite problem is substantive}\label{examples}
+
+\prompt{A sharp small instance.}
+For the four-letter blocks of the circle on page 2, take
+\[
+  \dd=\{0010,0011,0100,0101,0110,1001,1010,1100\}.
+\]
+It is tempting to optimize over simple cycles in the overlap graph.
+The eight vertices here give a counterexample. Up to rotation the
+simple cycles spell $001$, $00101$, $0011$ and $01$, of respective
+widths $3,2,2,2$. Indeed, a cycle avoiding $1001$ must alternate.
+Starting at $1001$ the branches through $0010$ and $0011$ give the
+other three possibilities without a repeated vertex.
+
+For completeness the entire small search is below. For each $P$,
+enumerate binary strings, keeping each one whose $P$ cyclic
+four-blocks all belong to $\dd$. Rotations are counted separately
+when they give different strings. For the last row use~(1) directly.
+\begin{center}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$P$ & 1&2&3&4&5&6&7&8&9\\
+\midrule
+Legal strings &0&2&3&6&5&5&14&14&21\\
+Best width &$\infty$&2&3&2&2&2&2&2&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus period nine is needed to attain width one. It exceeds the
+number of allowed blocks. A cycle visiting a vertex twice is essential.
+
+\prompt{Worst-case growth in $k$.}
+For $k\ge3$ let $r=k-1$. Use the graph of all $(r-1)$-words, with
+edges the $r$-words, and remove just the all-zero edge. The graph
+remains balanced and strongly connected: append ones to reach the
+all-ones vertex, then append a target word. An Euler circuit gives a
+circle $b$ with each nonzero $r$-word exactly once and no zero
+$r$-word. Its length is $2^r-1$ and $2^{r-1}$ positions are marked.
+More than half are marked, so every rotation meets the original.
+
+Take the $k$-dictionary of $b$. Each allowed $r$-word has exactly
+one continuation and these form a single cycle. Every legal circle
+has period a multiple of $2^r-1$. This gives an exponential lower
+bound in $k$, without suggesting that the exponent 20 in our
+polynomial in the dictionary size is optimal.
+
+\nxt
+\section{The thin examples}
+
+Here is a direct local test at width one. It works even when every
+long interval has very few ones. At each scale $k$ let $\dd_k^{(2)}$
+consist of all $k$-words with at most two ones. The graph on these
+words is strongly connected: one can shift in zeros to reach the
+zero word and then shift in any desired word. Every length $d\ge0$
+is available between marks in this graph. For this, slide a window
+along an auxiliary tape with ones only at $0,d$. Consequently
+\[
+  \dd_k^{(2)}\subseteq\LL_k(x)\quad\Longrightarrow\quad
+                    \cp_k(x)=1.                                  \tag{3}
+\]
+This construction makes a circle with a mark at every relative
+shift from some other mark, even though its fraction of ones is at
+most $2/k$ by averaging the window counts. Replacing two by one
+gives a very different answer: for the dictionary of all words
+with at most one mark the optimum is $k$. Two marks cannot be
+closer than $k$ on the repeated tape, and $10^{k-1}$ attains $k$.
+
+\prompt{Separated islands.}
+Suppose for every $R$ and $d\ge1$ a word $0^R10^{d-1}10^R$
+occurs somewhere. Its subwords, as $R$ and $d$ vary, include all
+of $\dd_k^{(2)}$. Thus (3) supplies circles at every scale. In
+particular let
+\[
+ A=\bigcup_{n\ge0}\{L_n,L_n+g(n)\},\qquad
+ L_{n+1}\ge L_n+g(n)+n+1,
+\]
+where $g$ takes every positive value arbitrarily late. For a required
+$d$ choose $n>R$ with $g(n)=d$. Both shoulders of the island are
+clear. This verifies the input hypothesis with no density estimate.
+
+The locations $L_n=2^{n^2+10}$ used in the EPAD review~\cite{review}
+work for every such $g$ with $g(n)\le n+1$. For a concrete instance
+we choose $g(n)=1+\pi_1(\operatorname{unpair}(n))$ using Lean's
+pairing bijection. This is our choice of offsets. In any interval
+of length $N$ there are only $O(1+\sqrt{\log(2+N)})$ points,
+since once $L_n>2N$ successive islands are separated by more than
+$N$. This explains failure of the fixed-depth test of~\cite{tail}.
+Its windows have length $O(R^6)$, hence at most $U=O(\sqrt{\log R})$
+marks. A strip of length $t$ uses $t$ distinct marks. From state $s$
+the next failure is at most $\max(U+1, M(s))$ when this is at most
+$R$. The threshold $M(s)$ grows at most quartically. At any fixed
+depth these bounds are polylogarithmic in $R$, hence below $R$
+eventually. Condition (3) works at every scale with $m=1$.
+
+\nxt
+\section{Scope and reproducibility}
+
+Stewart and Tijdeman~\cite{st} study infinite-difference sets,
+including a covering result for positive density. In group language
+$D$ is the combinatorial derivation~\cite{pro}. Periodic approximation
+through word graphs is classical~\cite{bbd}, as are cyclic difference
+bases~\cite{bg} and eventual periodicity of graph powers~\cite{walks}.
+The issue here is preserving the \emph{optimal} rotation bound at
+every resolution. Theorem~\ref{walk} produces one periodic witness
+simultaneously for all vertex markings. Theorem~\ref{main} applies
+this to arbitrary subsets of $\N$. This differs also from the
+two-progression sufficient variant of~\cite{fc}.
+
+Our earlier complexity obstruction~\cite{tail} still applies. In (1)
+the condition has the form $\exists m\,\forall k\,\exists N$ with
+a finite test on a prefix. It does not lower the Borel complexity or
+decide arbitrary tapes from a finite prefix. It replaces quantification
+over late repetitions by ordinary pattern inclusion and an independent
+finite graph optimization.
+
+\prompt{Audit.} Run \mf{python3 -uIBS orbit/replay.py} from the repository
+root. In Lean $h=k-1$. The modules \mf{OrbBridge} and \mf{OrbAnswer}
+state the row test, the extremal principle and the pinned question. \mf{OrbOrbit}, \mf{OrbGraph}
+and \mf{OrbScan} prove simultaneous realization, the subgraph criterion
+and the finite scan bound. \mf{OrbExample} checks the islands at the
+displayed locations. The implementation, running time, page 8 and
+the sparsity estimate on page 9 are separate from the Lean proofs.
+
+\begingroup\small
+\setlength{\parskip}{0pt}
+\begin{thebibliography}{10}\setlength{\itemsep}{1pt}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, 1980, p.~50.
+\bibitem{fc} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}{Formal Conjectures, Erd\H{o}s 332}, revision \mf{dcfa7ca}.
+\bibitem{st} C.~L. Stewart and R.~Tijdeman, \href{https://doi.org/10.4153/CJM-1979-085-6}{On Infinite-Difference Sets}, 1979.
+\bibitem{pro} I.~V. Protasov, \href{https://arxiv.org/abs/1210.0696}{Combinatorial Derivation}, 2012.
+\bibitem{bbd} S.~Beckus, J.~Bellissard and G.~De Nittis, \href{https://arxiv.org/abs/1803.03099}{Spectral Continuity for Aperiodic Quantum Systems II. Periodic Approximations in 1D}, 2018.
+\bibitem{bg} T.~Banakh and V.~Gavrylkiv, \href{https://arxiv.org/abs/1702.02631}{Difference bases in cyclic groups}, 2017.
+\bibitem{walks} G.~Merlet, T.~Nowak, H.~Schneider and S.~Sergeev, \href{https://arxiv.org/abs/1307.3716}{Generalizations of Bounds on the Index of Convergence to Weighted Digraphs}, 2013.
+\bibitem{review} Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/submission/fpe3zm}{review of fpe3zm}, 1 January 2027.
+\bibitem{tail} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/9ede830e282258cd73a76e251ee84ba3bedd04f2/tail/TAIL.pdf}{A density threshold for recurring differences}, 2027.
+\end{thebibliography}
+Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+
+\end{document}

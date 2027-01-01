@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**1 January 2027 · Periodic models for recurring differences** · [Paper](orbit/ORBIT.pdf) · [Lean answer](orbit/OrbAnswer.lean#L14-L32) · [Row test and exact width](orbit/OrbBridge.lean#L8-L36) · [Review map](orbit/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/orbit.yml)
+
+At each scale take the ordinary blocks of the indicator, ignoring positions and multiplicities. The best rotation bound on a legal circle is the best width on any infinite sequence obeying these local restrictions. The supremum over scales gives the sharp width on the original set, including arbitrarily sparse sets. Proposed for the main question, subject to mathematical assessment.
+
 **1 January 2027 · A density threshold for recurring differences** · [Paper](tail/TAIL.pdf) · [Proposed sufficient condition](tail/TailAnswer.lean#L14-L22) · [Main theorems](tail/TailAudit.lean#L9-L87) · [Scanner and reproduction](tail/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/tail.yml)
 
 A moving start makes the finite test invariant under finite changes when applied at all sufficiently large radii. At depth k ≥ 2, a fraction 2⁻ᵏ in one interval suffices in that interval, sharply. Allowing translations covers all sets of positive upper Banach density and some of density zero. Page 9 gives a separate exact version with a free endpoint. Proposed for the main question, subject to mathematical assessment.
