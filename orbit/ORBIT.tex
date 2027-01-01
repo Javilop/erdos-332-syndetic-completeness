@@ -65,16 +65,18 @@
 \begin{center}
 {\LARGE\bfseries\color{navy}Periodic models for recurring differences\par}
 \vspace{7pt}
-Javi Lopez \quad $\cdot$ \quad 1 January 2027\\[3pt]
+Javi Lopez \quad $\cdot$ \quad 1 January 2027 \quad $\cdot$ \quad Revision 2\\[3pt]
 {\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
 \end{center}}
 \begin{document}
 \titlepageone
 
-\noindent Which sets $A\subseteq\N=\{0,1,\ldots\}$ force bounded gaps in the integers
-that occur infinitely often as $a-b$ with $a,b\in A$? Here is a proposed answer
-to Erd\H{o}s problem~332 \cite{eg,fc}. It uses finite words. At each resolution
-we discard the order of the blocks, their positions and all multiplicities.
+\noindent For $A\subseteq\N=\{0,1,\ldots\}$, when do the integers occurring
+infinitely often as $a-b$ with $a,b\in A$ have bounded gaps?
+We give an exact finite-scale reformulation of Erd\H{o}s problem~332
+\cite{eg}. Following \cite{fc}, we count ordered pairs, allowing $a=b$.
+Thus $0\in D(A)$ exactly when $A$ is infinite. Requiring distinct entries
+can change the optimal width, as for $A=\N$.
 
 \prompt{Input.} Write $x=1_A$. For $k\ge1$ let $\LL_k(x)$ be the set of length-$k$
 blocks that occur \emph{even once} in $x$. A circle is a nonempty binary word
@@ -96,7 +98,7 @@ resolution $k\ge1$ there is a legal circle of length at most $2^{25+20k}$
 passing the row test~(1).
 \topline
 
-Let $D(A)$ denote the set in the question. A width $m$ means that $D(A)$
+For this set $D(A)$ of recurring differences, width $m$ means that it
 meets $[z,z+m)$ for every integer $z$. Write $\mwu(A)$ for the least width
 and $\cp_k(x)$ for the least $m$ passing the test at scale $k$, using
 $\infty$ when no such integer exists.
@@ -110,13 +112,12 @@ The condition is sufficient and necessary, with the same $m$. In fact
 Dropping the period cap does not change any $\cp_k$.
 \end{theorem}
 
-In particular a finite value is attained eventually. At any one scale
-$\cp_k$ also equals the smallest width achievable by \emph{any infinite
-tape} using only the allowed blocks, periodic or otherwise. The test at fixed $k,m$ asks
-whether the ordinary dictionary contains a member of a finite, precomputable
-list of dictionaries. Each success has a finite prefix witness.
-We give a polynomial algorithm in the size of the supplied dictionary.
-There is no uniform stopping rule here for an arbitrary infinite input.
+If $\mwu(A)<\infty$, then $\cp_k(x)=\mwu(A)$ for all sufficiently large $k$.
+At each scale $\cp_k$ is the least width among \emph{all} infinite
+tapes obeying the block restrictions. Each success has a finite prefix
+witness. For a supplied dictionary of $Q$ words of length $k$, direct
+graph construction takes $O(kQ^2)$ time and the scan $O(Q^3)$.
+There is no uniform stopping rule on arbitrary infinite inputs.
 
 \nxt
 \section{Why a single occurrence works}
@@ -142,9 +143,10 @@ Copy in $x$ & $n$ & $\cdots$ & $n+k-1-d$ & $\cdots$ & $n+k-1$\\
 Legality gives a copy somewhere, say at $n\ge0$. Both ones then lie at
 positions at least $N$. The diagram allows the two marked columns to
 coincide when $d=0$. Since $[j,j+m)$ is finite, some $d$ in it has
-witnesses arbitrarily far out. Thus $d\in D(A)$. Reflect intervals entirely
-below zero and use $0\in D(A)$ for intervals crossing zero. This proves
-sufficiency. The period cap was irrelevant.
+witnesses arbitrarily far out. Thus $d\in D(A)$. Already $j=0$ forces
+marks arbitrarily far out, so $A$ is infinite and $0\in D(A)$.
+This covers intervals containing zero. Reflect intervals strictly below
+zero. This proves sufficiency without the cap.
 
 \prompt{Why exact blocks?}
 For a fixed $k$ one could ask for a different block witnessing each
@@ -204,8 +206,9 @@ $[j,j+m)$ with $j\ge0$.
 Indeed, (1) gives paths of the indicated lengths in the repeated walk,
 for arbitrary $j$. Conversely such an $L$ implies that some vertex is
 marked. The circular differences include $0$ and $M$ by the second
-property. Every interval lying in $[0,M)$ is hit by the first property.
-An interval crossing $M$ or wrapping through $2M$ contains a hit. For
+property. If $j+m-1\le M$, the first property supplies a hit.
+In the equality case $M$ itself is also a hit. Any interval containing
+$M$ or $2M$ contains a hit. For
 an interval of integers $[j,j+m)$ lying strictly between $M$ and $2M$,
 reflect it to $[2M-j-m+1,2M-j+1)$. The hit there gives one in the
 original interval by interchanging the marked positions.
@@ -401,8 +404,9 @@ Both endpoints of that range are hits. Thus the largest recorded gap
 is exact. Apply the component criterion on page 6.
 \end{proof}
 
-With $Q=|\dd|$, a binary overlap graph has outdegree at most two.
-After building it, the scan uses $O(Q^3)$ operations and $O(Q)$
+With $Q=|\dd|$, testing the two $(k-1)$-letter overlaps for each
+unordered pair (and testing loops) costs $O(kQ^2)$ time.
+Outdegree is at most two. The scan uses $O(Q^3)$ operations and $O(Q)$
 additional storage with vertices indexed by integers. It never writes
 down the long universal walk. A component with no mark or no cycle
 cannot supply a witness.
@@ -429,7 +433,9 @@ other three possibilities without a repeated vertex.
 For completeness the entire small search is below. For each $P$,
 enumerate binary strings, keeping each one whose $P$ cyclic
 four-blocks all belong to $\dd$. Rotations are counted separately
-when they give different strings. For the last row use~(1) directly.
+when they give different strings. For each column minimize $m$ in~(1)
+over the legal strings. At $P=9$ the word $001010011$ on page 2 gives
+$m=1$.
 \begin{center}
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
@@ -456,7 +462,9 @@ Take the $k$-dictionary of $b$. Each allowed $r$-word has exactly
 one continuation and these form a single cycle. Every legal circle
 has period a multiple of $2^r-1$. This gives an exponential lower
 bound in $k$, without suggesting that the exponent 20 in our
-polynomial in the dictionary size is optimal.
+polynomial in the dictionary size is optimal. A bound on the onset of
+periodicity of walk lengths controls which lags are possible. Our
+construction also has to realize them on one walk for all markings.
 
 \nxt
 \section{The thin examples}
@@ -498,13 +506,13 @@ we choose $g(n)=1+\pi_1(\operatorname{unpair}(n))$ using Lean's
 pairing bijection. This is our choice of offsets. In any interval
 of length $N$ there are only $O(1+\sqrt{\log(2+N)})$ points,
 since once $L_n>2N$ successive islands are separated by more than
-$N$. This explains failure of the fixed-depth test of~\cite{tail}.
-Its windows have length $O(R^6)$, hence at most $U=O(\sqrt{\log R})$
-marks. A strip of length $t$ uses $t$ distinct marks. From state $s$
-the next failure is at most $\max(U+1, M(s))$ when this is at most
-$R$. The threshold $M(s)$ grows at most quartically. At any fixed
-depth these bounds are polylogarithmic in $R$, hence below $R$
-eventually. Condition (3) works at every scale with $m=1$.
+$N$. Condition (3) works at every scale with $m=1$. This assertion
+uses only the displayed spacing and offset hypotheses.
+
+\prompt{Relation to the companion note.}
+The fixed-depth tests in~\cite{tail} are separate sufficient conditions.
+The point count above describes the sparsity of the example. Neither
+their terminology nor any bound from that note is needed here.
 
 \nxt
 \section{Scope and reproducibility}
@@ -520,15 +528,21 @@ simultaneously for all vertex markings. Theorem~\ref{main} applies
 this to arbitrary subsets of $\N$. This differs also from the
 two-progression sufficient variant of~\cite{fc}.
 
-Our earlier complexity obstruction~\cite{tail} still applies. In (1)
-the condition has the form $\exists m\,\forall k\,\exists N$ with
-a finite test on a prefix. It does not lower the Borel complexity or
-decide arbitrary tapes from a finite prefix. It replaces quantification
-over late repetitions by ordinary pattern inclusion and an independent
-finite graph optimization.
+\prompt{Relation to shift spaces.}
+Write $\sigma$ for the left shift. The tapes obeying $\LL_k(x)$ form
+a one-sided shift of finite type. Their intersection over $k$ is the
+closure of the forward orbit of $x$: each allowed prefix occurs in $x$.
+If one uses only arbitrarily late blocks instead, the intersection is
+the $\omega$-limit set $\bigcap_N\overline{\{\sigma^n x:n\ge N\}}$,
+by the same prefix argument. The two sets may differ. The test uses
+the ordinary dictionaries. Only the necessity proof uses late blocks.
 
-\prompt{Audit.} Run \mf{python3 -uIBS orbit/replay.py} from the repository
-root. In Lean $h=k-1$. The modules \mf{OrbBridge} and \mf{OrbAnswer}
+The reformulation uses finite scales and imposes no density hypothesis. Its
+form $\exists m\,\forall k\,\exists N$ with a finite prefix test
+retains the Borel complexity discussed in~\cite{tail}.
+
+\prompt{Audit.} Run \mf{python3 -uIBS orbit/replay.py} from the
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/tree/6e6f49938a2b0a171adb706a123c761447fff1dd}{repository root at commit \mf{6e6f499}}. The Lean sources are unchanged. In Lean $h=k-1$. The modules \mf{OrbBridge} and \mf{OrbAnswer}
 state the row test, the extremal principle and the pinned question. \mf{OrbOrbit}, \mf{OrbGraph}
 and \mf{OrbScan} prove simultaneous realization, the subgraph criterion
 and the finite scan bound. \mf{OrbExample} checks the islands at the
@@ -545,8 +559,8 @@ the sparsity estimate on page 9 are separate from the Lean proofs.
 \bibitem{bbd} S.~Beckus, J.~Bellissard and G.~De Nittis, \href{https://arxiv.org/abs/1803.03099}{Spectral Continuity for Aperiodic Quantum Systems II. Periodic Approximations in 1D}, 2018.
 \bibitem{bg} T.~Banakh and V.~Gavrylkiv, \href{https://arxiv.org/abs/1702.02631}{Difference bases in cyclic groups}, 2017.
 \bibitem{walks} G.~Merlet, T.~Nowak, H.~Schneider and S.~Sergeev, \href{https://arxiv.org/abs/1307.3716}{Generalizations of Bounds on the Index of Convergence to Weighted Digraphs}, 2013.
-\bibitem{review} Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/submission/fpe3zm}{review of fpe3zm}, 1 January 2027.
-\bibitem{tail} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/9ede830e282258cd73a76e251ee84ba3bedd04f2/tail/TAIL.pdf}{A density threshold for recurring differences}, 2027.
+\bibitem{review} Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/submission/fpe3zm}{review of fpe3zm}, 1 January 2027, online discussion.
+\bibitem{tail} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/9ede830e282258cd73a76e251ee84ba3bedd04f2/tail/TAIL.pdf}{A density threshold for recurring differences}, preprint, 2027.
 \end{thebibliography}
 Javi Lopez coordinated this project with support from Magnific.
 \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.

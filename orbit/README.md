@@ -30,7 +30,7 @@ Paper | Lean
 8. Finite instance and growth lower bound | Written proof and [finite check](scanner.py)
 9. Two-mark language and islands | [Two counters](OrbPairs.lean) · [islands](OrbIslands.lean) · [example](OrbExample.lean)
 
-Lean uses h = k−1. It checks the graph theorems and their application to arbitrary A. The Python program, complexity estimate, period lower bound and comparison of point counts with TAIL are outside Lean. The answer uses the same name as earlier alternatives and is built in a separate import graph. The proof uses only the shared [Criterion](../Criterion.lean), the 24 files here, and pinned dependencies.
+Lean uses h = k−1. It checks the graph theorems and their application to arbitrary A. The Python program, complexity estimate and period lower bound are outside Lean. The answer uses the same name as earlier alternatives and is built in a separate import graph. The proof uses only the shared [Criterion](../Criterion.lean), the 24 files here, and pinned dependencies.
 
 ## Run from the repository root
 
