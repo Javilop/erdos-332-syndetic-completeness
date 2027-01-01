@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**1 January 2027 · Two circles for integer Cantor sets** · [Paper](radix/RADIX.pdf) · [Digit classification](radix/RadBridge.lean) · [Factorial threshold](radix/RadFactorial.lean) · [Review map](radix/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/radix.yml)
+
+A named class decided using the ordinary block graph. Three single-digit tests classify all mixed-radix products. For the factorial digits up to a fraction of their maximum, the threshold is strictly above one half. The optimal gap is 8 at 60% and 128 at 59%. The sufficient condition extends to arbitrary sets containing the finite tiles up to translation. This is a new application of the graph theorem reviewed under [sx98i4](https://erdosproblemaday.com/submission/sx98i4). The general status is a separate question.
+
 **1 January 2027 · Periodic models for recurring differences** · [Paper](orbit/ORBIT.pdf) · [Lean answer](orbit/OrbAnswer.lean#L14-L32) · [Row test and exact width](orbit/OrbBridge.lean#L8-L36) · [Review map](orbit/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/orbit.yml)
 
 At each scale take the ordinary blocks of the indicator, ignoring positions and multiplicities. The best rotation bound on a legal circle is the best width on any infinite sequence obeying these local restrictions. The supremum over scales gives the sharp width on the original set, including arbitrarily sparse sets. Proposed for the main question, subject to mathematical assessment.

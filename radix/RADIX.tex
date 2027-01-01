@@ -1,0 +1,534 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two circles for integer Cantor sets},pdfauthor={Javi Lopez},pdfsubject={Recurring differences, Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Two circles for integer Cantor sets}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathcal C}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\mf}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\g}{\operatorname{gap}}
+\newcommand{\cw}{\mathrm{C}}
+\newcommand{\uw}{\mathrm{U}}
+\newcommand{\jw}{\mathrm{J}}
+\newcommand{\vw}{\mathrm{V}}
+\newcommand{\oo}{\mathbf{0}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\io}{\operatorname{io}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\linespread{1.11}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Two circles for integer Cantor sets\par}
+\vspace{3pt}
+{\large A digit criterion for recurring differences\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 1 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+
+
+\noindent For $A\subseteq\N=\{0,1,\dots\}$ let $D(A)$ consist of the integers
+that occur infinitely often as $x-y$ with $x,y\in A$. Write $w(A)$ for
+the least $m\ge1$ such that every integer interval $[z,z+m)$ meets $D(A)$,
+with $w(A)=\infty$ when there is no such $m$. Erd\H{o}s and Graham
+ask for conditions giving finite width~\cite{eg,fc}.
+
+\field{An example.} In the factorial expansion $\sum_{v\ge1}e_v v!$, allow
+$0\le e_v\le\floor{\alpha v}$ with $0\le\alpha\le1$. The resulting
+set has finite width precisely when $\alpha>1/2$. For $\alpha=60\%$ the
+optimal width is $8$. Lower the allowance to $59\%$ and it is $128$.
+The proof on page~\pageref{factorial} never computes $D(A)$.
+
+\field{The input.} At level $i\ge0$ take a base $b_i\ge2$ and digits
+$0\in E_i\subseteq\{0,\ldots,b_i-1\}$. Put $P_0=1$, $P_{i+1}=P_i b_i$.
+The mixed-radix integer Cantor set consists of the finite expansions
+\[
+ A=\bigcup_{n\ge0} S_n,\qquad
+ S_n=\left\{\sum_{i<n} e_i P_i : e_i\in E_i\right\}.
+\]
+There are no restrictions on the growth of the bases or the order of the masks.
+For a single mask $(b,E)$ compute three bits from $H=E-E$.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+$\cw$ & $H$ covers all residues modulo $b$.\\
+$\uw$ & Each of $\{0,1\},\{1,2\},\dots,\{b-1,b\}$ meets $H$.\\
+$\jw$ & $E$ contains two consecutive digits, with no wrap.\\
+\bottomrule
+\end{tabular}
+\end{center}
+Write $\ev$ for \emph{from some level on} and $\io$ for \emph{at infinitely many levels}.
+
+\barline
+\begin{theorem}\label{main}
+For every sequence of masks,
+\[
+ w(A)<\infty\quad\Longleftrightarrow\quad
+ (\ev\cw\ \land\ \io\jw)\ \lor\ \ev\uw .
+\]
+For a constant mask the exact answer is $1$ if $\cw\land\jw$ holds,
+$2$ if only the second alternative holds, and $\infty$ otherwise.
+\end{theorem}
+\barline
+\noindent For an eventually periodic rule the exact width follows from
+one pass over the period and four integers for the prefix. We also decide
+uniformity over all paths of a finite graph. For arbitrary $A$ we give a
+sufficient condition by finite translations on page~\pageref{local}.
+We make no claim of a finite algorithm on unrestricted oracles.
+
+\sect{The block graph gives both bounds}\label{bracket}
+For $k\ge1$ put a vertex at each length-$k$ word occurring at least once
+in the indicator of $A$. Join two words when the last $k-1$ letters of
+the first equal the first $k-1$ of the second. A legal circle is a finite
+binary word read periodically whose length-$k$ windows are vertices.
+These are precisely the words traced by closed walks, reading first letters.
+
+If the length is $T$ and the marked positions are $S$, the row test at
+width $m$ asks whether, for every $j$ modulo $T$, two marks have displacement
+$j+t$ modulo $T$ for some $0\le t<m$. Its cost is the largest cyclic gap in
+$S-S$ modulo $T$, written $\g_T(S)$. A singleton has gap $T$ and
+an empty set has infinite cost. Let $c_k(A)$ be the minimum cost of a legal
+circle. We use the periodic-model theorem~\cite{orbit}, checked in~\cite{review},
+\[
+                    w(A)=\sup_{k\ge1} c_k(A).                     \tag{1}
+\]
+Here circles may have any period. The period-cap removal in~\cite{orbit}
+gives the same optimum as the capped test in~\cite{review}. The graph is
+finite given the dictionary. We can bypass the search for a best walk.
+
+\begin{lemma}[Two circles]\label{two}
+Suppose the indicator of $A$ is a concatenation of copies of a marked
+word $W$ of length $P$ and a blank $\oo=0^P$. Assume $W$ occurs in at
+least one tile other than the first. Let $S$ mark $W$. Choose $T=P$
+if two occupied tiles touch and $T=2P$ otherwise. Then
+\[
+              c_P(A)\ \le\ \g_T(S)\ \le\ c_{T+1}(A).             \tag{2}
+\]
+\end{lemma}
+
+\begin{proof}
+If $WW$ occurs once, the circle $W$ is legal at length $P$. Otherwise an
+occupied tile away from the origin gives both $W\oo$ and $\oo W$.
+These license the circle $W\oo$ at length $P$. In each case all smaller
+windows work too.
+
+Conversely, take \emph{any} legal circle at length $T+1$ passing the row
+test with cost at most $m$. For a requested start $0\le j<T$, use $T$
+itself in the target row if $T<j+m$. Otherwise the witness in the given
+periodic word gives marks distance $d\in[j,j+m)$ apart, $d<T$.
+The block ending at the second mark puts this pair in $A$. In one tile
+period their displacement reduces modulo $P$ to an element of $S-S$.
+For isolated tiles, the two tile indices differ by $0$ or $2$, since a
+difference of $1$ is forbidden and $3$ would force $d>2P$. Hence their
+displacement reduces modulo $2P$ as required.
+\end{proof}
+\noindent The witness uses ordinary occurrences. Neither a recurrent pair nor
+a catalogue of missing differences is part of the input.
+
+\sect{Four integers suffice for a prefix}\label{rec}
+Write $S=S_n$, $P=P_n$, $R=\max S$, and
+\[
+ F=\g_P(S),\qquad G=\g_{2P}(S).
+\]
+The first word has $P$ places and the second has an extra $P$ blanks.
+Initially $(P,R,F,G)=(1,0,1,2)$. For the next digit mask $(b,E)$ put
+$c=\g_b(E)$ and $u=\g_{2b}(E)$. Here $c=1$ means $\cw$ and $u=2$
+means $\uw$. Indeed $b$ is always absent modulo $2b$ and reflection gives
+the stated test on the first half. Put $\vw=[c\le2]$.
+
+\begin{lemma}[Exact update]\label{update}
+On adjoining this digit, $S'=S+PE$, $P'=Pb$, $R'=R+P\max E$ and
+\[
+ F'=\begin{cases}
+ F & c=1,\\
+ \max(G,cP-2R)&c\ge2,
+ \end{cases}\qquad
+ G'=\max(G,uP-2R).                                               \tag{3}
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Delta=S-S$. On lifting the circle to the integers the new row
+positions form $\Delta+PX$, with $X=E-E+b\Z$ or $X=E-E+2b\Z$.
+Write $h$ for the largest gap between successive centers in $X$.
+When $h=1$ we have precisely the single circle.
+
+For $h\ge2$, take two successive centers at distance $l$. Translate
+their scaled locations to $0,lP$. In the closed interval $[0,lP]$ only
+these two centers contribute, since $R<P$. Both endpoints are marked.
+For $l=1$ the largest gap here is $F$. For $l\ge2$ we have the nonnegative
+half of $\Delta$, followed by its reflection in $lP/2$. The middle gap
+is $lP-2R$ and all the other gaps are independent of $l$.
+
+In particular $G$ is the maximum of those other gaps and $2P-2R$.
+Also $F\le G$ since adding centers cannot increase gaps. Taking $l=h$
+therefore gives the exact maximum. This includes $R=0$.
+\end{proof}
+
+\field{Consequences.} Both costs are nondecreasing. When $\cw$ fails,
+$F'\ge G$. When $\uw$ holds, $G'=G$ since $2P-2R\le G$. When it
+fails, $u\ge3$ gives $G'\ge P+2$. Likewise $\neg\vw$ forces $F'\ge P+2$.
+Thus the two costs record permanent obstructions even if the corresponding
+short blocks are very rare in the original sequence.
+
+\field{Cost.} Compute the two cyclic gaps by sorting residues of digit pairs.
+For a mask of $s$ digits this takes $O(s^2\log(2s))$ comparisons. The
+integers in the prefix update use $O(\log(2P'))$ bits. No word of length
+$P'$ needs to be built.
+
+\sect{The digit theorem and the sharp width}
+At any level $n$ divide the line into intervals of length $P_n$. Each
+interval is either blank or occupied precisely at the offsets $S_n$.
+The occupied indices form the integer Cantor set on the remaining digits,
+starting with level $n$.
+
+If $\jw_n$ holds there is a pair of adjacent occupied indices. If
+$\jw_i$ fails for every $i\ge n$, no such pair exists. Indeed, increment
+the lower index by one. After the carries there is a first digit which
+increases by one without wrapping. Both its old and new values would
+have to be allowed. This argument also covers an increment into a
+leading zero.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose $A$ is infinite. At every level there is an occupied tile
+other than the initial one. A graph bound at larger $k$ implies that bound
+at all smaller $k$. By (1), (2) and monotonicity of $F_n,G_n$,
+\[
+ w(A)=\begin{cases}
+ \sup_n F_n &\io\jw,\\
+ \sup_n G_n &\text{otherwise}.
+ \end{cases}                                                     \tag{4}
+\]
+Indeed in the first case use the unbounded subsequence of touching
+levels. In the second use the full tail of isolated levels.
+
+If $\cw$ holds from $r$ on, $F_n=F_r$ for $n\ge r$. Otherwise
+$F_{n+1}\ge G_n$ at arbitrarily late levels. Then the two suprema
+coincide since $F_n\le G_n$ and $G_n$ is nondecreasing. By (3) the
+second supremum is finite exactly when $\uw$ holds eventually.
+
+If $A$ is finite, all sufficiently late masks are $\{0\}$. Both tests
+fail and $D(A)$ is empty. The constant case follows from $F_0=1$
+and $G_0=2$.
+\end{proof}
+
+\field{How to return the least width.} Test the first alternative of
+Theorem~\ref{main} first. If it holds, take any $r$ from which $\cw$
+always holds and return $F_r$. If only the second alternative holds,
+take any $r$ from which $\uw$ always holds and return $G_r$.
+Otherwise return $\infty$.
+
+\field{A finite input.} For a finite prefix followed by an endlessly
+repeated nonempty period, $\ev$ means every entry of the period and
+$\io$ means some entry of it. In both finite cases take $r$ equal to
+the prefix length. The period never enters the prefix computation.
+
+\sect{A factorial threshold and its jumps}\label{factorial}
+A useful family has unbounded bases. First let $E_i=\{0,\ldots,d_i\}$
+in any bases $b_i$. The single-circle condition is $b_i\le 2d_i+1$.
+It implies $\jw_i$ and is implied by $\uw_i$, which requires $d_i=b_i-1$.
+Thus the whole decision reduces to the eventual inequality
+\[
+                         2d_i+1\ge b_i.                          \tag{5}
+\]
+The doubled digit gap is $2(b_i-d_i)$. Equation (3) now gives
+$G_n=2(P_n-R_n)$ by induction, since $P_n-R_n$ cannot decrease.
+If at the last failure $n$ of (5) we have $b_n=2d_n+2$, then
+$\g_{b_n}(E_n)=2$ and $w(A)=F_{n+1}=G_n$.
+
+\begin{theorem}\label{facmain}
+Let $0\le\alpha\le1$ and let $A_\alpha$ consist of all finite sums
+$\sum_{v\ge1}e_v v!$ with $0\le e_v\le\floor{\alpha v}$.
+For $\alpha\le1/2$ its width is infinite. At $\alpha=1$ it is one.
+In between, let $L$ be the largest positive odd integer with
+$(2\alpha-1)L<1$. Then
+\[
+             w(A_\alpha)=2\left(L!-\sum_{1\le j<L}\floor{j/2}\,j!\right).
+                                                                    \tag{6}
+\]
+\end{theorem}
+
+\begin{proof}
+At $i=v-1$ use $b_i=v+1$, $P_i=v!$. Condition (5) asks for
+$2\floor{\alpha v}\ge v$. Every odd $v$ fails if $\alpha\le1/2$.
+For $1/2<\alpha<1$ every even $v$ passes and an odd $v$ fails
+precisely when $(2\alpha-1)v<1$. At $L$ the deficit in (5) is one.
+For all $1\le j\le L$ the extra allowance $(\alpha-1/2)j$ is strictly
+less than $1/2$, so $\floor{\alpha j}=\floor{j/2}$. Apply the
+last-failure rule with $n=L-1$. At $\alpha=1$ all digits are allowed.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\alpha$ & $L$ & $P_{L-1}$ & $R_{L-1}$ & $w(A_\alpha)$\\
+\midrule
+$2/3$ & 1 & 1 & 0 & 2\\
+$3/5$ & 3 & 6 & 2 & 8\\
+$59/100$ & 5 & 120 & 56 & 128\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent The strict inequality defining $L$ matters at $3/5$ and $2/3$. For
+$59/100$, the last failing digit is the coefficient of $5!$. The preceding
+four positions have maximum sum $0+2+6+48=56$, giving $2(120-56)=128$.
+For $\alpha<1$ all these sets have zero upper Banach density by the
+tile count on the next page.
+
+\sect{Finite patterns in an arbitrary set}\label{local}
+The upper bound extends well beyond digit expansions. Fix a sequence of
+masks, its integer Cantor set $A$, and an arbitrary set $B\subseteq\N$.
+Consider the following two conditions, involving only finite pieces.
+
+\begin{enumerate}
+\item For every $n$ there is some $t\ge0$ such that $t+S_n\subseteq B$.
+The translate may depend on $n$. There is no requirement about blanks.
+\item For every $k$, all sufficiently large $x\in B$ have a $y\ge0$ such
+that for $0\le i<k$, $x+i\in B$ implies $y+i\in A$.
+\end{enumerate}
+
+\begin{proposition}\label{transfer}
+Condition 1 gives $w(B)\le w(A)$. Condition 2 gives $w(A)\le w(B)$.
+In particular, under condition 1 either successful digit test is
+sufficient for $B$, and under both conditions the answer and optimum
+are exact.
+\end{proposition}
+
+\begin{proof}
+A recurring difference in $A$ has witnesses with both entries as
+large as desired. Both belong to some $S_n$. Translating that finite
+tile can only increase the entries, so the difference recurs in $B$.
+
+For the converse inequality suppose $w(B)=m<\infty$. At each fixed
+level choose $T=P_n$ or $2P_n$ as in Lemma~\ref{two}. For any start
+$j$ with $0\le j<T$ use the endpoint $T$ if $j+m>T$. Otherwise use
+a recurring distance $d\in[j,j+m)$ in $B$. Condition 2 with $k=T$
+transfers a sufficiently late pair into $A$. The tile argument of
+Lemma~\ref{two} bounds $\g_T(S_n)$ by $m$. Now use (4). If $A$ is
+finite instead, the same transfer gives $D(B)\cap\N\subseteq A-A$,
+contradicting finite width.
+\end{proof}
+
+\field{Example.} Place unboundedly large initial tiles in disjoint
+intervals in any order, with distances between successive intervals
+tending to infinity. Between these tiles one may also place arbitrary
+subsets of translated tiles, subject to the same separation. Complete
+tiles of unbounded order give condition 1. Every sufficiently late
+window starting at a mark stays in one piece or runs into blanks, giving
+condition 2. There is no common grid requirement.
+
+\field{Sparsity.} Every interval of length $H$ meets at most
+$H/P_n+2$ aligned tiles in $A$. Its upper Banach density is therefore
+at most $\prod_{i<n} |E_i|/b_i$ for every $n$. For the factorial
+family these factors tend to $\alpha$.
+
+\sect{One bound for a family of inputs}\label{uniform}
+Even if each sequence of masks gives finite width, the same bound need
+not work for all of them. There is a second, finite-state question.
+
+Call $k$ a \emph{safe cut} for a sequence if at every $i\ge k$,
+\begin{align*}
+ &\vw_i\text{ holds},\\
+ &\neg\uw_i \quad\Longrightarrow\quad
+      \cw_j\text{ holds for every }j>i\ \ \text{and}\ \ \io\jw .
+\end{align*}
+Recall $\vw_i$ means that the single digit gap on the circle of length
+$b_i$ is at most two.
+
+\begin{theorem}\label{bound}
+For a collection of sequences with $P_n$ uniformly bounded at each
+fixed $n$, there is a uniform finite width if and only if there is
+one safe cut $k$ for every sequence. At a safe cut the sharp width is
+\[
+  \begin{cases}
+  F_k & \text{if all $\cw_i$ hold from $k$ on and $\io\jw$ holds},\\
+  G_k & \text{otherwise}.
+  \end{cases}                                                    \tag{7}
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose $m$ bounds the widths. Take $k=m$, so $P_i\ge m$ for $i\ge k$.
+Both branches of (4) force $F_{i+1}\le m$. Failure of $\vw_i$ would
+give $F_{i+1}\ge P_i+2$. Failure of $\uw_i$ gives $G_{i+1}\ge P_i+2$,
+so there must be infinitely many touches, and no later $\cw$ can fail
+since that would lift $F$ to at least $G_{i+1}$. This proves necessity.
+
+Conversely, if all $\uw_i$ hold from $k$ on then $G$ is constant
+there. Otherwise take the first failure $i\ge k$. Up to that digit
+$G_i=G_k$. Since $\vw_i$ holds, (3) gives $F_{i+1}\le G_k$.
+The safe-cut condition ensures that $F$ stays constant thereafter
+and the answer uses $F$. Thus $G_k$ is always an upper bound.
+
+If every $\cw$ holds from $k$ on and touches recur, $F_k$ is exact
+by (4). Otherwise a failure of $\cw$ lifts $F$ to at least $G_k$,
+or only finitely many touches occur and the answer uses $G$.
+This proves (7). The common upper bound is at most $2\sup P_k$.
+\end{proof}
+\noindent In particular the boundedness hypothesis on prefix sizes holds
+for any finite set of possible masks. The test allows arbitrarily late
+choices and imposes no probability distribution.
+
+\sect{A decision algorithm for every path of a graph}\label{paths}
+Take a finite directed graph with a designated start and a mask at each
+vertex. Each infinite path gives a sequence of masks, beginning with
+the start vertex. Remove unreachable vertices and vertices admitting
+no infinite continuation. If the start is removed the family is empty.
+Here a cyclic component means a strongly connected component containing
+a directed cycle, including a self-loop.
+
+\field{Does every path have finite width?} A path of infinite width exists
+exactly in one or both of the following situations.
+\begin{enumerate}
+\item Some cyclic component contains a vertex failing $\uw$ and a
+vertex failing $\cw$, possibly the same one.
+\item In the subgraph induced by vertices failing $\jw$, a cyclic
+component contains a vertex failing $\uw$.
+\end{enumerate}
+Indeed an infinite path visits a strongly connected set of vertices
+infinitely often and leaves every other vertex behind. Negating
+Theorem~\ref{main} gives exactly the two cases. Conversely, after a finite
+initial path, repeat a closed walk through the indicated vertices.
+Reachability for entry into case 2 is tested in the original graph.
+
+\field{Is there a common bound?} Call a vertex late if it is reachable
+from a cyclic component. These and only these vertices can occur at
+arbitrarily large positions. A common bound fails to exist exactly when a late vertex $v$ violates one of these rules.
+\begin{itemize}
+\item $\vw$ holds at $v$.
+\item If $\uw$ fails at $v$, no positive-length path from $v$ reaches
+a vertex failing $\cw$ or a cycle consisting entirely of vertices
+failing $\jw$.
+\end{itemize}
+Such a violation can be delayed arbitrarily by traversing an earlier
+cycle. If there is none, every path has a safe cut at $k$, the number
+of remaining vertices, by repetition among its first $k+1$ vertices.
+
+\field{The optimal common bound.} Enumerate length-$k$ prefixes, keeping
+the next vertex. If some continuation can fail $\cw$ from there,
+including at that vertex, or can reach a cycle without $\jw$, use
+$G_k$. Otherwise use $F_k$. Take the maximum. Equation (7) proves
+both attainability and optimality. The implementation merges prefixes
+with the same next vertex and $(P,R,F,G)$. This last finite step need
+not be polynomial in the graph size.
+
+\sect{Four decimal masks separate the quantifiers}\label{decimal}
+Use the following four alphabets, each including both endpoints.
+The last column is for constant repetition.
+\begin{center}
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+Label & Digits & $c$ & $u$ & $\cw\ \uw\ \jw$ & Width\\
+\midrule
+0 & $0,2,4,9$ & 1 & 2 & $1\;1\;0$ & 2\\
+1 & $0,3,5,9$ & 1 & 3 & $1\;0\;0$ & $\infty$\\
+2 & $0,1,4,9$ & 1 & 3 & $1\;0\;1$ & 1\\
+3 & $0,1,2,9$ & 4 & 5 & $0\;0\;1$ & $\infty$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every one of these inputs has exactly $4^n$ elements below $10^n$,
+and upper Banach density zero. On an arbitrary sequence of labels
+Theorem~\ref{main} says that the width is finite precisely when the
+largest label seen infinitely often is even.
+
+\field{An unbounded collection of finite answers.} Start at label 2,
+loop there or switch once to 0 and remain at 0. Staying at 2 gives width 1.
+Switching after $r\ge1$ digits gives $10^{r-1}+2$ by (3), since
+$R_i=10^i-1$ and the doubled digit gap at 2 is three. Even the
+single-circle bit is always true throughout this example.
+
+\field{How sharp is the logical reduction?} On the space of mask sequences
+with the product of the discrete topologies, the set of positive answers
+is complete under continuous reductions for sets
+\[
+                   X\ \cup\ (Z\setminus Y),\qquad
+                   X\subseteq Y\subseteq Z
+                   \quad\text{all }F_\sigma .                    \tag{8}
+\]
+For membership take $X=\ev\uw$, $Z=X\cup\ev\cw$, and
+$Y=X\cup(\ev\cw\cap\ev\neg\jw)$. Each eventual bit test is a countable
+union of closed sets.
+
+For hardness let $X,Y,Z$ be any such sets of binary sequences. For each,
+write its increasing closed approximation as $K_0,K_1,\ldots$. At stage
+$n$ track the least $j\le n$ such that the current length-$n$ prefix
+extends to a point of $K_j$, defaulting to $n+1$. The index is nondecreasing
+and stabilizes exactly on the given set, by closedness. Output the
+largest of $1,2,3$ whose respective index for $X,Y,Z$ increased,
+or zero if none did. This continuous map has even highest recurring
+label exactly on (8). It uses only the displayed masks.
+Indeed, every finite prefix can still be followed by constant 0 or by
+constant 1, giving opposite answers. This argument concerns the space
+of directives.
+
+\newpage\begingroup\small\section{Scope, checks and sources}
+For a fixed base and mask the set of integers is automatic. Bounded
+gaps of recurrent differences can already be decided in that case by
+general first-order methods~\cite{crs}. For example, recurrence of a
+nonnegative $d$ says that for every $L$ there is $x\ge L$ with both
+$x$ and $x+d$ in the set. Symmetry gives the negative side. Our
+claim here is the explicit trichotomy, the two-circle reduction and
+its nonstationary consequences.
+
+A further effective class follows directly. If the relations $b_i=b$
+and $e\in E_i$ on indices and digits are given by synchronous automata
+in a common fixed numeration base, all three bit predicates use only
+addition, order and those relations. So does Theorem~\ref{main}.
+Finite automata for these formulas follow by Boolean operations,
+projection and allowance for leading zeros. In a finite-width case
+one can then search for a valid tail start and apply (3). There is no
+need for a digit automaton for the set of integers $A$ itself.
+
+\field{Background.} For integer Cantor sets see~\cite{burgin}. For
+cyclic difference bases see~\cite{bg}. Hegyv\'ari~\cite{heg} considers
+related sums of Cantor-type integer sequences. We use the general
+periodic-model result~\cite{orbit} only in passing between local
+block graphs and the width. The concern in~\cite{review} was the logical level of the general test.
+Here it reduces to digit tests on a whole class, with no recurrence data.
+
+\field{Reproduction.} Run \mf{python3 -uIBS radix/replay.py} from the
+repository root. The review map lists the Lean statements. These
+include (2), (3) for specified maximal center gaps, Theorem~\ref{main},
+the rational factorial threshold and last failure, the local transfer,
+the uniform bound theorem and the decimal parity test. The graph
+search, implementation, complexity, density and topological arguments
+are written proofs or checks outside Lean.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{10}\setlength{\itemsep}{1pt}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, 1980, p.~50.
+\bibitem{fc} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}{Formal Conjectures, Erd\H{o}s 332}, revision \mf{dcfa7ca}.
+\bibitem{crs} E.~Charlier, N.~Rampersad and J.~Shallit, \href{https://arxiv.org/abs/1102.3698}{Enumeration and Decidable Properties of Automatic Sequences}, 2011.
+\bibitem{burgin} A.~Burgin, A.~Fragkos, M.~T.~Lacey, D.~Mena and M.~C.~Reguera, \href{https://arxiv.org/abs/2602.15292}{Integer Cantor Sets: Arithmetic Combinatorial Properties}, 2026.
+\bibitem{bg} T.~Banakh and V.~Gavrylkiv, \href{https://arxiv.org/abs/1702.02631}{Difference bases in cyclic groups}, 2017.
+\bibitem{heg} N.~Hegyv\'ari, \href{https://arxiv.org/abs/2307.07237}{On arithmetic sums of Cantor-type sequences of integers}, 2023.
+\bibitem{orbit} J.~Lopez with Astra, \href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/6e6f49938a2b0a171adb706a123c761447fff1dd/orbit/ORBIT.pdf}{Periodic models for recurring differences}, 2027.
+\bibitem{review} Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/submission/sx98i4}{review of sx98i4}, 1 January 2027.
+\end{thebibliography}
+Javi Lopez coordinated this project with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\endgroup
+\end{document}
