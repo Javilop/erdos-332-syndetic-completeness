@@ -226,11 +226,11 @@ $q\card{A\cap[u,u+L)}-pL$ is at least $L$.
 prefix $[a,b)$ of the remaining interval whose surplus exceeds $pR$.
 Its surplus is at most $pR+q$. Keep its occupied sites $X$ and skip
 the next $R$ sites. Each cut and skip costs at most $C$ in surplus.
-This produces $2kR+1$ ordered pieces satisfying (3). In detail,
-the initial skip costs at most $qR$. Before each cut the remaining
-surplus exceeds $pR+C$. Thus the cut exists, and the surplus after
-the cut still exceeds $qR$, so the skip fits. The skipped sites ensure
-that even the largest right endpoint stays inside the window.
+This produces $2kR+1$ ordered pieces satisfying (3). Indeed, after
+the initial skip and $j$ cut-and-skip steps, $0\le j\le 2kR$,
+the surplus is at least $L-qR-jC>C$. Thus the next cut exists
+and leaves more than $C-(pR+q)=qR$, so the skip fits.
+Even the largest right endpoint stays inside the window.
 
 \prompt{Assembly} Some stage $i$ is rich on at least $2R$ pieces.
 Put $t=s_{i+1}$, $w=w(s_i)$ and reserve $2t$ of those pieces in order.
