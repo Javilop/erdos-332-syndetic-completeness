@@ -73,11 +73,11 @@ $s=0,\ldots,L-1$ form the $H$ component losses
 \[
   x_i=C(s+iL)-C(s+(i+1)L),\qquad 0\le i<H.
 \]
-Let $R=L+2m$. Cap the losses at $a=\lceil\max_i x_i/R\rceil$.
+Let $\kappa=L+2m$. Cap the losses at $a=\lceil\max_i x_i/\kappa\rceil$.
 Write $T=\sum_{i<H}\min(a,x_i)$ and $E=\sum_{i<H}\min(a,x_i)^2$.
 Require, for all sufficiently large $k$ and every such $s$,
 \begin{equation}\label{single}
-  \boxed{\quad R T^2 > k(RE+2mT).\quad}
+  \boxed{\quad \kappa T^2 > k(\kappa E+2mT).\quad}
 \end{equation}
 Call this $\score_{L,m}$. At each phase the left and right sides
 are unchanged by any permutation of the losses.
@@ -108,7 +108,7 @@ For any $H\ge k+m$ let $y_i=\min(b,x_i)$ for an arbitrary
 integer $b\ge0$. Use $T_b=\sum_i y_i$ and $E_b=\sum_i y_i^2$.
 A certificate at level $k$ means
 \begin{equation}\label{crit}
- \max_i x_i\le Rb,\qquad
+ \max_i x_i\le \kappa b,\qquad
            T_b^2>(H-m)E_b+2kmT_b .
 \end{equation}
 When $H=k+m$, denote by $\ok_{L,m}$ eventual success at all
@@ -116,9 +116,9 @@ phases using prescribed $N_k,b_k$. We show
 $\ok_{L,m}\Rightarrow\score_{L,m}$ with exactly the same prefixes.
 
 \begin{lemma}\label{normalizelemma}
-A certificate implies $R T_a^2>R(H-m)E_a+2kmT_a$
-at the canonical cap $a=\lceil\max_i x_i/R\rceil$.
-Conversely this last inequality gives a certificate at any level $j$ with $Rj\le k$,
+A certificate implies $\kappa T_a^2>\kappa(H-m)E_a+2kmT_a$
+at the canonical cap $a=\lceil\max_i x_i/\kappa\rceil$.
+Conversely this last inequality gives a certificate at any level $j$ with $\kappa j\le k$,
 using $b=a$ and retaining $H$.
 \end{lemma}
 \begin{proof}
@@ -130,9 +130,9 @@ so
 \]
 Thus $E_a T_b\le T_a\sum u_i y_i$ and Cauchy's inequality gives
 $E_a/T_a^2\le E_b/T_b^2$. Both totals are positive since the
-certificate is strict. Also $y_i\le R u_i$ for each $i$. Therefore
+certificate is strict. Also $y_i\le \kappa u_i$ for each $i$. Therefore
 \[
- (H-m)\frac{E_a}{T_a^2}+\frac{2km}{R T_a}
+ (H-m)\frac{E_a}{T_a^2}+\frac{2km}{\kappa T_a}
  \le (H-m)\frac{E_b}{T_b^2}+\frac{2km}{T_b}<1 .
 \]
 \end{proof}
@@ -193,8 +193,8 @@ separately for every $s,k$. Call existence of witnesses
 satisfying~\eqref{crit} $\free_{L,m}$. By Lemma~\ref{normalizelemma}
 this is equivalent to using the canonical cap and its one inequality
 for all $s,k$. For a certificate at level $j$ take an inequality
-at level $Rj$. A prescribed schedule satisfying~\eqref{single}
-also suffices. Use any successful $k\ge Rj$ and retain $H$.
+at level $\kappa j$. A prescribed schedule satisfying~\eqref{single}
+also suffices. Use any successful $k\ge \kappa j$ and retain $H$.
 
 \begin{lemma}\label{many}
 Writing $T=T_b$, $E=E_b$ in~\eqref{crit}, every choice of $m$ cells includes one with
@@ -242,7 +242,7 @@ Enumerate $\Z\times\N$ as $(d_i,r_i)$, starting at $i=0$.
 Whenever $d_i\in D(X)$, retain a pair from $X$ of that difference,
 both endpoints at least $r_i$ and strictly beyond
 $\max_{k\le(2i+2)^2} N_k$. The union $Y$ has $D(Y)=D(X)$.
-Fix $L,m$, take $j\ge R$ and $k=Rj$. The prefix through $N_k$
+Fix $L,m$, take $j\ge \kappa$ and $k=\kappa j$. The prefix through $N_k$
 has at most $2\lfloor j/2\rfloor$ marks, since $k\le j^2$.
 Success at $k$ would give a certificate at level $j$, needing
 more than $j$ marks by Lemma~\ref{many}. This rules out every
@@ -572,7 +572,8 @@ for both signs is bounded by
 \]
 Here we dropped the carrier, integrated the primary indicator as
 on page~\pageref{variance} without its prefactor and used independence
-of the two angles. This is summable since $\rho_j\le\rho_{j-1}$.
+of the angles. Since $\rho_{j-1}\rho_j^2\le\rho_{j-1}^3$ and
+$\sum_j q_j^{-1}<\infty$, the bound is summable.
 Apply Borel--Cantelli and take the union over $d$.
 
 \field{Arbitrary primary times.}
@@ -863,13 +864,13 @@ recurring distances in Section~\ref{twin}. The new results concern
 a common test of lower descriptive complexity, arbitrary changes
 at sharp cost for the general carriers and a compact family on
 which choosing even one positive difference has the obstruction in
-Theorem~\ref{nocover}. The width implication uses two moments
-of the capped losses. For stability we charge lost gaps to edits.
-A direct proof combining counts across a whole interval can also
-exploit this information. No impossibility of such a proof is claimed.
-The comparison of Theorem~\ref{same} shows why knowledge of
-the recurring differences alone would miss information used by
-the test, even within the unedited family.
+Theorem~\ref{nocover}. As the \href{https://erdosproblemaday.com/submission/xkqkny}{EPAD reviewer}
+observed, even the edited width follows directly. Group $m$ consecutive
+cells at the required phase. Lemmas~\ref{losses} and~\ref{one} leave
+at least $(16m-o(1))w_n-B-e$ gaps there. Below the cost threshold
+this tends to infinity, so one distance recurs. Theorem~\ref{nocover}
+does not preclude this argument. Theorem~\ref{same} separates the
+test from knowledge of the recurring differences alone.
 
 \field{Lean.}
 In \file{Erdos332}, the main predicate uses
