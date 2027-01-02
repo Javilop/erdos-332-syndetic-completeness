@@ -13,6 +13,12 @@ Fix an integer C ≥ 1. In any tail start with reach r = 0. Take two nonempty fi
 
 If reach can get arbitrarily large in every tail at the same C, every interval of C consecutive integers contains a recurring difference. Both "shortest" and the placement check matter. With X = {0,3}, Y = {0,1,6} and C = 2, using the longest span permits an unsafe join. With A = {0,11,13}, skipping the opening check would allow reach 13 despite the empty window [3,5) in A − A.
 
+## Relation to Creadore
+
+Stefan Creadore's [Cross differences lemma](https://github.com/Eldergenix/erdos-332/blob/main/paper/main.tex) already allows **two different blocks**. For two recursive blocks whose peak jumps are bounded by the other span plus C, it gives the same window conclusion. His block criterion applies it to two copies of one block.
+
+Here the shortest *current* group of the opposite list can pay for a join even if neither list qualifies as a block. At C = 2, take Y = {0,4} and X = {11,13,19,21}. In isolation the gaps 4 and 6 are too large for their respective children of span 0 and 2. Together, first form both pairs in X, then join Y across 4 and X across 6. The differences are 7, 9, …, 21, so this pair can carry reach from 7 to 21. Page 12 proves the inclusion for arbitrary compatible blocks. This attribution was clarified on 2 January after the EPAD review. The compared Lean statements and proofs are unchanged.
+
 ## Where to check the claims
 
 | Paper | Result | Proof |
@@ -21,7 +27,7 @@ If reach can get arbitrarily large in every tail at the same C, every interval o
 | p. 3 | Every set of positive upper Banach density passes | [Obstruction](MeshStop.lean), [packing](MeshPacking.lean), [expansion](MeshMass.lean) and [density](MeshDensity.lean). |
 | p. 4 | qℕ passes with sharp width q, including 3ℕ. Every passing A has a failing copy with exactly the same D(A). | [Lattices](MeshLattice.lean) and [copies](MeshCopy.lean). Isolated pairs can defeat this test even at width one. The earlier [spectral test](../overlap/OVERLAP.pdf) covers the all-offset islands. |
 | pp. 5–6 | Two rows with choices at each node, arbitrary schedules satisfying the opening condition, sharp width C ≥ 2 under spacing | [Rows](MeshRows.lean), [schedules](MeshSeries.lean), [sharpness](MeshSharp.lean) and [realization](MeshRealize.lean). Page 6 gives a particular schedule on paper. |
-| pp. 7–10 | The separated examples have zero upper Banach density. In any polynomial window only o(R) distinct distances up to R occur. With even C and even surpluses there is no Bohr subset in D(A), and every spectral budget fails. | Written proofs. The comparisons are with the **specified sufficient hypotheses**, including Creadore’s one-list block condition, the two-progression variant and the earlier moving grids. Exact characterizations still apply. |
+| pp. 7–10 | The separated examples have zero upper Banach density. In any polynomial window only o(R) distinct distances up to R occur. With even C and even surpluses there is no Bohr subset in D(A), and every spectral budget fails. | Written proofs. The comparisons are with the **specified sufficient hypotheses**, including the block criterion of Creadore, the two-progression variant and the earlier moving grids. Exact characterizations still apply. |
 | p. 11 | Open stages at fixed width and the obstruction to countable coverage by Fσ sufficient conditions | [Open stages](MeshLocal.lean) and the Baire category argument on paper. |
 
 ## Reproduce from the repository root
