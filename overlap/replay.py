@@ -16,7 +16,7 @@ periodic = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(periodic)
 common = periodic.common
 require = common.require
-MODULES = "OvFinite OvBound OvGap OvCost OvSample OvIslands OvOdd OvPack OvMean OvSharp OvStack OvTrace OvThreshold OvEndpoints OvOpen OvGrid OvReach OvEnvelope OvSplice OvDiagonal OvAnswer OvAudit".split()
+MODULES = "OvFinite OvBound OvGap OvCost OvSample OvIslands OvOdd OvPack OvMean OvSharp OvStack OvTrace OvThreshold OvEndpoints OvOpen OvGrid OvReach OvEnvelope OvSplice OvDiagonal OvAnswer OvWide1 OvWide2 OvWide3 OvWide4 OvWide5 OvWide6 OvAudit".split()
 EXTRA = "Criterion Pairs Reduction Borel".split()
 CHANGES = [
   [
@@ -24,8 +24,8 @@ CHANGES = [
     "Set.Finite"
   ],
   [
-    "z ≤ d",
-    "z < d"
+    "z ≤ d ∧",
+    "z < d ∧"
   ],
   [
     "d < z+M",
@@ -127,12 +127,19 @@ CHANGES = [
   ["F.card ≤ 6*H^2","F.card ≤ 6*H"],
   ["then r*H else", "then r else"],
   ["≤ H*2) →", "≤ H*3) →"],
-  ["p n + l n ∈ A","p n + l n + 1 ∈ A"]
+  ["p n + l n ∈ A","p n + l n + 1 ∈ A"],
+  ["∀ R : ℕ, ∃ B : ℕ","∃ R : ℕ, ∀ B : ℕ"],
+  ["a ≤ b+R","a ≤ b+R+1"],
+  ["a = x ∨ a = y","a = x ∧ a = y"],
+  ["erdos_332.answer A ∧ grid A","Overlap.test A 1 ∧ grid A"],
+  ["grid A ∧ HasBoundedGaps","grid A ∨ HasBoundedGaps"],
+  ["z+(w:ℤ) ≤ d","z+(w:ℤ) < d"],
+  ["∀ d ∈ D_A A, z ≤ d","∀ d ∈ D_A A, z < d"]
 ]
 
 
 def sources():
-    files = {m+'.lean' for m in MODULES} | {'OVERLAP.tex','OVERLAP.pdf','README.md','audit.py','replay.py'}
+    files = {m+'.lean' for m in MODULES} | {'OVERLAP.tex','OVERLAP.pdf','WIDE.md','README.md','audit.py','replay.py'}
     recorded = set()
     for line in (HERE/'SHA256SUMS').read_text().splitlines():
         sha, name = line.split('  ',1)
@@ -150,6 +157,8 @@ def sources():
                                   body),'unexpected keyword in '+m)
             if m != 'OvAudit':
                 area = 'Reach.' if m in ('OvReach','OvEnvelope','OvSplice','OvDiagonal') else 'Overlap.'
+                if m.startswith('OvWide'):
+                    area = 'Overlap.Cycle.'
                 stem = 'Erdos332.' + ('' if m == 'OvAnswer' else area)
                 names.extend(stem+t for t in re.findall(r'^theorem ([\w.]+)',body,re.M))
         plan[m] = src
@@ -169,8 +178,8 @@ def sources():
             in plan['OvAnswer'].read_text(), 'FC answer changed')
     audit = plan['OvAudit'].read_text()
     require(names == re.findall(r'^#print axioms ([\w.]+)$',audit,re.M)
-            and len(names) == len(set(names)) == 96,'theorem list')
-    require(len(plan)==26 and len(CHANGES)==31 and
+            and len(names) == len(set(names)) == 126,'theorem list')
+    require(len(plan)==32 and len(CHANGES)==38 and
             all(audit.count(x)==1 and x!=y for x,y in CHANGES),'audit controls')
     print('PASS OVERLAP sources, FC definitions, candidate answer, theorem list and manifest')
     return plan, sorted(imports), names

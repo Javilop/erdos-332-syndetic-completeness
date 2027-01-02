@@ -1,4 +1,5 @@
 import OvAnswer
+import OvWide6
 import OvGrid
 import OvEndpoints
 
@@ -74,6 +75,12 @@ example (A : Set ℕ) (p l : ℕ → ℕ) :
     (∀ n, n ≤ p n) → (∀ n, p n ∈ A) → (∀ n, p n + l n ∈ A) →
     (∀ d : ℕ, 0 < d → ∀ N, ∃ n ≥ N, l n = d) → grid A :=
   grid_islands p l
+
+example : ∀ w : ℕ, ∃ (A : Set ℕ) (z : ℤ),
+    (∀ R : ℕ, ∃ B : ℕ, ∀ b ≥ B, ∃ x y : ℕ,
+      ∀ a ∈ A, b ≤ a → a ≤ b+R → a = x ∨ a = y) ∧
+    erdos_332.answer A ∧ grid A ∧ HasBoundedGaps (D_A A) ∧
+    ∀ d ∈ D_A A, z ≤ d → z+(w:ℤ) ≤ d := Cycle.thin_unbounded
 
 example (F : Set Tape) :
     (∃ P : Set Tape, F ⊆ P ∧
@@ -181,3 +188,33 @@ end Erdos332
 #print axioms Erdos332.overlap_answer_islands
 #print axioms Erdos332.overlap_answer_odd
 #print axioms Erdos332.overlap_answer_form
+#print axioms Erdos332.Overlap.Cycle.only_one
+#print axioms Erdos332.Overlap.Cycle.align
+#print axioms Erdos332.Overlap.Cycle.short
+#print axioms Erdos332.Overlap.Cycle.copy
+#print axioms Erdos332.Overlap.Cycle.row
+#print axioms Erdos332.Overlap.Cycle.basic
+#print axioms Erdos332.Overlap.Cycle.cross_unit
+#print axioms Erdos332.Overlap.Cycle.own
+#print axioms Erdos332.Overlap.Cycle.subtract
+#print axioms Erdos332.Overlap.Cycle.positive_dot
+#print axioms Erdos332.Overlap.Cycle.top_cost
+#print axioms Erdos332.Overlap.Cycle.raw
+#print axioms Erdos332.Overlap.Cycle.tuned
+#print axioms Erdos332.Overlap.Cycle.price
+#print axioms Erdos332.Overlap.Cycle.match_dot
+#print axioms Erdos332.Overlap.Cycle.block
+#print axioms Erdos332.Overlap.Cycle.mass_le
+#print axioms Erdos332.Overlap.Cycle.mass_diag
+#print axioms Erdos332.Overlap.Cycle.slide
+#print axioms Erdos332.Overlap.Cycle.occurs
+#print axioms Erdos332.Overlap.Cycle.gap
+#print axioms Erdos332.Overlap.Cycle.energy
+#print axioms Erdos332.Overlap.Cycle.profile_eq
+#print axioms Erdos332.Overlap.Cycle.fixed_multiple
+#print axioms Erdos332.Overlap.Cycle.all_grid
+#print axioms Erdos332.Overlap.Cycle.all_trace
+#print axioms Erdos332.Overlap.Cycle.unbounded
+#print axioms Erdos332.Overlap.Cycle.isolated
+#print axioms Erdos332.Overlap.Cycle.thin_copy
+#print axioms Erdos332.Overlap.Cycle.thin_unbounded

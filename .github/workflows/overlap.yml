@@ -36,5 +36,5 @@ jobs:
           tar --zstd -xf lean.tar.zst
           rm lean.tar.zst
           echo "$RUNNER_TEMP/lean-4.36.0-linux/bin" >> "$GITHUB_PATH"
-      - name: Replay 26 modules, check 96 axiom reports and reject 31 altered targets
+      - name: Replay 32 modules, check 126 axiom reports and reject 38 altered targets
         run: python3 -uIBS overlap/replay.py

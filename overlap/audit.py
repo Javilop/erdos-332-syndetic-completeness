@@ -200,6 +200,37 @@ def grid():
     print("PASS 40 fixed-diagonal bounded samples with independent Gram checks")
 
 
+def cycle():
+    # Compute actual same-period and cross-period differences from the stripes.
+    # Check the elementary 129-colour factorization separately, in integer units.
+    def parts(i):
+        u={129:2,i:1,(i+64)%129:-1,(i+65)%129:-1}
+        v={i:1,(i+64)%129:1,(i+65)%129:1}
+        return u,v
+    def dot(u,v):
+        return sum(a*v.get(i,0) for i,a in u.items())
+    pairs=[parts(i) for i in range(129)]
+    for i,(u,v) in enumerate(pairs):
+        assert dot(u,u)==7
+        for j,(p,q) in enumerate(pairs):
+            k=int((j-i)%129 not in (64,65))
+            assert dot(u,p)-dot(v,q)==4*k
+    for N in (1,2,3,7,11):
+        m=129*N
+        allowed={(i-j)%m for i in range(64*N) for j in range(64*N)}
+        profile=[sum((t+d)//N%129 not in (64,65) for t in range(N)) for d in range(m)]
+        assert set(range(m))-allowed==set(range(64*N,65*N+1))
+        assert {d for d,c in enumerate(profile) if c}==allowed
+        a=N
+        prefix=0
+        for k in range(1,2*m+1):
+            if k>1:
+                prefix+=profile[(k-1)%m]
+                a+=N+2*prefix
+            assert 8*a>=7*N*k*k
+    print("PASS 16641 Gram entries and five stripe periods, exact holes and square sums")
+
+
 def bad():
     allowed={0}
     for r in range(11):
@@ -219,4 +250,5 @@ if __name__=="__main__":
     edge()
     density()
     grid()
+    cycle()
     bad()

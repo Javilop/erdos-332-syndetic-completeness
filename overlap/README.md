@@ -6,6 +6,8 @@
 
 **Integer version, page 13.** Fix the diagonal at h, allow at most 6 h² marks and require successes at arbitrarily large heights. This also suffices. Both versions take arbitrary inputs, cover every two-point island example with recurring positive offsets, and admit inputs of arbitrarily large minimum gap width. No classification of the recurring differences is part of the input. The paper exhibits a width-two set that fails for every finite budget. The main question in [Formal Conjectures](../reference/332.lean.txt) leaves the significance of a condition to human judgment.
 
+**New elementary supplement.** [WIDE](WIDE.md) proves in Lean that both tests admit arbitrarily large minimum width even on isolated pairs. The [full quantified statement](OvWide6.lean) requires at most two points in each fixed-length interval sufficiently far out. This supplements the analytic examples in the unchanged PDF.
+
 ## Short review path
 
 1. Pages 1–3 give the test, the elementary spectral-to-Gram equivalence and the proof by paired block averages. [OvAudit](OvAudit.lean) expands the Gram criterion and the signed conclusion into coordinate sums and infinite ordered-pair sets. [Criterion](../Criterion.lean) carries the two pinned definitions. The local answer in [OvAnswer](OvAnswer.lean) fixes the budget at two.
@@ -18,13 +20,13 @@ The conversion between positive eigenvalue sum and the Gram majorant uses elemen
 
 ## Reproduction from the repository root
 
-Use Python 3.10 or later and the Lean 4.36.0 toolchain pinned in this repository. The quick path needs only Python. The full command retrieves pinned library dependencies, builds all project modules from source in a fresh directory, checks 96 named axiom reports, rejects 31 changed targets by type mismatch and replays the kernel with `leanchecker --fresh`. It compiles 26 modules, including four shared files at the root.
+Use Python 3.10 or later and the Lean 4.36.0 toolchain pinned in this repository. The quick path needs only Python. The full command retrieves pinned library dependencies, builds all project modules from source in a fresh directory, checks 126 named axiom reports, rejects 38 changed targets by type mismatch and replays the kernel with `leanchecker --fresh`. It compiles 32 modules, including four shared files at the root.
 
 ```sh
 python3 -uIBS overlap/replay.py --checks-only
 python3 -uIBS overlap/replay.py
 ```
 
-With a matching dependency cache from the repository verifier, use `--local-cache /path/to/cache`. For a Lean-only repeat add `--lean-only`. The [workflow](../.github/workflows/overlap.yml) uses the full command. [SHA256SUMS](SHA256SUMS) covers the 27 files in this release apart from the manifest.
+With a matching dependency cache from the repository verifier, use `--local-cache /path/to/cache`. For a Lean-only repeat add `--lean-only`. The [workflow](../.github/workflows/overlap.yml) uses the full command. [SHA256SUMS](SHA256SUMS) covers the 34 files in this release apart from the manifest.
 
 Javi Lopez coordinated this work with support from Magnific. Astra (OpenAI Codex) developed the mathematical arguments, manuscript, Lean proofs and checks. See the [repository](../README.md) for licensing and prior work.
