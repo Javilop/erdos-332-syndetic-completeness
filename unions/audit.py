@@ -158,6 +158,17 @@ def main():
     negative, bounded = automaton([rule.octal(0)])
     positive, good = automaton([rule.octal(1)])
     assert not bounded() and bounded(False) and good()
+    # Check the two pure spectra separately, including the witnesses in Sect. 4.
+    pure_x, _ = automaton([(8, ({0, 1, 3},))])
+    pure_y, _ = automaton([(8, ({0, 2, 4, 6},))])
+    assert [n for n in range(29) if not pure_x(n)] == [4, 12, 20, 28]
+    assert [n for n in range(0, 29, 2) if not pure_y(n)] == [8, 24]
+    Y = {u + 8*v for u, v in product((0, 2, 4, 6), repeat=2)}
+    pairs = [(4, 0), (16, 4), (20, 0), (32, 4)]
+    assert all(x in Y and y in Y and pure_y(x-y) for x, y in pairs)
+    assert [x-y for x, y in pairs] == [4, 12, 20, 28]
+    assert all(negative(n) == (pure_x(n) or pure_y(n)) for n in range(4096))
+    print('PASS pure spectra separately, including the witnesses in Sect. 4')
     first = next(n for n in range(128) if not negative(n))
     assert first == 29 and negative(29,False) and positive(29)
     for n in range(4096):

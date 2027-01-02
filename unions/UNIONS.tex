@@ -51,7 +51,7 @@
 \vspace{3pt}
 {\large Finite unions of integer Cantor sets and Erd\H{o}s problem 332\par}
 \vspace{6pt}
-Javi Lopez \quad $\cdot$ \quad 1 January 2027\\[3pt]
+Javi Lopez \quad $\cdot$ \quad 2 January 2027 \quad $\cdot$ \quad Revision 2\\[3pt]
 {\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
 \end{center}
 \barline
@@ -307,8 +307,10 @@ at most $K/M$ by partitioning an interval into blocks of length $M$
 and one remainder. Both density bounds therefore tend to zero.
 This also rules out arbitrarily long intervals in either set.
 For $w\equiv0$ the first missing positive recurrent difference is $29$.
-Every even number in $[0,28]$ has a representation using $Y$ alone,
-and $X-X$ contains $8a+[-3,3]$ for $0\le a\le3$.
+For $0\le a\le3$, the set $X-X$ contains $8a+[-3,3]$. This covers
+$[0,28]$ except $4,12,20,28$. All four lie in $Y-Y$ as
+$4-0,16-4,20-0,32-4$, respectively. In particular $8$ and $24$
+come from $X-X$ and are impossible in $Y-Y$ modulo $16$.
 
 \field{When a finite check suffices.}
 Suppose the table of bits $\live_{ij},\full_{ij}$ and the top omissions
