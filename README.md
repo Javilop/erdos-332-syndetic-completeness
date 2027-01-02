@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**2 January 2027 · All differences from two power sequences** · [Paper](exact/EXACT.pdf) · [Lean dichotomy](exact/Exact.lean#L630) · [Late cross pairs](exact/Exact.lean#L494) · [Review map](exact/README.md) · [CI workflow](.github/workflows/exact.yml)
+
+Take the ceilings of powers with exponent strictly between one and two on the integers and on a second grid with any real shift. For irrational relative step, every signed integer recurs. For rational step only zero recurs. The separate written argument counts pairs and proves a sharp order of tolerance for omitted observations.
+
 **2 January 2027 · Recurring differences on a common curve** · [Paper](curves/CURVES.pdf) · [Rationality classification](curves/Curves.lean#L529) · [Smooth criterion](curves/Curves.lean#L667) · [Review map](curves/README.md) · [Public replay](.github/workflows/curves.yml)
 
 Sample one curve at the integers and at an arithmetic progression with arbitrary phase. For the ceilings of powers of exponent strictly between one and two, the recurring differences have bounded gaps exactly when the relative step is irrational. The general sufficient condition allows arbitrary extra points and bounded errors. Its scope for the main question remains for mathematical review.

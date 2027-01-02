@@ -1,0 +1,460 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={All differences from two power sequences},pdfauthor={Javi Lopez},pdfsubject={Two samplings and Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}All differences from two power sequences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{D(A)}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\newcommand{\github}[2]{\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/64ead14bbdffc26772caadd2b714992ef17a2d24/#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\up}[1]{\lceil #1\rceil}
+\newcommand{\Irr}{\mathbb R\setminus\mathbb Q}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\e}[1]{\exp(2\pi\mathrm{i} #1)}
+\newcommand{\Tor}{\mathbb R/\mathbb Z}
+\newcommand{\dist}{\operatorname{dist}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}All differences from two power sequences\par}
+\vspace{6pt}
+{\large An exact rationality dichotomy for Erd\H{o}s problem 332}\par
+\vspace{5pt}
+Javi Lopez \quad $\cdot$ \quad 2 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+\barline
+\noindent For $A\subseteq\N=\{0,1,\dots\}$ let $D(A)$ consist of those
+integers with infinitely many representations as $a-b$ with $a,b\in A$.
+Erd\H{o}s and Graham \cite{eg,fc} ask for sufficient conditions on $A$
+under which $D(A)$ has bounded gaps.
+
+\begin{theorem}\label{main}
+Let $1<c<2$, $\alpha>0$ and $\beta\in\R$. Put
+\[
+  P=\{\up{t^c}:t\in\Z\cup(\beta+\alpha\Z),\ t\ge1\}.
+\]
+Then
+\[
+  D(P)=\begin{cases}
+           \Z & \alpha\notin\mathbb Q,\\
+           \{0\} & \alpha\in\mathbb Q.
+        \end{cases}
+\]
+In the irrational case each $d\in\Z$ occurs with the first term on the
+integer grid and the second on the shifted grid, arbitrarily late on both.
+\end{theorem}
+
+\field{Sufficient condition for arbitrary sets.}
+It suffices for $A$ to contain the two sequences from some point on
+for one such irrational step. This only tests membership of individual
+values. Extra points are unrestricted. For example, with $c=3/2$ and
+$\beta=1/3$, the steps $\sqrt2$ and $7/5$ give opposite outcomes.
+
+\field{A counting test with omissions.}
+In the example with step $\sqrt2$, even the following suffices.
+At arbitrarily large $X$ count times $t$ in $[X/2,3X]$ on either grid
+where $\up{t^{3/2}}\notin A$. If this count stays below $C\sqrt X$
+at those scales for some fixed $C$, only finitely many integers can
+be missing from $D(A)$. The order $\sqrt X$ cannot be increased
+by any factor tending to infinity. Pages 3--7 prove the general result.
+Page 8 treats a set with infinitely many cubes removed.
+
+\field{What changes.}
+Our earlier result \cite{curves} gave width two for these powers.
+Its proof allows arbitrary errors in a unit interval, which can genuinely
+cost a factor of two on smooth curves. Here a higher finite difference
+rules out the simultaneous rounding errors that would hide a prescribed
+integer. Theorem~\ref{main} is formalized in Lean. A separate written
+argument gives an asymptotic count and a criterion tolerant of deletions.
+\sect{An elementary proof of the dichotomy}
+Suppose $\alpha$ is irrational. Dirichlet approximation supplies reduced
+$p/q$ with $q\to\infty$ and
+$|\alpha-p/q|<q^{-2}$. Choose an integer $k>c/(2-c)$ and set
+\[
+ m=1-c/k,\qquad X=q^{1/m},\qquad C_k=c(c-1)\cdots(c-k+1).
+\]
+Thus $c-1<m<1$, $X^{c-1}=o(q)$, $q=o(X)$ and $q^kX^{c-k}=1$.
+Fix $d\in\Z$. Choose $a>0$ so large that
+$0<|\alpha^k C_k a^{c-k}|<1$. This uses both $k>c$ and $C_k\ne0$.
+
+\field{Hold the real difference steady.}
+For any $u$, one of the $u+j\alpha$, $0\le j<q$, is within $2/q$
+of an integer. Indeed the points $u+jp/q$ form a translated grid
+modulo one and moving them costs at most $1/q$. Take $t$ in
+$\beta+\alpha\Z$ within $\alpha$ of $aX+1$ from above. Apply the grid
+observation to $u=t+bX^{1-c}$, where $b=d/(ca^{c-1})$. This gives
+an integer $x$ and $y=t+j\alpha$ with
+\[
+ x-y=bX^{1-c}+O(1/q),\qquad x/X,\ y/X\longrightarrow a.
+\]
+At $x_i=x+ip$, $y_i=y+iq\alpha$ for $0\le i\le k$ the same statements
+hold, since $|p-q\alpha|<1/q$. The mean value theorem gives
+$x_i^c-y_i^c\to d$ at all $k+1$ pairs.
+
+\field{Force an exact integer.}
+If $\up{x_i^c}-\up{y_i^c}\ne d$, the segment from $x_i^c$ to
+$y_i^c+d$ contains an integer. Failure at all $k+1$ pairs for infinitely
+many $q$ would therefore give $\dist(x_i^c,\Z)\to0$ along a subsequence
+for every $i$. Their $k$th forward difference would also approach the integers, as
+it is a fixed integer linear combination.
+But repeated use of the mean value theorem gives, for some $\xi$ between
+$x$ and $x+kp$,
+\[
+ \Delta_p^k f(x)=p^k C_k\xi^{c-k}
+     \longrightarrow\alpha^k C_k a^{c-k},\qquad f(s)=s^c .
+\]
+This limit is not an integer. The formula follows by applying the mean
+value theorem to $\Delta_p^{k-1}f$ and commuting differences with
+differentiation. Thus every sufficiently large approximant supplies a pair.
+
+\field{Rational step.}
+The union of the two grids lies in two translates of a common lattice,
+so distinct times have a fixed positive minimum spacing. Since $f'\to\infty$,
+distinct late times give differences diverging in magnitude. The same
+time has one output, and zero recurs. This proves Theorem~\ref{main}.
+\sect{How many observations may be missing?}
+The rest of the paper gives a quantitative result by a second argument.
+Keep $1<c<2$, $\beta\in\R$ and $\alpha>0$ irrational. For $X\to\infty$ let
+\begin{align*}
+ E_X(A)={}&\#\{x\in\Z\cap[X/2,3X]:\up{x^c}\notin A\}\\
+           &+\#\{y\in(\beta+\alpha\Z)\cap[X,2X):\up{y^c}\notin A\}.
+\end{align*}
+A time is charged separately on each grid. No differences of observed
+values enter the test.
+
+\begin{theorem}\label{deletions}
+Choose $k,m$ as on page 2. Use any sequence of scales $X\to\infty$
+with reduced approximations $p/q$ satisfying
+\[
+  |\alpha-p/q|<1/q^2,\qquad q/X^m\to\lambda\in(0,\infty).
+  \tag{S}
+\]
+Put
+\[
+ K=\int_1^2\frac{t^{1-c}}{\alpha c}\,dt
+   =\frac{2^{2-c}-1}{\alpha c(2-c)},\qquad
+ C=\liminf_{X\to\infty}\frac{E_X(A)}{X^{2-c}}
+\]
+along these scales. If $C<\infty$, then $\#(\Z\setminus D(A))\le C/K$.
+In particular $C<K$ forces $D(A)=\Z$.
+\end{theorem}
+
+\noindent Every irrational step admits such scales by taking $X=q^{1/m}$.
+For a badly approximable step one may use the unrestricted lower limit,
+as shown on page~\pageref{sharp}. This condition permits unboundedly
+many missing observations. Its exponent is optimal even for the weaker
+goal of bounded gaps.
+
+\begin{theorem}\label{count}
+Under \textup{(S)}, write $R_X(d)$ for the number of ordered pairs
+of times in the two intervals in $E_X$, first $x$, second $y$, with
+$\up{x^c}-\up{y^c}=d$. For every integer sequence $d=d(X)$ with
+$|d|=o(X^{1-m})$,
+\[
+                 R_X(d)=(K+o(1))X^{2-c}.
+\]
+\end{theorem}
+
+\noindent Both results from this page onwards are written proofs.
+The elementary proof of Theorem~\ref{main} is independent of them.
+\sect{The unrounded differences}
+For a pair of times set
+\[
+             t=y/X,\quad z=x^c-y^c-d,\quad u=\{x^c\}\in\Tor,
+             \qquad M=X^{2-c}.
+\]
+Use the grids of Theorem~\ref{count}. For now allow all positive times,
+localizing by a fixed rectangle $J\times I$ in $(0,\infty)\times\R$
+with compact closure there. We claim
+\begin{equation}\label{strip}
+ \frac1M\#\{(x,y):(t,z)\in J\times I\}
+        \ \longrightarrow\ |I|\int_J\frac{t^{1-c}}{\alpha c}\,dt.
+\end{equation}
+
+\field{Freezing the derivative.}
+Group consecutive second-grid times into blocks of $q$ starting at $Y$
+and write $v=cY^{c-1}$. On one such block,
+\[
+           z=v(x-y)-d+o(1)
+\]
+uniformly when either side before the error is bounded.
+Indeed $Y\asymp X$. If $z$ is bounded, $x/y\to1$ and the mean value
+theorem gives $|x-y|\ll (1+|d|)X^{1-c}$. The linear bound gives this
+directly. The latter estimate is $o(q)$ since $2m\ge 2-c$ and
+$|d|=o(X^{1-m})$. Throughout the block the relevant derivatives are
+$v(1+O(q/X))$. The error is $O((1+|d|)q/X)=o(1)$.
+
+\field{Counting one block.}
+With the linear expression in place of $z$, membership in $I$ requires
+a time $y$ modulo one to belong to an arc of length $|I|/v$, and
+each such time gives a unique integer $x$ for large $X$.
+For any arc of length $\ell$ there are $q\ell+O(1)$ hits in a complete
+block. The points $Y+jp/q$ form a full grid modulo one, and their
+displacements are at most $1/q$. Increasing and decreasing the endpoints
+of $I$ by the uniform error therefore gives
+\[
+                  q(|I|+o(1))/v+O(1)
+\]
+for the original count. The constants are uniform in the starting point.
+
+\field{Passing to the limit.}
+There are $O(X/q)$ blocks and $X/q=o(M)$. A partial end block
+contributes at most $O(qX^{1-c}+1)=o(M)$. Summing the main terms
+with mesh $\alpha q/X$ proves \eqref{strip}. Endpoint choices are immaterial
+by comparison with slightly larger and smaller rectangles.
+\sect{The fractional part on the strip}
+On the rectangle of \eqref{strip}, the variable $u$ becomes uniform
+and independent of $t,z$. Fix a nonzero integer $h$ and write
+$e(v)=\e{v}$. We show that the sum of $e(hx^c)$ on this rectangle
+divided by $M$ tends to zero.
+
+\field{Almost invariance.}
+For each fixed integer $j$ the translation
+$(x,y)\mapsto(x+jp,y+jq\alpha)$ changes $t$ by $o(1)$ and $z$ by $o(1)$
+uniformly on the rectangle. Indeed the derivative estimate on page 4
+works over any fixed multiple of $q$, and the linear expression changes
+by $O(X^{c-1}/q)$. The same holds for the inverse translation. The
+symmetric difference therefore lies within shrinking collars of the
+boundary, of size $o(M)$ by \eqref{strip}. Thus for any fixed $L$ one
+may replace the summand by
+\[
+             \frac1L\sum_{j=0}^{L-1} e\big(h(x+jp)^c\big)
+\]
+with $o(1)$ error in the normalized sum.
+
+\field{A polynomial estimate.}
+For $\theta\in\R$ write $B_L(\theta)$ for the maximum absolute mean
+of $e(\theta j^k+P(j))$ over $0\le j<L$, where $P$ has degree below
+$k$. This is continuous in $\theta$, since the lower coefficients range
+over a compact torus. It tends to zero at every irrational $\theta$.
+For degree one this follows from a geometric sum. For the induction,
+replace each mean by the mean of the averages over $H$ successive
+shifts with error $O(H/L)$. By Cauchy--Schwarz the squared modulus
+is bounded, up to $o(1)$ at fixed $H$, by the mean of the squared
+moduli of the shifted averages. Expanding, the diagonal gives $1/H$.
+Each other term has degree $k-1$ with leading coefficient
+$k(r-s)\theta$, $0\le r\ne s<H$, so tends to zero uniformly in $P$
+by induction. Now let $H\to\infty$.
+
+\field{Apply the estimate.}
+Taylor expansion in $j$ through degree $k$ has uniform remainder
+$O_L(q^{k+1}X^{c-k-1})=O_L(q/X)$. Its top coefficient is
+\[
+  \frac{h C_k}{k!}p^k x^{c-k}
+     =\theta(t)+o(1),\qquad
+  \theta(t)=\frac{h C_k}{k!}(\alpha\lambda)^k t^{c-k}.
+\]
+Thus the absolute local mean is at most $B_L(\theta(t))+o(1)$.
+Only the top coefficient has to be approximated.
+\sect{Counting exact differences and allowing omissions}
+By \eqref{strip} and continuous approximation on $J$, the limsup of the
+absolute normalized sum for frequency $h$ is at most
+\[
+             |I|\int_J B_L(\theta(t))\,\frac{t^{1-c}}{\alpha c}\,dt .
+\]
+The function $\theta$ is strictly monotone and so takes rational values
+only at countably many points. Letting $L\to\infty$ makes this bound
+zero by dominated convergence. Thus on every fixed rectangle the
+normalized counts in $(t,z,u)$ tend to
+\[
+              \frac{t^{1-c}}{\alpha c}\,dt\,dz\,du,
+\]
+where $du$ is uniform probability on $\Tor$. Indeed the nonzero
+Fourier modes vanish and the zero mode is \eqref{strip}. Trigonometric
+approximation gives the assertion for intervals in $u$, then finite
+box approximation gives it for bounded regions with boundary of
+limiting measure zero.
+
+\begin{proof}[Proof of Theorem~\ref{count}]
+The ceiling equation is equivalent to $\up{u}=\up{u-z}$. It requires
+$|z|\le1$. For $1\le t<2$ this already puts $x$ in $[X/2,3X]$
+eventually. At $0<u<1$ the allowed $z$ form $[u-1,u)$ of length one.
+The exceptional line $u=0$ and all boundaries have measure zero.
+Integrating the preceding limit gives $K$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{deletions}]
+Take any finite $F\subseteq\Z\setminus D(A)$. For large $X$, every pair
+counted at a lag in $F$ must have at least one observation missing,
+since only finitely many representations by members of $A$ exist
+for any of these lags. Each of the two sequences separately has gaps
+tending to infinity. Thus no first time can serve two pairs across $F$,
+as their second outputs would differ by at most $\max F-\min F$.
+The same reasoning applies to second times. Here we may take $F$
+nonempty. Consequently
+\[
+     E_X(A)\ge\sum_{d\in F}R_X(d)
+                =\big(|F|K+o(1)\big)X^{2-c}.
+\]
+Taking the lower limit gives $|F|K\le C$ for every such $F$.
+\end{proof}
+\noindent In particular any finite $C$ gives width at most
+$1+\lfloor C/K\rfloor$. The test counts missed samples separately on
+each grid even if the same output value is missing from both.
+\sect{Sharpness of the number of omissions}\label{sharp}
+Assume the step $\alpha$ is badly approximable, so for some $\kappa>0$
+we have $|\alpha-p/q|\ge\kappa/q^2$ for all rationals $p/q$ with $q>0$.
+This includes $\sqrt2$, by rationalizing the difference near $\sqrt2$.
+
+\field{Availability at every scale.}
+Given any $X\to\infty$, take $Q=\lfloor X^m\rfloor$. By the
+pigeonhole principle applied to $0,\alpha,\dots,Q\alpha$ modulo one
+there is a reduced fraction with $q\le Q$ and
+$|\alpha-p/q|<1/(Qq)$. Hence $q>\kappa Q$. Every sequence admits a
+subsequence with $q/X^m$ tending to a positive finite limit.
+Theorem~\ref{count} has the same constant on all these subsequences.
+Thus it holds as $X\to\infty$ without restriction, and
+Theorem~\ref{deletions} holds with the ordinary lower limit.
+
+\begin{proposition}
+For every $W(X)>0$ tending to infinity there exists $A\subseteq P$ with
+\[
+             E_X(A)=o(W(X)X^{2-c}),\qquad D(A)=\{0\}.
+\]
+\end{proposition}
+\begin{proof}
+Set $\rho=(1-m)/2>0$. For $y\ge1$ put
+\[
+ L(y)=\left\lfloor\min\left(y^\rho,\inf_{s\ge y/4}\sqrt{W(s)}\right)
+       \right\rfloor .
+\]
+This tends to infinity. Keep all second-grid outputs. Add those
+first-grid outputs for which there is no second time $y\ge1$ with
+$1\le|\up{x^c}-\up{y^c}|\le L(y)$. Each grid separately has diverging
+gaps. Any fixed nonzero cross difference is excluded for large $y$,
+so no nonzero difference recurs.
+
+Every missing first time $x\in[X/2,3X]$ has a witness
+$X/4\le y<4X$ for large $X$, since $|x^c-y^c|\le 1+y^\rho$ and $\rho<c$.
+In particular $L(y)\le\sqrt{W(X)}$ and $L(y)\le(4X)^\rho$.
+Cover these second times by the four intervals $[Y,2Y)$ with
+$Y=X/4,X/2,X,2X$. The corresponding $x$ belong to $[Y/2,3Y]$ eventually.
+Theorem~\ref{count} gives $O(X^{2-c})$ pairs per lag uniformly up to
+$(4X)^\rho$, since any violating sequence of lags would contradict it.
+Summing gives $E_X(A)\ll\sqrt{W(X)}X^{2-c}$, as required.
+\end{proof}
+\noindent This proves sharpness of the order of growth. It makes no
+claim of optimality for every numerical constant.
+\sect{Example, scope and reproducibility}
+\field{Deleting cubes.}
+Take $c=3/2$, $\alpha=\sqrt2$, $\beta=1/3$. From the entire union $P$
+delete every cube of a positive multiple of ten, including any hits
+on the second grid. This removes infinitely many first-grid values,
+since $(100n^2)^{3/2}=1000n^3$. Yet every signed integer recurs.
+Indeed, each late grid is injective after rounding. Up to a time $T$
+one can lose at most $\sqrt{T}/10+O(1)$ such values from a grid, since
+$1000n^3\le T^{3/2}+1$. Therefore
+\[
+  \limsup_{X\to\infty}\frac{E_X(A)}{\sqrt X}
+       \le \frac{\sqrt3+\sqrt2}{10}
+       < \frac43(1-1/\sqrt2)=K .
+\]
+This verifies the hypothesis of Theorem~\ref{deletions} directly.
+
+\field{Comparison.}
+For $4/3<c<2$ even the full set $P$ fails the progression hypothesis
+in \cite{huff,leung,fc}, by the argument on page 5 of \cite{curves}.
+This remains true after deletions because that hypothesis is upward
+closed. Both tests here apply to sets of zero upper Banach density.
+Indeed each grid has diverging gaps, so for any prescribed spacing $L$
+all late intervals of length $H$ meet the union in at most $2+2H/L$
+points. Initial points contribute a fixed finite error. This proves
+the assertion for subsets of $P$.
+
+Glasscock and Saito \cite{glass,saito} study linear equations inside
+one Piatetski--Shapiro sequence. The two-grid problem here concerns
+rounding after a real change of time, with an arbitrary shift on one
+branch. We make no priority claim for the classical rotation,
+difference or equidistribution methods or for all individual examples.
+
+\field{Lean.}
+In \file{Exact.lean}, \file{late} gives an ordered cross pair beyond
+each real cutoff, \file{all\_lags} covers arbitrary supersets of tails,
+and \file{dichotomy} proves Theorem~\ref{main}. The declaration
+\file{erdos\_332} uses the signed definitions of \cite{fc} unchanged.
+Pages 3--7 and the example on this page are written arguments.
+Assessment of the original sufficient-conditions question remains
+a matter for the mathematical community.
+
+\field{Credit.}
+Javi Lopez coordinated the work with computational support from Magnific.
+Astra (OpenAI Codex) developed the mathematics, formal proofs, checks
+and manuscript. We thank the EPAD reviewers for asking how a natural
+family could be decided from the input data.
+\sect{Finite checks and sources}
+The example on page 8 is also a reproducible arithmetic check.
+The table reports the range of $R_X(d)$ for the 33 signed lags $-16\le d\le16$,
+the number of missing times after deleting the specified cubes,
+and the smallest count for any of the lags that survives the deletion.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$X$ & Range & Missing times & Minimum after deletion\\
+\midrule
+$4\,096$ & 18--31 & 7 & 18\\
+$16\,384$ & 40--59 & 13 & 40\\
+$65\,536$ & 87--110 & 26 & 87\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \file{audit.py} uses integer arithmetic. For $y=1/3+j\sqrt2$,
+\[
+   27y^3=(1+54j^2)+(9j+54j^3)\sqrt2.
+\]
+It checks each proposed ceiling of $y^{3/2}$ against its predecessor
+by squaring with signs accounted for. A direct lookup for each lag
+and a single pass through the two lists give identical counts.
+These checks do not enter either infinite argument.
+
+\begingroup\small\linespread{1.04}\selectfont
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question
+and two-progression variant.
+\bibitem{glass} D.~Glasscock,
+\href{https://arxiv.org/abs/1511.04274}{Solutions to certain linear equations in Piatetski--Shapiro sequences},
+Acta Arithmetica 177 (2017), 39--52.
+\bibitem{saito} K.~Saito,
+\href{https://arxiv.org/abs/2011.05069}{Linear equations with two variables in Piatetski--Shapiro sequences},
+Acta Arithmetica 202 (2022), 161--171.
+\bibitem{huff} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2611.00782v1}{Recurring differences from overlapping arithmetic progressions}, 2026.
+\bibitem{leung} M.~Leung,
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000060&version=1}
+{Erd\H{o}s Problem 332 Variant (Sufficient Progression Conditions for Syndetic D(A))},
+Palomar, 2026.
+\bibitem{curves} J.~Lopez with Astra,
+\github{curves/CURVES.pdf}{Recurring differences on a common curve},
+\github{curves/Curves.lean}{Lean source}, revision \texttt{64ead14b},
+2 January 2027.
+\end{thebibliography}
+\endgroup
+\end{document}
