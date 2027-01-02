@@ -1,0 +1,554 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two clocks and recurring differences},pdfauthor={Javi Lopez},pdfsubject={A sharp clock criterion for Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Two clocks and recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{D(A)}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\newcommand{\github}[2]{\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/9f96d4680fbbeebb9b7e30ea5278655274fb9176/#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\linespread{1.095}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Gp}{\mathbb Z/p\mathbb Z}
+\newcommand{\score}{\mathcal S}
+\newcommand{\ar}{\mathcal I}
+\newcommand{\res}[1]{[#1]_p}
+\newcommand{\E}{\mathcal E}
+\newcommand{\lost}{\mathcal V}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Two clocks and recurring differences\par}
+\vspace{5pt}
+{\large A sharp width from the two input autocorrelations\par}
+\vspace{6pt}
+Javi Lopez \quad $\cdot$ \quad 2 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+\barline
+For $A\subseteq\N=\{0,1,\ldots\}$ write $D(A)$ for the integers
+occurring infinitely often as $a-a'$ with $a,a'\in A$. Width $w$
+means that $D(A)$ meets every $[z,z+w)$ with $z\in\Z$.
+Erd\H{o}s and Graham ask for sufficient conditions~\cite{eg,fc}.
+
+\field{The experiment.}
+Take an integer tick length $L\ge4$. In each round choose a large
+odd prime $p$ and \emph{any} half mask $B$ of $(p-1)/2$ residues.
+For each $(u,v)\in\Fp\times B$ record two marks in a separate frame.
+One clock triggers at tick $v$. The other visits tick $u^2$ modulo $p$.
+Record the first response strictly after the trigger, with arbitrary
+integer displacement from $1$ to $L$ after its tick. Up to $\lfloor
+p/8\rfloor$ whole frames may be dropped, with all choices made
+adversarially. Page~\pageref{input} gives the precise rule.
+
+\begin{theorem}\label{main}
+There is a single schedule of rounds, fixed before the masks,
+displacements and deletions, for which every record passes the
+component test of~\cite{flux}. Every record has width $3L-1$.
+This width is optimal. For any one prescribed $r\ge0$, the entire
+cell $(rL,(r+1)L]$ can be absent from $D(A)$, even with no deletions.
+\end{theorem}
+
+\field{Why this case.}
+In~\cite{review} the reviewer's direct proof started with lower counts
+in every cell. Here the two devices can supply their autocorrelations
+separately. Identical autocorrelations allow any prescribed cell to be
+empty. A global bound on collisions still controls the sum of squared
+shortfalls after arbitrary losses. This gives the original test on
+\emph{every} grid translation and a sharp bound on a single grid.
+
+\field{An easier test for arbitrary sets.}
+Theorem~\ref{columns} on page~\pageref{tally} only counts empty boxes
+at predetermined sites. It needs no isolation or information about
+how $A$ was generated. Both theorems are verified in Lean.
+We also give a shorter proof based on the same global energy.
+For squares, a separate pair count gives the exact vacancy threshold
+(Proposition~\ref{sharpvac}, written proof).
+Whether the scope answers the question calls for human judgement.
+\sect{The input as a condition on a set}\label{input}
+Fix prefix endpoints $N_k$. At each sufficiently large $k$, put
+$K=A\cap[0,N_k]$. Write $G=\Gp$ for $p\ge1$, with $\res{u}\in
+\{0,\ldots,p-1\}$. Take $f:G\to G$ and $B\subseteq G$ of size $b$.
+A partial record has index set $S\subseteq G\times B$ and
+$e=pb-|S|$ omissions.
+
+\field{Two clock readings.}
+Each observed index $(u,v)$ has its own origin $c\in\N$. It supplies
+a trigger $x$ and a response $y$, both in $K$, with
+\[
+\begin{aligned}
+ x&=c+\res v L,\qquad x<y\le x+pL,\\
+ y&=c+(\res{f(u)}+q p)L+j,\qquad q\in\N,\quad 1\le j\le L.
+\end{aligned}
+\]
+The displacements need not agree across readings. The triggers
+are distinct. In $(x,x+2pL]$ the only point of $K$ is $y$. At most
+$b$ points of $K$ are outside the recorded pairs. This allows
+earlier rounds to remain in the prefix.
+
+\field{Two separate summaries.}
+Using ordered pairs, including the diagonal, let
+\[
+ C_f(t)=\#\{u,u'\in G:f(u)-f(u')=t\},
+ \qquad C_B(t)=\#\{v,v'\in B:v-v'=t\}.
+\]
+There is one joint inequality, using just those summaries,
+\begin{equation}\label{mixed}
+ \E=\sum_{t\in G} C_f(t)C_B(t)\le (p-1)b^2+pb.
+\end{equation}
+No position of an omitted frame is used in this inequality.
+
+\begin{theorem}\label{general}
+Let $L,m\ge1$, $W=2L-1\ge m+4$, $H=k+m$. Suppose the above
+data exist at each sufficiently large $k$, with~\eqref{mixed} and
+\begin{equation}\label{budget}
+ p\ge2H+2,\qquad p+2e+2mH<(m+1)b.
+\end{equation}
+Then the actual prefixes pass $\score_{W,m}$ on page~\pageref{test}
+and $D(A)$ has width $(m+1)L-1$.
+\end{theorem}
+
+\noindent In the quadratic experiment take $m=2$, $p\ge16k+40$,
+$b=(p-1)/2$ and $8e\le p$. These give~\eqref{budget}.
+The choice $f(u)=u^2$ gives~\eqref{mixed} with equality for every
+mask, as shown on page~\pageref{energy}.
+\sect{What the test reads}\label{test}
+For $t\ge0$ let $C_K(t)$ count the connected components of
+$\bigcup_{x\in K}[x,x+t]$. With integer phase $s$ and cell width
+$W$ put
+\[
+ x_i=C_K(s+iW)-C_K(s+(i+1)W),\qquad 0\le i<H.
+\]
+These are consecutive-gap counts. Indeed a component ends at
+the last mark of a cluster, extended by $t$. An end disappears
+precisely when its mark's next gap becomes at most the new radius.
+
+\field{The original test~\cite{flux}.}
+At each $0\le s<W$ set $\kappa=W+2m$, $a=\lceil\max_i x_i/
+\kappa\rceil$, $y_i=\min(x_i,a)$, $T=\sum y_i$, $E=\sum y_i^2$.
+The test $\score_{W,m}$ requires, at all sufficiently large $k$,
+\begin{equation}\label{single}
+ \kappa T^2>k(\kappa E+2mT).
+\end{equation}
+We use the normalization lemma of~\cite{flux}, proved there and
+imported in Lean. It suffices to find a cap $b$ with $x_i\le\kappa b$
+and, with $y_i,T,E$ now formed at $b$,
+\begin{equation}\label{free}
+ T^2>kE+2kmT.
+\end{equation}
+For the sharper width use only $s=0$, cell width $L$, and~\eqref{free}
+at some cap. No peak bound is needed on this grid.
+
+\begin{lemma}\label{transfer}
+On either grid put $\lost=\sum_i(b-x_i)_+^2$. For $k>0$ the bound
+$\lost+2mHb<mb^2$ implies~\eqref{free}.
+\end{lemma}
+\begin{proof}
+At cap $b$ we have $\lost=Hb^2-2bT+E$. Since $H=k+m$,
+\[
+ T^2-kE=(T-kb)^2+k(mb^2-\lost).
+\]
+The right hand side exceeds $2kmHb\ge2kmT$.
+\end{proof}
+\field{The point of the square.}
+A few cells can be completely empty. Surplus readings cannot
+cancel the shortfall of another cell. The next step bounds just
+one sum of squares without finding any of its small coordinates.
+\sect{From autocorrelations to the squared shortfall}\label{energy}
+Temporarily restore all missing frames. For analysis only, write
+\[
+ z_r=\#\{(u,v)\in G\times B:f(u)-v=r\}.
+\]
+The standard mixed additive energy identity~\cite{energyref} gives
+\[
+ \sum_r z_r=pb,\qquad \sum_r z_r^2=\E .
+\]
+In fact equality of the outputs of two frames is equivalent to
+$f(u)-f(u')=v-v'$. Summing first over this common difference
+gives~\eqref{mixed}'s left side, including multiplicities.
+Consequently
+\begin{equation}\label{var}
+ \sum_r (z_r-b)^2 = \E-pb^2 \le b(p-b).
+\end{equation}
+
+\field{Why the quadratic input works.}
+More generally assume $u\mapsto f(u+h)-f(u)$ is a permutation
+for every $h\ne0$, the usual planar-function condition~\cite{planar}.
+In the count of equal outputs, fix $h=u-u'$. For $h\ne0$ each
+of $b^2$ ordered pairs $(v,v')$ contributes exactly one solution.
+For $h=0$ there are $pb$ solutions. This proves equality in
+\eqref{mixed}. For the square on an odd prime field the map is
+$u\mapsto 2hu+h^2$. This calculation concerns the two input
+signals. It needs no estimate for a specified response time.
+
+\field{Dropping readings.}
+Let $z'_r$ count the retained frames of each label. Decreasing
+a nonnegative count by one raises its squared positive shortfall
+from $b$ by at most $2b$. Thus for \emph{any injection} $i\mapsto
+r_i$ of the $H$ indices into $G$,
+\begin{equation}\label{damage}
+ \sum_{i<H} (b-z'_{r_i})_+^2 \le b(p-b)+2be.
+\end{equation}
+This holds simultaneously for all choices of omitted frames.
+By~\eqref{budget}, the right side is strictly less than
+$mb^2-2mHb$. We have yet to transfer this inequality to the
+components of the actual prefix, including the earlier observations.
+\par\medskip
+\noindent Neither the energy identity nor planarity is new. We use
+them to obtain a test on the unlabelled set of integer marks.
+\sect{Passing the test and getting the width}\label{read}
+The clock rule places $y-x$ in $(L\res{f(u)-v},L\res{f(u)-v}+L]$.
+Indeed the tick index $\res{f(u)}+qp-\res v$ must lie in $[0,p)$
+because $0<y-x\le pL$. Also $x,y$ are consecutive. Different
+frames have different left endpoints.
+
+\field{All phases.}
+Fix $0\le s<W=2L-1$. Write $t_i=s+iW$ and $r_i=\lceil t_i/L\rceil$.
+The cell $(t_i,t_i+W]$ contains $(r_iL,(r_i+1)L]$ in full.
+These indices are distinct and below $p$, since $s+HW\le pL$.
+Each $x_i$ therefore dominates $z'_{r_i}$. This inclusion is a
+routing fact, allowing both counts to be zero. It gives the sum
+bound of Lemma~\ref{transfer} by~\eqref{damage}.
+
+The cell meets at most three length-$L$ cells. Each label occurs at
+most $p$ times, since for each $u$ at most one $v$ realizes it.
+A response cannot itself start a gap of length at most $pL$, by
+isolation. There are at most $b$ other left endpoints. Hence
+\[
+ x_i\le b+3p\le(W+2m)b
+\]
+by~\eqref{budget} and $W\ge m+4$. This proves~\eqref{single}
+at every phase.
+
+\field{The aligned grid.}
+With width $L$ and phase zero simply take $r_i=i$. Again
+\eqref{damage} gives~\eqref{free}. Any $m$ cells include one with
+more than $k$ gaps. Otherwise their clipped sum $u$ is at most $mk$,
+and Cauchy's inequality on the other $H-m=k$ entries gives
+\[
+ T^2=(T-u)^2+2Tu-u^2\le kE+2kmT.
+\]
+Fix a positive window $(a,a+(m+1)L-1]$. It contains $m$ entire
+aligned cells starting at index $\lceil a/L\rceil$. For all large $k$
+these cells are present. Some pair has left endpoint at least $k$.
+One distance in the finite window therefore recurs infinitely.
+The set is infinite, so zero recurs, and symmetry supplies negative
+windows. This proves Theorem~\ref{general}.
+\sect{An infinite experiment and sharpness}\label{construct}
+Take $J_0=0$ and choose a prime $p=p_k\ge16k+40+2J_k+3$.
+For $(u,v)$ put $i=\res u p+\res v$ and use origin
+\[
+ c_i=J_k+1+4pL+i(5pL+1),\qquad J_{k+1}=c_{p^2}.
+\]
+Thus $N_k=J_{k+1}$ is fixed independently of all readings. Retain
+any allowed frames in each round, using $f(u)=u^2$. The set $A$
+is the union of the recorded pairs. Each pair is inside
+$[c_i,c_i+2pL]$. The separation of origins gives the required
+isolation. All earlier points number at most $J_k+1\le(p-1)/2$.
+Later rounds start beyond $J_{k+1}$. This proves that the actual
+prefixes satisfy the quadratic hypotheses. No earlier prefix has
+to be erased, translated or selected again.
+
+\field{Hiding an entire cell.}
+Let $Q$ be the set of squares including zero. The nonzero squares
+have two roots each, so $|\Fp\setminus Q|=(p-1)/2$. For any fixed
+$r\ge0$, at every round choose
+\[
+ B=(\Fp\setminus Q)-r.
+\]
+There are no frames with $u^2-v=r$ modulo $p$. All these masks have
+identical autocorrelations by translation. The first clock's set of
+phases changes, but neither input summary changes. Distances
+between different frames tend to infinity as their indices grow,
+including across round boundaries. Thus the whole $r$th cell can
+be missing from $D(A)$ even if every frame is retained.
+
+\field{The lower bound.}
+Choose $r=1$, displacement $1$ on label zero and $L$ on the
+other labels. All within-frame distances are $1$ or at least $3L$.
+There is no recurring distance in $[2,3L)$. This interval contains
+$3L-2$ integers. Theorem~\ref{general} gives the matching upper bound,
+proving Theorem~\ref{main}. For $L=47$ the sharp width is $140$.
+It is the width for this class of records, with no assertion that
+each member attains the worst case.
+\sect{The shorter proof and its exact hypothesis}\label{signal}
+The component inequality is useful for all-phase certification.
+There is a shorter path to the sharp width. It uses only a global
+collision estimate and works under less restrictive hypotheses.
+
+\begin{theorem}\label{direct}
+Fix $L,m\ge1$. Suppose that for every $n$ we can take $p\ge n$,
+$p\ge1$, $f,B,S$ as on page~\pageref{input} and
+\begin{equation}\label{sig}
+      (p-m)_+\E< |S|^2 .
+\end{equation}
+For each $a\in S$, require only a trigger $x\ge n$ and response
+$y$ in $A$ satisfying the clock rule on page~\pageref{input}.
+Then $D(A)$ has width $(m+1)L-1$.
+\end{theorem}
+\noindent Here $t_+=\max(t,0)$. Marks can be reused. Other points
+of $A$ are unrestricted. No primality, planarity, isolation or
+prefix assumption is made.
+
+\begin{proof}
+Write $V$ for the set of occupied labels. With the notation of
+page~\pageref{energy}, Cauchy's inequality gives
+\[
+ |S|^2=\Big(\sum_{r\in V}z'_r\Big)^2
+ \le |V|\sum_{r\in V}(z'_r)^2
+ \le |V|\E .
+\]
+Thus $|V|>p-m$. Any fixed $m$ label indices are in range for
+all large $n$, so one of them supplies a pair with $x\ge n$.
+The window argument on page~\pageref{read} finishes the proof.
+\end{proof}
+
+\field{How this applies to Theorem~\ref{general}.}
+Take $k\ge n$ large and discard the triggers below $n$.
+Distinctness discards at most $n$, so the new loss $e'$ satisfies
+$p+2e'<(m+1)b$ by~\eqref{budget}. The identity
+\[
+\begin{aligned}
+ &(pb-e')^2-(p-m)((p-1)b^2+pb)\\
+ &\qquad=pb((m+1)b-p-2e')+mb(p-b)+(e')^2>0
+\end{aligned}
+\]
+gives~\eqref{sig}. This argument starts from separate input summaries.
+It does not first bound the number of readings in any given
+cell or window. The two routes give different conclusions about
+what is certified on the actual prefix.
+\sect{A single vacancy count for arbitrary sets}\label{tally}
+One can fix all the observation sites \emph{before seeing $A$}.
+At a round with parameters $J,p$ use the array of origins on
+page~\pageref{construct}, without requiring $A$ to come from a
+record. At index $(u,v)$ inspect two boxes independently.
+\begin{itemize}
+\setlength{\itemsep}{2pt}
+\item A singleton at $x=c_i+\res v L$.
+\item The $L$ integers after the tick of $f(u)$ chosen in
+$[x,x+pL)$. This box is $(x+L\res{f(u)-v},x+L\res{f(u)-v}+L]$.
+\end{itemize}
+A box scores one vacancy if it contains no point of $A$.
+Sum the vacancies in the columns $v\in B$ to get $d$.
+The two totals can be collected separately. No paired observations
+or differences of elements of $A$ are required to score the array.
+
+\begin{corollary}\label{tallythm}
+Let $L,m\ge1$. If for arbitrarily large simultaneous $J,p$ there
+are $f,B$ with
+\[
+    (p-m)_+\E < (pb-d)_+^2 ,
+\]
+then $D(A)$ has width $(m+1)L-1$.
+\end{corollary}
+\begin{proof}
+At most $d$ indices lose a box. The remaining indices satisfy
+Theorem~\ref{direct} since their triggers exceed $J$.
+\end{proof}
+
+\begin{theorem}\label{columns}
+Fix $L\ge1$ and any schedule on page~\pageref{construct}.
+Use $f(u)=u^2$. Add up the smallest $(p-1)/2$ column totals.
+If this sum is at most $p/8$ in infinitely many rounds, $D(A)$
+has width $3L-1$. This bound is best possible. Any prescribed
+cell can be missed even with score zero in every round.
+\end{theorem}
+\begin{proof}
+Choose the columns attaining the minimum. Then $p+2d<3b$ as
+$p\ge 40$. Apply the identity on page~\pageref{signal} with
+$m=2$ and $e'=d$. For sharpness use the undeleted examples
+on page~\pageref{construct}. Their chosen columns have no vacancies.
+The separation and missing-cell arguments there work for all
+$L\ge1$.
+\end{proof}
+\sect{What the score cannot distinguish}\label{scope}
+\field{A seven-phase example.}
+Take $f(u)=u^2$ modulo seven. Before applying any threshold, look
+at the label counts in three complete rounds.
+\[
+\begin{array}{c|c|c}
+ B & C_B(0),\ldots,C_B(6)& z_0,\ldots,z_6 \\ \hline
+ \{3,5,6\}&3,1,1,1,1,1,1&0,3,3,4,3,4,4\\
+ \{2,4,5\}&3,1,1,1,1,1,1&4,0,3,3,4,3,4\\
+ \{1,3,4\}&3,1,1,1,1,1,1&4,4,0,3,3,4,3
+\end{array}
+\]
+This small calculation illustrates the loss of location information.
+The infinite construction uses larger primes.
+\field{What is not determined.}
+For each fixed $r$, the masks on page~\pageref{construct} make
+the count in that cell zero for all sufficiently late rounds.
+Thus even with no deletions there is no positive lower bound on
+an individual cell uniform over records with those same summaries.
+This is a statement about what data determine. It does not rule
+out other proofs using the full signals.
+
+\field{Many possible spectra.}
+For the same masks and no deletions let $g(i)$ be any choice in
+$\{1,\ldots,L\}$ for every $i\ge0$. Use displacement $g(i)$
+whenever the label is $i$. Then
+\[
+ D(A)\cap\mathbb N_{>0}=\{iL+g(i):i\ge0,\ i\ne r\}.
+\]
+Inclusion from left to right follows from separation and the missing
+cell. For the other direction, the energy bound above permits at
+most one missing label for $m=2$, already accounted for by $r$.
+Every other fixed label therefore occurs at arbitrarily late rounds.
+This identity is for the special readout just described. The
+displacements in Theorem~\ref{main} may vary even between frames
+of the same label. The theorem does not require the identity.
+
+\field{Equal recurring differences, opposite outcomes.}
+Take any undeleted record on page~\pageref{construct} and translate
+the whole set by one. Translation preserves $D(A)$. No trigger
+site remains occupied. In its own frame every shifted mark lies
+strictly after the trigger. Within a round distinct trigger sites
+are more than $4pL$ apart, and a shifted mark is within $pL+1$
+after its trigger. Previous rounds end by $J+1$ after translation.
+Thus even the best $b$ columns have at least $pb$ vacancies.
+The original record had score zero. Membership in this family
+cannot be decided from $D(A)$ alone.
+\sect{The exact tolerance of the quadratic test}\label{tolerance}
+For the quadratic array alone a more direct calculation is
+available. It improves the allowed number of vacancies. We give
+it separately so that the role of the global estimate is clear.
+
+\begin{proposition}\label{sharpvac}
+In Theorem~\ref{columns} the condition $d\le p/8$ can be
+relaxed to $d<b=(p-1)/2$ on infinitely many rounds.
+Allowing $d=b$ in every round fails, even for width $3L-1$.
+\end{proposition}
+\begin{proof}
+Fix distinct labels $r,s\in\Fp$ and put
+$a_v=\#\{u:u^2=v+r\}$, $b_v=\#\{u:u^2=v+s\}$.
+Both are at most two and both sum to $p$. Also
+$\sum_v a_v b_v=p-1$, by factoring the difference of two
+squares as a product equal to $r-s\ne0$. Thus
+\[
+  \sum_v(2-a_v)(2-b_v)=p-1 .
+\]
+Every summand is nonnegative. For any $b$ columns this gives
+\[
+ 4b-2\sum_{v\in B}(a_v+b_v)
+ \le\sum_{v\in B}(2-a_v)(2-b_v)\le p-1=2b .
+\]
+At least $b$ indices have one of the two labels. Fewer than $b$
+vacancies cannot spoil them all. The window argument on
+page~\pageref{read} applies with $m=2$ along the successful rounds.
+
+To attain the minimum put $U=\{v:a_v<2,\ b_v<2\}$ and
+$V=\{v:a_v b_v=0\}$. Then $U\subseteq V$, since a single root
+occurs only for zero. We have $|V|\ge b$. The two sets defining
+$U$ are distinct translates of a set of size $b+1$. A nonzero
+translation generates the prime cyclic group, so $|U|\le b$.
+Choose $U\subseteq B\subseteq V$ of size $b$. Both inequalities
+above become equalities.
+
+Use $r=1,s=2$ in each round. In the chosen columns leave just
+the triggers of these $b$ indices vacant, keeping their responses.
+Fill every other frame there as on page~\pageref{construct}, with
+displacement one for label zero and $L$ otherwise. Leave other
+columns empty. Their cost is $2p$ each, so the minimum total is
+exactly $b$. The only within-frame gaps are one or at least $4L$.
+Between frames the gaps tend to infinity. Hence $D(A)$ misses
+$[2,4L)$, proving the claim.
+\end{proof}
+\sect{Comparison and verification}\label{compare}
+\field{A sparse subfamily.}
+The explicit spacing on page~\pageref{construct} gives at most two
+marks per late interval of any fixed length. In particular the
+upper Banach density is zero. Indeed for any fixed $M$, split a long
+interval into pieces of length $M$, bounding the early exceptional
+marks by a constant and all remaining pieces by two. Then let $M$
+grow. Any hypothesis requiring three marks on a fixed late scale
+fails here.
+
+There are examples with no Bohr patch in $D(A)$. Take $L=47$ and
+an irrational $\alpha\in[1/500,1/499]$. The finite circle calculation
+in~\cite[Section 8]{flux} gives a choice in each cell with
+$\{\alpha(iL+g(i))^2\}\in (7/16,9/16)$. Use these displacements
+on page~\pageref{scope}. For any finite rotation $n\mapsto n\theta$
+and any nonempty relatively open part of its orbit closure, there
+are positive integers visiting that part with $\{\alpha n^2\}$ outside
+the closed arc. Indeed the joint orbit is equidistributed on the
+product of the rotation closure and the circle. Characters with a
+nonzero quadratic coefficient have mean zero by Weyl~\cite{weyl},
+and the remaining characters give rotation averages. This proves
+the assertion. These examples therefore also miss any test
+requiring a Bohr neighbourhood in the recurring differences.
+
+\field{Scope of the formal verification.}
+In \file{Pulse.lean}, \file{Scan.score} proves the all-phase result,
+\file{Scan.aligned} and \file{Aligned.width} give the sharper conclusion,
+and \file{Scan.application} gives the common schedule, the missing
+cell and optimality. The construction is an actual subset of $\N$.
+The link to the sufficient condition in~\cite{flux} is
+\file{Scan.meets}. The input summaries are \file{autocorr} and
+\file{mixed}. The declarations are checked again against expanded
+statements in \file{PulseAudit.lean}. The shorter proof is
+\file{Signal.width} with \file{Scanned.toSignal}.
+The occupancy tests are \file{Tally.width} and \file{column\_law}.
+The spectrum and translation comparison on page~\pageref{scope},
+Proposition~\ref{sharpvac}, the density computation and the Bohr
+comparison are written arguments.
+
+\field{Attribution.}
+Javi Lopez coordinated the work with support from Magnific.
+Astra (OpenAI Codex) developed the mathematical argument, manuscript,
+formal proofs and checks. The review~\cite{review} motivated the
+separate-input condition.
+\newpage
+\begingroup\small\linespread{1.04}\selectfont
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question
+and two-progression variant.
+\bibitem{flux} J.~Lopez with Astra,
+\github{flux/FLUX.pdf}{Component losses and recurring differences},
+revision \texttt{9f96d468}, 2 January 2027. See also
+\github{flux/Score.lean}{the normalization lemma and the fixed test}.
+\bibitem{review} Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/submission/xkqkny}{review of xkqkny},
+2 January 2027, especially the direct argument for edited records.
+\bibitem{energyref} I.~D.~Shkredov,
+\href{https://arxiv.org/abs/1705.09703}{Some remarks on the asymmetric
+sum--product phenomenon}, arXiv:1705.09703, p.~5, common additive energy.
+\bibitem{planar} M.~Zieve,
+\href{https://arxiv.org/abs/1301.5004}{Planar functions and perfect nonlinear
+monomials over finite fields}, arXiv:1301.5004.
+\bibitem{weyl} H.~Weyl,
+\href{https://doi.org/10.1007/BF01475864}{\"Uber die Gleichverteilung von Zahlen mod.\ Eins},
+Math.\ Ann.\ 77 (1916), 313--352.
+\end{thebibliography}
+\barline
+\noindent This manuscript is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}

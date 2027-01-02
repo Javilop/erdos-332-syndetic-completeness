@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**2 January 2027 · Two clocks and recurring differences** · [Paper](pulse/PULSE.pdf) · [Sharp column theorem in Lean](pulse/Pulse.lean#L1587) · [Arbitrary sets](pulse/Pulse.lean#L1530) · [Review map](pulse/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/pulse.yml)
+
+Count empty boxes at predetermined sites. One scalar per round gives a sufficient condition with optimal width 3L − 1. A whole prescribed cell can be missing at score zero. Page 8 gives the test for arbitrary sets and page 10 the exact tolerance for the quadratic array. The general collision estimate also certifies the component test below on an explicit sparse family. The intended scope of the open question remains for review.
+
 **2 January 2027 · Component losses and recurring differences** · [Paper](flux/FLUX.pdf) · [One inequality in Lean](flux/Score.lean#L155) · [Application](flux/Score.lean#L272) · [Compact family](flux/Obstruction.lean#L196) · [Review map](flux/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/flux.yml)
 
 One inequality on a prescribed prefix per stage gives a sufficient condition for arbitrary sets. A single schedule works almost surely on the undelayed shrinking-target family for each divergent cube series. The same test tolerates insertions and deletions at a sharp cost for the general carriers. It certifies width 94 throughout a compact deletion family on which no countable cover by relatively closed sets can specify a common positive return on each piece. Pages 14–15 give a written construction of two samples with the same recurring differences and opposite test outcomes. Proposed for assessment under [sx98i4](https://erdosproblemaday.com/submission/sx98i4).
