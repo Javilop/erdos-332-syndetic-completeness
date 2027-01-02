@@ -347,8 +347,8 @@ record. At index $(u,v)$ inspect two boxes independently.
 \begin{itemize}
 \setlength{\itemsep}{2pt}
 \item A singleton at $x=c_i+\res v L$.
-\item The $L$ integers after the tick of $f(u)$ chosen in
-$[x,x+pL)$. This box is $(x+L\res{f(u)-v},x+L\res{f(u)-v}+L]$.
+\item Let $t=x+L\res{f(u)-v}\in[x,x+pL)$. The box is
+$(t,t+L]\subseteq(x,x+pL]$. It includes $x+pL$ for label $p-1$.
 \end{itemize}
 A box scores one vacancy if it contains no point of $A$.
 Sum the vacancies in the columns $v\in B$ to get $d$.
