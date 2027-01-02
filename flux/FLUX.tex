@@ -495,11 +495,26 @@ $K\ge0$, the best uniform almost-sure width is
 \]
 \end{theorem}
 \begin{proof}
-The upper bound is~\eqref{arb}. For sharpness take all $q_i$
-divisible by $L$ and the carrier $L\N$. The entire sample lies
-in $L\N$. With $h=\lfloor K/16\rfloor$ remove the distances
-$L,2L,\ldots,hL$ as above. The first possible positive distance
-is now $(h+1)L$. Apply the definition of width at $z=1$.
+The upper bound is~\eqref{arb}. When every $q_j$ is divisible
+by $L$, the carrier $L\N$ suffices for sharpness. This is the case
+formalized in \file{optimal\_series}.
+
+For any clock fixed on page~\pageref{models}, use the carrier suggested
+by the \href{https://erdosproblemaday.com/submission/xkqkny}{EPAD reviewer}.
+For all sufficiently large $j$, the intervals
+$[q_j-jL,q_j+jL]$ are positive and pairwise disjoint by cubic growth.
+Inside each interval keep exactly the sites in $q_j+L\Z$.
+Keep every site outside their union. Both endpoints are kept, so every
+$L$ consecutive sites meet the carrier. For each fixed $d>0$, almost
+surely any sufficiently late pair at distance $d$ has one endpoint
+$q_j\in P$ and the other in $Q_{\ord}$ by the spacing argument on
+page~\pageref{balance}. Since $jL\ge d$ eventually, the latter endpoint
+lies in that same interval, forcing $L\mid d$.
+
+Now put $h=\lfloor K/16\rfloor$. Delete the larger endpoints at
+distances $L,2L,\ldots,hL$ as above, at cost at most $16h\le K$.
+No positive distance below $(h+1)L$ recurs. Apply the definition of
+width at $z=1$.
 \end{proof}
 
 \noindent This lower construction concerns the general class. For
