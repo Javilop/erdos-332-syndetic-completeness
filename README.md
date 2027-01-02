@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**2 January 2027 · Hamming profiles of consecutive gaps** · [Paper](profiles/PROFILES.pdf) · [Classification](profiles/Profiles.lean#L921) · [Exact width thresholds](profiles/Profiles.lean#L1030) · [One-row boundary](profiles/Profiles.lean#L1118) · [Review map](profiles/README.md) · [Public replay](.github/workflows/profiles.yml)
+
+When every two different rows of the chronological short-gap table agree once, the row counts alone decide exactly when bounded gaps are forced for all realizations. At low growth the same distances allow both extremes, only zero or all integers. The global agreement test also applies to arbitrary sets. The scope of the answer remains a question of mathematical judgment.
+
 **2 January 2027 · Two clocks and recurring differences** · [Paper](pulse/PULSE.pdf) · [Sharp column theorem in Lean](pulse/Pulse.lean#L1587) · [Arbitrary sets](pulse/Pulse.lean#L1530) · [Review map](pulse/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/pulse.yml)
 
 Count empty boxes at predetermined sites. One scalar per round gives a sufficient condition with optimal width 3L − 1. A whole prescribed cell can be missing at score zero. Page 8 gives the test for arbitrary sets and page 10 the exact tolerance for the quadratic array. The general collision estimate also certifies the component test below on an explicit sparse family. The intended scope of the open question remains for review.

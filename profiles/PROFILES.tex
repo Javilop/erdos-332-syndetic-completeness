@@ -1,0 +1,447 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Hamming profiles of consecutive gaps},pdfauthor={Javi Lopez},pdfsubject={Sharp thresholds for Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Hamming profiles of consecutive gaps}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{D(A)}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\newcommand{\github}[2]{\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/abcb6ec318fc59622b5ffca83ce2597badb93c1b/#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\WW}{\operatorname{width}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\KK}{\mathbb F_q}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ag}{\operatorname{agr}}
+\newcommand{\oo}{\mathcal O}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Hamming profiles of consecutive gaps\par}
+\vspace{5pt}
+{\large What can the distances between rows tell us?}\par
+\vspace{6pt}
+Javi Lopez \quad $\cdot$ \quad 2 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+\barline
+For $A\subseteq\N=\{0,1,\ldots\}$ let $D(A)$ consist of the integers
+that occur infinitely often as $a-b$ with $a,b\in A$. Say $D(A)$
+has width $w$ if it meets every $[z,z+w)$ with $z\in\Z$.
+Erd\H{o}s and Graham ask for sufficient conditions on $A$ for a
+finite width to exist~\cite{eg,fc}.
+
+\field{Read the short gaps.}
+Fix an integer $L\ge1$. At each positive integer scale $p$ take the consecutive gaps of
+the points of $A$ in
+\[
+ I_p=[Lp^5,L(p+1)^5).
+\]
+Discard gaps longer than $pL$. Round each remaining length $g$
+to the symbol $\lfloor(g-1)/L\rfloor$. Write the stream in
+chronological order in rows of $p$ symbols. Use the scale only if
+the rows fit exactly, with no leftovers. There is no choice of pairs.
+
+\begin{theorem}\label{intro}
+Suppose that at infinitely many scales $p$ the table has more
+than $(p-1)(p-2)/2$ rows and each pair of distinct rows agrees
+in at most one position. Then $D(A)$ has width $3L-1$.
+\end{theorem}
+
+\noindent This holds even with just the corresponding bound on
+the \emph{average} number of agreements. It is sharp in two senses.
+For $p=2^h+1$, $h\ge1$, prescribe exactly one more row than the
+threshold at every such $p$. Even with exactly one agreement per
+pair, some set needs width $3L-1$. At the threshold itself some
+set needs at least $4L-1$.
+
+\field{A full converse for these data.}
+For a prescribed row count and one agreement per pair, there
+is a precise growth condition for the data to force bounded gaps.
+When it fails, identical distance matrices can give $D(A)=\{0\}$
+or $D(A)=\Z$. See Theorem~\ref{rate}. The general sufficient
+condition and these converses have Lean proofs.
+
+\field{A small instance.}
+At $p=5$ the threshold is six rows. A seventh row suffices
+even if all six old rows miss two specified symbols.
+Page~\pageref{stress} gives the actual rows. Only two new
+entries need touch that two-symbol target. This pattern persists
+at arbitrarily large scales.
+
+\sect{One global number}\label{one}
+For an $n$ by $p$ table $w$ let $\ag(i,j)$ be the number of columns
+on which rows $i$ and $j$ agree. Include ordered pairs and the
+diagonal. Put
+\[
+ \C=\sum_{i,j=1}^n \ag(i,j).
+\]
+The condition uses a single number for the entire table. It cannot
+tell which symbols are missing. Indeed a different permutation of
+the alphabet in each column preserves even the entire matrix
+$(\ag(i,j))$.
+
+\begin{theorem}\label{main}
+Fix $L,m\ge1$. If at arbitrarily large scales
+\begin{equation}\label{test}
+           (p-m)\C < p n^2 ,
+\end{equation}
+then $D(A)$ has width $(m+1)L-1$.
+\end{theorem}
+\begin{proof}
+Use $p>m$. Write $z_{cr}$ for the number of copies of symbol $r$
+in column $c$. Double counting gives $\C=\sum_{c,r}z_{cr}^2$.
+If any $m$ symbols are absent from the whole table, every column
+has at most $p-m$ occupied symbols. Cauchy's inequality gives
+$n^2\le(p-m)\sum_r z_{cr}^2$ in each column. Summing contradicts
+\eqref{test}.
+
+Write $W=(m+1)L-1$. Every interval of integers $(a,a+W]$ with
+$a\ge0$ contains $m$ whole cells $(rL,(r+1)L]$, beginning with
+$r=\lceil a/L\rceil$. For all sufficiently large successful $p$
+their labels are in range. One occurs. Thus one of the finitely
+many lengths in the interval occurs at arbitrarily late positions
+and belongs to $D(A)$. Symmetry and $0\in D(A)$ finish the proof.
+\end{proof}
+
+\noindent The count is the classical Plotkin argument~\cite{plotkin}.
+It is the global collision step. The family on page~\pageref{rates}
+supplies the input to this step through distances alone.
+If the off-diagonal total is at most $n(n-1)$, then
+$\C\le n(n+p-1)$. For $n>0$ the inequality
+\[
+                 (p-m)(p-1)<mn
+\]
+suffices for~\eqref{test}. This proves Theorem~\ref{intro}.
+
+\field{Computing the input.}
+The agreement total takes one pass through the stream with a
+dictionary of counts indexed by column and symbol. On seeing a
+symbol with previous count $v$, add $2v+1$. Only this one total
+is used in~\eqref{test}. The extraction and test at a fixed scale
+are finite. No claim is made that the infinite sequence of tests
+is decidable from a finite prefix.
+
+\sect{What the distances force}\label{rates}
+Write $\PP=\{2^h+1:h\ge1\}$. Prescribe integers
+$0\le N_p\le(p-1)^2$ for $p\in\PP$ and put $N_p=0$ elsewhere.
+A set \emph{realizes} the data at resolution $L$ if each scale with
+$N_p>0$ gives precisely $N_p$ full rows, and every two different
+rows agree exactly once. A zero prescribes no condition. The
+Hamming distances in a nonempty table are all $p-1$ off the diagonal.
+
+\begin{theorem}\label{rate}
+Every such prescription is realizable. For fixed $L\ge1$ the following
+are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item Every realizing set has bounded gaps in its recurring differences.
+\item $\displaystyle\limsup_{p\to\infty}N_p/(p-1)^2>0$.
+\end{enumerate}
+If the second assertion fails, some realization has $D(A)\subseteq\{0\}$.
+If infinitely many scales are prescribed and $L=1$, both $\{0\}$
+and $\Z$ occur as $D(A)$ for these very same data in this case.
+\end{theorem}
+
+\begin{theorem}\label{level}
+For each power of two $m\ge1$, every realizing set has width
+$(m+1)L-1$ if and only if
+\begin{equation}\label{leveltest}
+             m N_p>(p-m)(p-1)
+       \quad\text{for infinitely many }p .
+\end{equation}
+A single realizing set witnesses all failures of~\eqref{leveltest}.
+For each failing $m$ its recurring differences miss
+$[2,(m+2)L)$.
+\end{theorem}
+
+\noindent Both guarantees concern \emph{every} realization.
+An individual set can do better. The two positive directions
+follow immediately from Theorem~\ref{main}. For Theorem~\ref{rate},
+choose $C\in\N$ with $C N_p\ge(p-1)^2$ on an infinite subsequence
+and use $m=C+1$. The constructions below prove the converses.
+
+\field{Why fix the intervals?}
+The test can be run with one choice of $L,m$ and read sequentially.
+The exponent five leaves enough room to realize all the extremal
+tables with widely separated pairs. The forward proof only needs
+windows whose left endpoints go to infinity.
+\sect{The finite extremizers}\label{arcs}
+Let $q=2^h$, $h\ge1$, and $p=q+1$. Fix a power of two $m\le q$
+and put $d=q/m$. The greatest number of rows with exactly one
+agreement per pair that can omit $m$ symbols is
+\begin{equation}\label{rows}
+                  T_m=(p-m)d=p(d-1)+1.
+\end{equation}
+The upper bound is the finite part of the proof on
+page~\pageref{one}. For attainment we use the classical connection
+between resolvable designs and equidistant codes~\cite{sz} and
+Denniston's maximal arcs~\cite{den}. We include the details.
+
+Choose $a\in\KK$ outside the image of $t\mapsto t^2+t$.
+Such $a$ exists since $0$ and $1$ have the same image. Then
+\[
+  Q(x,y)=x^2+xy+ay^2
+\]
+vanishes only at the origin. Take any additive subgroup $H$ of
+order $d$ and let $P=\{(x,y): Q(x,y)\in H\}$.
+On each line through zero, $s\mapsto Q(su)=s^2Q(u)$ is a bijection
+for any nonzero direction $u$. Each of the $p$ lines contributes
+$d-1$ nonzero points. Thus $|P|=T_m$.
+
+Any line through $z\in P$ contains at least $d$ points of $P$.
+Indeed $s\mapsto Q(z+su)-Q(z)$ is additive in characteristic two.
+Its composite with the quotient by $H$ has image of size at most
+$q/d$, so its kernel has size at least $d$. Counting on all $p$
+lines through $z$ shows that each contains exactly $d$ points.
+
+\field{From points to rows.}
+Index the columns by $t\in\KK$ and $\infty$. The word for $(x,y)$
+has entries $y-tx$ and $x$, respectively. Two distinct points
+agree in exactly one coordinate. Each coordinate has $T_m/d=p-m$
+values on $P$. Relabel them injectively in each column using the
+same allowed alphabet of $p-m$ symbols. Taking any subset of rows
+realizes every smaller size with the same omissions.
+
+\noindent In particular $m=1$ allows all $q^2$ rows, so none of the
+size prescriptions on page~\pageref{rates} is vacuous.
+
+\sect{Realizing the tables on the integers}\label{placement}
+Index rows $i$ and columns $c$ from zero. Write $r=w_{ic}$.
+Put two marks in the interval $I_p$ for each entry, at
+\begin{equation}\label{marks}
+ x=Lp^5+3pL(ip+c),\qquad y=x+rL+j,\qquad 1\le j\le L.
+\end{equation}
+Choose $j$ separately for each entry. There are at most $p^3$
+entries. Since $(p+1)^5-p^5> 3p^4+2p$, even the last pair
+has more than $pL$ to spare. The separation between successive
+pairs in the same round is at least $2pL$. Use no other marks.
+
+The retained gaps in $I_p$ give precisely the chosen table.
+Every positive member of $D(A)$ comes from inside pairs at
+arbitrarily large scales, since distances across pairs tend to
+infinity. This proves realizability and prevents sums of
+neighbouring gaps from filling in the missing cells.
+
+\field{Proof of the simultaneous assertion of Theorem~\ref{level}.}
+At each prescribed scale let $a_p$ be the largest power of two
+$m\le p-1$ satisfying $m N_p\le(p-m)(p-1)$. The choice $1$
+is always available. Construct the table on page~\pageref{arcs}
+with possible symbols
+\[
+            0,\ a_p+1,\ a_p+2,\ \ldots,\ p-1 .
+\]
+Use displacement $1$ for zero and $L$ for every other symbol
+in~\eqref{marks}. If~\eqref{leveltest} fails for a fixed $m$,
+then $a_p\ge m$ at all large prescribed scales. Each late
+within-pair gap is either $1$ or at least $(m+2)L$.
+Thus $D(A)$ misses $[2,(m+2)L)$ for each such $m$, proving the
+converse. If only finitely many scales are prescribed, use the
+finite realization given by the same construction.
+
+\field{The threshold in Theorem~\ref{intro}.}
+At $N_p=T_2$ use the obstruction for $m=2$. At $N_p=T_2+1$ the
+upper bound is $3L-1$. The obstruction for $m=1$ leaves
+$[2,3L)$ empty, so this width cannot be decreased.
+
+\sect{The converse for bounded gaps}\label{converse}
+Suppose the ratio $N_p/(p-1)^2$ tends to zero. At each prescribed
+scale use $a_p$ from page~\pageref{placement}. For each fixed power
+of two $m$ we have eventually
+\[
+           mN_p \le (p-1)^2/2 \le (p-m)(p-1).
+\]
+Thus $a_p\to\infty$ along prescribed scales, if there are infinitely
+many. This time omit the \emph{initial} $a_p$ symbols, including zero.
+The permitted alphabet is $\{a_p,\ldots,p-1\}$. Every within-pair
+gap in~\eqref{marks} exceeds $a_p L$, so no positive difference
+recurs. By symmetry the only possible recurring difference is zero.
+An infinite realization always has zero. This proves the difficult
+direction of Theorem~\ref{rate}.
+
+\field{The opposite spectrum.}
+Take $L=1$ and infinitely many prescribed scales. Keep the same
+size and the same distance matrix. In each column $c$ separately
+permute its alphabet so that the first entry becomes $c$.
+Equation~\eqref{marks} puts all gaps $1,\ldots,p$ into the first
+row. Thus every integer occurs infinitely often as a difference.
+This works for any growth of the row count.
+
+\field{The test also loses information.}
+For clarity, even membership in the sufficient condition of
+Theorem~\ref{main} cannot be inferred from $D(A)$. Take full
+$q^2$-row tables with the above permutations and $L=1$.
+This set passes for $m=2$ and has $D(A)=\Z$. The set $\N$ has
+the same $D$ but fails for every $L,m$. It has only the symbol
+zero, so $\C=pn^2$ on any nonempty full table.
+
+\field{Keeping only the raw totals fails.}
+Even $N_p=(p-1)^2$ rows at every prescribed scale in $\PP$ cannot
+guarantee a single positive recurring difference if the agreement
+condition is dropped. Keep all the left endpoints in~\eqref{marks}
+but make every symbol $p-1$ with $j=L$. The retained gaps
+are then $pL$, and all other gaps tend to infinity as well.
+The row counts and the total numbers of marks do not change.
+
+\field{Sparsity.}
+The separated examples have upper Banach density zero. After
+a finite prefix the pairs are separated from one another by at
+least any chosen $R$. Every interval of length $H$ then contains
+at most $2(1+H/R)$ late points. Let $H$ and then $R$ tend to
+infinity. This argument also rules out any fixed pattern of
+three distinct marks recurring arbitrarily far out.
+\sect{How little a local count can see}\label{stress}
+The following refinement concerns the integer $T_m+1$.
+It is a written supplement to the formalized threshold.
+Assume $2\le m\le q$ is a power of two. At $T_m$ rows omit
+symbols $1,\ldots,m$ by the construction on page~\pageref{arcs}.
+Add \emph{one} point of the affine plane outside $P$.
+
+Through this point exactly $T_m/d=p-m$ directions meet $P$,
+since the nonempty intersections partition $P$ into groups of
+size $d$. In each such column the new row uses a symbol already
+present. In the remaining $m$ columns give the new entry the
+single symbol $m$. The old entries have not changed. The
+enlarged table still has exactly one agreement per pair.
+
+\begin{proposition}\label{rare}
+The least total number of entries in any prescribed $m$ symbols
+in a $(T_m+1)$-row table with at most one agreement per pair
+is $m$. All of them can lie in the new row, have the same symbol
+and occupy any chosen $m$ columns.
+\end{proposition}
+\begin{proof}
+The construction gives attainment after permuting the columns
+and symbol names. To prove minimality let $z$ count the entries
+in the prescribed symbols. For each of the $p(p-m)$ other
+column-symbol frequencies $v$, integrality gives
+$v^2\ge(2d+1)v-d(d+1)$. For the chosen frequencies use
+$v^2\ge v$. Hence, with $n=T_m+1$,
+\[
+ n(n+p-1)\ \ge\ \C
+ \ \ge\ (2d+1)pn-p(p-m)d(d+1)-2dz.
+\]
+Substitution of $T_m=(p-m)d$ and $md=p-1$ gives $z\ge m$.
+\end{proof}
+
+\noindent With $m=2$, any $p-2$ columns chosen in advance can
+therefore miss the whole two-cell target, even on a passing scale.
+No specified single symbol has a positive uniform lower bound.
+This does not preclude other proofs. The actual input to
+Theorem~\ref{main} is global, and the bound above is a
+\emph{consequence} of the same collision calculation.
+
+\field{A check at $q=4$.}
+Read each string from left to right as a row. These six old rows
+and one extra row exhibit the transition at $m=2$.
+\[
+\begin{array}{c|ccc}
+ &\multicolumn{3}{c}{\text{rows}}\\\hline
+\text{old}&00000&34430&03443\\
+          &44303&30344&43034\\
+\text{extra}&&{\color{teal}\mathbf 2}33{\color{teal}\mathbf 2}0&
+\end{array}
+\]
+Every pair agrees once. The old total is $60$ and $3\cdot60=5\cdot6^2$.
+The new total is $77$ and $3\cdot77<5\cdot7^2$.
+Only the two coloured entries belong to $\{1,2\}$.
+
+\sect{Scope, verification and credit}\label{audit}
+The question asks for sufficient conditions. Theorem~\ref{main}
+works on arbitrary sets. Theorems~\ref{rate} and~\ref{level}
+classify exactly what the prescribed numerical data force across
+all their realizations. They leave room for individual sets outside
+the sufficient condition to have bounded gaps.
+
+\field{How this relates to earlier work.}
+In the earlier clock test~\cite{pulse}, two input autocorrelations
+control a global second moment. For the special quadratic array
+of that paper, a direct estimate in a pair of cells is also
+available. Here the measured quantities are distances between
+rows of the actual chronological gap stream. One can supply
+only the row count in the equidistant class. The measurement
+never specifies which interval to hit or which differences recur.
+
+The global implication is short because it is a Plotkin bound.
+Neither the coding bound nor the finite geometry is claimed as
+new. The point of both is the sharp passage between the finite
+distance data and the infinite set of recurring differences.
+The examples explain exactly when those data stop being sufficient.
+Whether this answers the scope intended by Erd\H{o}s and Graham
+requires human judgement.
+
+\field{Lean proof map.}
+In \file{Profiles.lean}, \file{Read} requires all retained gaps
+in order. \file{Pass.wide} gives the signed width and
+\file{erdos\_332} the requested implication.
+\file{exact\_threshold} proves the finite extremum including
+the arc construction. \file{Layout.read} and \file{Layout.late\_pair}
+handle the integer realization. \file{classification} uses the
+integer form $(p-1)^2\le C N_p$ infinitely often.
+\file{sharp\_rate}, \file{one\_row}, \file{extremes} and
+\file{all\_nat} give the quantitative converse, the one-row
+threshold, the two spectra at low growth and the failure on
+$\N$. Proposition~\ref{rare} and the density remarks are written
+proofs. The separate progression variant in~\cite{fc} is outside
+this note.
+
+\field{Credit.}
+Javi Lopez coordinated the work, with computational support
+from Magnific. Astra (OpenAI Codex) developed the mathematical
+argument, Lean proofs, checks and manuscript. The question
+about preliminary window counts arose from the EPAD review
+of~\cite{flux}.
+\newpage
+\begingroup\small\linespread{1.04}\selectfont
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question
+and two-progression variant.
+\bibitem{plotkin} V.~Guruswami,
+\href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes4.pdf}{Introduction to Coding Theory, Notes 4}, Carnegie Mellon University,
+Spring 2010, Section 2, especially Exercise 1 for the many-symbol bound.
+\bibitem{sz} N.~V.~Semakov and V.~A.~Zinov'ev,
+\href{https://www.mathnet.ru/eng/ppi1845}{Equidistant $q$-ary codes
+with maximal distance and resolvable balanced incomplete block designs},
+Problems of Information Transmission 4 (1968), no.~2, 1--7.
+\bibitem{den} R.~H.~F.~Denniston,
+\href{https://www.sciencedirect.com/science/article/pii/S0021980069800955}
+{Some maximal arcs in finite projective planes},
+Journal of Combinatorial Theory 6 (1969), 317--319.
+\bibitem{pulse} J.~Lopez with Astra,
+\github{pulse/PULSE.pdf}{Two clocks and recurring differences},
+revision \texttt{abcb6ec3}, 2 January 2027, especially pp.~7--10.
+\bibitem{flux} J.~Lopez with Astra,
+\github{flux/FLUX.pdf}{Component losses and recurring differences},
+2 January 2027. See also
+\href{https://erdosproblemaday.com/submission/xkqkny}{the review of xkqkny}
+on the use of per-window counts.
+\end{thebibliography}
+\endgroup
+\end{document}
