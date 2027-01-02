@@ -1,0 +1,454 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Recurring differences on a common curve},pdfauthor={Javi Lopez},pdfsubject={Two samplings and Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Recurring differences on a common curve}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{D(A)}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\newcommand{\github}[2]{\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/d82a4f455040abf99d20940ba8a1193a91f263d8/#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\newcommand{\T}{\mathcal T}
+\newcommand{\up}[1]{\lceil #1\rceil}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Recurring differences on a common curve\par}
+\vspace{5pt}
+{\large A rationality test for two sparse sequences}\par
+\vspace{6pt}
+Javi Lopez \quad $\cdot$ \quad 2 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+\barline
+\noindent For $A\subseteq\N=\{0,1,\dots\}$ let $D(A)$ consist of the integers
+that occur infinitely often as $a-b$ with $a,b\in A$. Write \emph{width $W$}
+if every $W$ consecutive integers meet $D(A)$. Erd\H{o}s and Graham
+\cite{eg,fc} ask for sufficient conditions on $A$ for some finite width.
+
+\field{A sufficient condition.}
+Sample one function on two arithmetic progressions of times
+\[
+  \T=\Z\cup(\beta+\alpha\Z),\qquad \alpha>0,\quad\beta\in\R .
+\]
+Let $F$ be twice differentiable on the positive half-line, with
+\[
+             F'(t)\longrightarrow+\infty,\qquad F''(t)\longrightarrow0.
+\]
+Fix a positive integer $B$. Suppose that for every sufficiently large
+$t\in\T$ there is an element of $A$ in $[F(t),F(t)+B]$.
+Each observation concerns just one sampled value. The choices can be arbitrary.
+
+\begin{theorem}\label{curve}
+If $\alpha$ is irrational, $D(A)$ has width $2B$. For the converse,
+if every sufficiently large member of $A$ also comes from these late
+samples, bounded gaps hold if and only if $\alpha$ is irrational.
+\end{theorem}
+
+\noindent In the converse, for each cutoff $u$ the intervals with $t\ge u$
+must cover a tail of $A$. Extra points are unrestricted in the implication.
+
+\begin{corollary}\label{ps}
+For $1<c<2$ let
+\[
+  A=\{\up{t^c}:t\in\Z\cup(\beta+\alpha\Z),\ t\ge1\}.
+\]
+For every phase $\beta$, irrational $\alpha$ gives width two. Rational
+$\alpha$ gives unbounded gaps.
+\end{corollary}
+
+\noindent For example, take $c=3/2$, $\beta=1/3$. Replacing slope $7/5$
+by $\sqrt 2$ changes the answer. Both sets have zero upper Banach density.
+
+\field{Proof map.}
+Pages 2--3 prove the criterion through a finite fit that makes sense for
+arbitrary sets. Page 4 gives applications. Pages 5--7 compare older tests and
+show $2B$ is optimal. The main implication, converse and power classification
+are formalized in Lean. The comparisons and sharpness are written proofs.
+\sect{A finite fit}\label{fit}
+Fix $B$. For every integer $H\ge 1$ and cutoff $N$ ask for a fit as follows.
+Choose $t\in\R$, $\alpha>0$, $v\ge H$ and a reduced fraction $p/q$ with
+\[
+           q\ge 32v,\qquad |\alpha-p/q|<1/q^2 .
+\]
+On $I=[t-1,t+q\alpha+1]$ choose a function $F$ with
+\begin{equation}\label{sec}
+ H\big|F(x)-F(y)-v(x-y)\big|\le v|x-y|\qquad(x,y\in I).
+\end{equation}
+Require $[F(x),F(x)+B]$ to contain a member of $A$ at least $N$ at
+\[
+ x\in I\cap\Z \qquad\text{and at}\qquad x=t+j\alpha,\quad 0\le j<q,\ j\in\Z .
+\]
+All data may change with $H,N$. Only the heights at the indicated times
+matter. Check \eqref{sec} on neighbours in the merged list, use linear
+interpolation and extend at slope $v$. Integer $H$ suffice by rounding up.
+
+\begin{lemma}\label{net}
+For any real $u$, some $0\le j<q$ and $k\in\Z$ satisfy
+$|k-(u+j\alpha)|<2/q$.
+\end{lemma}
+\begin{proof}
+Choose $j$ with $jp\equiv-\lfloor qu\rfloor\bmod q$, then
+$k=(jp+\lfloor qu\rfloor)/q$. Replacing $u$ by $\lfloor qu\rfloor/q$
+and $\alpha$ by $p/q$ costs less than $1/q$ each.
+\end{proof}
+
+\begin{theorem}\label{fit-width}
+The fit condition implies width $2B$.
+\end{theorem}
+\begin{proof}
+For a real $d$ take $H\ge 8(|d|+1)$. Apply Lemma~\ref{net} at
+$u=t+d/v$. With $y=t+j\alpha$ we have
+\[
+       |v(k-y)-d|<2v/q\le1/16 .
+\]
+Thus $v|k-y|<|d|+1$, giving $|k-y|<1$ and $k\in I$.
+By \eqref{sec}, $|F(k)-F(y)-v(k-y)|<1/8$.
+Selecting the two marks gives $a,b\in A$ at least $N$ with
+$|a-b-d|<B+1/2$.
+For $d=z+B-1/2$, $z\in\Z$, this says $z\le a-b<z+2B$.
+Let $N$ grow. One of these $2B$ integers must occur infinitely often.
+\end{proof}
+\sect{Why a whole class passes}\label{class}
+We verify the fit without fixing a target difference. Its speed $v$ will be
+chosen first, and the curve will supply an interval of the required length.
+
+\begin{lemma}\label{speed}
+Under the derivative assumptions on page 1, for any $H\ge 1$, $L>0$
+and $U$, every sufficiently large $v$ admits $x\ge U$ such that
+\eqref{sec} holds on $[x,x+Lv]$.
+\end{lemma}
+\begin{proof}
+Choose $a\ge\max(1,U)$ so $|F''|\le 1/(HL)$ from $a$ onwards.
+For $v\ge\max(1,F'(a))$, continuity of $F'$ and its growth give
+$x\ge a$ with $F'(x)=v$. On $[x,x+Lv]$ the mean value theorem gives
+$|F'-v|\le v/H$. Apply it again to obtain \eqref{sec}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{curve}]
+Suppose first that $\alpha$ is irrational. Given $H,N$, take $U$
+large enough that the samples are covered beyond $U$ and $F\ge N$ there.
+By Dirichlet approximation, reduced $p/q$ with
+$|\alpha-p/q|<1/q^2$ exist at unbounded denominators.
+Choose one large enough to use Lemma~\ref{speed} with
+\[
+           L=32(2\alpha+3),\qquad v=q/32\ge H .
+\]
+Let $t$ be the first time in $\beta+\alpha\Z$ at least $x+1$.
+Then $t\le x+1+\alpha$ and
+\[
+            [t-1,t+q\alpha+1]\subseteq[x,x+Lv].
+\]
+Both lists in the fit are sampled times. This proves the condition of
+Theorem~\ref{fit-width} at every cutoff.
+
+For rational $\alpha=p/q$, $q\T$ lies in the union of two translates
+of $\Z$. There is a positive lower bound on the separation of distinct
+times. As $F'$ tends to infinity, outputs from distinct late times become
+arbitrarily far apart, even allowing the error $B$. If late samples account
+for a tail of $A$, each fixed recurring difference must therefore come
+from the same time and have absolute value at most $B$. This rules out
+bounded gaps.
+\end{proof}
+
+\field{Corollary~\ref{ps}.}
+For $F(t)=t^c$, the derivatives are $ct^{c-1}$ and $c(c-1)t^{c-2}$.
+The hypotheses hold exactly in the stated range for $c>1$.
+The ceiling lies in the required interval for $B=1$. The converse applies
+because a bounded interval of times contains finitely many samples.
+Each time has just one output, so the rational case gives $D(A)=\{0\}$.
+\sect{Reach and limitations}\label{examples}
+
+\field{Reading the fit from $A$.}
+At fixed $H,N$, a successful fit has finite evidence. Enumerate the
+fraction, the integer times in $I$, the order of the sampled times
+(including ties), and one mark from $A$ for each time.
+For each such choice the remaining feasibility problem is linear.
+Replace $t,\alpha$ by the variables $vt,v\alpha$, keeping $v$ as a variable.
+In these coordinates all time positions are affine. For consecutive
+scaled times $u_1,u_2$ with heights $y_1,y_2$ require
+\[
+  (1-1/H)(u_2-u_1)\le y_2-y_1\le (1+1/H)(u_2-u_1).
+\]
+Use strict inequalities to exclude the two outside integer neighbours
+from $I$. The approximation and membership bounds are linear too.
+For integer $H$ rational data suffice. At fixed $B$ the successful
+sets form a $G_\delta$ in the membership bits. The conclusion with
+unspecified width has greater Borel complexity \cite{alt}. The
+condition allowing $B$ to vary need not enjoy that simplification.
+
+\field{Independent errors.}
+Replace $\up{t^c}$ by any integer in $[t^c,t^c+B]$ at each time.
+The same irrationality decision holds. Each choice can depend on all
+the other choices. In particular for every $k\ge1$ the scaled set
+$kA$ from Corollary~\ref{ps} fits with $B=k$ on the irrational side,
+using $F(t)=kt^c$. Its recurring differences lie in $k\Z$, so no
+fixed width works for all passing sets.
+
+\field{Sparsity.}
+Any fixed-length interval sufficiently far out meets each sampled
+branch in at most one time, since $F'\to\infty$ and each time grid
+has fixed step. With one output per time this gives at most two points.
+Allowing all possible outputs gives at most $2(B+1)$.
+Partitioning a long interval into pieces of any fixed length, with a
+bounded initial exception, gives zero upper Banach density for the
+two-branch sets.
+
+\field{Why the curvature matters.}
+At $c=2,\alpha=\sqrt2,\beta=0$ the two branches are squares and
+twice squares. Each branch alone has diverging gaps. Any nonzero
+recurring difference must be a signed value of $m^2-2n^2$. Primes
+$p\equiv3\bmod 8$ can occur in such a value only to even exponent.
+Choose different such primes $p_i$ for $1\le i\le h$ and solve
+$M+i\equiv p_i\bmod p_i^2$ simultaneously. This gives holes of
+every length, as in the earlier quadratic obstruction \cite{rays}.
+\sect{Beyond the two-progression criterion}\label{obst}
+
+\begin{proposition}\label{no-ap}
+Fix $4/3<c<2$, $k\ge1$ integral, $\alpha>0$ and $\beta\in\R$.
+Let $S=kA$ for the sets of Corollary~\ref{ps}.
+For fixed $C\ge0$, $\delta>0$, no progression of sufficiently large
+step $d$ and length at least $\delta d$ stays within $C$ of $S$.
+\end{proposition}
+\begin{proof}
+Suppose such progressions exist with $d\to\infty$.
+Restrict to a segment $T+id$ ($0\le i\le\eta d$) with
+$T\gg d^2$ and $\eta>0$ fixed. This is possible by dropping an initial
+portion since the first term is at least $-C$.
+Put $r=1/c\in(1/2,3/4)$, $g(u)=(u/k)^r$.
+For each index choose a time $t_i\in\T$ with
+\[
+           |t_i-g(T+id)|\le C_0 T^{r-1}.
+\]
+Indeed $kt_i^c$ differs from $T+id$ by at most $C+k$.
+Colour $i$ by its grid. Of the first three indices two have the same
+colour, with distinct times for large $d$. Thus
+$\min(1,\alpha)\ll dT^{r-1}$, so $T\ll d^{1/(1-r)}=o(d^4)$.
+
+Fix a large constant $K$. Put $\ell=\up{K\sqrt T/d}$, $w=\ell d$.
+Then $4\ell\le\eta d$ eventually and $K\sqrt T\le w\ll_K\sqrt T$.
+Among $0,\ell,\ldots,4\ell$ choose three with the same colour, say
+$i\ell,j\ell,h\ell$, $i<j<h$. Write
+\[
+ E=(h-i)t_{j\ell}-(h-j)t_{i\ell}-(j-i)t_{h\ell}.
+\]
+This belongs to $\Z$ or $\alpha\Z$. Replacing times by the values of
+$g$ changes it by at most $8C_0T^{r-1}$. By the second divided
+difference formula the resulting value equals
+\[
+     \tfrac12(h-i)(h-j)(j-i)w^2\,(-g''(\xi)),\quad T\le\xi\le T+4w .
+\]
+Here $-g''(\xi)\asymp T^{r-2}$ uniformly since $\xi/T\to1$.
+Choose $K$ so the main term exceeds the error. Then
+$0<E\ll_K T^{r-1}\to0$, a contradiction.
+\end{proof}
+\noindent Both alternatives of the Formal Conjectures variant \cite{fc}
+force hull overlap $\gg gpq$ at infinitely many blocks. In the circular
+case $H$ residues covering $q$ sites require gap bound $\ge q/H$.
+Thus the progression of smaller step $d=g\min(p,q)$ has length
+$\gg\max(p,q)\gg d$ for fixed $g$. Proposition~\ref{no-ap} excludes it.
+\sect{Sharpness with the same two time grids}\label{sharp}
+Fix $1<c<2$, $\alpha>0$ irrational, $\beta$ arbitrary and an integer
+$B\ge1$. We construct a smooth bounded perturbation of $F_0(t)=t^c$
+on the positive half-line and one choice per sampled time with
+\[
+                          D(A)=2B\Z.
+\]
+Use times $t\ge1$ throughout. A possible double membership in the grids
+affects at most one time.
+
+\field{Where choices interact.}
+Call an integer $n$ close if some $y\in\beta+\alpha\Z$ satisfies
+$|y-n|\le n^{-(c-1)/2}$. Late close pairs are disjoint.
+Moreover the distances between distinct close integers tend to infinity.
+Otherwise some fixed nonzero integer difference would be the limit of
+a bounded sequence of multiples of $\alpha$, which is impossible.
+Whenever two distinct late times have outputs a bounded distance apart
+under any bounded changes to $F_0$, they must eventually form such
+a pair. The two grids separately have diverging output gaps, and
+$|n^c-y^c|=O(1)$ gives $y/n\to1$ and $|y-n|=O(n^{1-c})$.
+
+\field{Making both outputs divisible.}
+For each close pair choose $0\le b_n<2B$ such that both
+$n^c+b_n$ and $y^c+b_n$ modulo $2B$ belong to the closed arc
+$[-B,0]$. Any two points on a circle lie in a common semicircle.
+At each late close $n$ put a smooth bump of height $b_n$, constant
+on $[n-1,n+1]$, with disjoint supports and radii $R_n\to\infty$.
+For instance use a fixed smooth cutoff supported on $[-1,1]$ and
+equal to one on $[-1/2,1/2]$, scaled to a third of the distance
+to the nearest other close integer, capped at $n/3$.
+The sum of bumps has bounded size and derivatives tending to zero
+by the bounds $O_B(1/R_n)$ and $O_B(1/R_n^2)$.
+
+Add this sum to $F_0$ to get $F$. For each late close pair take
+multiples of $2B$ in the two allowed intervals. Elsewhere take
+$\up{F(t)}$. Every recurring difference belongs to $2B\Z$ by the
+close-pair observation. Theorem~\ref{fit-width} and page 3 force every
+multiple, since a block of $2B$ integers contains exactly one.
+Thus the bound in Theorem~\ref{curve} is best possible.
+
+\field{Same curve, different spectrum.}
+For $B\ge2$ take all allowed integers instead. They contain
+$C=\{\up{F(t)}:t\in\T,\ t\ge1\}$ and $C+1$. As $D(C)$ has width
+two, $D(C)\cup(D(C)+1)=\Z$. Thus even these same sampling data
+need not determine the individual recurring differences.
+\sect{One example against several earlier tests}
+Take the explicit set
+\[
+ S = \{3\up{t^{3/2}}: t\in \Z\cup(1/3+\sqrt2\,\Z),\ t\ge1\}.
+\]
+It passes the fit with $B=3$, giving width six. Multiples of three are
+the only possible differences, so the least width is three or six.
+Page 5 excludes the two-progression test of \cite{fc}.
+Page 4 excludes positive upper Banach density. The following comparisons
+use exactly the tests in the cited versions.
+
+\field{Two lists \cite{interlock}.}
+For a fixed budget $C\ge1$ work so late that an interval of span $10C$
+contains at most two marks. In either list, a join is allowed if the gap
+is at most $C$ plus the shortest current span on the other list.
+While each has a singleton, joins have gap at most $C$ and can only
+form pairs. Once one side has no singleton, its pairs of span at most
+$C$ cannot grow while the other side has a singleton. Joins on the other
+side can only form pairs of span at most $2C$. If both sides have only
+pairs, no further join can occur, as it would put at least three marks
+in span at most $7C$.
+
+Thus every completed list has span at most $2C$. Suppose a move increases
+reach from $r\le 2C$. Its conditions are
+\[
+    \min X\le\max Y+r,\qquad \max X>\min Y+r .
+\]
+Together the lists lie in span at most $6C$, hence use at most two marks.
+Two singleton lists cannot increase reach. Any other successful move
+uses a pair, so the new reach $\max X-\min Y$ is at most $2C$.
+The test fails at every budget.
+
+\field{Two quadratic columns \cite{rays}.}
+Their test implies width two. The interval $[1,2]$ already excludes it.
+
+\field{The quadratic vacancy test \cite{pulse}.}
+Its trigger positions, up to a common shift, are
+$(up+v)(5pL+1)+vL$ for $0\le u,v<p$.
+For primes $p>3$, if $5pL+1$ is nonzero modulo three, at most
+$\up{p/3}$ triggers per column can belong to $S$.
+Otherwise $L$ is nonzero modulo three and at most $\up{p/3}$
+columns can have any trigger in $S$. Neither case permits
+$(p-1)/2$ columns with at most $p/8$ vacancies altogether for large $p$.
+This comparison concerns the specific test on page 8 of \cite{pulse}.
+\sect{Scope, formal statements and prior work}
+The data in Theorem~\ref{curve} are the derivatives of a common curve,
+the sampling steps and a bound on the error at each individual observation.
+Even with arbitrary errors in the stated range, the rationality decision
+for the two branches is unchanged. The proof of the fit never counts
+pairs of observed points in a prescribed cell of differences.
+It is the combination of coprimality with control of all short secants
+that transfers time coverage to recurring differences.
+
+\field{Related work.}
+The net lemma is the elementary rational-grid argument for rotations.
+The large denominators used on page 3 are classical. For related
+normalized approximations see Dhanda and Haynes \cite{dh}.
+The test of Howe, Huffman, Kohlmeyer and Kruer \cite{huff}, formalized
+by Leung \cite{leung,fc}, allows bounded errors on two straight progressions.
+Page 5 excludes that test. Yu's result \cite{yu} concerns density of
+cross-differences and has different hypotheses.
+Glasscock and Saito \cite{glass,saito} study equations $y=ax+b$ inside
+one Piatetski--Shapiro sequence. Our result concerns differences between
+two sampled sequences, arbitrary horizontal phase, and robustness under
+independent vertical errors. We make no priority claim for the classical
+approximation results or for all individual examples.
+
+The earlier power construction \cite{powers} concerned integer exponents
+at least three. In \cite{rays} a mechanism for quadratic sequences uses
+exceptionally small homogeneous approximation errors.
+Here every irrational step works below the quadratic exponent, including
+badly approximable steps, at all phases. Section~\ref{obst} shows why
+the change of variable makes a substantive difference for $4/3<c<2$.
+
+\field{Formal scope.}
+In \file{Curves.lean}, \file{erdos\_332} uses the fit condition for
+the main signature in \cite{fc}, with the two conclusion definitions
+copied from that file. See \file{curved\_fit}, \file{curved\_width},
+\file{curved\_iff}, \file{shifted\_powers}, \file{shifted\_width\_two},
+\file{scaled\_fit} and \file{no\_fixed\_width}.
+The rational obstruction formalized in Lean bounds all positive recurring
+differences by $B$. The sharper singleton observation for plain ceilings,
+the linear feasibility description, comparisons, sparsity, endpoint
+example and optimality construction are written arguments.
+Whether the criterion answers the general question is a matter of
+mathematical assessment.
+
+\field{Credit.}
+Javi Lopez coordinated the work with computational support from Magnific.
+Astra (OpenAI Codex) developed the mathematical argument, formal proofs,
+checks and manuscript. The question about a natural family arose from
+the \href{https://erdosproblemaday.com/submission/599dns}{EPAD review}
+of \cite{pulse}.
+\newpage
+\begingroup\small\linespread{1.04}\selectfont
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question
+and two-progression variant.
+\bibitem{glass} D.~Glasscock,
+\href{https://arxiv.org/abs/1511.04274}{Solutions to certain linear equations in Piatetski--Shapiro sequences},
+Acta Arithmetica 177 (2017), 39--52.
+\bibitem{saito} K.~Saito,
+\href{https://arxiv.org/abs/2011.05069}{Linear equations with two variables in Piatetski--Shapiro sequences},
+Acta Arithmetica 202 (2022), 161--171.
+\bibitem{alt} J.~Lopez with Astra,
+\href{https://github.com/Javilop/erdos-332-syndetic-completeness/tree/a0f4047b7fef3976de205362b9b085ea607e6676}{Recurring differences and sparse sets},
+formal complexity result and
+\href{https://erdosproblemaday.com/submission/fpe3zm}{review record}, 2026.
+\bibitem{powers} J.~Lopez with Astra,
+\github{POWERS.pdf}{Recurring differences on two power branches}, 2026.
+\bibitem{rays} J.~Lopez with Astra,
+\github{rays/RAYS.pdf}{Two counts suffice for recurring differences},
+2 January 2027, especially the two quadratic branches.
+\bibitem{interlock} J.~Lopez with Astra,
+\github{interlock/INTERLOCK.pdf}{Two lists and recurring differences},
+2 January 2027.
+\bibitem{pulse} J.~Lopez with Astra,
+\github{pulse/PULSE.pdf}{Two clocks and recurring differences},
+revision \texttt{d82a4f45}, 2 January 2027.
+\bibitem{huff} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2611.00782v1}{Recurring differences from overlapping arithmetic progressions}, 2026.
+\bibitem{leung} M.~Leung,
+\href{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000060&version=1}
+{Erd\H{o}s Problem 332 Variant (Sufficient Progression Conditions for Syndetic D(A))},
+Palomar, 2026.
+\bibitem{yu} Y.~Yu,
+\href{https://aixiv.online/abs/2612.00804}{Erd\H{o}s Problem 332, progression cross-differences and Bohr sets}, 2026.
+\bibitem{dh} K.~Dhanda and A.~Haynes,
+\href{https://arxiv.org/abs/2310.00173}{Accumulation points of normalized approximations}, 2023.
+\end{thebibliography}
+\endgroup
+\end{document}

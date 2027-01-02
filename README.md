@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**2 January 2027 · Recurring differences on a common curve** · [Paper](curves/CURVES.pdf) · [Rationality classification](curves/Curves.lean#L529) · [Smooth criterion](curves/Curves.lean#L667) · [Review map](curves/README.md) · [Public replay](.github/workflows/curves.yml)
+
+Sample one curve at the integers and at an arithmetic progression with arbitrary phase. For the ceilings of powers of exponent strictly between one and two, the recurring differences have bounded gaps exactly when the relative step is irrational. The general sufficient condition allows arbitrary extra points and bounded errors. Its scope for the main question remains for mathematical review.
+
 **2 January 2027 · Hamming profiles of consecutive gaps** · [Paper](profiles/PROFILES.pdf) · [Classification](profiles/Profiles.lean#L921) · [Exact width thresholds](profiles/Profiles.lean#L1030) · [One-row boundary](profiles/Profiles.lean#L1118) · [Review map](profiles/README.md) · [Public replay](.github/workflows/profiles.yml)
 
 When every two different rows of the chronological short-gap table agree once, the row counts alone decide exactly when bounded gaps are forced for all realizations. At low growth the same distances allow both extremes, only zero or all integers. The global agreement test also applies to arbitrary sets. The scope of the answer remains a question of mathematical judgment.
