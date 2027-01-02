@@ -1,0 +1,642 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two lists and recurring differences},pdfauthor={Javi Lopez},pdfsubject={A geometric sufficient condition for Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Two lists and recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{D(A)}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\newcommand{\github}[2]{\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/0f729ca014cdef156ca6959aa55a19b0c50e2263/#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\linespread{1.085}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Two lists and recurring differences\par}
+\vspace{5pt}
+{\large A geometric sufficient condition for Erd\H{o}s problem 332\par}
+\vspace{6pt}
+Javi Lopez \quad $\cdot$ \quad 2 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+\barline
+\noindent Mark the elements of $A\subseteq\N=\{0,1,\ldots\}$ on a line.
+Erd\H{o}s and Graham~\cite{eg,fc} ask for conditions ensuring bounded
+gaps in
+\[
+  \D=\{d\in\Z:\#\{(x,y)\in A^2:x-y=d\}=\infty\}.
+\]
+We give a rule for joining neighbouring groups of marks. Its allowance on
+one list grows with the shortest group on a second list.
+
+\field{The rule.} Fix an integer $C\ge1$. Work in any tail of the marks,
+starting with reach $r=0$. Choose two finite nonempty increasing lists $X,Y$
+from this tail. They may share marks. Start each list in singleton groups.
+The span of a group is its last mark minus its first.
+\begin{quote}
+Join adjacent groups on either list when the jump between their nearest
+ends is at most $C$ plus the \emph{smallest} current group span on the
+other list.
+\end{quote}
+If both lists become single groups and $\min X\le\max Y+r$, raise $r$
+to $\max X-\min Y$ whenever this increases it. Repeat with fresh choices
+of lists. Write $G_C(A)$ if arbitrarily large reach is possible in every
+tail. Each run to a finite reach takes finitely many marks.
+
+\begin{theorem}\label{main}
+If $G_C(A)$ holds, every $[z,z+C)$ with $z\in\Z$ meets $\D$.
+Every set of positive upper Banach density satisfies $G_C$ for some $C$.
+\end{theorem}
+
+\noindent The rule admits $q\N$ at exactly $C\ge q$. For each passing set
+there is a failing set with \emph{identical} recurring differences, even
+allowing all budgets. For each even $C\ge2$ we also give a family of
+exact width $C$ with zero upper Banach density, no Bohr subset in $\D$
+and no long single block of the kind in~\cite{creadore}. Even the two
+lists in one step may be separated by much more than their combined spans.
+\barline
+\smallskip
+\noindent\small The first three sections prove the general result.
+Sections 4--10 construct the family and compare earlier criteria.
+The final section records the boundary of the formal verification.
+\normalsize
+
+\sect{Why a join works}
+For a list $U$ write $H(U)=[\min U,\max U]$. A part consists of any
+nonempty consecutive portion of a list. Its exterior jumps go to the
+neighbouring marks outside it. A missing neighbour costs infinity.
+
+\begin{lemma}\label{mesh}
+The lists coalesce precisely when for every pair of parts $P,Q$,
+except the two whole lists together, one has
+\[
+ \min\{\text{least exterior jump of }P-\spn Q,\,
+        \text{least exterior jump of }Q-\spn P\}\le C .
+\]
+Any order of legal joins works if any does. Upon coalescence, every
+integer window $[z,z+C)$ meeting $H(X)-H(Y)$ meets $X-Y$.
+\end{lemma}
+\begin{proof}
+In a successful run look at the first join across a boundary of $P$
+or $Q$. The other part is still a union of current groups, so its span
+is at least the shortest group span there. Conversely, if stuck, pick
+a shortest group on each side. Their exterior jumps violate the test.
+
+For the last assertion maintain the window conclusion for each pair
+of current groups. It holds for points. When merging across a jump $g$
+against a group of span $s$, the next hull difference starts $g-s$
+beyond the end of the preceding one, in increasing order. Since
+$g-s\le C$, at most $C-1$ integers lie strictly between. A window
+meeting the enlarged hull must meet one of the two old intervals.
+\end{proof}
+
+\begin{center}
+\includegraphics[width=.94\linewidth]{mergers.pdf}
+\end{center}
+\noindent With $C=2$, these joins extend reach $7$ to $21$.
+$X-Y=\{7,9,\ldots,21\}$. Neither list coalesces against a copy of
+itself. The jump of $4$ needs the pairs of span $2$, and the jump of
+$6$ then uses the span of $4$.
+
+\field{Proof of the first assertion of Theorem~\ref{main}.}
+For $z>0$ take the first step crossing from $r<z$ to reach at least $z$.
+The two hulls cover $z$ in their difference. In every tail the lemma
+gives a pair in $[z,z+C)$. One of its $C$ values must recur. Zero recurs
+by infinitude, and reflection of the integer windows handles the rest.
+\hfill$\square$
+
+\sect{Why positive upper Banach density suffices}
+This proof only uses joins of a two-point list against a singleton.
+It proves membership in the geometric class itself.
+
+Suppose that $G_C(A)$ fails for every $C$. At each $C$ some tail
+$A\cap[N,\infty)$ has a largest attainable reach $r$, since the
+attainable integers there are bounded and include zero.
+
+\field{The obstruction.}
+Take $x,y$ in this tail with $x+t=y+r$, $0\le t\le L$. There is
+no earlier mark $a$ in this tail satisfying
+\[
+                        L<y-a\le C .
+\]
+Indeed $X=\{x\}$ and $Y=\{a,y\}$ would coalesce. Their near ends satisfy
+$x\le y+r$ while $x-a=r-t+(y-a)>r$. This would increase the reach.
+
+\field{Expansion.}
+Fix an integer $k\ge1$. We claim that for every $m\ge0$ there is $L$
+such that every $H\ge L$ and every finite $S\subset A\cap[L,\infty)$ in
+an interval of $H$ integers with $H\le k|S|$ satisfy
+\begin{equation}\label{gain}
+                  2|S+\{0,\ldots,L\}|\ge m|S|.
+\end{equation}
+For $m=0$ take $L=0$. Given $L$ for $m$, choose $C=4k(L+1)$ and
+the corresponding $N,r$. Set $L'=\max(L,C,N,r)$. For a sample at
+this new threshold, the induction hypothesis applies with the old $L$.
+Of the new translate $S+r$, the marks already counted correspond to
+\[
+                 T=\{y\in S:y+r\in S+\{0,\ldots,L\}\}.
+\]
+The obstruction shows that no two elements of $T$ are at distance in
+$(L,C]$. The $4k$ translates $T+j(L+1)$, $0\le j<4k$, are disjoint.
+They lie in $H+C$ consecutive integers, so
+\[
+          4k|T|\le H+C\le 2H\le 2k|S|.
+\]
+At least $|S|/2$ new marks enter, proving~\eqref{gain} for $m+1$.
+
+\field{Conclusion.}
+Positive upper Banach density gives some $k$ and arbitrarily long
+intervals with at least $2H/k$ marks. Removing any fixed prefix still
+leaves $H/k$ for sufficiently large such $H$. Take $m=4k$ and $H>L$.
+The sum in~\eqref{gain} has at least $2H$ marks in at most $H+L$
+positions, a contradiction. This proves Theorem~\ref{main}.
+\hfill$\square$
+
+\sect{What the geometry distinguishes}
+\field{The single-list case.}
+Take $X=Y=E$. The test of Lemma~\ref{mesh} is equivalent to requiring
+each proper part of $E$ to have an exterior jump at most its own span
+plus $C$. For necessity take the same part twice. For sufficiency use
+the shorter part, choosing a proper one.
+
+This includes the bounded-allowance blocks of Creadore~\cite{creadore}.
+At a join his jump is at most the shorter child span plus $C$.
+A part meeting only some of the marks of a child inherits the
+bound inside that child. A proper
+part consisting of a whole child uses the joining jump. Induction
+from points proves the assertion. Arbitrarily long such blocks beyond
+each cutoff give $G_C$. The construction below will fail that block
+condition at every bounded allowance.
+
+For $q\ge1$ a finite segment of $q\N$ works at $C=q$, and
+$D(q\N)=q\Z$ forces this minimum. In particular $3\N$ passes with
+reach increments of arbitrary size and exact width three.
+
+\begin{theorem}\label{copy}
+For every $A$ passing at some budget there is $B$ with
+$D(B)=D(A)$ that fails at every budget.
+\end{theorem}
+\begin{proof}
+Use the isolated-pair realization of~\cite{review,creadore}.
+List the nonnegative elements of $D(A)$ with infinite repetitions
+as $d_j$, starting at $j=0$. Include zero, which recurs.
+Put $s_0=0$, $s_{j+1}=s_j+d_j+j+1$ and let $B$ consist of
+$s_j,s_j+d_j$. Only finitely many pairs crossing between groups have
+any given distance, so $D(B)=D(A)$.
+
+Fix $C$ and start a tail at $s_{2C}$. Consider the first step from
+$r\le C$ to reach greater than $C$. Its hull difference has lower
+end at most $C$ and upper end greater than $C$. The window $[1,1+C)$
+therefore gives two distinct marks at distance at most $C$. They belong
+to one isolated pair. Take in each list its part lying in that pair.
+Both parts are nonempty, of span at most $C$, and every exterior jump
+exceeds $2C$. Lemma~\ref{mesh} forces both lists to lie in the pair,
+which precludes the step.
+\end{proof}
+
+\noindent This also explains the limitation on two-point islands with
+all offsets repeated, raised in~\cite{review}. Such examples may have
+width one and fail this rule. The spectral test in~\cite{overlap}
+accepts all of them.
+
+\sect{A family with independently chosen spans}
+Fix $C\ge2$ and set
+\[
+ w_0=C,\qquad w_i=(C-1)2^i+2\quad(i\ge1),\qquad
+ e_i=2\max(0,i-1).
+\]
+Set $p_0=p_1=0$ and $p_{i+2}=p_i+w_i$. Direct substitution gives
+\begin{equation}\label{rec}
+   p_i+p_{i+1}+C=w_i+e_i,\qquad p_{i+1}\ge e_i+2e_{i-2},
+\end{equation}
+taking $e_j=0$ for negative indices. For the inequality check
+$i=0,1,2,3$ directly. For $i\ge4$ use
+$p_{i+1}\ge w_{i-1}\ge2^{i-1}+2\ge6i-14$.
+
+A row of order zero or one is a point. Make a row of order $i+2$ out
+of two arbitrary rows of order $i$, laid out from left to right with
+total span
+\[
+                    p_{i+2}+t,\qquad 0\le t\le e_i.
+\]
+Every integer choice is allowed separately at every node. The
+intervening jump is the parent span minus the two child spans. By
+\eqref{rec} it is between $C$ and $p_{i+1}+C$. Thus every indicated
+placement fits. Even the two children may have different spans.
+
+\begin{lemma}\label{rows}
+Any rows of orders $i$ and $i+1$ coalesce together at budget $C$.
+\end{lemma}
+\begin{proof}
+For order zero this is immediate. For $i\ge1$ the higher row has
+two children of order $i-1$. Use Lemma~\ref{mesh}. If a part of the
+higher row meets a child without containing it, apply induction to
+the intersection and the opposite part. A jump outside this intersection but inside that child
+leaves the original part. If the opposite part is proper, the same
+argument also works with a whole child. The remaining case is one
+whole child against the entire lower row, with the joining jump at
+most $p_i+C$.
+\end{proof}
+
+\field{Scheduling.}
+Choose any orders $i_j$ and openings $0=g_0<g_1<\cdots$ with
+\[
+                 g_{j+1}\le g_j+p_{i_j}+p_{i_j+1}.
+\]
+For each $j$, arbitrarily late in $A$, require a row of order $i_j$
+on the right and one of order $i_j+1$ on the left with nearest ends
+$g_j$ apart. At zero they share an end. Each step reaches at least
+$g_{j+1}$. These assumptions imply $G_C$, even with extra marks.
+
+\sect{Separated rows with exact width}
+We now specify a subfamily. Each prescribed type of pair will occur
+infinitely often, with its own internal choices on each visit. A packet
+means the union of the two rows on one visit, with no extra marks.
+For $n\ge1$ put
+\[
+ L_n=p_{2n}+p_{2n+1}=(C-1)4^n+4n-C,\quad
+ H_1=0,\quad H_{n+1}=H_n+4^n L_n-1 .
+\]
+Layer $n$ has $4^n$ types. They use right and left orders $2n,2n+1$
+and openings
+\begin{equation}\label{types}
+           g=H_n+jL_n,\qquad 0\le j<4^n .
+\end{equation}
+Read in layer order these are a schedule from Section~4. For example,
+at $C=2$ the openings start $0,6,12,18,23,45,67,\ldots$.
+In physical order the packets may occur in \emph{any} order visiting
+each type infinitely often.
+
+\field{Placement.}
+Write $P_m$ and $Q_m$ for the least and greatest marks of packet
+$m\ge1$ in physical order. Choose the initial positions large enough
+that
+\begin{equation}\label{place}
+ P_1\ge C^2,\qquad Q_m-P_m\le\sqrt{P_m},\qquad
+ P_{m+1}\ge (Q_m+2)^{m+12}.
+\end{equation}
+Each placement is possible after the shapes have been chosen. Let $A$
+be exactly the union of these packets.
+
+\begin{theorem}\label{thin}
+For every such $A$ the least admissible budget and the least width
+of $\D$ both equal $C$. Its upper Banach density is zero. For each
+fixed positive integer $b$,
+\begin{equation}\label{local}
+ \sup_{u\ge0}\#\{1\le d\le R:\exists x,y\in A\cap[u,u+R^b],
+                         \ x-y=d\}=o(R).
+\end{equation}
+For even $C$ one may additionally require all node surpluses $t$
+to be even. In that case $\D$ misses arbitrarily long runs of even
+integers and arbitrarily long runs of odd integers, counted at step two.
+\end{theorem}
+
+\noindent Section~4 gives the upper bound. Every positive distance is
+at least $C$, since $L_1=3C$, all nonzero openings are at least $L_1$,
+and all internal jumps and interpacket separations are at least $C$.
+The window starting at $1$ proves sharpness. We prove~\eqref{local}
+next and the assertion about parity in Section~8.
+
+\sect{Few short distances in every polynomial window}
+Put $\alpha=\log_4 3<1$. Over \emph{all} allowed rows of all orders, let
+$U(R)$ be the set of positive distances at most $R$ within a single row.
+We first show
+\begin{equation}\label{self}
+                   |U(R)|=O_C(R^\alpha\log^2(2R)).
+\end{equation}
+Take the lowest node containing both marks and let its children have
+order $i$. They are separated by a jump of at least
+$p_{i+1}+C-e_i-2e_{i-2}$, by~\eqref{rec}. For large $i$ this is
+at least a fixed positive multiple of $2^i$, since
+$p_{i+1}\ge w_{i-1}$. Hence $i\le\log_2 R+O_C(1)$.
+
+The origin of a right child, measured from its parent origin,
+is $w_i+t-t'$ where $t'$ is the surplus of the right child.
+This differs from $(C-1)2^i$ by $O(i+1)$. Left children contribute
+zero. Following both paths down from the common node now puts the
+distance within $O((i+1)^2)$ of
+\[
+         (C-1)\sum_{0\le h\le i,\ h\equiv i\ (2)} a_h2^h,
+              \qquad a_h\in\{-1,0,1\}.
+\]
+The two paths may use different choices at every level.
+Summing the bounds over $i$ and both parities gives
+\eqref{self}, since the number of sums at level $i$ is at most
+$3^{1+\lfloor i/2\rfloor}$. This estimate is uniform over the shape
+choices.
+
+\field{One packet.}
+Distances between its two rows lie between $g$ and $g+L_n+O(n)$.
+To contribute one at most $R$ requires $H_n\le R$.
+Since $H_n\asymp_C16^n$ for $n\ge2$ and $L_n\asymp_C4^n$, this adds
+only $O_C(\sqrt R)$ possibilities to~\eqref{self}.
+
+\field{Several packets.}
+In an interval of length $R^b$, all packets except the last one met
+have $Q_m\le R^{1/4}$ for sufficiently large $R$. Indeed
+$(Q_m+2)^{m+12}-Q_m\le R^b$ for each such packet. Use $m+12>5b$
+and absorb the finitely many earlier ones. A short distance crossing
+to the last packet forces its start to be at most $R+R^{1/4}$.
+Its span is then $O(\sqrt R)$ by~\eqref{place}, giving only
+$O(\sqrt R)$ additional distances. This proves~\eqref{local}.
+Taking differences from the first mark of each $R$-window bounds
+the mark count by $1+o(R)$, proving the density assertion.
+
+\sect{Geometric comparisons}
+Here are direct consequences of~\eqref{local}. All parameters of a
+competing test are fixed independently of the scale.
+
+\field{One list.}
+A block of span $s$ passing the one-list test at integer budget $K>0$
+has at least $\lfloor s/K\rfloor$ distinct positive distances by
+Lemma~\ref{mesh}. Equation~\eqref{local} at $b=1$ precludes such
+blocks of unbounded span. This applies to every bounded allowance
+in the block theorem of~\cite{creadore}.
+
+\field{Two progressions.}
+In the notation of the sufficient-condition variant in~\cite{fc},
+either alternative gives hull overlap at least $\eta gpq$ for
+some $\eta>0$ along a subsequence. In the first this is explicit.
+In the second the largest circular gap among at most $H$ points
+on the unit circle is at least $1/H$, and removing the residue shift
+costs at most $g$. Decrease $\eta$ as needed so $\eta\le1/2$.
+Here $g$ is fixed, $p,q$ are coprime and both tend to infinity.
+
+In a subinterval of length $\eta gpq$ of the common hull, take
+$\gg q$ consecutive terms of the progression of step $gp$ and
+$\gg p$ of step $gq$, taking at most $q$ and $p$ terms respectively.
+All cross differences are distinct, by coprimality. With bounded errors
+each realized signed difference accounts for only boundedly many of
+them. Taking absolute values still leaves $\gg pq$ distinct distances
+in an interval of length $O(gpq)$. This contradicts~\eqref{local}.
+See also~\cite{progression,yy}.
+
+\field{Finite digital tests.}
+For a successful single digit product with place value $P$,
+at least a constant times $P$ positive distances below $P$ occur
+in its difference set. Reduction modulo $P$ places all their residues
+in the differences of its prefix tile. Even allowing both signs, a translate of that tile therefore
+has a positive proportion of distinct short distances. This violates~\eqref{local} as $P\to\infty$. This excludes the sufficient
+tile-transfer test of~\cite{radix}.
+
+The moving grids of~\cite{unions} require full subtraction modulo
+each base after a place value at most $B$. Thus the differences of
+the two low tiles cover at least $P/B$ residues modulo $P$, by
+successively lifting one digit at a time. Both tiles are sampled
+inside one interval of length $P+O(1)$. Bounded errors have bounded
+multiplicity on these distinct residues. The unbounded values of
+$P$ required by that test contradict~\eqref{local}, even if all the
+bases and masks are reselected at each scale.
+
+\sect{Alternating parity and the spectral test}
+Take even $C$ and even surpluses in Theorem~\ref{thin}. Within
+each row all offsets are even. Moreover $L_n$ is even, so all openings
+in layer $n$ have parity $H_n\bmod2$, alternating with $n$.
+Consider the middle half $I_n$ of $[H_n,H_{n+1})$.
+
+Any fixed positive distance between different packets occurs only finitely
+often, by~\eqref{place}. In $I_n$ for large $n$, any recurring distance
+across the rows of a single packet must come from layer $n$. Indeed
+layer $m$ contributes such distances only in
+$[H_m,H_{m+1}+1+O(m)]$. Thus the opposite parity in $I_n$ contributes
+at most $|U(H_{n+1})|=o(|I_n|)$ recurring distances. On each of the two
+subsequences this forces arbitrarily long runs of missing integers at
+step two, completing Theorem~\ref{thin}. \hfill$\square$
+
+\begin{corollary}\label{fourier}
+For these sets $\D$ contains no nonempty Bohr set, even translated.
+They fail the spectral condition of~\cite{overlap} at every finite
+budget, and admit an infinite packing of translates modulo finite sets.
+\end{corollary}
+\begin{proof}
+A nonempty Bohr set meets at least one parity class in a syndetic
+subset of that class. Indeed, from any of its points take even
+returns to a sufficiently small neighbourhood of zero in the defining
+finite torus. These have bounded gaps by a finite subcover of the
+compact orbit closure. This contradicts the missing runs.
+
+For any finite complex measure $\sigma$ on $\R/\Z$, the means of
+$\widehat\sigma(2j)$ over consecutive $j$ tend uniformly in the
+starting index to $\sigma(\{0\})+\sigma(\{1/2\})$ as the length tends
+to infinity. For odd indices the limit is
+$\sigma(\{0\})-\sigma(\{1/2\})$. This follows
+by integrating the geometric sum, whose normalized modulus is bounded
+by one and tends to zero off $\{0,1/2\}$. If $\widehat\sigma$ vanishes
+off $\D$, both limits vanish. In particular $\sigma(\{0\})=0$.
+Lemma 7 of~\cite{overlap} requires a positive atom there.
+
+Finally choose even shifts successively. Take a run of missing even
+distances longer in span than all previous shifts together, and choose
+a new shift so that its distances to all the old ones lie in that run.
+The corresponding translates intersect pairwise in finite sets.
+\end{proof}
+
+\sect{Other tests and the role of the tail}
+\field{Simultaneous conclusions.}
+Here $\D\cap 2\Z$ has unbounded gaps. This rules out any condition
+that also holds for $2\N$ and implies syndeticity of the common
+recurring differences of any two passing sets. For example this applies
+to the approximation test in Theorem 7 of~\cite{af}. The extensible
+pattern hypothesis of~\cite{anon} would give property (R) there.
+Take the union of arbitrarily long integer intervals missing all even
+members of $\D$. This is a thick set. It cannot contain all the
+positive differences of an infinite set inside $\D$, since among
+three points two have the same parity.
+
+\field{The earlier TAIL test~\cite{tail}.}
+For large $R$, a scanner window $[u+R,u+(4R^2+2)^3)$ meets at most
+one packet by~\eqref{place}. In any one packet, uniformly over its
+size, the number of positive distances at most $H$ is $o(H)$ by
+Section~6. Thus for each fixed tolerance $m$ there is $B(m)$ so that
+some $m$ consecutive distances below $B(m)$ are absent. A strip
+in that test with tolerance $m$ cannot extend to length $B(m)$.
+Starting at tolerance one, the next tolerance is a fixed function of
+the first failure. Inductively each fixed number of rounds has bounded
+failure locations and tolerances, so cannot suffice as $R$ grows.
+
+\field{The concrete rows in RAYS~\cite{rays}.}
+Write $v(t)=b(t)+\lceil ut^2\rceil$ with $u\ge0$ and $b(t)$ one of
+$t,t^2,2^{qt}$, $q\ge1$ integral. On $T/2\le t\le T$ we have
+$v(T)\le5v(t)^2$. Also
+$v(t+1)-v(t)\ge v(t)/(2t)$.
+Indeed $b(t+1)-b(t)\ge b(t)/t$. If $ut<1$ the ceiling is at most
+$t$, and otherwise its increase is at least $2ut-1\ge ut$.
+All hits on this half of the column must lie in one packet by
+\eqref{place}. Since its span is at most $\sqrt{P_m}$ and
+$P_m\ge T/4$ if hit, there are at most
+$1+2T/\sqrt{P_m}=O(\sqrt T)$ hits. This contradicts the required
+vanishing fraction of misses as the height grows.
+
+\field{Quantifiers.}
+The last comparison concerns the displayed fixed rows only. Exact
+characterizations, including~\cite{creadore,af,orbit}, of course
+recognize all successful inputs. Our comparison with~\cite{creadore}
+concerns his geometric block condition.
+
+\sect{Finite evidence and scope}
+\field{A topological distinction.}
+Identify sets with their membership bits in $\{0,1\}^{\N}$. At fixed
+$C$, $G_C$ is an increasing, finite-edit-stable $G_\delta$ condition.
+For each $n$ ask for reach at least $n$ using marks at least $n$.
+A successful finite chain uses only finitely many positive bits.
+Each of these open tests is effectively enumerable. The intersection
+over $n$ is the stated condition. No fixed horizon for an unknown
+infinite input is asserted.
+
+\begin{proposition}\label{category}
+Even at width two, the separated family of Section~5 with even
+surpluses cannot be covered by countably many $F_\sigma$ sufficient
+conditions for syndeticity.
+\end{proposition}
+\begin{proof}
+Fix one placement with $C=2$. Independently retain or delete each
+whole packet according to a binary input. The map to sets is continuous
+since each mark lies in at most one packet. The inputs retaining
+infinitely many packets of each prescribed type form a countable
+intersection of dense open sets. They still obey~\eqref{place}
+after renumbering. Inputs retaining only finitely many packets are
+dense and yield finite sets. Thus the inverse image of any closed
+sufficient family has empty interior. The Baire category theorem
+proves the assertion.
+\end{proof}
+
+In particular the fixed lower-density test in~\cite{fixed} cannot
+cover all these sets, even though it covers the computably enumerable
+positive instances. The proposition concerns a whole family. It does
+not specify a computable exception to that test.
+
+\field{What is used.}
+The general condition inspects adjacent jumps, current spans and the
+relative placement of two lists. The placement rule allows separated
+pairs whose individual useful ranges are a vanishing fraction of their
+starting distance. In Section~5 their sum of spans is of order $4^n$
+at openings of order $16^n$. This is why a local search of any fixed
+polynomial length can see only a vanishing fraction of the short
+distances even though every interval of $C$ consecutive integers
+receives a recurring difference. Repetition in the construction is
+of orders and openings. The geometry inside each visit can change
+independently.
+
+\sect{Formal verification and context}
+\field{The precise input.}
+The proposed answer in \file{MeshAnswer.lean} is $\exists C\ge1,\ G_C(A)$.
+The predicate \file{Mesh} is the exterior-jump condition of
+Lemma~\ref{mesh}. The formal reach may also be decreased, since
+a step can record any smaller nonnegative extent. This leaves the
+unboundedness test unchanged. Replace each recorded value by the
+running maximum of all actual extents and skip steps that do not
+increase it. Every subsequent opening remains affordable.
+
+\field{A second proof of the finite lemma.}
+Lean uses a direct argument. If a window $[z,z+C)$ is missed,
+colour the marks of $X$ blue and those of $Y+z$ red. They are
+disjoint. A blue mark before a red one is separated by at least
+one, and a red mark before a blue one by at least $C$.
+The hull condition gives both orders somewhere.
+
+In each colour choose a run of smallest span in the ordered merge.
+Every exterior jump of that run crosses a whole run of the other
+colour. Hence it exceeds the other chosen span by at least $C+1$.
+At least one chosen run is proper. This violates \file{Mesh}.
+Formally, \file{Run} just requires that each jump to a mark outside the
+part crosses an opposite mark. A minimum-span such part is a single
+run, since one can trim at any internal crossing. See
+\file{MeshRun.lean} and \file{MeshFinite.lean}.
+
+\field{Boundary.}
+Lean proves Theorem~\ref{main}, Theorem~\ref{copy}, the single-list
+implication, the lattice calculation, the fixed-budget topology,
+Lemma~\ref{rows} and the scheduling and sharp-width theorems under
+the stated visit and spacing conditions. It also proves realizability of
+all schedules with $g_j=0$ or $g_j\ge C$ and that arbitrary allowed
+surpluses fit. The greedy interpretation, the comparison with Creadore,
+the particular layer schedule, the counting, parity, analytic and Baire
+arguments are written proofs. No numerical experiment is used as a
+proof oracle.
+
+\field{Context.}
+The finite lemma is related to gap comparisons for sums of Cantor
+sets~\cite{gap,hy} and to the one-list antecedent~\cite{creadore}.
+The new proposal combines the two-list rule, growth across separated
+lists, the density implication and the separated examples.
+We claim no priority for the general gap method.
+The role of this sufficient condition in the open-ended main
+question remains a matter for mathematical judgment~\cite{fc}.
+
+\newpage
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question
+and two-progression variant.
+\bibitem{review} Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/332}{working report on problem 332}
+and \href{https://erdosproblemaday.com/submission/sx98i4}{review of sx98i4},
+including the update on OVERLAP, January 2027.
+\bibitem{gap} A.~Yavicoli,
+\href{https://doi.org/10.3390/mca27060111}{A survey on Newhouse thickness,
+fractal intersections and patterns}, Math. Comput. Appl. 27 (2022), 111.
+\bibitem{hy} H.~Yu, \href{https://doi.org/10.1017/etds.2022.2}
+{Fractal projections with an application in number theory},
+Ergodic Theory Dynam. Systems 43 (2023), 1760--1784, \S3.3.
+\bibitem{creadore} S.~Creadore, \href{https://doi.org/10.5281/zenodo.25262788}
+{Packing translated tails and sharp bounds for recurring differences},
+December 2026. See the \href{https://github.com/Eldergenix/erdos-332/blob/main/paper/main.tex}
+{finite block condition and sharpness construction}.
+\bibitem{progression} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2611.00782v1}
+{Recurring differences from overlapping arithmetic progressions}, 2026.
+\bibitem{yy} Y.~Yu, \href{https://aixiv.online/abs/2612.00804}
+{Erd\H{o}s problem 332, progression cross-differences and Bohr sets}, 2026.
+\bibitem{af} F.~AfwAllah, \href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}
+{A Sidon packing criterion for recurrent differences}, 2026.
+\bibitem{anon} Anonymous, \href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion
+theorem for sparse sets}, v1, 25 December 2026.
+\bibitem{radix} J.~Lopez with Astra,
+\github{radix/RADIX.pdf}{Two circles for integer Cantor sets}, 2027.
+\bibitem{unions} J.~Lopez with Astra,
+\github{unions/UNIONS.pdf}{When digital differences recur}, Theorem 4, 2027.
+\bibitem{tail} J.~Lopez with Astra,
+\github{tail/TAIL.pdf}{A density threshold for recurring differences}, 2027.
+\bibitem{orbit} J.~Lopez with Astra,
+\github{orbit/ORBIT.pdf}{Periodic models for recurring differences}, 2027.
+\bibitem{fixed} J.~Lopez with Astra,
+\github{fixed/FIXED.pdf}{A fixed density test for recurring differences}, 2026.
+\bibitem{rays} J.~Lopez with Astra,
+\github{rays/RAYS.pdf}{Two counts suffice for recurring differences}, 2027.
+\bibitem{overlap} J.~Lopez with Astra,
+\github{overlap/OVERLAP.pdf}{A spectral test for recurring differences}, 2027.
+\end{thebibliography}
+\barline
+\noindent Javi Lopez coordinated this work with support from Magnific.
+Mathematical development, proofs, writing and code by Astra (OpenAI Codex).
+The manuscript is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}

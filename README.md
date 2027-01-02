@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**2 January 2027 · Two lists and recurring differences** · [Paper](interlock/INTERLOCK.pdf) · [Lean answer](interlock/MeshAnswer.lean) · [Expanded targets](interlock/MeshAudit.lean) · [Review map](interlock/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/interlock.yml)
+
+A sufficient condition using adjacent jumps and spans in two lists of marks of A. It covers every set of positive upper Banach density. Every passing set has a failing copy with the same recurring differences. Separated examples have zero upper Banach density and sharp width C for each C ≥ 2. At even widths a subfamily escapes every spectral budget and every bounded one-list block test discussed in the paper. Proposed for the main question in [sx98i4](https://erdosproblemaday.com/submission/sx98i4), subject to mathematical assessment.
+
 **2 January 2027 · A spectral test for recurring differences** · [Paper](overlap/OVERLAP.pdf) · [Lean answer](overlap/OvAnswer.lean) · [Integer version](overlap/OvGrid.lean) · [Expanded targets](overlap/OvAudit.lean) · [Review map](overlap/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/overlap.yml)
 
 One inequality on a finite sample suffices for arbitrary inputs. It covers every two-point island example raised in [sx98i4](https://erdosproblemaday.com/submission/sx98i4), including the set on page 9 of RAYS. The same test allows infinite packings of translates and admits examples of unbounded required width across the class. The fixed-diagonal version uses at most 6 h² marks at height h. Theorem 11 characterizes the families that can be covered by any one stable Gδ sufficient condition. This is a proposed answer to the main question, subject to human judgment.
