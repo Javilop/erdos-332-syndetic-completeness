@@ -1,0 +1,753 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={A spectral test for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Overlap matrices and Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}A spectral test for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\T}{\mathcal T}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{D(A)}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\up}[1]{\lceil #1\rceil}
+\newcommand{\dn}[1]{\lfloor #1\rfloor}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\newcommand{\github}[2]{\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/165cde97a79da0f51653623601a8caac1338d284/#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\linespread{1.105}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ov}{\operatorname{Ov}}
+\newcommand{\ttor}{\mathbb R/\mathbb Z}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\hmu}{\widehat{\sigma}}
+\newcommand{\blk}[1]{\mathbf 1_{#1}}
+\newcommand{\cost}{\mathcal L}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}A spectral test for recurring differences\par}
+\vspace{4pt}
+{\large Overlap matrices and Erd\H{o}s problem 332\par}
+\vspace{6pt}
+Javi Lopez \quad $\cdot$ \quad 2 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+\barline
+\noindent Erd\H{o}s and Graham~\cite{eg,fc} ask for sufficient conditions on a set
+$A\subseteq\N=\{0,1,\ldots\}$ for syndeticity of the recurring differences
+\[
+  \D=\{d\in\Z:\#\{(x,y)\in A^2:x-y=d\}=\infty\}.
+\]
+Syndetic means meeting $[z,z+w)$ for every $z\in\Z$, for some fixed
+positive integer $w$. We give the following sufficient condition.
+
+\field{The test.} For each $h\ge1$ choose a finite sample $F\subset A\cap[h,\infty)$.
+Form the $h$ by $h$ matrix of overlaps of $F,F+1,\ldots,F+h-1$.
+Replace its diagonal by a common number $t>0$. Thus
+\[
+ C_{ij}=\begin{cases}
+ t&i=j,\\
+ |(F+i)\cap(F+j)|&i\ne j
+ \end{cases}
+ \quad(0\le i,j<h).
+\]
+Let $m(C)$ be the least mean entry of its leading square submatrices of
+sizes $1$ to $h$. Count the eigenvalues with multiplicity.
+
+\begin{theorem}\label{main}
+If at every $h$ one can choose $F,t$ so that
+\[
+ \boxed{\quad \cost(C):=\sum_{\lambda_i(C)>0}\lambda_i(C)
+       \ \le\ 2h\,m(C),\quad}
+\]
+then $\D$ is syndetic. Any fixed finite constant $b>0$ can replace $2$.
+\end{theorem}
+
+\noindent In the version on page~13 fix $t=h$, use at most $6h^2$ marks and
+require the inequality at arbitrarily large heights. There is no prescribed spacing,
+growth law, digit system or gap bound. The same test with the displayed
+$2$ covers \emph{all} two-point islands with arbitrarily late occurrences
+of each positive offset. It also covers inputs with infinitely many
+missing offsets and with no finite bound on the size of a packing of
+translates modulo finite sets.
+
+\field{Why the constant matters.} At $b=3/2$ every passing input has
+width at most two. At any larger fixed $b$, the required widths are
+unbounded across passing inputs. Some sets of width two fail at
+\emph{every} finite $b$. The main implication, island coverage, a sharp
+packing bound and a general theorem on the scope of finite tests are
+verified in Lean. Pages on Fourier analysis are paper proofs.
+
+\sect{Two ways to check the same inequality}
+
+Denote the condition with constant $b$ by $\ov_b(A)$. The sample and the
+diagonal may vary with $h$. In particular, the test makes sense for an
+input given simply by its membership bits.
+
+\field{Window counts.} The unmodified matrix $G$ is a Gram matrix
+of indicator vectors. Its eigenvalues shift by $t-|F|$ to give those
+of $C$. The mean entry of the leading square of size $k$ equals
+\[
+ M_k(C)=
+ \frac{\displaystyle\sum_{s\in\Z}|F\cap[s,s+k)|^2+k(t-|F|)}{k^2}.
+\]
+Indeed, summing the overlaps counts pairs of marks of $F$ landing
+at the same position after shifts in $[0,k)$. Thus the minimum
+$m(C)$ is positive. For a given finite $F$ and rational $b$ the condition
+on $t$ is a finite decision using real algebraic numbers. Test each
+of the $h$ inequalities $\cost(C)\le bhM_k(C)$ on the intervals where
+the signs of the shifted eigenvalues are fixed. They are linear there.
+
+\field{Gram form.} Equivalently, at each $h$ find a sample as above,
+$r,\tau>0$ and real positive semidefinite matrices $P,Q$ such that
+\begin{align}
+  K=P-Q,\quad K_{ij}
+  &=\begin{cases}\tau&i=j,\\
+       r\,\#\{x\in F:x+|i-j|\in F\}&i\ne j,
+    \end{cases}\label{matrix}\\
+  M_k(K)&\ge1\quad(1\le k\le h),\qquad \tr P\le bh.\label{budget}
+\end{align}
+In one direction take $K=C/m(C)$ and its positive and negative spectral
+parts. Conversely put $C=K/r$, hence $t=\tau/r$. If $E$ is the orthogonal
+projection onto the positive eigenspace of $K$, then
+\[
+ \cost(K)=\tr(EK)\le\tr(EP)\le\tr P\le bh\le bh\,m(K).
+\]
+Rescale to conclude. This also proves optimality of the positive spectral
+part among positive semidefinite majorants.
+
+\field{What is used below.} Write $P_{ij}=u_i\cdot u_j$ and
+$Q_{ij}=v_i\cdot v_j$ with real vectors, padding with zeroes as needed.
+For any consecutive block $I$ of indices let $u_I,v_I$ denote the vector
+averages. The entries of $K$ depend only on $|i-j|$, so
+\begin{equation}
+ \|u_I\|^2-\|v_I\|^2=M_{|I|}(K)\ge1.\label{rich}
+\end{equation}
+In particular $\tau\ge1$ and necessarily $b\ge1$. This form needs only
+finite sums and inner products. It is the one used in Lean.
+
+\sect{An elementary proof by pairing blocks}
+
+\begin{lemma}\label{spread}
+Assume $\ov_b(A)$. For any $c>b$ and any $h$ there is a certificate
+\eqref{matrix}--\eqref{budget} with budget $c$ and $\|u_i\|^2\le c$
+at each index. The sample may be required to lie beyond any given cutoff.
+\end{lemma}
+\begin{proof}
+Start at height $H=l+h$ with $l$ arbitrarily large. Average the $l$ pairs
+of principal $h$ by $h$ submatrices starting at $0,\ldots,l-1$.
+Each difference matrix is identical. The new $P$ has diagonal entries
+at most $bH/l$, which is at most $c$ for $l$ sufficiently large. The
+original sample still works. For an exact trace bound $bh$ alone one
+can instead use height $H=lh$ and take a cheapest one among the $l$
+disjoint blocks. Thus $\ov_b$ is unchanged by finite edits to $A$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A finite $A$ cannot pass since at large $h$ we would have $C=tI$,
+requiring $h\le b$. Suppose $\D$ fails to be syndetic. By symmetry
+and $0\in\D$, there are arbitrarily long holes on the positive side.
+Given $k\ge1$, choose a multiple $a\ge k$ of $k$ with
+$(a-k,a+k)\cap\D=\varnothing$ by aligning inside a long hole.
+There is a cutoff after which no pair has difference in that band.
+Indeed it contains only finitely many integers, each with finitely
+many representations.
+
+Consider a high certificate beyond this cutoff. Two length-$k$ blocks
+$I$ and $J=I+a$ have zero cross entries of $K$. By~\eqref{rich},
+\[
+ \|u_I-u_J\|^2\ge 2+\|v_I-v_J\|^2.
+\]
+If all length-$k$ averages of $u$ have squared norm at most $B$, then
+\[
+ \left\|\frac{u_I+u_J}{2}\right\|^2
+ =\frac{\|u_I\|^2+\|u_J\|^2}{2}-\frac{\|u_I-u_J\|^2}{4}
+ \le B-\tfrac12.
+\]
+Partition any length-$2a$ block into such pairs of blocks by matching
+its two halves. Convexity gives the same improved bound at length $2a$.
+
+Start with $k=1$ and choose the successive holes, replacing $k$ by
+$2a$ each time. Stop after $j>2(c-1)$ steps for fixed $c>b$.
+Only now use Lemma~\ref{spread} at the final length beyond all the
+cutoffs. Iterating from $B=c$ gives a squared norm below one, contradicting
+\eqref{rich}. For $b=2$ three such holes would already suffice.
+\end{proof}
+
+\sect{Arbitrary islands and sparse samples}
+
+\begin{lemma}\label{sample}
+For given $h$, prescribe nonnegative integer counts $c_d$ for
+$1\le d<h$, with $c_d>0$ only if $d\in\D$. There exists a finite
+sample $F$ arbitrarily far out in $A$ having exactly those short
+overlaps.
+\end{lemma}
+\begin{proof}
+For each of the requested copies of $d$, take a new pair $x,x+d$
+starting more than $h$ beyond all earlier choices. There are arbitrarily
+late such pairs. No cross pair can contribute to the counts.
+\end{proof}
+It follows that any rational even profile $K_{ij}=f(i-j)$ supported
+off the diagonal on $\D$, with nonnegative entries and $f(0)>0$, can
+be used in \eqref{matrix}. Clear the denominators of the off-diagonal
+entries and use the reciprocal of the clearing factor for $r$. The
+diagonal can be set independently. One still has to verify~\eqref{budget}.
+
+\begin{corollary}\label{island}
+Suppose $A$ contains $s_n,s_n+j_n$ with $s_n\to\infty$ and every
+positive integer occurring infinitely often among the $j_n$. Then
+$\ov_1(A)$ holds, hence $\ov_2(A)$ holds.
+\end{corollary}
+\begin{proof}
+Take one sufficiently late island per offset $1,\ldots,h-1$ with
+the separations in Lemma~\ref{sample}. Use $t=1$. Then $C$ is the
+all-ones matrix $J$, with $m(C)=1$ and $\cost(C)=h$.
+\end{proof}
+
+This applies to the geometric islands suggested in the review~\cite{review},
+in any order and with arbitrary delays. For instance, take
+\[
+ s_n=3\cdot2^{n-1},\qquad j_n=1+\nu_2(n),\qquad n\ge1.
+\]
+This is $B$ on page~9 of \cite{rays}, which fails the quadratic-column
+test there. At $h=12$, for each $1\le d\le11$ take the least $n>12$
+congruent to $2^{d-1}$ modulo $2^d$. This gives 22 marks with largest
+index 1024 and all eleven required counts equal to one. The file
+\file{audit.py} checks the actual integers.
+
+\field{Logical role.} In these examples recurrence is immediate from the
+hypothesis on the offsets. Their role is to test coverage. The implication
+on page~3 uses no such hypothesis. In the next examples even the support
+of the short overlaps need not fill the interval.
+
+\sect{The exact packing threshold}
+
+A packing of size $n$ consists of $0\le p_1<\cdots<p_n$ with
+$p_j-p_i\notin\D$ for all $i<j$. Equivalently the sets $A-p_i$ have
+pairwise finite intersections. Bounded size of such packings is a classical
+sufficient mechanism~\cite{review}. Indeed a maximal finite packing covers
+$\N$ by its translates of $\D$, giving bounded gaps by symmetry.
+
+\begin{theorem}\label{packing}
+If $\ov_b(A)$ holds, every such packing satisfies $n(2-b)\le1$.
+At $b=2$ there are passing sets with an infinite packing.
+\end{theorem}
+\begin{proof}
+For $n\ge1$ fix $c>b$ and a large $L$. Apply Lemma~\ref{spread}
+at height $L+p_n$ beyond all last exceptions for the indicated
+differences. Put $U_s=n^{-1}\sum_i u_{p_i+s}$ for $0\le s<L$,
+and similarly $V_s$. Cross entries of $K$ within this sum vanish. Hence
+\[
+ \|U_s\|^2=\|V_s\|^2+\tau/n
+ \ \le\ c-\tau+\tau/n\ \le\ c-1+1/n,
+\]
+since $\|v_i\|^2\le c-\tau$.
+The average of the $U_s$ differs from the first length-$L$ average
+of $u$ by at most $2p_n\sqrt c/L$, by cancelling the common terms.
+The latter has norm at least one. Let $L\to\infty$, then $c\downarrow b$.
+
+For the other assertion, assume $\D$ contains every odd integer.
+Take $\chi_i=(-1)^i$ and use Lemma~\ref{sample} for
+\[
+ K=I+J-\chi\chi^\top,\qquad P=I+J,\qquad Q=\chi\chi^\top .
+\]
+This needs two pairs for each short odd offset and none for even ones.
+The leading $k$-square sum is $k^2+k-(k\bmod 2)\ge k^2$ and $\tr P=2h$.
+If $\D$ has no nonzero even element then the even shifts form an infinite
+packing, proving that two is optimal.
+\end{proof}
+
+Every prescribed symmetric set $S\subseteq\Z$ containing zero occurs
+as $\D$. For $S\ne\{0\}$ list its positive members with infinite
+repetition, one offset per pair, and let the gaps between consecutive
+pairs tend to infinity. For $S=\{0\}$ use singletons with increasing gaps.
+These constructions may be taken of zero upper Banach density. Any long
+tail with inter-island gaps at least $M$ has at most $2+2L/M$ marks
+in an interval of length $L$.
+
+\sect{Sharp constants and dense inputs}
+
+\begin{proposition}\label{optimal}
+For every $n\ge1$ the spectrum
+$S_n=(2\Z+1)\cup 2n\Z$ has optimal budget $2-1/n$.
+\end{proposition}
+\begin{proof}
+The even shifts $0,2,\ldots,2(n-1)$ give the lower bound. Let
+$(E_l)_{ij}$ indicate $i\equiv j\bmod l$ and put
+\[
+ P=J+E_{2n}-E_2/n,\qquad Q=(1-1/n)\chi\chi^\top.
+\]
+Here $E_{2n}-E_2/n$ is positive semidefinite by Cauchy--Schwarz
+applied to the $n$ residue sums in each parity class. We have
+$\tr P=(2-1/n)h$. The entries of $K=P-Q$ are $2-1/n$ on odd
+differences, one on multiples of $2n$ and zero otherwise.
+
+For $r=k\bmod 2n$ and $e=k\bmod 2$ the leading $k$-square
+contains $(k^2-e)/2$ ordered odd differences, and
+$[k^2+r(2n-r)]/(2n)$ ordered multiples of $2n$, by summing
+squares of residue counts. Thus its sum exceeds or equals $k^2$,
+since $r(2n-r)\ge(2n-1)e$. Apply Lemma~\ref{sample}.
+\end{proof}
+
+In particular budget one is equivalent to $\D=\Z$. The same is true
+at every $1\le b<3/2$, by the two-shift case of Theorem~\ref{packing}.
+The additional reach starts precisely at $3/2$.
+
+\field{Dense samples.} Suppose the upper Banach density $\delta$ of $A$
+is positive. Then $\ov_b(A)$ holds for every $b>1/\delta$. Indeed,
+for fixed $h$ take $F$ in an arbitrarily long tail interval of length
+$L$ with $|F|/L$ close to $\delta$. Deleting a fixed initial segment
+has negligible effect. Use the actual diagonal $t=|F|$. The Gram
+matrix has $\cost(G)=h|F|$, and Cauchy--Schwarz in the window formula
+gives $m(G)\ge |F|^2/(L+h-1)$. In particular $\delta>1/2$ suffices
+for the test on page~1.
+
+\field{The lattice obstruction.} When $\D=q\Z$ the exact cost is $q$.
+Use $K=P=qE_q$ and Cauchy--Schwarz for the upper bound. Conversely
+take height $h$ divisible by $q$ beyond the last short exceptions,
+using the disjoint-block argument of Lemma~\ref{spread} for this
+fixed $h$. Only equal-residue entries survive. For residue classes $R$,
+\[
+ h^2\le\mathbf1^\top K\mathbf1
+ \le\sum_R\blk R^\top P\blk R\le (h/q)\tr P ,
+\]
+where the last inequality uses orthogonality of the normalized indicators.
+So no single budget covers all positive densities.
+
+\sect{What the finite matrices detect}
+
+Here and through Section~\ref{irr2} we give additional results on paper.
+Write $\mathbb T=\ttor$, $e(x)=\exp(2\pi i x)$ and
+$\widehat\eta(d)=\int e(-dx)\,d\eta(x)$ for a finite measure.
+
+\begin{lemma}\label{atom}
+If $\ov_b(A)$ holds, there are even positive measures $\mu,\nu$
+on $\mathbb T$ of masses at most $b,b-1$ respectively such that
+$\sigma=\mu-\nu$ satisfies
+\[
+  \sigma(\{0\})\ge1,\qquad
+  \hmu(0)\ge1,\qquad
+  \hmu(d)\ge0,\qquad
+  \hmu(d)=0\ \text{for }d\notin\D.
+\]
+\end{lemma}
+\begin{proof}
+For certificates of heights $h\to\infty$ put $z=(e(jx))_{0\le j<h}$.
+Take the positive measures with densities $z^*Pz/h,z^*Qz/h$
+against normalized Lebesgue measure. They are even since the matrices
+are real symmetric. Their masses are $\tr P/h,\tr Q/h$, and
+$\tr Q/h=\tr P/h-\tau\le b-1$. Take joint weak-star limits along
+a subsequence by compactness.
+
+For fixed $0\le d<h$ the difference of the two Fourier coefficients
+is $(1-d/h)K_{0d}$ by \eqref{matrix}. Thus along this subsequence
+$K_{0d}\to\hmu(d)$, a nonnegative number, at least one for $d=0$.
+A missing positive $d$ has only finitely many witnesses. The samples
+start at or above $h$, so the coefficient must eventually be zero.
+We already know $A$ is infinite.
+
+For each fixed $k$ first let $h\to\infty$ in $M_k(K)\ge1$. This gives
+\[
+ \int \left| k^{-1}\sum_{j=0}^{k-1}e(jx)\right|^2\,d\sigma(x)\ge1.
+\]
+The integrands are bounded by one and converge pointwise to the
+indicator of zero. Dominated convergence gives the claimed atom.
+\end{proof}
+
+\field{A second proof of bounded gaps.} More generally, for fixed
+integers $a$ and $l\ge1$ we have, uniformly in the integer $N$,
+\begin{equation}
+ \frac1L\sum_{j=N}^{N+L-1}\hmu(a+lj)\ \longrightarrow\
+       \sum_{lx=0}e(-ax)\sigma(\{x\}).\label{uniform}
+\end{equation}
+On the complement of the indicated roots the absolute value of the
+averaged characters tends to zero independently of $N$, by the geometric
+sum formula. Integrate against total variation. For $l=1$ the limit is
+at least one, so sufficiently long intervals cannot be empty.
+
+\sect{A converse and a separation}
+
+\begin{theorem}\label{spectral}
+Some finite budget works if and only if there is a finite complex
+measure $\eta$ on $\mathbb T$ with an atom and with
+$\widehat\eta(d)=0$ for all $d\notin\D$.
+\end{theorem}
+\begin{proof}
+Necessity follows from Lemma~\ref{atom}. Conversely translate an atom
+to zero and convolve the translated measure with its reflected complex
+conjugate. The new coefficients are squared moduli and the mass at
+zero is the sum of squared atom masses in modulus. Indeed the continuous
+part gives zero to each singleton after convolution with any finite measure,
+by Fubini. Average with the reflection to obtain an even real signed
+measure with nonnegative coefficients and a positive atom at zero.
+
+The input must be infinite since otherwise all coefficients would vanish,
+forcing the measure to vanish by density of trigonometric polynomials.
+Thus $0\in\D$. Add normalized Lebesgue measure to make the constant
+coefficient positive. The leading square means of the Toeplitz matrices
+of these coefficients tend to the positive mass at zero by the preceding
+integral formula. Every mean is positive by the diagonal. After a fixed
+rescaling all means are at least two.
+
+For any height, the positive part of the resulting signed measure
+gives a real positive semidefinite majorant by integrating $zz^*$.
+Its trace is $h$ times a fixed mass $B$. Round each coefficient
+on positive lags to a nonnegative rational within $1/(2h)$, preserving
+zeroes and symmetry. Keep the diagonal unchanged. The error has
+operator norm at most $1/2$ by its row sums. Add $I$ to the majorant.
+The means are still at least one and Lemma~\ref{sample} realizes the
+entries, with budget $B+1$.
+\end{proof}
+
+\field{Width two can fail every budget.} On $[2^j,2^{j+1})$, $j\ge0$,
+take the integers of parity $j\bmod2$ and include the left endpoint
+as well. Reflect and add zero. Realize this set as $\D$ with isolated
+pairs. Every two consecutive integers meet it. There are arbitrarily
+long runs of absent odd numbers at step two, and likewise for even
+numbers. Formula~\eqref{uniform} with $l=2$ would give
+\[
+ \sigma(\{0\})-\sigma(\{1/2\})=
+ \sigma(\{0\})+\sigma(\{1/2\})=0,
+\]
+contradicting Lemma~\ref{atom}. This separates the test even from a
+small fixed width.
+
+\sect{The precise boundary at three halves}
+
+\begin{theorem}\label{edge}
+For infinite $A$, $\ov_{3/2}(A)$ holds exactly when all missing
+positive differences lie among the odd multiples of a single integer
+$q\ge2$. In particular width two always suffices.
+\end{theorem}
+\begin{proof}
+Assume the test holds. The case without omissions is immediate.
+Write $\sigma=\delta_0+\alpha-\beta$ with $\alpha=\mu-\delta_0$,
+$\beta=\nu$ from Lemma~\ref{atom}. These are positive measures of
+mass at most $1/2$. For any missing $d>0$, cancellation of $1$ in the
+Fourier coefficient forces both masses to equal $1/2$ and
+\[
+  dx=1/2\bmod 1\quad(\alpha\text{-a.e.}),\qquad
+  dx=0\bmod1\quad(\beta\text{-a.e.}).
+\]
+These hold simultaneously over all omissions. Thus $\alpha$ gives zero
+mass to zero, as must $\beta$ by the atom bound. Let $q$ be the gcd
+of the omissions. B\'ezout gives $qx=0$ on a set of full $\beta$-measure,
+forcing $q\ge2$. Likewise $2qx=0$ for $\alpha$, and $qx=0$ would be
+impossible there. Every omission is consequently an odd multiple of $q$.
+
+Conversely put $m=2q$ and take $a$ among the units modulo $m$.
+Give them weights $w_a$ proportional to $(2+2\cos(2\pi a/m))^T$
+of sum one for an integer $T>0$. Use the even profile
+\begin{equation}
+ f(d)=1+\tfrac12\sum_a w_a
+   \big(\cos(2\pi ad/m)-\cos(4\pi ad/m)\big).\label{profile}
+\end{equation}
+It is nonnegative, one at zero, zero at $q\bmod m$, and rational
+by expanding in roots of unity and summing over all primitive roots.
+The constant plus the first cosine terms give a positive semidefinite
+majorant of trace $3h/2$, since cosine matrices are Gram matrices.
+
+For $S_k(x)=\sum_{j<k,\ j\ge0}e(jx)$ we need the weighted average of
+$|S_k(a/m)|^2-|S_k(2a/m)|^2$ to be nonnegative. It depends only
+on $k\bmod m$. At residues $0,\pm1$ it vanishes for every unit.
+For $a=\pm1$ and the remaining residues the ratio of the second
+square to the first is $\cos^2(\pi k/m)/\cos^2(\pi/m)<1$.
+As $T\to\infty$ the weights concentrate on these two units. Hence
+a single finite $T$ works for every $k$. Apply Lemma~\ref{sample}.
+\end{proof}
+
+\sect{Arbitrarily long gaps at every larger budget}\label{irr}
+
+\begin{theorem}\label{unbounded}
+For each fixed $b>3/2$ and each $R\ge1$ there is an $A$ passing
+$\ov_b$ for which $\D$ misses $2R+1$ consecutive integers. We can
+also require that $\D$ contain no infinite arithmetic progression
+of positive step.
+\end{theorem}
+\begin{proof}[First construction with exact rational data]
+Take $m=2q$ large compared with $R$ in \eqref{profile}.
+For fixed $m$ and large $T$ the profile approaches
+$1+(\cos(2\pi d/m)-\cos(4\pi d/m))/2$. At the residues
+$q-R,\ldots,q+R$ this limit tends uniformly to zero as $q\to\infty$.
+First choose $q$, then $T$ large enough for the proof of
+Theorem~\ref{edge} and for the total value $\Delta$ at those residues
+to satisfy $2\Delta<b-3/2$.
+
+Set the profile to zero there and add $\Delta$ at residue zero.
+No leading square sum decreases. For any residue $s$ the count of
+ordered differences in that residue is $\sum_i n_i n_{i+s}\le\sum_i n_i^2$,
+where $n_i$ are residue counts of indices. The right side counts
+differences in residue zero. The change in profile has sum of absolute
+values $2\Delta$ on the cycle. Its normalized discrete Fourier
+coefficients therefore have total absolute value at most $2\Delta$.
+They are real and even. Keeping the positive coefficients gives a
+positive semidefinite majorant of the change with trace at most
+$2\Delta h$. Apply Lemma~\ref{sample} to the modified profile,
+realizing its support as $\D$ with isolated pairs.
+
+For instance the exact checks in \file{audit.py} at $m=120$ give
+five consecutive missing residues with budget below $8/5$.
+\end{proof}
+
+\field{How to use a real profile with slack.} In the next construction
+the entries are real. Whenever all leading square means are at least
+one and a positive semidefinite majorant has trace at most $b'h$
+with $b'<b$, scale the matrices by $1+\eps$ with $(1+\eps)b'<b$.
+Round off-diagonal entries symmetrically by lag to nonnegative
+rationals within $\eps/(2h)$, preserving zeroes. Adding $\eps I/2$
+to the scaled majorant suffices as on page~8. Choose $\eps$ small
+enough that the resulting budget still lies below $b$.
+
+\sect{Aperiodic examples with no progression}\label{irr2}
+
+\begin{proof}[Proof of the additional assertion]
+Write $g(x)=1+(\cos(2\pi x)-\cos(4\pi x))/2$ on $\mathbb T$.
+For $0<\delta<1/8$ choose a smooth even cutoff $\phi$ equal to one
+within $\delta$ of $1/2$, zero at distances at least $2\delta$,
+between zero and one and with $|\phi'|\ll1/\delta$. This is a fixed
+smooth bump rescaled about $1/2$. For $v=g\phi$, the double zero
+of $g$ gives
+\[
+  \|v\|_\infty\ll\delta^2,\qquad
+  \sum_{n\in\Z}|\widehat v(n)|\ll\delta^2 .
+\]
+Indeed $\|v\|_2\ll\delta^{5/2}$ and $\|v'\|_2\ll\delta^{3/2}$.
+Use Cauchy--Schwarz and Parseval up to $|n|\le1/\delta$, then
+apply them to $n\widehat v(n)$ and $1/n$ on the tail.
+
+Take $0<\theta<1/4$ irrational and small. For the uncut profile
+$g(d\theta)$, with $S_k$ as above,
+\[
+ |S_k(\theta)|^2-|S_k(2\theta)|^2
+ =|S_k(\theta)|^2\left(1-\frac{\cos^2(\pi k\theta)}
+                                      {\cos^2(\pi\theta)}\right)
+ \ge -\tan^2(\pi\theta).
+\]
+Indeed a negative right-hand expression before bounding requires
+$\operatorname{dist}(k\theta,\Z)<\theta$, hence $|S_k(\theta)|\le1$.
+For $f(d)=(g-v)(d\theta)$ every leading square mean is therefore
+at least $1-\tfrac12\tan^2(\pi\theta)-\|v\|_\infty$. The constant
+and the positive cosine in $g$, plus the positive Fourier terms in
+$-v$, give a majorant of trace at most $(3/2+O(\delta^2))h$.
+Absolute convergence justifies summation. Divide by the lower bound
+on the means. Choosing $\delta$ small and then $\theta$ sufficiently
+small leaves strict slack below $b$, so the preceding rounding
+argument applies.
+
+Realize $\{d:f(d)>0\}$ as $\D$. Every arithmetic progression of
+nonzero step meets the deleted arc under the irrational rotation.
+Moreover choose $R\theta<\delta/2$ and a positive $d>R$ with
+$d\theta$ within $\delta/2$ of $1/2$, by density. The whole block
+$d-R,\ldots,d+R$ is absent.
+\end{proof}
+
+The examples pass one fixed test. Their spectra have no common gap
+bound and need contain no full progression of offsets.
+
+\sect{Which families can one simple test cover?}
+
+Identify a set with its bit sequence in $\{0,1\}^{\N}$. An open
+condition is witnessed by finitely many bits. A $G_\delta$ condition
+is a countable intersection of open ones. Call it stable if it survives
+all finite edits. Each $\ov_b$ is stable by Lemma~\ref{spread}
+and $G_\delta$ by the choice of finite samples, even if the Gram
+description uses real parameters. Fixed width is also $G_\delta$.
+Theorem~\ref{unbounded} explains the difference in scope.
+
+\begin{theorem}\label{reach}
+A family $\mathcal F$ of inputs is contained in some stable
+$G_\delta$ sufficient condition for syndeticity of $\D$ if and only
+if every set $S\subseteq\Z$ with
+\begin{equation}
+ \forall n\in\N\quad\exists B\in\mathcal F\qquad
+      D(B)\cap[-n,n]\subseteq S \label{compatible}
+\end{equation}
+is syndetic. Equivalently, every coordinatewise limit of spectra
+of members of $\mathcal F$ must be syndetic.
+\end{theorem}
+\begin{proof}
+For sufficiency impose the following open test for each $n$.
+Choose $B\in\mathcal F$ such that every element of
+$D(B)\cap[-n,n]$ has a pair of witnesses in $A$ above or at $n$.
+This is a union of cylinders and contains every member of $\mathcal F$.
+If all tests pass, then \eqref{compatible} holds for $S=\D$.
+Indeed for fixed $n$ use a later test beyond the last occurrences
+of all missing differences in $[-n,n]$. Conversely \eqref{compatible}
+for $S=\D$ supplies witnesses at every stage. This proves stability
+and sufficiency.
+
+For necessity let $\bigcap_n U_n$ be such a condition and suppose
+\eqref{compatible}. Build a sequence in the intersection by extending
+a finite prefix at stage $n$. Choose $B$ as in \eqref{compatible}.
+Keep the prefix, leave a gap longer than $n$ and copy the tail of $B$
+starting beyond all its last exceptions in $[-n,n]$. This finite edit
+of $B$ belongs to $U_n$. Extend the prefix strictly far enough that it
+forces $U_n$. The limit belongs to every $U_n$. Any pair at distance
+at most $n$ whose larger point was added at stage $n$ contributes only
+to $S$. Thus every recurring difference belongs to $S$, proving the claim.
+
+Finally take a coordinatewise convergent subsequence of the spectra
+in \eqref{compatible}, using compactness. Its limit is contained in $S$.
+Any such limit itself satisfies \eqref{compatible} by finite agreement.
+\end{proof}
+
+\sect{One test with no diagonal to choose}\label{simple}
+
+The following version needs only a finite set and a height.
+Every entry is an integer. It works at unboundedly many heights, with
+no prescribed rate.
+
+\begin{corollary}\label{fixed}
+Suppose for arbitrarily large $h$ there is some finite
+$F\subset A\cap[h,\infty)$ with $|F|\le6h^2$. Form the overlap
+matrix on page~1 with diagonal \emph{fixed at $h$}. If
+$\cost(C)\le2h\,m(C)$ for those witnesses, then $\D$ is syndetic.
+\end{corollary}
+\begin{proof}
+For each target height $k$, take such a witness at $h>2k$ and average
+the $h-k$ principal submatrices of size $k$ starting at
+$0,\ldots,h-k-1$ as in Lemma~\ref{spread}. The new difference matrix
+has a positive semidefinite majorant with diagonal entries bounded by $2h/(h-k)<4$ in
+the normalized Gram form. Thus $\ov_4(A)$ holds.
+\end{proof}
+
+All inputs with the odd offsets recurring pass, by taking $2h$ separated
+pairs for each short odd offset in the proof of Theorem~\ref{packing}.
+This includes the arbitrary islands. More generally the test retains
+\emph{every} input passing $\ov_b$ for some $b<2$.
+
+\begin{proof}[Proof of the last assertion]
+Choose $b<c<2$. Apply Lemma~\ref{spread} at height $h$ beyond the last
+occurrences of nonrecurring short offsets. Thus $1\le\tau\le c$ and
+$0\le K_{0d}\le2c-\tau\le3$ by Cauchy--Schwarz. For $1\le d<h$
+round $hK_{0d}/\tau$ to a nearest integer. By Lemma~\ref{sample}
+we can use these counts with at most $2(h-1)3h$ marks.
+With diagonal $h$ the resulting $C$ satisfies
+\[
+  \tau C/h=K+E,\qquad \max_{ij}|E_{ij}|\le1/h.
+\]
+Thus $m(K+E)\ge1-1/h$. The Frobenius norm of $E$ is at most one,
+so its positive eigenvalues sum to at most $\sqrt h$. Adding the
+positive part of $E$ to $P$ gives
+$\cost(K+E)\le ch+\sqrt h\le2h(1-1/h)$ for all sufficiently large $h$.
+The ratio is invariant under scaling.
+\end{proof}
+Hence the examples with no progression and arbitrarily long gaps in
+Theorem~\ref{unbounded} also work for this single integer-matrix test.
+
+\sect{Scope, comparison and verification}
+
+\field{The limit on generality.} Theorem~\ref{reach} rules out a
+stable $G_\delta$ sufficient test covering every lattice $q\N$. The
+spectra $q\Z$ tend to $\{0\}$. In fact any sufficient condition
+containing \emph{all} positive upper Banach density inputs is
+$\Sigma^0_3$-hard, even without stability. To see this, reduce the
+standard complete property that some row of a binary array has
+infinitely many ones~\cite{barrier}. In a fixed enumeration of cells
+$(i,j)$, reserve disjoint finite intervals separated by gaps tending
+to infinity. For a one put a progression of length $j+1$ and step
+$i+1$ in the cell's interval. Otherwise leave it empty. Each output
+bit reads at most one input bit, so the map is continuous. An infinite
+row gives upper Banach density at least $1/(i+1)$. If every row has
+finitely many ones, a fixed positive difference occurs inside only
+finitely many progressions since the step must divide it. Only finitely
+many cross pairs contribute either. Hence $\D\subseteq\{0\}$. In
+particular syndeticity itself is strictly above $G_\delta$~\cite{barrier}.
+Theorem~\ref{reach} concerns existence of an open-stage description.
+It makes no computability claim for arbitrary families.
+
+\field{Prior work.} For the problem and its history see
+\cite{eg,st,fc,review}. Creadore~\cite{creadore} uses translates of
+truncated tails thickened by growing intervals for a characterization,
+and joins two blocks across a controlled jump in a quantitative test.
+We compare specifically with bounded packing of \emph{unthickened}
+translates modulo finite sets on page~5. Its failure does not contradict
+the thickened characterization. Earlier approaches also use Sidon
+packing and structural hypotheses~\cite{af,anon}. Our earlier tests
+\cite{fixed,rays} and complexity results~\cite{barrier} motivate
+the scope question on page~12. We make no historical priority claim.
+
+\field{Formal boundary.} The Lean sources prove the main implication
+in Gram form, the version with a fixed diagonal and bounded sample,
+coverage of arbitrary islands and of odd offsets, the packing bound
+and its odd endpoint, the budget-one equivalence, the $G_\delta$
+statements and Theorem~\ref{reach}. The spectral translation, other
+applications, analytic thresholds, rounding and additional complexity
+argument are written proofs. Corollary~\ref{fixed} and Theorem~\ref{main}
+are sufficient conditions for the main question. We leave their
+significance to human judgment, as requested in \cite{fc}.
+
+\field{Reproduction.} From the repository root run
+\file{python3 -uIBS overlap/replay.py}. The script checks sources
+and altered targets and performs a fresh kernel replay. The review
+map in \file{overlap/README.md} gives a smaller entry point for
+independent checking.
+
+\newpage
+\begingroup\small
+\begin{thebibliography}{10}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc} Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question.
+\bibitem{review} Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/332}{working report on problem 332} and
+\href{https://erdosproblemaday.com/submission/sx98i4}{review of sx98i4},
+including the updates on UNIONS and RAYS, January 2027.
+\bibitem{st} C.~L.~Stewart and R.~Tijdeman,
+\href{https://doi.org/10.4153/CJM-1979-085-6}{On infinite-difference sets},
+Canadian Journal of Mathematics 31 (1979), 897--910.
+\bibitem{creadore} S.~Creadore,
+\href{https://doi.org/10.5281/zenodo.25262788}{Packing translated tails and sharp bounds for recurring differences},
+December 2026.
+See also the \href{https://github.com/Eldergenix/erdos-332}{proof repository}.
+\bibitem{af} F.~AfwAllah, \href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}
+{A Sidon packing criterion for recurrent differences},
+revision \texttt{e89eb71} (2026).
+\bibitem{anon} Anonymous, \href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion
+theorem for sparse sets}, v1, 25 December 2026.
+\bibitem{barrier} J.~Lopez with Astra,
+\github{Borel.lean}{Borel reduction},
+\github{Reduction.lean}{encoding by separated pairs} and
+\github{Diagonal.lean}{diagonal separation}, 2026.
+\bibitem{fixed} J.~Lopez with Astra,
+\github{fixed/FIXED.pdf}{A fixed density test for recurring differences}, 2026.
+\bibitem{rays} J.~Lopez with Astra,
+\github{rays/RAYS.pdf}{Two counts suffice for recurring differences},
+2 January 2027.
+\end{thebibliography}
+\medskip\barline
+\noindent Javi Lopez coordinated this work with support from Magnific.
+Mathematical development, proofs, writing and code by Astra (OpenAI Codex).
+The author line credits project responsibility.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}

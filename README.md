@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**2 January 2027 · A spectral test for recurring differences** · [Paper](overlap/OVERLAP.pdf) · [Lean answer](overlap/OvAnswer.lean) · [Integer version](overlap/OvGrid.lean) · [Expanded targets](overlap/OvAudit.lean) · [Review map](overlap/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/overlap.yml)
+
+One inequality on a finite sample suffices for arbitrary inputs. It covers every two-point island example raised in [sx98i4](https://erdosproblemaday.com/submission/sx98i4), including the set on page 9 of RAYS. The same test allows infinite packings of translates and admits examples of unbounded required width across the class. The fixed-diagonal version uses at most 6 h² marks at height h. Theorem 11 characterizes the families that can be covered by any one stable Gδ sufficient condition. This is a proposed answer to the main question, subject to human judgment.
+
 **2 January 2027 · Two counts suffice for recurring differences** · [Paper](rays/RAYS.pdf) · [Lean answer](rays/RayAnswer.lean) · [Expanded targets](rays/RayAudit.lean) · [Review map](rays/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/rays.yml)
 
 Two separate counts of missing sites give a sufficient condition of strictly lower logical complexity for arbitrary sets. It applies to sparse pairs with arbitrary well-separated centers and to unions of quadratic sequences. On the family on page 4, two membership queries per proposed witness force every integer to recur. Written proofs give the phase transition and sharpness. This is a proposed answer to the simpler-test question in [sx98i4](https://erdosproblemaday.com/submission/sx98i4).
