@@ -1,0 +1,955 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Component losses and recurring differences},pdfauthor={Javi Lopez},pdfsubject={A sufficient condition for Erdos problem 332 under arbitrary edits}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Component losses and recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{D(A)}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\newcommand{\github}[2]{\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/cd0da889f75902e197eb4b59e39d14aa00225927/#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\linespread{1.04}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\fract}[1]{\{#1\}}
+\newcommand{\sample}{A_h}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\bb}{\mathcal I}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\prb}{\mathbb P}
+\newcommand{\score}{\mathcal S}
+\newcommand{\ok}{\mathcal F}
+\newcommand{\free}{\mathcal G}
+\newcommand{\flips}{\mathcal E}
+\newcommand{\tgt}{\mathcal J}
+\newcommand{\ord}{\mathcal B}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\prim}{\operatorname{Prim}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Component losses and recurring differences\par}
+\vspace{5pt}
+{\large A sufficient condition stable under arbitrary edits\par}
+\vspace{6pt}
+Javi Lopez \quad $\cdot$ \quad 2 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+\barline
+\noindent Erd\H{o}s and Graham~\cite{eg,fc} ask for sufficient conditions
+on $A\subseteq\N=\{0,1,\ldots\}$ for bounded gaps in
+\[
+  D(A)=\{d\in\Z:\#\{(x,y)\in A^2:x-y=d\}=\infty\}.
+\]
+Width $w$ means meeting $[z,z+w)$ for every integer $z$.
+
+\field{One inequality.}
+Prescribe prefix endpoints $N_k$ before reading $A$. Fix
+positive integers $L,m$. At stage $k$ use only $S=A\cap[0,N_k]$.
+For $t\ge0$ let $C(t)$ count the components of
+$\bigcup_{x\in S}[x,x+t]$. Put $H=k+m$. For each
+$s=0,\ldots,L-1$ form the $H$ component losses
+\[
+  x_i=C(s+iL)-C(s+(i+1)L),\qquad 0\le i<H.
+\]
+Let $R=L+2m$. Cap the losses at $a=\lceil\max_i x_i/R\rceil$.
+Write $T=\sum_{i<H}\min(a,x_i)$ and $E=\sum_{i<H}\min(a,x_i)^2$.
+Require, for all sufficiently large $k$ and every such $s$,
+\begin{equation}\label{single}
+  \boxed{\quad R T^2 > k(RE+2mT).\quad}
+\end{equation}
+Call this $\score_{L,m}$. At each phase the left and right sides
+are unchanged by any permutation of the losses.
+
+\begin{theorem}\label{answer}
+For every schedule, $\score_{L,m}(A)$ implies width $mL$ for $\D$.
+Even allowing arbitrary $L,m$, the condition is $F_\sigma$ on
+membership bits. Every passing word contains a subset with the
+same $D$ which fails for all $L,m$ on this schedule.
+\end{theorem}
+
+\noindent One schedule per sampling law covers the divergent
+shrinking targets of~\cite{returns} with zero delay, almost surely.
+It still works after an adversary sees both angles and changes the
+record within an explicit budget. At a fixed cost the adversary
+can erase any one positive difference. The test continues to
+certify width $94$.
+
+\field{How to read the application.}
+Page~\pageref{models} defines the unedited sample and the cost of
+changes. Page~\pageref{barrier} gives the obstruction to naming a
+return. Pages~\pageref{twin}--\pageref{fail} give two unedited
+samples with the same $D$ and opposite outcomes, even when the
+test may search for its own prefixes.
+\sect{Why a single inequality suffices}\label{normalize}
+We will use a convenient certificate to prove~\eqref{single}.
+For any $H\ge k+m$ let $y_i=\min(b,x_i)$ for an arbitrary
+integer $b\ge0$. Use $T_b=\sum_i y_i$ and $E_b=\sum_i y_i^2$.
+A certificate at level $k$ means
+\begin{equation}\label{crit}
+ \max_i x_i\le Rb,\qquad
+           T_b^2>(H-m)E_b+2kmT_b .
+\end{equation}
+When $H=k+m$, denote by $\ok_{L,m}$ eventual success at all
+phases using prescribed $N_k,b_k$. We show
+$\ok_{L,m}\Rightarrow\score_{L,m}$ with exactly the same prefixes.
+
+\begin{lemma}\label{normalizelemma}
+A certificate implies $R T_a^2>R(H-m)E_a+2kmT_a$
+at the canonical cap $a=\lceil\max_i x_i/R\rceil$.
+Conversely this last inequality gives a certificate at any level $j$ with $Rj\le k$,
+using $b=a$ and retaining $H$.
+\end{lemma}
+\begin{proof}
+The converse follows immediately. For the forward direction
+$a\le b$. Put $u_i=\min(a,x_i)$. Where $y_i>u_i$ we have $u_i=a$,
+so
+\[
+ \sum u_i y_i=E_a+a(T_b-T_a),\qquad E_a\le aT_a .
+\]
+Thus $E_a T_b\le T_a\sum u_i y_i$ and Cauchy's inequality gives
+$E_a/T_a^2\le E_b/T_b^2$. Both totals are positive since the
+certificate is strict. Also $y_i\le R u_i$ for each $i$. Therefore
+\[
+ (H-m)\frac{E_a}{T_a^2}+\frac{2km}{R T_a}
+ \le (H-m)\frac{E_b}{T_b^2}+\frac{2km}{T_b}<1 .
+\]
+\end{proof}
+\noindent With $H=k+m$ this gives~\eqref{single}. The cap can
+be read from the word itself. The peak bound prevents a single
+distance of overwhelming frequency from being clipped away at an
+arbitrarily low level. This feature will matter on
+page~\pageref{fail}.
+\sect{The undelayed application}\label{models}
+Fix integers $q_0\ge2,\ q_{j+1}\ge q_j^3$ and positive radii
+$\rho_j\downarrow0$ (weak decrease suffices). Put
+\[
+ V_J=\sum_{j<J}\rho_j^3,\qquad k(n)=\max\{j:q_j\le n\}\quad(n\ge q_0).
+\]
+Write $\norm{x}$ for distance to $\Z$ and $\{x\}$ for fractional part.
+For $\alpha\in\bb=[1/500,1/499]$ and $\beta\in(0,1]$ put
+\begin{align*}
+ P &=\{q_j:\norm{\alpha q_j}<\rho_j,\ \norm{\alpha q_j^2}<\rho_j\},\\
+ Q &=\{n\ge q_0:\norm{\beta n}<\rho_{k(n)},\
+                           \{\alpha n^2\}\in\tgt\},\qquad \tgt=(7/16,9/16),\\
+ X &=P\cup Q .
+\end{align*}
+In particular $X$ is $A_0$ of~\cite{returns}. The cost of changing
+$X$ to $A$ is
+\[
+ \flips_X(A)=\limsup_{J\to\infty}
+       \frac{\#((X\triangle A)\cap[0,q_J))}{V_J}.
+\]
+
+\begin{theorem}\label{fixed}
+Suppose $V_J\to\infty$. There are sequences $N_k,b_k$ depending
+only on $q,\rho$ such that for Lebesgue almost every pair
+$(\alpha,\beta)$ in this rectangle, simultaneously for every $m\ge1$
+and every $A\subseteq\N$,
+\[
+   \flips_X(A)<16m\quad\Longrightarrow\quad
+     \ok_{47,m}(A)\ \Longrightarrow\ \score_{47,m}(A)
+        \ \Longrightarrow\ D(A)
+       \text{ has width }47m.
+\]
+For almost every $\alpha$ and then almost every $\beta$, each finite
+set $F$ of positive integers can be removed from $D$ by taking a subset
+$A\subseteq X$ with $\flips_X(A)\le16|F|$. The same schedule works
+on these subsets with $m=|F|+1$.
+\end{theorem}
+\noindent The first statement allows insertions, deletions and any
+dependence of the edits on the whole sample. The second holds even
+with the two angles fixed. At cost $16$ there is no common positive
+return to exhibit. No restriction is imposed on the speed of divergence.
+
+\field{Why almost surely.}
+If $\alpha=\beta$ is irrational, every late mark satisfies
+$\norm{\beta n}\to0$. A fixed positive recurring difference would
+force $\beta d\in\Z$. Thus a pointwise version for every angle fails.
+\sect{From two moments to a width}\label{energy}
+Allow the prefix $N$, cap $b$ and length $H\ge k+m$ to be chosen
+separately for every $s,k$. Call existence of witnesses
+satisfying~\eqref{crit} $\free_{L,m}$. By Lemma~\ref{normalizelemma}
+this is equivalent to using the canonical cap and its one inequality
+for all $s,k$. For a certificate at level $j$ take an inequality
+at level $Rj$. A prescribed schedule satisfying~\eqref{single}
+also suffices. Use any successful $k\ge Rj$ and retain $H$.
+
+\begin{lemma}\label{many}
+Writing $T=T_b$, $E=E_b$ in~\eqref{crit}, every choice of $m$ cells includes one with
+more than $k$ losses.
+\end{lemma}
+\begin{proof}
+Otherwise their clipped sum $u$ is at most $mk$. Cauchy's inequality
+on their complement gives
+\[
+  T^2=(T-u)^2+2Tu-u^2\le (H-m)E+2kmT.
+\]
+The peak condition controls relative frequencies on
+page~\pageref{fail}. Only the strict moment inequality is needed here.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{answer}, width]
+A loss between $t$ and $t+L$ is exactly one consecutive gap in
+$(t,t+L]$ in the sorted prefix. Indeed the right endpoints of
+components correspond to marks having no successor within $t$.
+
+Fix an integer $a\ge0$. Write $a=s+jL$, $0\le s<L$. At level $k\ge j$
+apply Lemma~\ref{many} to the cells $j,\ldots,j+m-1$. There are
+more than $k$ distinct left endpoints in one cell. Some endpoint
+is at least $k$. The resulting pair has distance in $(a,a+mL]$.
+As $k$ grows some distance in this finite interval occurs infinitely
+often. This covers positive windows, and also forces $A$ infinite.
+Hence $0\in D(A)$. Symmetry covers the negative windows.
+\end{proof}
+
+\field{A finite example.}
+Take five isolated pairs at each of distances $1,2,3$, with
+successive left endpoints $20$ apart. Delete the five right
+endpoints for any one distance. For $L=1$, $m=2$, $k=1$, $H=3$,
+$b=5$, the loss vector is a permutation of $(0,5,5)$. In each
+case $T=10$, $E=50$ and the strict margin is $100-50-40=10$.
+The deleted distance never occurs in the resulting prefix. The
+aggregation conceals which one was removed.
+\sect{Frequency information beyond the support}\label{topology}
+\begin{proof}[Proof of Theorem~\ref{answer}, complexity and separation]
+For fixed $k,L,m$ the condition over all $s$ concerns a prescribed
+finite prefix and is clopen in $\{0,1\}^{\N}$. Intersect over
+$k\ge k_0$ and take the union over $(L,m,k_0)$ to get $F_\sigma$.
+
+Enumerate $\Z\times\N$ as $(d_i,r_i)$, starting at $i=0$.
+Whenever $d_i\in D(X)$, retain a pair from $X$ of that difference,
+both endpoints at least $r_i$ and strictly beyond
+$\max_{k\le(2i+2)^2} N_k$. The union $Y$ has $D(Y)=D(X)$.
+Fix $L,m$, take $j\ge R$ and $k=Rj$. The prefix through $N_k$
+has at most $2\lfloor j/2\rfloor$ marks, since $k\le j^2$.
+Success at $k$ would give a certificate at level $j$, needing
+more than $j$ marks by Lemma~\ref{many}. This rules out every
+$L,m$ with a single $Y$.
+\end{proof}
+
+\field{A stronger stability distinction.}
+Given any divergent $V$, we can also require the $i$th pair to lie
+beyond $q_{t_i}$ where $V_J\ge(i+1)^2$ for all $J\ge t_i$.
+Then $Y$ has at most $2\sqrt{V_J}$ marks below $q_J$, so it can be
+erased completely at cost zero. For almost every $X$ in
+Theorem~\ref{fixed}, every such cost-zero deletion from $X$ leaves
+bounded gaps in the recurring differences. Thus even complete knowledge
+of $D(X)$ and the cost scale does not determine stability.
+
+\field{The unscheduled condition.}
+$\free_{L,m}$ is $G_\delta$ for fixed $L,m$. The union over these
+parameters has the form $\exists\,\forall\,\exists$ with a finite
+check. We claim no strict complexity improvement for this union. The scheduled version is
+$F_\sigma$ even after taking that union, \emph{with the same
+prefixes for every input}. This distinction matters because bounded gaps in $D$
+is $\Sigma^0_3$-complete~\cite{complete}. Neither version is necessary.
+For example $\N$ has only consecutive gaps of length one. Taking
+$m$ cells beyond the first in Lemma~\ref{many} rules out
+$\free_{L,m}$ for every $L,m$, although $D(\N)=\Z$.
+
+\field{Comparison.}
+Any exact characterization necessarily covers the positive cases here.
+This includes the packing and colouring criteria discussed
+in~\cite{creadore,review} and
+\href{https://github.com/google-deepmind/formal-conjectures/pull/12720}{Formal Conjectures PR 12720}.
+The older \github{erasure/ERASURE.pdf}{weighted occupancy theorem}
+optimizes the fraction of a reference list that must remain.
+Here edits are counted on the clock scale $V_J$. The test itself
+has no reference list.
+\sect{Paying for a changed bit only once}\label{edit}
+Fix $H,L,s$ and put $R=s+HL$. For finite words $S,S'$ on the
+same prefix, let $x,x'$ be their losses and $e=|S\triangle S'|$.
+A late interval starts at an integer at least $B$.
+
+\begin{lemma}\label{one}
+Always $x'_i\le x_i+2e$. If every late interval of diameter
+$2R$ contains at most two marks of $S$, then
+\[
+             \sum_{i<H}(x_i-x'_i)_+\le B+e.
+\]
+\end{lemma}
+\begin{proof}
+Identify each counted gap by its left endpoint and cell. If an old
+gap $[u,v]$ loses that identity, some bit in $[u,v]$ changed.
+Such intervals have disjoint interiors and can share endpoints only
+with their immediate neighbours. Each bit can pay for at most two
+losses. Interchanging the words proves the growth bound.
+Under the sparsity assumption two counted gaps starting at or after
+$B$ cannot even touch, since that would put three marks in diameter
+$2R$. There are at most $B$ earlier left endpoints. Sum the losses of
+old identities over the disjoint cells to obtain the stated inequality.
+\end{proof}
+
+\begin{proposition}\label{transfer}
+Suppose $H\ge k+m$, the sparsity assumption holds, and
+\[
+ x_i\ge b,\qquad x_i+2e\le(L+2m)b\quad(i<H),\qquad
+ B+e+2km<mb .
+\]
+Then $S'$ passes~\eqref{crit} at this phase and cap.
+\end{proposition}
+\begin{proof}
+The peak bound follows from Lemma~\ref{one}. With
+$y'_i=\min(b,x'_i)$, the shortfall $\sum_i(b-y'_i)$ is at most $B+e$.
+Thus $T'>(H-m)b+2km$ and $E'\le bT'$. Multiply the strict inequality
+by $T'>0$ to finish.
+\end{proof}
+
+\noindent This estimate uses one budget across all cells. Allowing
+the whole budget to be spent separately in every cell would lose
+the factor $m$ in Theorem~\ref{fixed}. No locations of exceptional
+cells or edits are inputs to the test.
+\sect{Two elementary variance estimates}\label{variance}
+All means below are on $(0,1]$ with Lebesgue measure. First suppose
+$\rho_i\le1/2$. Consider either sequence of functions
+\begin{align*}
+ U_i(x)&=\rho_i\,{\bf1}_{\norm{q_i x}<\rho_i}
+                      {\bf1}_{\norm{q_i^2 x}<\rho_i},\\
+ U_i(x)&=a_i\,{\bf1}_{\norm{n_i x}<r_i},\qquad
+ a_i\in\{0,1\},\quad q_i/2\le n_i\le 2q_i,\quad 0<r_i\le1/2 .
+\end{align*}
+All choices in the second line are fixed before $x$ is drawn, and
+$n_i$ is integral. Write $\mu_i=\int U_i$. In the first line
+$|\mu_i-4\rho_i^3|\le2/q_i$. Indeed put $y=\{q_i x\}$ and
+integrate the second gate on the two end intervals of total length
+$2\rho_i$. Each incomplete period costs at most $1/q_i$.
+In the second line $\mu_i=2a_i r_i$.
+
+\begin{lemma}\label{spread}
+For either sequence and any $J$,
+$\var(\sum_{i<J}U_i)\le3\sum_{i<J}\mu_i+64$.
+\end{lemma}
+\begin{proof}
+The centred integral of $U_j$ on any interval has absolute value
+at most $2/q_j$, by periodicity and $0\le U_j\le1$. The support of
+$U_i$ on the unit interval splits into at most $4q_i^3$ intervals
+of constant height. For the first line intersect the two lists of
+at most $q_i+1$ and $q_i^2+1$ intervals. Consequently for $i<j$
+\[
+ \operatorname{Cov}(U_i,U_j)\le\min(\mu_j,8q_i^3/q_j).
+\]
+Charge the adjacent term to $\mu_j$. For $j\ge2$ the other terms
+sum to at most $8(j-1)q_{j-1}/q_j\le16\cdot2^{-j}$, since
+$q_{j-1}\ge\max(j-1,2^{j-1})$. Sum the covariance rows twice
+and use $\var(U_j)\le\mu_j$.
+\end{proof}
+
+\noindent Hence along any fixed cutoffs $J_n$ with $w_n\to\infty$,
+$\sum 1/w_n<\infty$ and $\sum_{i<J_n}\mu_i=O(w_n)$, the centred
+sum divided by $w_n$ tends to zero almost surely. The sum of its
+mean squares is finite. No independence is assumed.
+\sect{Measuring losses without computing the spectrum}\label{balance}
+We can replace the quadratic gate by membership in \emph{any}
+carrier $\ord\subseteq\N$ meeting $(a,a+L]$ for every integer
+$a\ge0$. Fix $\ord$ before drawing $\beta$, possibly after observing
+$\alpha$. Write $X_{\ord}=P\cup Q_{\ord}$ for the resulting sample.
+Fix cutoffs with $w_n=V_{J_n}\to\infty$ and $\sum 1/w_n<\infty$.
+
+\begin{lemma}\label{losses}
+For almost every $\alpha$, for each such carrier, for almost every
+$\beta$, simultaneously for all fixed $s,i\ge0$, the $i$th loss
+on $X_{\ord}\cap[0,q_{J_n})$ satisfies
+\[
+  16-o(1)\le x_i/w_n \le 16L+o(1).
+\]
+Every sufficiently late interval of any fixed diameter contains at
+most two sample points.
+\end{lemma}
+\begin{proof}
+The first variance estimate gives, for almost every $\alpha$,
+$\sum_{j<J_n}a_j\rho_j=(4+o(1))w_n$ with $a_j={\bf1}_{q_j\in P}$.
+Set $a=s+iL$. For each large $j$ select one carrier site on each
+side of $q_j$ at distance in $(a,a+L]$. On the left use the
+carrier property starting at $q_j-a-L-1$. Apply the second estimate
+to each selector with $r_j=\rho_j$. Early sites may be clamped
+to $q_j$. Each count is $(8+o(1))w_n$. Hits on the left also
+pass their actual radius, which is at least $\rho_j$.
+
+For irrational $\beta$, successive spacings in $Q_{\ord}$ tend
+to infinity, since repetitions at distance $d>0$ would force
+$\beta d\in\Z$. The same spacing property holds in $P$. Hence at
+any fixed scale all late cross-pairs are consecutive, distinct, with
+no double counting. All selected late sites are below $q_{J_n}$.
+This proves the lower estimate. For the upper estimate count all
+$2L$ sites per primary mark, ignoring the carrier and using
+$r_j=\rho_{\max(j-1,0)}$. The change in the weighted sum is at
+most $\rho_0$ by telescoping. Every late gap counted has one
+primary endpoint. Intersect the countably many full-measure events.
+\end{proof}
+\sect{The carrier and the error threshold}\label{carrier}
+For $\ord=\{n:\{\alpha n^2\}\in\tgt\}$, $L=47$ works on all of
+$\bb$. Here is the short finite verification from~\cite{returns}.
+Consider $x+bi+\alpha i^2$ for $-23\le i\le23$ modulo one.
+At $\alpha=1/500$, the largest circular gap as $b$ varies is
+$99/850$. Indeed shift to $i=0,\ldots,46$ by changing the constant
+and slope. Between collisions the circular gaps are affine in $b$.
+At collisions retain zero gaps. The maximum is therefore found by
+the following finite formula. For every $0\le i<j\le46$ and each
+integer $0\le k<j-i$, sort
+\[
+ \left\{\left\{\ell\left(\frac{k}{j-i}-\frac{i+j}{500}\right)
+              +\frac{\ell^2}{500}\right\}:0\le\ell\le46\right\}
+\]
+and take consecutive differences, including wraparound. Returning
+to centred indices, the largest gap throughout $\bb$ is at most
+$99/850+2\cdot529/249500<1/8$. Thus every such list enters
+the open arc. This is a property of the carrier at all integer
+locations. Lean uses a separate integer interval certificate.
+
+\field{General carriers.}
+For each $L$ and almost every $\alpha$, for any fixed carrier and
+almost every $\beta$,
+\begin{equation}\label{arb}
+ \flips_{X_{\ord}}(A)<16m\ \Longrightarrow\
+ \free_{L,m}(A)\ \Longrightarrow\ \text{width }mL .
+\end{equation}
+Indeed, fix $s,k$, put $H=k+m$, and choose $K$ strictly between
+the cost and $16m$. Take $t<16$ close enough to $16$ and $u>16L$
+close enough to $16L$ that
+\[
+ K<mt,\qquad u+2K<(L+2m)t.
+\]
+Use Lemma~\ref{losses} for these finitely many cells and take
+$b=\lfloor t w_n\rfloor$. Eventually the edit count is at most
+$K w_n$. The cutoff $B$ of Proposition~\ref{transfer} is fixed for
+this scale. All three inequalities follow for large $n$, with
+strict slack covering rounding and the fixed term $B+2km$.
+No formula for the recurring differences of the carrier or sample
+has been used.
+\sect{Choosing the schedule before either angle}\label{calendar}
+We prove the first assertion of Theorem~\ref{fixed}. For the
+quadratic carrier the conclusions of Lemma~\ref{losses} hold off
+one product-null set. Indeed each membership bit is Borel in the
+two angles. The loss bounds can be expressed using countably many
+rational errors, and the sparsity assertion uses countably many
+integer parameters. Fubini applies to these events. We never
+integrate over a choice of edited word.
+
+Fix $k$. Set $\delta=1/(k+1)$, $t=16-\delta$, $u=16\cdot47+\delta$,
+and $K_m=mt-25\delta$. Consider a cutoff $j\ge k$, abbreviate
+$W=V_j$, $b=\lfloor tW\rfloor$ and let $S=X\cap[0,q_j)$.
+For every $1\le m\le k+1$, $0\le s<47$, $H=k+m$, check that
+there is an integer $B\ge0$ for which
+\begin{enumerate}
+\item each interval of diameter $2(s+47H)$ starting at or after
+$B$ has at most two marks of $S$, and each $x_i\ge b$ for $i<H$,
+\item for every integer $0\le e\le K_m W$ one has
+$x_i+2e\le(47+2m)b$ for all such $i$ and $B+e+2km<mb$.
+\end{enumerate}
+This is a finite check on the source prefix. One may cap $B$ at
+$q_j$. Since $K_m<mt$ and $u+2K_m<(47+2m)t$, the argument of
+Section~\ref{carrier} gives eventual success along the cutoffs
+of Lemma~\ref{losses} for almost every pair.
+
+Choose the least $j\ge k$ for which the area of failure in the
+rectangle is less than $1/((k+1)(k+2))$. Existence follows by
+bounded convergence applied to the failure indicators. Set
+$N_k=q_j-1$, $b_k=b$. Borel--Cantelli gives simultaneous success
+for all large $k$ almost surely. For any fixed $m$, $K_m\to16m$.
+Thus every permitted edited prefix eventually satisfies
+Proposition~\ref{transfer} for every phase. This proves the claim.
+\sect{Deleting prescribed differences}\label{sharp}
+To control the cost at \emph{all} cutoffs take $J_n$ least with
+$V_{J_n}\ge(n+1)(n+2)$. The overshoot is at most one for
+$\rho_i\le1/2$, so consecutive values of $V_{J_n}$ have ratio
+tending to one. For each fixed $d\ge1$ count the pairs at
+distance $d$ below $q_J$. The two possible sites $q_i\pm d$ and
+the upper argument of Lemma~\ref{losses} give at most
+$(16+o(1))V_{J_n}$ such pairs at $J=J_n$, for \emph{any} carrier.
+This count is monotone, so interpolation gives the bound at all
+$J$. The exceptional set can be chosen simultaneously for all $d$.
+
+For each $d\in F$ delete the \emph{larger} endpoint of every
+pair at that distance. This charges a deletion below $q_J$ only
+to a pair already wholly inside the prefix. The cost is at most
+$16|F|$ and deletion creates no new pairs. This finishes
+Theorem~\ref{fixed}.
+
+\begin{theorem}\label{best}
+For the full class of carriers with bound $L$ and cost at most
+$K\ge0$, the best uniform almost-sure width is
+\[
+ \boxed{\quad L\bigl(1+\lfloor K/16\rfloor\bigr).\quad}
+\]
+\end{theorem}
+\begin{proof}
+The upper bound is~\eqref{arb}. For sharpness take all $q_i$
+divisible by $L$ and the carrier $L\N$. The entire sample lies
+in $L\N$. With $h=\lfloor K/16\rfloor$ remove the distances
+$L,2L,\ldots,hL$ as above. The first possible positive distance
+is now $(h+1)L$. Apply the definition of width at $z=1$.
+\end{proof}
+
+\noindent This lower construction concerns the general class. For
+the specific quadratic carrier the bound $47m$ at cost below
+$16m$ need not be best for $m>1$. The strict threshold in the
+sufficient implication and the limsup convention in the cost
+are important at exact multiples of $16$.
+\sect{Why selecting a return is harder}\label{barrier}
+Keep one typical $X$ of Theorem~\ref{fixed}, including its deletion
+conclusion. Give sets of integers the product topology on their
+membership bits. Form the family
+\[
+  \mathcal K_X=\{A\subseteq X:\ \#((X\setminus A)\cap[0,q_J))
+                          \le 24V_J\ \text{for every }J\}.
+\]
+It is nonempty since $X$ belongs to it, and compact since each
+constraint is closed. No return information occurs in its definition.
+
+\begin{theorem}\label{nocover}
+The single test $\score_{47,2}$ certifies width $94$ throughout
+$\mathcal K_X$. No countable collection of relatively closed sets
+can cover $\mathcal K_X$ if on each set one can specify even one
+common positive member of $D(A)$.
+\end{theorem}
+\begin{proof}
+The first claim follows from $24<32$. In any nonempty relative
+cylinder fix $A$ and a prefix ending at $M$ which forces membership
+in the cylinder. Specify any $d>0$. By Theorem~\ref{fixed} choose
+$Y\subseteq X$ with $d\notin D(Y)$ and cost at most $16$.
+Take $t$ with $q_t>M$ so large that, for all $J\ge t$,
+\[
+ M+1\le V_J,\qquad
+ \#((X\setminus Y)\cap[0,q_J))\le17V_J .
+\]
+Keep the prefix of $A$ through $M$, copy $X$ up to but excluding
+$q_t$, and follow $Y$ thereafter. For $J<t$ the number of deletions
+has not increased. For $J\ge t$ it is at most $18V_J$. The new word
+agrees eventually with $Y$ and still lies in the cylinder.
+
+Thus a closed set naming $d$ has empty relative interior.
+The Baire theorem on the nonempty compact space gives the claim.
+\end{proof}
+
+\field{Consequence.}
+Even countably many $F_\sigma$ pieces naming one positive return
+each cannot suffice. In particular every function selecting a
+positive recurring difference on this family is nowhere continuous
+and cannot have all its fibres $F_\sigma$. The theorem allows a
+direct argument about an interval of candidates as a whole. It
+does not rule out more complicated ways of computing $D$.
+\sect{The range of the result}\label{tails}
+\field{The first few radii.}
+If necessary, choose $t$ with $\rho_t\le1/2$ and run the argument
+on $q_{t+i},\rho_{t+i}$. This sample agrees with the original from
+$q_t$ on. The discrepancy between the two edit counts is bounded
+by $q_t$, and the two normalizations differ by $V_t$. Thus finite
+costs are unchanged. Apply the shifted schedule directly to the
+entire edited word. This step uses the universal edit theorem for
+the shifted source. It needs no invariance assumption on a test
+applied to two different words.
+
+\field{The convergent side.}
+If $\sum_j\rho_j^3<\infty$, then almost surely $D(X)$ has no
+positive member. Indeed a fixed $d>0$ occurring arbitrarily late
+would require infinitely many pairs $q_j,q_j\pm d$ with the
+primary and ordinary gates open. For large $j$ the total probability
+for both signs is bounded by
+\[
+  4\rho_{j-1}(4\rho_j^2+2/q_j).
+\]
+Here we dropped the carrier, integrated the primary indicator as
+on page~\pageref{variance} without its prefactor and used independence
+of the two angles. This is summable since $\rho_j\le\rho_{j-1}$.
+Apply Borel--Cantelli and take the union over $d$.
+
+\field{Arbitrary primary times.}
+Fix any set $I$ of indices. Replace $P$ by $\{q_j:j\in I\}$ and
+$V_J$ by $W_J=\sum_{j<J,\,j\in I}\rho_j$. For any fixed carrier
+with bound $L$, divergence of $W_J$ suffices for~\eqref{arb}
+with $16m$ replaced by $4m$, almost surely in $\beta$.
+Indeed along cutoffs with $W_{J_n}\ge(n+1)^2$ the first weighted
+sum in the proof of Lemma~\ref{losses} now equals the normalization.
+The two selected sites give $4$ in place of $16$, and the upper
+bound becomes $4L$. Use the same transfer. This permits any
+deterministic pattern of observations satisfying that divergence.
+
+\field{Computing the schedule.}
+For computable integer times and computable \emph{rational} radii
+given exactly, the search on page~\pageref{calendar} is effective.
+At each finite cutoff the two axes split at finitely many rational
+endpoints of gate intervals. Test a point in each open rectangle
+and add rational areas. Boundary lines have area zero. This is an
+existence algorithm with no practical running time claim.
+\sect{Two angles with identical recurring differences}\label{twin}
+We now compare the test with the information in $D$ \emph{inside
+the same undelayed family}. Fix throughout the next sections
+\[
+ \rho_j=\frac{1}{8\sqrt[3]{(j+2)\log(j+2)}},\qquad
+ S_\alpha=\{d\in\N:\{\alpha d^2\}\in\tgt\}.
+\]
+These radii have divergent cube sum. Write $X(\alpha,\beta)$ for
+the word on page~\pageref{models}. For irrational $\alpha,\beta$, all positive
+members of $D(X)$ lie in $S_\alpha$. Indeed a late pair at fixed
+distance $d$ must join $q_j\in P$ to $q_j\pm d\in Q$. Along these
+indices
+\[
+ \alpha(q_j\pm d)^2-\alpha d^2=\alpha q_j^2\pm2d\alpha q_j\to0
+                        \pmod{1}.
+\]
+Irrationality excludes the arc endpoints. Equality of the positive
+parts holds almost surely. For each fixed $d\in S_\alpha$, use
+$q_j+d$ in the proof of Lemma~\ref{losses} for all
+large $j$. It passes the carrier eventually along primary hits.
+There are infinitely many such successes simultaneously for all $d$.
+
+\begin{theorem}\label{same}
+For almost every $(\alpha,\beta)$ there exists an irrational
+$\beta'$ with
+\[
+ D(X(\alpha,\beta'))=D(X(\alpha,\beta)),
+\]
+yet $X(\alpha,\beta)$ passes $\score_{47,1}$ and $X(\alpha,\beta')$
+fails $\free_{L,m}$ for \emph{every} $L,m$. The second angle
+$\beta'$ may be taken in any prescribed open subinterval of $(0,1)$.
+\end{theorem}
+
+\noindent The construction of a failing twin also works if the first sample
+passes $\free_{47,1}$ and realizes $S_\alpha$ as its positive
+recurring differences, with both angles irrational.
+Indeed $P$ must then be infinite. We give the construction and
+its obstruction next. Only $\beta$ will change. In particular
+the primary marks, the quadratic carrier and all radii stay fixed.
+\sect{Forcing failure at every budget}\label{fail}
+\begin{proof}[Proof of Theorem~\ref{same}]
+Pick $d_*\in S_\alpha$, possible by the carrier bound. Assign
+an integer $d_j$ to each sufficiently late index. Use $d_*$,
+except on a relative density zero subsequence of the \emph{primary}
+indices on which we list every $d\in S_\alpha$ infinitely often.
+Require $d_j\le j$ by delaying each exception as needed, for example
+taking the rank of the $i$th exception among the primaries at least
+$i^2$. Choose $\beta'$ irrational with
+\[
+            \norm{\beta'(q_j+d_j)}<\rho_j
+                \quad\text{for all sufficiently large }j.
+\]
+Use nested closed intervals of length $\rho_j/(2(q_j+d_j))$
+centred on the grid with denominator $q_j+d_j$. Each parent
+contains arbitrarily many possible children as $j$ grows, since
+$\rho_{j-1} q_j/(q_{j-1}+j)\to\infty$. Start inside the prescribed
+interval and avoid one more rational at each step. For each fixed
+assigned distance every sufficiently late occurrence on a primary
+index passes both gates. Thus the spectrum is unchanged.
+
+Let $M$ be the number of primaries up to a variable prefix endpoint
+$N$. Almost all of them now contribute a consecutive gap $d_*$,
+with at most one pair cut by $N$ for large $N$. Any other fixed
+positive gap occurs only $o(M)$ times. Indeed a nonexceptional
+late primary has its $Q$ partner at $d_*$, and two late $Q$ marks
+cannot be at bounded separation.
+
+Suppose $\free_{L,m}$ passes and choose witnesses at $s=0$ as
+$k\to\infty$. Then $H,N,M\to\infty$ by Lemma~\ref{many}. In the
+fixed cell containing $d_*$ the peak bound forces
+$b\ge(1-o(1))M/(L+2m)$. Hence its clipped value is $\gg M$.
+Put $\mu=T/H>0$. By~\eqref{crit},
+\[
+ \sum_{i<H}(y_i/\mu-1)^2=H^2 E/T^2-H
+                          <\frac{mH}{H-m}.
+\]
+Thus $\mu\gg M$. In each of $m+1$ fixed other cells $y_i=o(M)$.
+Their combined contribution tends to $m+1$, whereas the upper
+bound tends to $m$. This contradiction is independent of the
+choice of witnesses.
+\end{proof}
+\sect{Why earlier tests miss the deletion family}\label{old}
+Take irrational $\alpha,\beta$. Every late interval of fixed
+diameter contains at most two points of $X$. All exclusions here
+hold also for every $A\subseteq X$, in particular throughout
+$\mathcal K_X$ when Theorem~\ref{nocover} applies.
+
+\field{Lists and blocks.}
+For a fixed budget $C\ge1$ in the two-list rule of~\cite{mesh,returns}
+start so late that no interval of diameter $12C$ contains three
+marks. Initially all groups are singletons. A group formed from
+two singletons has span at most $2C$. Indeed, while either list
+has a singleton, moves on the other list cost at most $C$ in
+jump length. Thus before the first group of size three or more,
+if a list has a singleton, every pair on the other list was
+created with jump at most $C$. A first larger group would have
+span at most $2C+3C+2C$, impossible. A step crossing reach $5C$
+from below or at $5C$ requires the two completed lists to have
+combined diameter at most $5C+4C$ and to contain a nonsingleton
+list. They cannot use three marks, and with two the reach cannot
+exceed $2C$. Thus every budget fails.
+
+The bounded-allowance blocks of~\cite{creadore} fail by the same
+first-large-group bound, or by the reduction in~\cite{returns}.
+There is zero upper Banach density. Fixed translated patterns
+requiring three or more late marks fail, including the large
+extensible patterns in~\cite{anon}. For~\cite[Theorem 5]{af},
+take three distinct early subset sums. For each later subset sum
+one of their three translates must be absent far out, giving a
+fixed positive missing fraction as in~\cite{returns}. Also $1,2\notin D(A)$ by
+the arc containment, excluding the width-two conclusion of~\cite{rays}.
+
+\field{Overlap and Bohr neighbourhoods.}
+Take a continuous nonnegative function $f$ of mean one on the circle
+vanishing on $\overline{\tgt}$. Then $w_d=f(\alpha d^2)$ vanishes
+on all positive members of $D(A)$. For every real $\xi$,
+\[
+ \frac1N\sum_{d=1}^N w_d e^{2\pi i d\xi}
+                    \to {\bf1}_{\xi\in\Z}
+\]
+by trigonometric approximation and Weyl~\cite{weyl}. Integrating
+at $\xi=t-u$ against a finite measure with Fourier coefficients
+supported on $D(A)$ gives zero mass at every $t$. This precludes
+the required atom in~\cite{overlap}. The same averages preserve
+the mean of every continuous function of a finite rotation. A
+nonempty Bohr patch in $D(A)$ would support a nonnegative function
+with positive mean and zero weighted mean~\cite{yy,returns}.
+\sect{Uniform local counts}\label{geometry}
+Keep the logarithmic radii on page~\pageref{twin}. Suppose
+\[
+  M_j=\#(P\cap[0,q_j])=O(j^{1/3}/(\log j)^{2/3}),\qquad
+  \inf_{n\ge1} n^2\norm{\beta n}>0 .
+\]
+These hold almost surely. For the first, the computation on
+page~\pageref{variance} without the prefactor gives mean
+$\asymp j^{1/3}/(\log j)^{2/3}$ and the same variance bound.
+Use Chebyshev at powers of two and interpolate. For the second,
+apply Borel--Cantelli.
+
+\field{Few distinct distances.}
+Every interval of length $KR$ contains only $o(R)$ different
+distances in $X$, uniformly in location for each fixed $K$.
+We recall the count of~\cite{returns}. The number of integers
+in such a block with $\norm{\beta n}<u$ is $O_{\beta,K}(Ru+R^{3/4})$.
+Indeed take a reduced Dirichlet approximant of denominator
+$l\le B=\lfloor\sqrt R\rfloor$ with $\norm{l\beta}\le1/B$,
+so $l\gg\sqrt B$. On blocks of length $l$ the phases are within
+$1/B$ of a translated grid. Each full block gives $O(lu+l/B+1)$
+and the remainder at most $l$.
+
+Write $j=k(R)$. The interval contains at most $M_j+1$ primaries
+for large $R$. Above $\sqrt R\ge q_{j-1}$ the number of $Q$ marks
+is $O(R\rho_{j-1}+R^{3/4})$. Hence all distances involving a
+primary contribute $o(R)$ since $M_j\rho_{j-1}\to0$.
+Distances between two $Q$ marks beyond $q_s$ satisfy
+$\norm{\beta d}\le2\rho_s$. The finitely many earlier marks
+contribute $o(R)$ by zero upper Banach density. Let $s\to\infty$.
+
+\field{Consequences.}
+This bound passes to subsets. It excludes the progression and
+digit tests in~\cite{fc,progression,radix,unions} by the reductions
+of~\cite{mesh,returns}. In the progression test two coprime
+steps $p,q$ after division by bounded $g$ give $\gg pq$ different
+distances in length $O(gpq)$. In the digit tests a tile or a
+pair of tiles already has $\gg R$ difference residues.
+The TAIL scan~\cite{tail} also fails. Its interval from $u+R$ to
+$u+(4R^2+2)^3$ contains at most three primaries for large $R$
+by cubic growth. At any fixed range each produces at most one
+short gap. Thus at tolerance $m$ one of four successive blocks of
+$m$ distances is missed. Apply this at each fixed round as
+in~\cite{returns}.
+\sect{Beyond any preassigned closed tests}\label{generic}
+\begin{theorem}\label{escape}
+Given countably many $F_\sigma$ sufficient conditions on membership
+bits, some undelayed sample passes $\free_{47,1}$ and none of them,
+with all the exclusions on pages~\pageref{old}--\pageref{geometry}
+and $\sum_{q_j\in P}\rho_j=\infty$.
+\end{theorem}
+
+\noindent This concerns $\free$, not a fixed schedule. The latter is
+itself $F_\sigma$, as are the fixed tests in~\cite{fixed,inspection}. Here is a construction using the radii on
+page~\pageref{twin}. Let $I$ consist of
+$\lceil n^3(\log(n+2))^2\rceil$, $n\ge1$. Its counting function
+satisfies the bound on page~\pageref{geometry}, yet
+$\sum_{j\in I}\rho_j=\infty$ by comparison with $\sum 1/(n\log n)$.
+Fix irrational $\beta$ satisfying that page's rotation bound such
+that for each $d>0$ infinitely many $j\in I$ have
+$\norm{\beta(q_j+d)}<\rho_j$. Almost every $\beta$ works by the
+second variance estimate along cutoffs with the partial sums at
+least the squares of their indices.
+
+\field{The parameter space.}
+Assign $\alpha\in\bb$ continuously to each binary sequence indexed
+by $I$, with $q_j\in P$ exactly at the selected indices, apart from
+a fixed finite initial segment. As in~\cite{returns}, use closed
+intervals of length $\rho_j/(4q_j^2)$ centred at $k/q_j$ for hits
+and $(k+1/2)/q_j$ for misses. These force the primary decision.
+Outside $I$ always take a miss. Each parent admits arbitrarily
+many choices for either prescription for all large levels, since
+$q_j\rho_{j-1}/q_{j-1}^2\to\infty$. Start sufficiently late in
+the interior of $\bb$. Exclude one more point at each level,
+enumerating all rationals and all primary boundary points.
+Every sample bit is then continuous on the parameter space,
+including the quadratic gate since its boundaries are rational.
+
+\field{Two dense sets.}
+Eventually zero sequences are dense. They leave only finitely many
+primaries, hence no positive recurring differences. Thus the
+preimage of every closed sufficient piece is nowhere dense.
+On the other hand divergence of the selected sum holds on a
+dense $G_\delta$, by extending with finitely many ones to exceed
+any given threshold. The next step obtains the component test.
+\sect{Making all the cells large at once}\label{forcing}
+\begin{proof}[Completion of the proof of Theorem~\ref{escape}]
+For fixed $0\le s<47$ and $k\ge0$ put $H=k+1$, $R=s+47H$.
+Existence of a witness to~\eqref{crit} with $L=47,m=1$ is open,
+since it uses only finitely many sample bits. We show density.
+
+Start in any parameter cylinder. Using the carrier bound at
+one of its angles, choose for each $i<H$ a distance $d_i$ in
+$(s+47i,s+47(i+1)]$ with $\{\alpha d_i^2\}\in\tgt$.
+Shrink the cylinder so all these phases stay a positive distance
+inside the arc. Therefore for every sufficiently late primary hit
+the quadratic gate at $q_j+d_i$ is open, uniformly on the cylinder,
+by the expansion on page~\pageref{twin}.
+
+All possible ordinary marks lie in the same fixed set
+$\{n\ge q_0:\norm{\beta n}<\rho_{k(n)}\}$ with gaps tending to
+infinity. After a fixed place both these and the clock gaps exceed
+$2R$. Fix sufficiently many further bits to zero. There is now a
+finite bound $C$ on short gaps not involving subsequent primary hits,
+uniform over extensions. Indeed each such gap either uses an earlier
+primary, of which there are finitely many, or is between ordinary
+marks of which the smaller is bounded.
+
+Take an integer $b>\max(C,2k)$. For each $i$ turn on exactly $b$
+late primary opportunities with $\norm{\beta(q_j+d_i)}<\rho_j$.
+Choose distinct indices successively and set all intervening
+bits to zero. Use a cutoff just after the last chosen site plus $R$
+and before the next clock time. Each new primary contributes precisely
+one short gap, of the indicated length. There cannot be a third mark
+within $R$ of it. Thus $b\le x_i\le b+C$ for each cell.
+The peak bound holds and
+\[
+  T=Hb,\qquad E=Hb^2,\qquad
+  T^2-(H-1)E-2kT=Hb(b-2k)>0 .
+\]
+This proves density. Intersect these open dense sets over all $s,k$
+with the divergence set and the complements of the closed pieces.
+The Baire theorem gives the desired sample.
+\end{proof}
+\noindent One may also impose infinitely many selected opportunities
+for each positive $d$ by the same dense open argument. Thus these
+examples too admit the comparison of pages~\pageref{twin}--\pageref{fail}.
+\sect{Scope and verification}\label{verify}
+\field{The question.}
+The target in~\cite{fc} asks for sufficient conditions.
+Theorem~\ref{answer} applies to arbitrary subsets of the natural
+numbers. Neither a source law nor a decomposition of $A$ is an
+input to the test. Theorem~\ref{fixed} supplies a natural class
+defined separately from it, including every divergent cube series
+in the clock regime of~\cite{returns} at delay zero, almost surely.
+The application would be false with a pointwise angle quantifier.
+
+\field{What is gained.}
+The unedited width $47$ already follows by computing the positive
+recurring distances in Section~\ref{twin}. The new results concern
+a common test of lower descriptive complexity, arbitrary changes
+at sharp cost for the general carriers and a compact family on
+which choosing even one positive difference has the obstruction in
+Theorem~\ref{nocover}. The width implication uses two moments
+of the capped losses. For stability we charge lost gaps to edits.
+A direct proof combining counts across a whole interval can also
+exploit this information. No impossibility of such a proof is claimed.
+The comparison of Theorem~\ref{same} shows why knowledge of
+the recurring differences alone would miss information used by
+the test, even within the unedited family.
+
+\field{Lean.}
+In \file{Erdos332}, the main predicate uses
+$\exists L,m\ \free_{L,m}$. In \file{Score.lean}, the declaration
+\file{Proposed} uses $\exists L,m\ \score_{L,m}$ and
+\file{apply\_plan} gives the common schedule.
+In \file{Flux.lean}, \file{Schedule} handles the certificates
+$\ok_{L,m}$. See \file{moving\_holes} for finite erasures,
+\file{optimal\_series} for sharpness, and \file{Obstruction.lean}
+for the compact family, combined with \file{of\_schedule}. The finite interval computation uses
+a doubled grid, so marks one unit apart stay separate at radius zero.
+The sample is expanded directly in \file{FluxAudit.lean}. The
+statements there require neither a delay parameter nor an assumption
+about which differences recur.
+
+\field{Written arguments.}
+The selection consequences of Theorem~\ref{nocover}, the convergent
+case, effective search, and pages~\pageref{twin}--\pageref{forcing}
+are written arguments. The mathematical assessment of sufficiency
+in the sense intended by the question remains with readers.
+\newpage
+\begingroup\small\linespread{1.02}\selectfont
+\begin{thebibliography}{99}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question
+and two-progression variant.
+\bibitem{review} Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/332}{working report on problem 332}
+and \href{https://erdosproblemaday.com/submission/sx98i4}{review of sx98i4},
+including the update on RETURNS, January 2027.
+\bibitem{complete} J.~Lopez with Astra,
+\github{Borel.lean}{Borel completeness} and
+\github{Diagonal.lean}{strictness for recurring differences},
+Lean sources at \texttt{cd0da889}.
+\bibitem{returns} J.~Lopez with Astra,
+\github{returns/RETURNS.pdf}{Recurring differences from shrinking targets},
+revision \texttt{cd0da889}, 2 January 2027.
+\bibitem{mesh} J.~Lopez with Astra,
+\github{interlock/INTERLOCK.pdf}{Two lists and recurring differences},
+version at \texttt{cd0da889}, 2 January 2027.
+\bibitem{weyl} H.~Weyl,
+\href{https://doi.org/10.1007/BF01475864}{\"Uber die Gleichverteilung von Zahlen mod.\ Eins},
+Math.\ Ann.\ 77 (1916), 313--352.
+\bibitem{creadore} S.~Creadore, \href{https://doi.org/10.5281/zenodo.25262788}
+{Packing translated tails and sharp bounds for recurring differences},
+December 2026. See the \href{https://github.com/Eldergenix/erdos-332/blob/main/paper/main.tex}
+{cross-difference lemma, block criterion and sharpness construction}.
+\bibitem{progression} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2611.00782v1}
+{Recurring differences from overlapping arithmetic progressions}, 2026.
+\bibitem{yy} Y.~Yu, \href{https://aixiv.online/abs/2612.00804}
+{Erd\H{o}s problem 332, progression cross-differences and Bohr sets}, 2026.
+\bibitem{af} F.~AfwAllah, \href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}
+{A Sidon packing criterion for recurrent differences}, 2026.
+\bibitem{anon} Anonymous, \href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion
+theorem for sparse sets}, v1, 25 December 2026.
+\bibitem{radix} J.~Lopez with Astra,
+\github{radix/RADIX.pdf}{Two circles for integer Cantor sets}, 2027.
+\bibitem{unions} J.~Lopez with Astra,
+\github{unions/UNIONS.pdf}{When digital differences recur}, Theorem 4, 2027.
+\bibitem{tail} J.~Lopez with Astra,
+\github{tail/TAIL.pdf}{A density threshold for recurring differences}, 2027.
+\bibitem{inspection} J.~Lopez with Astra,
+\github{inspections/INSPECTIONS.pdf}{Finite inspections for recurring differences}, 2027.
+\bibitem{fixed} J.~Lopez with Astra,
+\github{fixed/FIXED.pdf}{A fixed density test for recurring differences}, 2026.
+\bibitem{rays} J.~Lopez with Astra,
+\github{rays/RAYS.pdf}{Two counts suffice for recurring differences}, 2027.
+\bibitem{overlap} J.~Lopez with Astra,
+\github{overlap/OVERLAP.pdf}{A spectral test for recurring differences}, 2027.
+\end{thebibliography}
+\barline
+\noindent Javi Lopez coordinated this work with support from Magnific.
+Mathematical development, proofs, writing and code by Astra (OpenAI Codex).
+The manuscript is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}

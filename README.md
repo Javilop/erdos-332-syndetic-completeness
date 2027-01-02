@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**2 January 2027 · Component losses and recurring differences** · [Paper](flux/FLUX.pdf) · [One inequality in Lean](flux/Score.lean#L155) · [Application](flux/Score.lean#L272) · [Compact family](flux/Obstruction.lean#L196) · [Review map](flux/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/flux.yml)
+
+One inequality on a prescribed prefix per stage gives a sufficient condition for arbitrary sets. A single schedule works almost surely on the undelayed shrinking-target family for each divergent cube series. The same test tolerates insertions and deletions at a sharp cost for the general carriers. It certifies width 94 throughout a compact deletion family on which no countable cover by relatively closed sets can specify a common positive return on each piece. Pages 14–15 give a written construction of two samples with the same recurring differences and opposite test outcomes. Proposed for assessment under [sx98i4](https://erdosproblemaday.com/submission/sx98i4).
+
 **2 January 2027 · Recurring differences from shrinking targets** · [Paper](returns/RETURNS.pdf) · [Lean family theorem](returns/ReturnAnswer.lean#L69) · [Review map](returns/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/returns.yml)
 
 For a family of shrinking targets under irrational rotations, the original two-list rule passes exactly at delays h ≥ 24 and budgets C ≥ h on a dense Gδ set in a parameter strip. The recurring differences still have bounded gaps below that delay. The category theorem and sharp constants are formalized. The metric transition and comparisons on pp. 7–13 are written proofs.
