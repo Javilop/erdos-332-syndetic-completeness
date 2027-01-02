@@ -1,0 +1,759 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Recurring differences from shrinking targets},pdfauthor={Javi Lopez},pdfsubject={An exact delay threshold for the two-list condition}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Recurring differences from shrinking targets}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{D(A)}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\newcommand{\github}[2]{\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/67edad0a47a1ebdcb7e41f53c7a14db0c67959fa/#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\linespread{1.085}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\fract}[1]{\{#1\}}
+\newcommand{\sample}{A_h}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\bb}{\mathcal I}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\prb}{\mathbb P}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Recurring differences from shrinking targets\par}
+\vspace{5pt}
+{\large An exact delay threshold for the two-list condition\par}
+\vspace{6pt}
+Javi Lopez \quad $\cdot$ \quad 2 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+\barline
+\noindent Which sets $A\subseteq\N=\{0,1,\ldots\}$ have bounded gaps in
+\[
+  D(A)=\{d\in\Z:\#\{(x,y)\in A^2:x-y=d\}=\infty\}\,?
+\]
+Erd\H{o}s and Graham~\cite{eg,fc} ask for sufficient conditions.
+We apply the two-list condition of~\cite{mesh} to observations of
+rotations. One channel is also recorded after a fixed delay. Neither
+channel uses the rule for joining lists.
+
+\field{The observations.}
+Choose integers $q_0\ge2$ and $q_{j+1}\ge q_j^3$. For example take
+$2,9,730,\dots$ by cubing and adding one. Fix $\rho_j>0$
+decreasing weakly to zero and put $k(n)=\max\{j:q_j\le n\}$
+for $n\ge q_0$. Write $\norm{x}$ for distance to $\Z$,
+$\{x\}$ for fractional part and $J=(7/16,9/16)$. For real
+$\alpha,\beta$ and integer $h\ge0$, take
+\begin{align*}
+ P &= \{q_j:\norm{\alpha q_j}<\rho_j,\quad \norm{\alpha q_j^2}<\rho_j\},\\
+ Q &= \{n\ge q_0:\norm{\beta n}<\rho_{k(n)},\quad \{\alpha n^2\}\in J\},\\
+ A_h &= P\cup(P+h)\cup Q .
+\end{align*}
+A width $w$ means meeting $[z,z+w)$ for every integer $z$.
+Write $G_C$ for the original test with integer budget $C\ge1$.
+
+\begin{theorem}\label{main}
+Fix the sampling times and radii. For a dense $G_\delta$ set of
+parameters in $\bb\times(0,1)$, where $\bb=(1/500,1/499)$,
+simultaneously for all $h,C$,
+\[
+ \boxed{\quad G_C(A_h)\quad\Longleftrightarrow\quad 24\le h\le C.\quad}
+\]
+Every $D(A_h)$ has width $47$. For $h=0$ this is the least width.
+For each fixed $L$, every sufficiently late interval of length $L$
+contains at most three marks of $A_h$.
+\end{theorem}
+
+\noindent If $\sum_j\rho_j^3=\infty$ the same conclusions hold almost
+everywhere. If the series converges then almost everywhere no $D(A_h)$
+has bounded gaps. The category statement and the exact constants
+are proved in Lean. The measure and comparison results are proved on paper.
+
+\barline
+\noindent\small For one concrete law take the cubing-plus-one times
+above and $\rho_j=1/(8\sqrt[3]{(j+2)\log(j+2)})$.
+Almost surely in this strip, $G_{24}$ succeeds after delay $24$
+and every budget fails after delay $23$. Pages 9--13 compare
+earlier sufficient hypotheses.\normalsize
+
+\sect{The condition and a direct application}\label{direct}
+In any tail start at reach $r=0$. Choose two finite nonempty
+increasing lists $X,Y$ of marks. On each, start with singleton groups.
+Join consecutive groups when the jump between their nearest ends is
+at most $C$ plus the shortest current group span on the opposite list.
+Span means last minus first.
+When both lists are merged and $\min X\le\max Y+r$, raise $r$
+to $\max X-\min Y$ if larger. Fresh lists are allowed at each step.
+The condition $G_C$ requires unbounded reach in every tail.
+It implies width $C$ for $D(A)$ by~\cite[Theorem 1]{mesh}.
+The definition uses no recurrence oracle.
+
+\field{A sufficient hypothesis on the three phases.}
+At the sampled returns $q_j\in P$ require that, for each
+$z\in\T$, arbitrarily late $j$ satisfy
+\begin{equation}\label{sweep}
+ \norm{\beta q_j-z}<\rho_j.
+\end{equation}
+This sweep holds almost surely for $\rho_j=(j+1)^{-s}/8$,
+$0<s<1/3$, by Section~\ref{measure}. Only the values of the
+three phases at $q_j$ enter the hypothesis.
+
+\begin{proposition}\label{directprop}
+If $\alpha\in\bb$ and \eqref{sweep} holds, then $G_C(A_h)$
+holds for $24\le h\le C$. The gaps $q_{j+1}-q_j$ need only tend
+to infinity.
+\end{proposition}
+\begin{proof}
+For reach $r$, take $d\in[r+1-h,r+h]\cap\Z$ with
+$\{\alpha d^2\}\in J$. Such a $d$ exists by Section~\ref{upper},
+since the interval contains $2h\ge48$ integers.
+Use $z=-\beta d$ in~\eqref{sweep}, put $p=q_j$ and $t=p+d$.
+For arbitrarily late $j$, $k(t)\le j$ and
+\[
+ \norm{\beta t}<\rho_j,\qquad
+ \norm{\alpha t^2-\alpha d^2}\le (1+2|d|)\rho_j .
+\]
+Thus $t\in Q$ eventually along these hits. If $d>r$ take
+$X=\{t\},Y=\{p,p+h\}$. Otherwise use $-d$ in place of $d$
+in the sweep and take $X=\{p,p+h\},Y=\{p-d\}$.
+The pair merges since $h\le C$. The opening is at most $r$,
+and the new reach is at least $r+1$ in either orientation.
+\end{proof}
+\noindent This constructs the lists directly. It does not first
+identify $D(A_h)$. For the rest of the proof it suffices to have
+the hits in~\eqref{sweep} at $z=-\beta d$ for all signed integers $d$.
+Call this weaker hypothesis \emph{joint return}.
+
+\sect{A uniform bound of 47}\label{upper}
+Write $F(i)=x+bi+\alpha i^2$. For
+$1/500\le\alpha\le1/499$ and arbitrary $x,b$, some
+$i\in[-23,23]\cap\Z$ satisfies $\{F(i)\}\in J$.
+Translating the index gives the assertion used in Section~\ref{direct}.
+
+\field{First verification, by integral inequalities.}
+Reduce $b$ modulo one and reflect $i$ if needed, giving
+$0\le b\le1/2$. If all terms miss $J$ choose integers $K_i$
+with $|F(i)-K_i|\le7/16$. An upper bound $w$ on the floor of
+\[
+   b(j-i)+\alpha(j^2-i^2)+7/8
+\]
+gives $K_j-K_i\le w$. On a rectangle of coefficients check the
+strict inequality with $w+1$ at the four corners. A directed cycle
+with negative total $w$ is impossible by addition.
+
+The file \file{cycles.json} partitions the half interval into 49
+closed subintervals with shared endpoints. Its 740 edges use the full
+$\alpha$ interval. For instance, for $0\le10^6 b\le42835$ the cycle
+\[
+ 13,14,15,16,17,18,19,20,21,1,3,5,6,7,8,9,10,11,12,13
+\]
+has bound $-1$ on $21\to1$ and zero elsewhere.
+The Lean kernel checks the integer data in \file{ReturnUpper.lean}.
+The proof in \file{ReturnCycle.lean} justifies all rounding,
+coverage and summation steps. The search algorithm is dispensable.
+
+\field{Second verification, by collision slopes.}
+At $\alpha=1/500$ use indices $0,\ldots,m-1$. Varying $b$,
+the cyclic gaps are affine between successive collisions, after
+lifting through the cut. At collisions allow gaps of length zero.
+The maximum is attained at a collision. For each $0\le i<j<m$
+check $b=k/(j-i)-(i+j)/500$ for $0\le k<j-i$.
+The rational enumeration in \file{audit.py} gives
+\[
+\begin{array}{c|cc}
+ m &\text{slopes with multiplicity}&\text{largest gap}\\ \hline
+ 46 & 16215 & 211/1625\\
+ 47 & 17296 & 99/850
+\end{array}
+\]
+Recentre the indices at $-23$ by changing $b,x$.
+Each point moves by at most $529/249500$ over the whole band.
+A largest gap changes by at most twice this, keeping the two
+maxima strictly on opposite sides of $1/8$.
+
+\sect{Why 46 observations do not suffice}\label{lower}
+For irrational $\alpha\in\bb$ put
+$E=\{d\in\Z:\{\alpha d^2\}\in J\}$.
+There are arbitrarily late intervals of 46 consecutive integers outside
+$E$. For the same $F$ as in Section~\ref{upper}, take
+\[
+ 992605<10^6 x<992625,\qquad 191836<10^6 b<191856 .
+\]
+Then $\norm{F(i)}<7/16$ for $-23\le i\le22$. In order, the nearest
+integers are $-2,-1,\ldots,6$, with multiplicities
+$8,7,6,5,5,4,4,4,3$. Checking the eight corners for each $i$
+suffices by affinity with the integer fixed. This is
+\file{ReturnLower.lean}.
+
+\field{Hitting the box.}
+Weyl's theorem~\cite{weyl} applies to
+$z_n=(\alpha n^2,2\alpha n)\pmod1$. Here is an elementary alternative
+that also gives the Lean proof. Fix $N$. Let $B$ be the closure of
+$\{z_n:n\ge N\}$ and $D$ the closure of $\{z_m:m\ge0,\,
+m\equiv849761\bmod 10^6\}$ in $(\T)^2$. Both project onto the second
+circle by compactness and density for linear irrational rotations.
+Choose
+\[
+ (x_0,b_0)\in B,\qquad (y,0)\in D,\qquad
+ b_0=191841/10^6,\quad \delta=1/10^6 .
+\]
+Adding indices gives the extra first-coordinate term
+$m(2\alpha n)=n(2\alpha m)$. If $(x,b_0)\in B$, hold $m$
+in its residue class fixed and let $z_n\to(x,b_0)$. The extra term
+tends to $mb_0=\delta$ modulo one. Now let $z_m\to(y,0)$.
+Reversing the order of the limits gives zero for the extra term. Thus
+\[
+ (x+y+\delta,b_0),\ (x+y,b_0)\ \in B .
+\]
+After $10^6$ additions this gives a full translated grid of mesh
+$10^{-6}$ over $b_0$. A grid point lies strictly inside the box.
+By openness an actual $n\ge N$ hits it. Its 46 indices
+$n-23,\ldots,n+22$ have the required property.
+
+\field{Two different roles.}
+The upper bound gives a step at every reach for $h\ge24$.
+The long omissions will exclude any budget for smaller delays.
+No lower bound on the measure of the box is needed.
+\par\bigskip
+\begingroup\centering
+\newcommand{\cellmiss}{\makebox[7.7pt]{\color{navy!35}\rule{5.7pt}{7pt}}}
+\newcommand{\cellhit}{\makebox[7.7pt]{\color{teal}\rule{5.7pt}{10pt}}}
+\newcommand{\fivecells}{\cellmiss\cellmiss\cellmiss\cellmiss\cellmiss}
+\newcommand{\halfrow}{\fivecells\fivecells\fivecells\fivecells\cellmiss\cellmiss\cellmiss}
+{\small\textcolor{navy}{\bfseries A 46-position omission and its two forced neighbours}}\par
+\smallskip
+\makebox[7.7pt]{}\makebox[354.2pt]{\scriptsize $h=23$\enspace\hrulefill\enspace 46 misses\enspace\hrulefill\enspace $h=23$}\makebox[7.7pt]{}\par
+\cellhit\halfrow\halfrow\cellhit\par
+\makebox[369.6pt]{\scriptsize\textcolor{teal}{$n-24$}\enspace\hrulefill\enspace $h=24$ includes both hits\enspace\hrulefill\enspace\textcolor{teal}{$n+23$}}\par
+\smallskip
+\noindent\small At $r=n-1$ these are the two windows $[r+1-h,r+h]$ of Section~\ref{profile}.\par
+\endgroup
+
+\sect{Why another budget cannot help}\label{cuts}
+Call $S\subseteq\N$ sparse here if its gaps tend to infinity,
+allowing finite sets. Suppose $S,T$ are sparse and
+$A=S\cup(S+h)\cup T$. For fixed $r,N$ consider the condition
+\begin{equation}\label{cut}
+ \exists\,p\in S,\ t\in T,\quad p,t\ge N,\qquad
+  p+r<t\le p+r+h\quad\text{or}\quad p\le t+r<p+h ,
+\end{equation}
+where the same membership and tail bounds apply to both alternatives.
+
+\begin{lemma}\label{cross}
+If $G_C(A)$ holds, $C\ge h$ and, for all sufficiently large $r$,
+\eqref{cut} holds for every $N$. Conversely, if \eqref{cut} holds
+for every $r,N$, then $G_C(A)$ holds for every $C\ge h$, $C>0$.
+If it holds only for all sufficiently large $r$ and every $N$, some
+budget still works.
+\end{lemma}
+\begin{proof}
+For the converse use the singleton and pair of Section~\ref{direct}.
+If the cuts start at $r_0$, take $C=r_0+h+1$. The cut at $r_0$
+gives a pair at distance in $[r_0+1,r_0+h]$. Starting with that
+pair and its larger endpoint as the singleton reaches at least
+$r_0+1$.
+
+For necessity take $r>3h+C$. Start so late that distinct points
+within either $S$ or $T$ are more than $r+4h+3C$ apart, also
+allowing for a backward shift by $h$. In the first step crossing $r$,
+the finite two-list lemma~\cite[Lemma 2]{mesh} gives
+$x\in X,y\in Y$ with $r<x-y\le r+C$.
+These must come from different channels, one from $\{p,p+h\}$,
+the other from $\{t\}$. In particular $|p-t|>2h+C$.
+
+The two lists stay in those respective clusters. Indeed, until a
+group containing $x$ or $y$ first leaves its cluster, the opposite
+list has a group of span at most $h$. Crossing out requires a jump
+greater than $h+C$. This follows from the displayed separation
+and the within-channel spacings, including for points on the other
+side of either cluster. Such a first escape is impossible.
+Crossing $r$ now requires both endpoints of the pair, hence
+$C\ge h$ since the other list is a singleton. The two orientations
+give precisely~\eqref{cut}.
+\end{proof}
+\noindent This argument applies to lists that use different marks in
+every tail. It assumes no periodic reuse of a finite configuration.
+
+\sect{The exact decision and the category theorem}\label{profile}
+Take $S=P$, $T=Q$ and irrational $\alpha,\beta$. Both sets are
+sparse in the sense of Section~\ref{cuts}. For $P$ this follows
+from the sampling gaps. Two arbitrarily late visits to $Q$ at a
+fixed nonzero distance $m$ would force $\norm{\beta m}=0$.
+The bound of three marks per late interval follows at once,
+by looking back $h$ places for the first channel. In particular
+$A_h$ has zero upper Banach density.
+
+\field{Signed offsets.}
+Under joint return, $t-p=d$ with $t\in Q,p\in P$ occurs arbitrarily
+late if and only if $d\in E$. Sufficiency follows from the phase
+estimate on page 2. Necessity follows from the same estimate, since
+$\{\alpha d^2\}$ cannot be an endpoint of $J$. Taking both
+orientations and accounting for the repeated observation gives
+\begin{equation}\label{spec}
+ D(A_h)=\{0,h,-h\}\cup E\cup(E+h)\cup(E-h).
+\end{equation}
+Indeed, fixed offsets within a sparse channel recur only at zero,
+and $P$ is infinite. This proves width $47$ for every $h$, sharply
+at $h=0$ by Section~\ref{lower}.
+
+For each fixed $r$, the cuts in~\eqref{cut} occur in every tail
+exactly when
+\[
+ E\cap[r+1-h,r+h]\ne\varnothing .
+\]
+There are only finitely many candidate offsets for a fixed cut
+and $E=-E$. If $h\le23$ the 46 omissions on page~4 exclude
+arbitrarily late cuts. If $h\ge24$ every cut is present.
+Lemma~\ref{cross} proves the budget and delay decision.
+In particular, a delay of $23$ fails the two-list condition at
+every budget despite the bounded gaps.
+
+\field{Why the parameters exist.}
+For each $d\in\Z,N\in\N$, the union over $j\ge N+|d|$ of
+\[
+ q_j\in P,\qquad \norm{\beta(q_j+d)}<\rho_j
+\]
+is open and dense in parameter space. For large $j$, the grid
+$\alpha=k/q_j,\ \beta=l/(q_j+d)$ meets any prescribed open
+rectangle and both primary phases vanish. Intersect these open
+sets over $d,N$ and require irrational coordinates. Baire's
+theorem gives a dense $G_\delta$. This proves Theorem~\ref{main},
+even for strictly increasing integer sampling times with gaps
+tending to infinity and arbitrarily small positive radii.
+
+\sect{The metric transition}\label{measure}
+Use normalized Lebesgue measure on the parameter square $[0,1)^2$.
+All almost-sure statements restrict to $\bb\times(0,1)$.
+Recall $q_{j+1}\ge q_j^3$. For fixed $d\in\Z$ consider
+\[
+  B_j=\{q_j\in P,\ \norm{\beta(q_j+d)-z}<s_j\}.
+\]
+Take $j$ large so $q_j>2|d|$ and the radii are below $1/2$.
+Here $s_j$ is $\rho_j,\rho_{j-1}$ or $\rho_j/2$.
+The $\alpha$ condition has period $1/q_j$ and measure
+$4\rho_j^2+O(1/q_j)$. Indeed, setting $v=\{\alpha q_j\}$, keep
+two end intervals of total length $2\rho_j$ and intersect with
+$\norm{q_j v}<\rho_j$. The incomplete periods cost $O(1/q_j)$.
+The $\beta$ condition has period $1/(q_j+d)$ and measure $2s_j$.
+
+\field{The error is summable.}
+Write $p_j=\prb(B_j)$. For any Boolean combination $H$ of earlier
+events in the same tail,
+\begin{equation}\label{mix}
+ |\prb(H\cap B_j)-\prb(H)p_j|\ll q_{j-1}^2/q_j\le1/q_{j-1}.
+\end{equation}
+Each horizontal or vertical section of $H$ has at most
+$O(1+\sum_{i<j}q_i^2)=O(q_{j-1}^2)$ intervals, by counting the
+available endpoints. On each interval the integral of a periodic
+indicator differs from its mean times length by at most twice its
+period. First average the $\alpha$ indicator with $\beta$ fixed,
+then the $\beta$ indicator with $\alpha$ fixed. The constants are
+uniform in $z$ and the starting index once $q_i>2|d|$.
+
+For $s_j=\rho_j,z=0$, divergence of $\sum\rho_j^3$ implies
+$\sum p_j=\infty$. Iterating~\eqref{mix} on the no-hit event gives
+\[
+ \prb(\text{no hit in }[m,n])\le
+ \exp\big(-\textstyle\sum_{j=m}^n p_j\big)+O(1/q_{m-1}).
+\]
+Let $n\to\infty$ and then $m\to\infty$. There are infinitely
+many hits almost surely. Intersect over $d$ to obtain joint return.
+
+For convergence take $s_j=\rho_{j-1}$ instead. The measures are
+summable since $\rho_j^2\rho_{j-1}\le\rho_{j-1}^3$. Eventually
+$q_j+d\ge q_{j-1}$, so even this larger target permits only finitely
+many hits for each $d$. Almost surely $D(A_h)\subseteq\{0,h,-h\}$
+for every $h$, by sparsity of the two channels.
+
+\sect{Two useful choices of radii}\label{examples}
+\field{Power law.}
+For $\rho_j=(j+1)^{-s}/8$, $s>0$, the critical exponent is
+$1/3$, with bounded gaps almost surely at equality.
+When $0<s<1/3$ we can prove the full sweep~\eqref{sweep}, without
+naming even one offset. In a dyadic block $M\le j<2M$, take
+$d=0$, $s_j=\rho_j/2$ and a circle grid of mesh at most
+$\rho_{2M}/2$, with $O(M^s)$ grid points. By~\eqref{mix} and the
+preceding no-hit estimate the probability that at least one grid
+target receives no hit in the entire block is at most
+\[
+ O(M^s)\big(\exp(-cM^{1-3s})+1/q_{M-1}\big).
+\]
+This is summable over dyadic $M$. Eventually every grid point is
+hit in each block. The triangle inequality gives~\eqref{sweep}.
+
+\field{Logarithmic refinement.}
+For our comparison with earlier geometric tests use
+\begin{equation}\label{critical}
+ \rho_j=\frac1{8\sqrt[3]{(j+2)\log(j+2)}}.
+\end{equation}
+The cubes still have divergent sum. Write $M_j=\#(P\cap[0,q_j])$.
+For almost every $\alpha$,
+\begin{equation}\label{count}
+  M_j=O\left(\frac{j^{1/3}}{(\log j)^{2/3}}\right),
+   \qquad M_j\rho_{j-1}=o(1).
+\end{equation}
+Indeed, $m_j=\mathbb E M_j\asymp j^{1/3}/(\log j)^{2/3}$
+by the one-dimensional estimate of Section~\ref{measure} and
+integral comparison. The covariance of two primary indicators
+at $i<l$ is $O(q_i^2/q_l)$ by the same averaging argument.
+The double sum of these errors is bounded. Hence
+$\var(M_j)\le m_j+O(1)$ and Chebyshev gives
+$\prb(M_j>2m_j)\ll 1/m_j$. Sum along $j=2^k$ and interpolate
+by monotonicity.
+
+\field{What is decided.}
+The almost-sure result uses no hypothesis on $D(A_h)$. Even at
+the logarithmic boundary, deciding whether the delayed observations
+pass the original test costs just the comparisons $24\le h\le C$,
+once outside a common null set for the chosen times and radii.
+The null set cannot simply be dropped. For instance, a rational
+rotation can avoid the open target.
+
+\sect{How few distances can be seen locally}\label{distances}
+Take the radii~\eqref{critical}, fixed $h$ and any $\alpha$
+satisfying~\eqref{count}. For almost every $\beta$ the number
+of distinct positive distances realized in \emph{any} interval
+of length $K R$ is $o(R)$, uniformly in its location for each
+fixed $K>0$. We include details because zero density alone
+would not justify this conclusion.
+
+\field{Uniform rotation counts.}
+For almost every $\beta$, $\norm{m\beta}\ge c_\beta/m^2$ for all
+positive $m$, by the first Borel--Cantelli lemma.
+In any block of at most $KR$ integers the count with
+$\norm{n\beta}<u$ is
+\begin{equation}\label{rotation}
+ O_{K,\beta}(Ru+R^{3/4}).
+\end{equation}
+Use Dirichlet approximation with $B=\lfloor\sqrt R\rfloor$,
+obtaining a reduced $p/l$ with $l\le B$ and
+$|\beta-p/l|\le1/(lB)$. Then $l\gg\sqrt B$.
+In each block of $l$ integers, absorb the initial phase and replace the
+remaining rotation by the $l$-grid, at error $\le1/B$.
+The count is $O(lu+l/B+1)$ per block, plus at most $l$ for a remainder.
+
+\field{Counting the distances.}
+Put $j=k(R)$. Ignore the finitely many $R$ with $j<1$.
+For $Q$ points above $\sqrt R$, the radius is at most $\rho_{j-1}$
+since $\sqrt{q_j}\ge q_{j-1}$. Thus there are
+$O_{K,\beta}(R\rho_{j-1}+R^{3/4})$ such points in the interval.
+For the distinct distances between pairs of $Q$ marks we
+use a separate estimate. Fix a large $m$. All such distances using points
+$\ge q_m$ satisfy $\norm{\beta d}<2\rho_m$. Each of the finitely
+many earlier points contributes $o(R)$ distances by zero upper
+Banach density. Take $R\to\infty$ and then $m\to\infty$.
+
+The interval contains $O(M_j+1)$ marks of $P\cup(P+h)$
+since successive sampling times above $R$ are separated by more
+than $KR+h$ for large $R$. Squaring this bound, or multiplying it
+by $O_{K,\beta}(R\rho_{j-1}+R^{3/4}+\sqrt R)$, gives $o(R)$
+by~\eqref{count} and $j=O(\log\log R)$.
+
+\sect{Comparison with earlier geometric conditions}\label{geometry}
+Take $h=24$, \eqref{critical}, $\alpha\in\bb$ and $\beta$ as in
+Section~\ref{distances}, both irrational and with joint return.
+This holds almost everywhere in the strip. The following comparisons
+concern sufficient hypotheses. Exact criteria for bounded gaps
+necessarily detect every positive instance.
+
+\field{Blocks and patterns.}
+In Creadore's block criterion~\cite{creadore}, bound the allowance by
+$K\ge1$. A block with two or three leaves has span at most $2K$.
+A minimal subtree with at least four leaves has children of at most
+three leaves each. Its span is at most $2K+3K+2K=7K$, impossible
+arbitrarily late by Theorem~\ref{main}. This excludes the block
+condition at every bounded allowance. Creadore's cross-difference
+lemma already allows two distinct blocks and applies to an individual
+singleton and pair on page 2. Here unbounded reach comes from
+successive steps with different pairs. Neither list needs to grow.
+
+The extensible patterns of~\cite[Theorem 2.1]{anon} have unbounded
+cardinality by repeated disjoint doubling. A fixed sufficiently large
+one cannot have a positive prescribed fraction present arbitrarily
+late. In~\cite[Theorem 5]{af}, fix four different early subset sums.
+For each tail subset sum at least one of their four translates is
+absent sufficiently late. Each missing value is counted at most four
+times. If the fixed prefix has $k$ distinct sums, at least a fraction
+$1/(4k)$ is missing in every sufficiently late larger translate.
+
+\field{Progressions and tiles.}
+Section~\ref{distances} excludes both alternatives in the
+two-progression variant~\cite{fc} and the sufficient digit tests
+of~\cite{radix,unions}. We recall the reductions
+from~\cite[\S7]{mesh}. The two progressions of steps $gp,gq$ with
+coprime $p,q\to\infty$ have common hull length $\gg gpq$.
+In the second alternative the largest gap of at most $H$ circle
+points is at least $1/H$ and the residue shift costs at most $g$.
+Taking $\gg q$ consecutive terms of the first and $\gg p$ of the
+second, at most $q,p$ respectively, gives $\gg pq$ distinct signed
+differences by coprimality. Bounded perturbations and taking absolute
+values lose only a constant factor. The digit tests at place value
+$R$ require $\gg R$ residues in the differences of one low tile or
+two low tiles in an interval of length $R+O(1)$. For the latter, full
+subtraction beyond a bounded initial place lifts one digit at a time.
+All these conclusions contradict the local count.
+
+\sect{Further obstructions}\label{obstruct}
+Keep the assumptions on page~10. They give a direct exclusion
+of the other non-exact mechanisms considered in~\cite{review}.
+
+\field{Short scans and width two.}
+The TAIL test~\cite{tail} scans $[u+R,u+(4R^2+2)^3)$, $u\ge0$.
+There are at most three possible $P$ anchors contributing either
+primary mark for large $R$, uniformly in $u$. Indeed, a first such
+anchor $p\ge u+R-h$ would force the fourth to be at least $p^{27}$,
+beyond the scan. For any fixed $H$, two $Q$ marks in the scan
+are eventually more than $2H+h$ apart. Thus among distances
+$1,\ldots,H$ at most seven occur, one internal distance and at
+most two distances per anchor. Distinct anchors are more than
+$H+h$ apart for large $R$. At tolerance $m$, take $H=8m$.
+One of eight consecutive length-$m$ blocks has no realized distance,
+so no strip reaches $H$. Starting at tolerance one, the next
+tolerance is fixed by the first failure. Inductively every fixed
+number of rounds fails for all sufficiently large $R$.
+Also $1,2\notin D(A_{24})$ by~\eqref{spec}, since the squares at
+$1,2,22,23,25,26$ miss $J$ after scaling. This excludes every
+RAYS table~\cite{rays}.
+
+\field{Unbounded packings.}
+There are arbitrarily many translates with pairwise finite intersection.
+Choose successive large integers $n$ with both $\norm{\alpha n}$
+and $\norm{\alpha n^2}$ as small as needed. This is possible by
+Weyl~\cite{weyl}. For each previous $m$ and $l\in\{0,h,-h\}$,
+$\alpha(n-m+l)^2$ is then close modulo one to $\alpha(m-l)^2$.
+Keep these values outside $\overline J$ inductively, beginning with
+$m=0$, since $\alpha h^2$ is strictly outside the closed arc modulo
+one. Choose $n$ also maintaining these exclusions for the next step
+and $n-m>h$. Equation~\eqref{spec} gives the assertion.
+
+This rules out~\cite[Theorem 7 hypothesis]{af}. In that test removing
+the exceptional edges by an independent set leaves $\gg N$ points
+in $[1,N]$ all of whose pairs translate forward into $A$. For any
+fixed packing their translates by its shifts overlap only $O(1)$ times
+per pair of shifts, since the smaller point is bounded for a
+nonrecurring difference. Counting the translates in $N+O(1)$ sites
+bounds the packing size, a contradiction.
+
+\sect{An obstruction to every overlap budget}\label{spectral}
+Here the counting estimate is unnecessary. For each fixed delay $h$,
+the containment in the right hand side of~\eqref{spec} for irrational
+$\alpha,\beta$ already suffices. Put $\mathbb T=\T$,
+$e(t)=\exp(2\pi it)$, $x_d=\alpha d^2$ and $y_d=2h\alpha d$ modulo one.
+The three arcs describing the infinite part of~\eqref{spec} have
+total length at most $3/8$ for each fixed $y$. Set
+\[
+ f(x,y)=\prod_{\ell=-1}^{1}
+  \operatorname{dist}_{\mathbb T}(x+\ell y+\ell^2\alpha h^2,\overline J),
+ \qquad
+ w(x,y)=\frac{f(x,y)}{\int_{\mathbb T} f(u,y)\,du}.
+\]
+The denominator is positive and continuous. The bounded nonnegative
+sequence $w_d=w(x_d,y_d)$ vanishes on $D(A_h)$ except possibly
+at $0,\pm h$. For every real $\xi$,
+\begin{equation}\label{character}
+ \frac1N\sum_{d=1}^N w_d e(\xi d)\longrightarrow
+      {\bf1}_{\xi\in\Z}.
+\end{equation}
+Indeed, $w-1$ has zero mean in $x$ for every $y$.
+Approximate uniformly by trigonometric polynomials, subtracting
+their $x$-means to keep this property. Every remaining character
+has a nonzero first frequency, hence irrational quadratic coefficient
+after substitution, even with the added linear phase. Apply
+Weyl's theorem.
+
+If a finite complex measure $\sigma$ on $\mathbb T$ has Fourier
+coefficients zero off $D(A_h)$, integrate~\eqref{character} with
+$\xi=t-u$ against $d\sigma(u)$. Bounded convergence gives
+$\sigma(\{t\})$ on the right, while the left tends to zero since
+$w_d\widehat\sigma(d)$ is finitely supported. Thus $\sigma$ has no
+atoms. The measure lemma of~\cite[\S6, atom lemma]{overlap}
+requires a nonzero atom at zero at every successful budget. This
+excludes OVERLAP for all budgets.
+
+\field{No translate of a Bohr neighbourhood.}
+For a finite vector $\theta$ of frequencies,~\eqref{character}
+gives the same averages for $w_d g(d\theta)$ and $g(d\theta)$
+for every continuous $g$ on the orbit closure, by uniform
+approximation. Choose $g\ge0$, positive at a point of the orbit
+and supported in the proposed open patch. Its unweighted mean is
+positive by compact rotation on the orbit closure. A patch
+contained in $D(A_h)$ up to finitely many exceptions would give
+weighted mean zero. This also excludes the Bohr conclusion in~\cite{yy}.
+
+\sect{Simultaneous separation from fixed tests}\label{top}
+A final distinction matters. A fixed $F_\sigma$ sufficient
+condition can succeed almost surely for many laws and yet miss
+some samples on page 1.
+We give a simultaneous escape statement, with no change to the
+definition of the samples on page 1.
+
+\begin{proposition}\label{escape}
+Fix the sampling times as on page 1 and the radii~\eqref{critical}.
+Given any countable collection of $F_\sigma$ sufficient conditions
+on membership bits, there are samples $A_{24}$ passing $G_{24}$
+which escape all of them and all the tests excluded on pages 10--12.
+\end{proposition}
+\begin{proof}
+Fix an irrational $\beta$ satisfying~\eqref{rotation} such that
+for every $d\in\Z$ infinitely many $j$ have
+$\norm{\beta(q_j+d)}<\rho_j$. Almost every $\beta$ works by
+Section~\ref{measure} and Fubini. Choose a subsequence
+$j_i\ge2^i$, strictly increasing, retaining infinitely many of
+these opportunities for each $d$. This thinning is used only
+for the present category argument.
+
+Continuously assign $\alpha\in\bb$ to each binary sequence
+$\omega$ so that from some fixed stage on, $q_j\in P$ exactly at
+indices $j_i$ with $\omega_i=1$. Here are details of the choice.
+At level $j$ use nested closed intervals of length
+$\rho_j/(4q_j^2)$. For a hit centre one at $k/q_j$. For a miss centre
+one at $(k+1/2)/q_j$. Both prescriptions are strict. Each parent
+contains arbitrarily many choices of either kind as $j$ grows,
+since $q_j\rho_{j-1}/q_{j-1}^2\to\infty$.
+Start sufficiently late in one fixed closed subinterval of $\bb$.
+Exclude one more point at each level, enumerating all rationals and
+all earlier or later primary boundary points. Consequently every
+individual membership bit of $A_{24}$ varies continuously.
+The count $M_j=O(1+\log j)$ is more than sufficient for~\eqref{count}.
+
+Sequences selecting infinitely many opportunities for each $d$
+form a dense $G_\delta$ and give joint return. Eventually zero
+sequences are dense and leave only finitely many primary marks.
+Then $Q$ is sparse and $D(A_{24})$ is bounded.
+The inverse image of each closed sufficient family therefore
+has empty interior. Apply Baire to the countably many closed pieces
+and the joint returns. All geometric and spectral exclusions apply
+simultaneously.
+\end{proof}
+\noindent This includes the fixed test~\cite{fixed} and the closed
+finite inspection test~\cite{inspection}. It does not assert that a
+particular computable sample defeats the former.
+
+\sect{What to verify}\label{scope}
+\field{The statement.}
+The proposed answer remains the predicate
+$\exists C\ge1,\ G_C(A)$ of~\cite{mesh}. Its positive evidence at
+each prescribed reach and tail is finite. For fixed $C$ it is a
+$G_\delta$ condition. In particular $G_{24}$ by itself is a
+sufficient condition on arbitrary sets and is strictly simpler in
+the Borel hierarchy than bounded gaps, which is $\Sigma^0_3$-complete
+by~\cite{tail}. No union over budgets is required to cover the
+example on page 1. We make no claim of an algorithm deciding
+an arbitrary infinite input, or of necessity. Even the present
+family separates the test from bounded gaps at $h=23$.
+The new content is an application where a class defined by
+rotations, with all times and tolerances chosen independently of
+the test, has a sharp parameter boundary.
+
+\field{Formal statements.}
+The file \file{ReturnAnswer.lean} imports the earlier
+\file{MeshAnswer.lean}. Its theorem \file{family} proves
+Theorem~\ref{main} on a dense $G_\delta$ in the full parameter
+plane, with conclusions restricted to the stated band.
+The two directions at the delay and budget thresholds are in
+\file{Joint.decision}. The spectrum calculation is in
+\file{Joint.spectrum}. The hypotheses named \file{Joint} and
+\file{Rare} are unfiltered phase hits and eventual misses. Neither
+uses the set of recurring differences. \file{ReturnGeneric.lean}
+proves the generic hits. \file{Rare.obstruct} proves the negative
+implication used for convergence.
+
+\field{An independent route to the positive conclusion.}
+The result \file{direct\_test} in \file{ReturnDirect.lean}
+implements page 2. A shorter alternative avoiding all large
+certificates is \file{sweep\_passes} in \file{ReturnTransfer.lean}
+for $h\ge300$. Subtract an integer slope at a turning point
+within 251 steps. The next 25 increments are nonnegative, less
+than $50/499$, and sum to more than one. This crosses a translate
+of $(4/9,5/9)$.
+
+\field{Boundaries.}
+The measure calculations, comparisons and escape argument on
+pages 7--13 are written proofs. The independent computation by
+collision slopes is a check, not an input to Lean. The finite
+integer contradictions, the two orders of limits for the lower
+bound, the sparse-channel classification and the category theorem
+on page 1 are formalized. See \file{README.md} for the build,
+the mutation tests and reproducible calculations.
+
+\barline
+\noindent The question is open-ended. Whether the sufficient
+condition meets its intended scope is a matter of mathematical
+judgment.
+\newpage
+\begingroup\small\linespread{1.02}\selectfont
+\begin{thebibliography}{99}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham,
+\emph{Old and New Problems and Results in Combinatorial Number Theory},
+Monographies de L'Enseignement Math\'ematique 28 (1980), p.~50.
+\bibitem{fc} The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}
+{Erd\H{o}s problem 332}, revision \texttt{dcfa7ca}, main question
+and two-progression variant.
+\bibitem{review} Erd\H{o}s Problem a Day,
+\href{https://erdosproblemaday.com/report/332}{working report on problem 332}
+and \href{https://erdosproblemaday.com/submission/sx98i4}{review of sx98i4},
+including the update on INTERLOCK, January 2027.
+\bibitem{mesh} J.~Lopez with Astra,
+\github{interlock/INTERLOCK.pdf}{Two lists and recurring differences},
+revision \texttt{67edad0a}, 2 January 2027.
+\bibitem{weyl} H.~Weyl,
+\href{https://doi.org/10.1007/BF01475864}{\"Uber die Gleichverteilung von Zahlen mod.\ Eins},
+Math.\ Ann.\ 77 (1916), 313--352.
+\bibitem{creadore} S.~Creadore, \href{https://doi.org/10.5281/zenodo.25262788}
+{Packing translated tails and sharp bounds for recurring differences},
+December 2026. See the \href{https://github.com/Eldergenix/erdos-332/blob/main/paper/main.tex}
+{cross-difference lemma, block criterion and sharpness construction}.
+\bibitem{progression} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2611.00782v1}
+{Recurring differences from overlapping arithmetic progressions}, 2026.
+\bibitem{yy} Y.~Yu, \href{https://aixiv.online/abs/2612.00804}
+{Erd\H{o}s problem 332, progression cross-differences and Bohr sets}, 2026.
+\bibitem{af} F.~AfwAllah, \href{https://github.com/srfahd/erdos-332/blob/e89eb7126e2b287cdd64a074e3b19d2059a765ac/proof.md}
+{A Sidon packing criterion for recurrent differences}, 2026.
+\bibitem{anon} Anonymous, \href{https://erdos-332-recurrent-differences.sublimesesame10.chatgpt.site/RecurrentDifferences.pdf}
+{Structural sufficient conditions for Erd\H{o}s problem 332 and a deletion
+theorem for sparse sets}, v1, 25 December 2026.
+\bibitem{radix} J.~Lopez with Astra,
+\github{radix/RADIX.pdf}{Two circles for integer Cantor sets}, 2027.
+\bibitem{unions} J.~Lopez with Astra,
+\github{unions/UNIONS.pdf}{When digital differences recur}, Theorem 4, 2027.
+\bibitem{tail} J.~Lopez with Astra,
+\github{tail/TAIL.pdf}{A density threshold for recurring differences}, 2027.
+\bibitem{inspection} J.~Lopez with Astra,
+\github{inspections/INSPECTIONS.pdf}{Finite inspections for recurring differences}, 2027.
+\bibitem{fixed} J.~Lopez with Astra,
+\github{fixed/FIXED.pdf}{A fixed density test for recurring differences}, 2026.
+\bibitem{rays} J.~Lopez with Astra,
+\github{rays/RAYS.pdf}{Two counts suffice for recurring differences}, 2027.
+\bibitem{overlap} J.~Lopez with Astra,
+\github{overlap/OVERLAP.pdf}{A spectral test for recurring differences}, 2027.
+\end{thebibliography}
+\barline
+\noindent Javi Lopez coordinated this work with support from Magnific.
+Mathematical development, proofs, writing and code by Astra (OpenAI Codex).
+The manuscript is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}

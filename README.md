@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**2 January 2027 · Recurring differences from shrinking targets** · [Paper](returns/RETURNS.pdf) · [Lean family theorem](returns/ReturnAnswer.lean#L69) · [Review map](returns/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/returns.yml)
+
+For a family of shrinking targets under irrational rotations, the original two-list rule passes exactly at delays h ≥ 24 and budgets C ≥ h on a dense Gδ set in a parameter strip. The recurring differences still have bounded gaps below that delay. The category theorem and sharp constants are formalized. The metric transition and comparisons on pp. 7–13 are written proofs.
+
 **2 January 2027 · Two lists and recurring differences** · [Paper](interlock/INTERLOCK.pdf) · [Lean answer](interlock/MeshAnswer.lean) · [Expanded targets](interlock/MeshAudit.lean) · [Review map](interlock/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/interlock.yml)
 
 A sufficient condition using adjacent jumps and spans in two lists of marks of A. It covers every set of positive upper Banach density. Every passing set has a failing copy with the same recurring differences. Separated examples have zero upper Banach density and sharp width C for each C ≥ 2. At even widths a subfamily escapes every spectral budget and every bounded one-list block test discussed in the paper. Proposed for the main question in [sx98i4](https://erdosproblemaday.com/submission/sx98i4), subject to mathematical assessment.
