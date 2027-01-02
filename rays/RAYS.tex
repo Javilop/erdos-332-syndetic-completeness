@@ -1,0 +1,581 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{18314D}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Two counts suffice for recurring differences},pdfauthor={Javi Lopez},pdfsubject={Quadratic sequences and Erdos problem 332}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}Two counts suffice for recurring differences}
+\fancyhead[R]{\small\color{navy}Erd\H{o}s problem 332}
+\fancyfoot[C]{\small\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\T}{\mathcal T}
+\newcommand{\I}{\mathcal I}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{D(A)}
+\newcommand{\dist}[1]{\lVert #1\rVert}
+\newcommand{\up}[1]{\lceil #1\rceil}
+\newcommand{\dn}[1]{\lfloor #1\rfloor}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\field}[1]{\par\medskip\noindent\textcolor{teal}{\textbf{#1}}\enspace\ignorespaces}
+\newcommand{\file}[1]{{\small\texttt{#1}}}
+\newcommand{\sect}[1]{\newpage\section{#1}}
+\newcommand{\barline}{\par\smallskip{\color{teal}\hrule height .85pt}\smallskip}
+\newcommand{\github}[2]{\href{https://github.com/Javilop/erdos-332-syndetic-completeness/blob/76aac77abe8304d96870f6d1e4398280f091cb66/#1}{#2}}
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\widowpenalty=9000\clubpenalty=9000
+\raggedbottom
+\linespread{1.105}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{navy}Two counts suffice for recurring differences\par}
+\vspace{4pt}
+{\large Quadratic sequences and Erd\H{o}s problem 332\par}
+\vspace{6pt}
+Javi Lopez \quad $\cdot$ \quad 2 January 2027\\[3pt]
+{\small Mathematical development, proofs, writing and code by Astra (OpenAI Codex)}
+\end{center}
+\barline
+\noindent For $A\subseteq\N=\{0,1,\ldots\}$ put
+\[
+  \D=\{d\in\Z:\#\{(x,y)\in A^2:x-y=d\}=\infty\}.
+\]
+Erd\H{o}s and Graham~\cite{eg} ask for sufficient conditions on $A$ for
+$\D$ to have bounded gaps. Width $w$ means that $\D$ meets every
+$[z,z+w)$ for $z\in\Z$. We give a sufficient condition of strictly lower
+logical complexity, then decide it for thin sets with no digit hypothesis.
+
+\field{The test.} Fix a countable table of rows $b(1),b(2),\ldots$ of integers
+with $b(t)\ge t$, before seeing $A$. For a concrete answer take the rows
+\[
+ t,\qquad t^2,\qquad 2^{qt}\quad(q=1,2,\ldots).
+\]
+For a slope $u\ge0$ count misses in a single column,
+\[
+ L(b,u,T)=\#\{1\le t\le T:b(t)+\up{u t^2}\notin A\}.
+\]
+\noindent For every integer $h\ge1$ require a row $b$, a positive integer $m$
+and two rational slopes $0\le u<v$ satisfying
+\begin{equation}\label{test}
+\boxed{\quad 1\le (v-u)m^2\le4,\qquad
+ 32h\big(1+L(b,u,hm)+L(b,v,hm)\big)\le m.\quad}
+\end{equation}
+The two counts can be made independently. No list of differences, targets or
+previously recurring patterns is an input.
+
+\begin{theorem}\label{main}
+For every fixed table and every $A$, test~\eqref{test} implies width two.
+If at each scale at least one of the two slopes can be taken integral,
+then $\D=\Z$. The width two is best possible even for the row $t^2$ alone.
+\end{theorem}
+
+\field{What changes.} The test is $G_\delta$ on input sets, while bounded
+gaps is not. It can fail even with $\D=\Z$. On a family of widely separated
+pairs, two membership queries per proposed witness suffice. For an
+irrational rotation the transition occurs at a shrinking target of order
+$1/n$. At the boundary the answer differs for quadratic irrationals and
+almost every real parameter. Sections~\ref{sites}--\ref{squares} give the precise statements.
+
+\sect{Why a count controls every interval}
+\begin{proof}[Proof of Theorem~\ref{main}, sufficiency]
+Fix $h$ and data as in~\eqref{test}. Write $\delta=v-u$.
+Let $E$ be the union of the two sets of exceptional times, and let
+$e=|E|+1$. Then
+\[
+ 32he\le m,\qquad \frac1{m^2}\le\delta\le\frac4{m^2}.
+\]
+For any $0\le j<h$ we will find an undeleted time $h\le t\le hm$ with
+\begin{equation}\label{cross}
+ j<\delta t^2<j+1 .
+\end{equation}
+Let $k$ be the first nonnegative integer with $\delta k^2\ge j+1/2$.
+It exists with $h\le k\le hm$, since
+$\delta h^2\le4/32^2$ and $\delta(hm)^2\ge h^2$.
+Put $s=k-1$. Until time $hm$, for $s\le t\le s+e$,
+\[
+  \delta(t^2-s^2)\le(4/m^2)e\cdot2hm\le 1/4 .
+\]
+Thus $\delta t^2<j+3/4$. In particular $s+e<hm$, since otherwise
+one could use $t=hm$ here. All $e$ times immediately after $s$ satisfy
+\eqref{cross}, so at least one avoids $E$.
+
+The marks then belong to $A$, both at least $h$. Their difference is
+\[
+  \up{v t^2}-\up{u t^2}\in\{j,j+1\}.
+\]
+For each fixed $j$, let $h$ tend to infinity. One of these two values
+occurs arbitrarily far out. Reflection takes care of negative intervals,
+including $\{-1,0\}$.
+
+If $u$ is integral the difference is $j+1$, and if $v$ is integral it is $j$.
+For any $d\ge1$, use $h>d$ and choose $j=d-1$ in the first case or $j=d$
+in the second. The integral side may change with $h$. This gives $d$,
+and hence $-d$, infinitely often. There are also infinitely many diagonal
+pairs. Sharpness is proved in Section~\ref{sharp}.
+\end{proof}
+
+\field{Reading a certificate.}
+For each of two sensors one needs only its total number of misses. No
+overlap count is supplied. In particular neither sensor needs to know
+the other slope. The estimate accommodates an increasing absolute
+number of errors. For instance $h=6$ and $m=729$ allow two misses
+in total.
+
+\field{Conventions.}
+Only membership in $A$ is queried. The width is the signed, half-open
+version in Formal Conjectures~\cite{fc}. Restricting to positive differences
+and dropping diagonal pairs changes the endpoint convention.
+
+\sect{A strict drop in complexity}\label{logic}
+\field{Finite information.}
+Identify sets with their indicators in $\{0,1\}^{\N}$. At fixed $h$,
+each accepting certificate inspects finitely many sites. Thus success
+at that scale is open. The whole test is a countable intersection of
+open sets ($\Pi^0_2$). For a computable table this is literally
+a universal integer followed by finite certificates that can be enumerated.
+
+It makes no difference if the slopes in~\eqref{test} are real.
+For a finite successful inspection, freeze every rounded value
+$k_t=\up{ut^2}$. The allowed slopes satisfy
+\[
+          (k_t-1)/t^2<u\le k_t/t^2,\qquad u\ge0,
+\]
+and similarly for $v$. Intersect with the two rational separation bounds.
+A nonempty system of these rational linear inequalities has a rational
+point, for instance by elimination of one variable and back substitution.
+If one slope was integral it can be fixed throughout.
+
+\field{What has been removed.}
+The unrestricted property has the form
+\[
+ \exists w\ge1\quad\forall N,z\quad\exists x,y\in A,\quad
+ x,y\ge N,\quad z\le x-y<z+w.
+\]
+It is $\Sigma^0_3$-complete by the earlier reduction~\cite{barrier}.
+That proof also gives failure of $\Pi^0_3$, enough here.
+Thus no necessary and sufficient test can make the same drop.
+Fixing a width \emph{in advance} in the display also gives a
+$G_\delta$ property. The mathematical distinction is what is checked
+and what the test decides without testing each target. Section~\ref{scope}
+gives two sets with the very same $\D$ and opposite test results.
+
+\field{Optimality of the level.}
+In fact the test for any nonempty table is $\Pi^0_2$-complete.
+Fix one row. On reading a one at index $i$ of a binary sequence,
+insert both complete columns with $h=i+1$, $m=32h$, $u=i+1$ and
+$v=u+m^{-2}$. This produces a continuous map into sets because each
+inserted mark is greater than $i$. Finitely many ones produce a finite set.
+Infinitely many give witnesses at unbounded heights, hence at all smaller
+heights by truncation. This reduces the standard infinitely-many-ones test.
+For completeness, given open sets $U_j$, output a one whenever the
+number of initial $U_j$ certified by the current prefix increases, capped
+at the prefix length. Infinitely many increases mean membership in
+$\bigcap U_j$, and every output bit depends only on that prefix.
+
+\sect{Two sites suffice on a family of sparse sets}\label{sites}
+Let $\dist{x}$ denote distance to the nearest integer. Fix integers $s_n$
+with $s_0\ge0$ and $s_{n+1}\ge s_n+n+1$. They may grow as fast as desired.
+The two-point islands of the review~\cite{review} suggest studying
+\begin{equation}\label{IA}
+ I_{\alpha}(s)=\bigcup_{n\ge1}\{s_n,\ s_n+\up{n\dist{n\alpha}}\},
+ \qquad \alpha\ge0 .
+\end{equation}
+For $s_n=2^n$ any interval of length $L$ meets $O(\log(2+L))$ marks,
+uniformly in its location. Indeed the gaps between consecutive islands
+are at least $2^n-\up{n/2}$. The upper Banach density is zero.
+
+\begin{theorem}\label{bits}
+For $A=I_\alpha(s)$ the following statements are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{2pt}
+\item For every $H\ge1$ there are integers $k\ge H$, $n\ge Hk$ with
+\[
+                   s_n+1\in A,\qquad s_{n+k}+1\in A .
+\]
+\item There are arbitrarily large $q$ with $q\dist{q\alpha}$ positive
+and arbitrarily small. More precisely, some $q_i\to\infty$ have
+$0<q_i\dist{q_i\alpha}\to0$.
+\end{enumerate}
+Either gives~\eqref{test} with integral lower slope, using the fixed
+rows $b(t)=s_{qt}$ for positive integers $q$. Hence $D(A)=\Z$.
+\end{theorem}
+
+\begin{proof}
+A hit at $s_n+1$ means $0<n\dist{n\alpha}\le1$ by separation.
+Two hits give
+\[
+ k\dist{k\alpha}\le k\big(\dist{n\alpha}+\dist{(n+k)\alpha}\big)\le2/H.
+\]
+If $k\alpha$ were integral, the nonzero error at $n$ would be at least
+$1/k$, impossible for $H\ge2$.
+
+Conversely put $\delta=q\dist{q\alpha}>0$. For fixed $H$ and $t=H,H+1$
+we have $0<qt\dist{qt\alpha}\le t^2\delta<1$ for sufficiently good $q$.
+Use $k=q$, $n=Hq$. To see why two hits suffice for \emph{every} distance,
+fix $h$ and take $m=\up{\delta^{-1/2}}$. We may take $m\ge32h$,
+$1\le\delta m^2\le4$ and $q\ge16h$. For $t\le hm$,
+\[
+ t\dist{q\alpha}\le hm\delta/q\le4h/(mq)<1/2 .
+\]
+The nearest integer therefore scales by $t$. The offset on island $qt$
+is exactly $\up{\delta t^2}$. Use $u=0$, $v=\delta$, with no misses.
+\end{proof}
+
+\noindent The two-site test alone requires the family assumption. Setting
+every offset to one passes those two queries but yields only $0,\pm1$
+as recurring differences. Test~\eqref{test} itself has no such assumption.
+
+\sect{A transition without any digit assumption}\label{transition}
+Put $s_n=2^n$ and replace $n$ in the multiplier in~\eqref{IA} by $n^\gamma$,
+where $\gamma>0$. Write the resulting set as $I_{\alpha,\gamma}$.
+Take one fixed table including $t^2$ and
+\[
+             b(t)=s_{q\dn{t^r}},\qquad q\ge1,\quad r\in\Q\cap[1,2].
+\]
+This table is computable by integer powers and roots.
+
+\begin{theorem}\label{phase}
+For each case in the table below, four properties are equivalent. They are
+the two-site condition of Theorem~\ref{bits}, test~\eqref{test},
+bounded gaps in $D(I_{\alpha,\gamma})$, and $D(I_{\alpha,\gamma})=\Z$.
+\[
+\begin{array}{lccc}
+\toprule
+ \alpha\ge0 & 0<\gamma<1 & \gamma=1 & \gamma>1\\
+\midrule
+ \text{rational} & \text{no} & \text{no} & \text{no}\\
+ \text{quadratic irrational} & \text{yes} & \text{no} & \text{no}\\
+ \text{type two with arbitrarily small positive errors} &
+ \text{yes} & \text{yes} & \text{no}\\
+\bottomrule
+\end{array}
+\]
+The last row means irrationality exponent two and condition 2
+of Theorem~\ref{bits}. It has full Lebesgue measure. The first
+column holds for all irrationals in its positive direction, and the
+middle column is positive for every $\alpha$ satisfying condition 2.
+\end{theorem}
+
+\begin{proof}[Positive cases]
+For $\gamma=1$ use Theorem~\ref{bits}. For $\gamma<1$ use arbitrarily
+large $q$ with $0<\dist{q\alpha}<1/q$ by Dirichlet approximation.
+Then $\delta=q^\gamma\dist{q\alpha}\to0$. The indices $Hq,(H+1)q$
+give the two required hits for fixed $H$ and large $q$.
+
+Set $m=\up{\delta^{-1/2}}$ as before and $\rho=2/(1+\gamma)$.
+Take $r\in\Q$ just above $\rho$ so $z_t=\dn{t^r}=\dn{t^\rho}$
+for $1\le t\le hm$. Right continuity on this finite list suffices.
+Since $z_t\le (hm)^2$,
+$z_t\dist{q\alpha}\le4h^2/q^\gamma<1/2$ for large $q$.
+The offset on island $qz_t$ equals $\up{\delta z_t^{1+\gamma}}$.
+As $(t-1)^\rho\le z_t\le t^\rho$, it lies between
+$\up{\delta(t-1)^2}$ and $\up{\delta t^2}$.
+A miss of the upper column requires a jump, so there are at most
+$\up{\delta(hm)^2}\le4h^2$ misses. The lower column has none.
+For fixed $h$ take $m\ge32h(4h^2+1)$, proving~\eqref{test}.
+\end{proof}
+
+\sect{The obstruction at the boundary}\label{negative}
+We supply the negative cases of Theorem~\ref{phase}. At sufficiently
+large $n$ the gap between islands tends to infinity since $n^\gamma=o(2^n)$.
+Thus a fixed positive recurrent difference must be an offset occurring
+infinitely often. This also prevents a positive answer to the two-site
+condition from spurious hits if a few small islands overlap.
+
+For rational $\alpha$, nonzero errors are bounded away from zero.
+For an irrational of exponent two and $\gamma>1$, take
+$0<\eta<\gamma-1$. Eventually $\dist{n\alpha}\ge n^{-1-\eta}$.
+In either case only zero recurs and eventually there are no unit hits. Quadratic irrationals have exponent
+two, also immediate from the norm argument below.
+For almost every $\alpha$ the exponent is two by Dirichlet approximation
+and the summable exceptional intervals for exponents $2+\eta$.
+Khintchine's theorem~\cite{kg} with approximation functions
+$1/(jn)$, $j=1,2,\ldots$, gives condition 2 of Theorem~\ref{bits}
+simultaneously for this full-measure class.
+
+\field{The quadratic case at $\gamma=1$.}
+Let $\alpha$ have primitive irreducible polynomial $aX^2+bX+c$,
+discriminant $\Delta=b^2-4ac>0$ and conjugate $\alpha'$.
+Put $F(p,q)=ap^2+bpq+cq^2$. If $p$ is the nearest integer to $q\alpha$,
+\[
+ |F(p,q)|=|a|\left|p/q-\alpha'\right|\,q\dist{q\alpha}.
+\]
+The coefficient tends to $\sqrt\Delta$ and the left side is a nonzero
+integer. This proves bad approximability and rules out the two-site
+condition. For any positive recurring offset $d$ the left side stays
+bounded on the corresponding subsequence. Passing to a constant
+value $J$ gives
+\begin{equation}\label{support}
+                 |d-J/\sqrt\Delta|\le1,\qquad J\in |F(\Z^2)|.
+\end{equation}
+
+\field{Long holes survive rounding.}
+Infinitely many odd primes $\ell\nmid 2a\Delta$ have $\Delta$ nonsquare
+modulo $\ell$. Indeed the squarefree part is greater than one.
+If it has an odd prime factor, choose a unit class equal to $1$ modulo
+$8$, a nonresidue at one odd factor and $1$ at the others.
+For squarefree part two use $3$ modulo $8$. Apply quadratic reciprocity
+and Dirichlet's theorem on primes in progressions.
+
+For such $\ell$, $\ell\mid F(p,q)$ forces $\ell\mid p,q$, by completing
+the square. Hence $\ell^2\mid F(p,q)$. For any $L$ take different such
+primes $\ell_i$ and solve $M+i\equiv\ell_i\bmod\ell_i^2$ for $0\le i<L$.
+The Chinese remainder theorem gives arbitrarily large $M$.
+This excludes the whole run even up to sign. Scaling by any fixed
+positive factor and thickening by one leaves arbitrarily long holes.
+Apply~\eqref{support}. By Theorem~\ref{main} the count test also fails.
+This finishes the proof of Theorem~\ref{phase}.
+
+\sect{The union of two quadratic sequences}\label{squares}
+There is a second application in which the test needs only the row $b(t)=t^2$.
+For $\alpha\ge1$ put
+\[
+  Q_\alpha=\{n^2:n\in\N\}\cup\{\up{(\alpha n)^2}:n\in\N\}.
+\]
+Each branch contributes $O(1+\sqrt L)$ marks to any interval of length $L$.
+
+\begin{theorem}\label{sq}
+If $\alpha$ satisfies condition 2 of Theorem~\ref{bits}, then $Q_\alpha$
+passes~\eqref{test} with an integral slope and $D(Q_\alpha)=\Z$.
+For rational or quadratic irrational $\alpha$, $D(Q_\alpha)$ has arbitrarily
+long gaps. Thus the single-row test decides bounded gaps on the union of
+these parameter classes.
+\end{theorem}
+
+\begin{proof}
+Along the approximants in condition 2, put $p$ nearest to $\alpha q$.
+Then $\delta=|p^2-(\alpha q)^2|$ is positive and tends to zero.
+Use the slopes $p^2-1$ and $(\alpha q)^2-1$ in increasing order and
+$m=\up{\delta^{-1/2}}$. All times are present, as the columns read
+$(pt)^2$ and $\up{(\alpha qt)^2}$.
+
+Each branch has successive gaps tending to infinity. A recurring
+positive difference therefore requires infinitely many cross-pairs
+with $|p^2-(\alpha q)^2|$ bounded, $p,q\to\infty$.
+For rational $\alpha$ this forces equality eventually and gives no
+positive difference. For quadratic irrational $\alpha$ use $F$ of
+Section~\ref{negative}. As $p/q\to\alpha$,
+\[
+ \frac{|p^2-(\alpha q)^2|}{|F(p,q)|}
+     =\frac{p/q+\alpha}{|a|\,|p/q-\alpha'|}
+     \longrightarrow \frac{2\alpha}{\sqrt\Delta}>0.
+\]
+Again the absolute norm is bounded and may be fixed on a subsequence.
+The same holes argument applies with factor $2\alpha/\sqrt\Delta$.
+\end{proof}
+
+\field{A check directly on the ordered set.}
+Let $a_1<a_2<\cdots$ enumerate the positive members. In each positive
+case the number of $j\in[N,2N)$ with $a_{j+1}=a_j+1$ is unbounded
+as $N$ varies. In the negative cases it is bounded. Indeed in the
+positive case choose the integers $t$ with $\delta t^2\in[1/2,3/4]$
+if $\alpha q>p$, and in $[5/4,3/2]$ otherwise. Each gives a unit gap.
+There are $\gg\delta^{-1/2}$ distinct pairs, and their ranks are all
+comparable to $p/\sqrt\delta$, so a bounded number of dyadic blocks suffice.
+
+Conversely, apart from finitely many exceptions, a unit gap at those ranks
+requires $q\asymp_\alpha N$ and $0<|\alpha q-p|\ll_\alpha 1/N$.
+This is eventually impossible for rational $\alpha$. For a badly
+approximable $\alpha$, subtract two such approximations to get
+$|q-q'|\gg_\alpha N$ for distinct $q$. Each $q$ yields at most two
+unit gaps. This proves the claimed bound.
+
+\sect{Two sharpness checks}\label{sharp}
+\field{Width two can be necessary.}
+Use the single row $b(t)=t^2$. At stage $h\ge1$ take $m=32h$,
+$1\le t\le hm$, and put in $A$ both
+\[
+        R_h t^2-\dn{t^2/m^2},\qquad R_h t^2+\up{t^2/m^2}.
+\]
+Take $R_h$ an integer greater than $10h^2+10$ plus the maximum of
+all earlier marks, starting with maximum zero. Thus both the gap
+between stages and the minimum gap between different times within
+a stage go to infinity. These are the columns for
+$u=R_h-1-m^{-2}$ and $v=R_h-1+m^{-2}$. There are no misses.
+
+For $t$ not divisible by $m$ the internal difference is odd.
+For $t=rm$ it is $2r^2$. Every positive odd integer $2j+1$ recurs
+by taking $t/m$ in $(\sqrt j,\sqrt{j+1})$ in each sufficiently late stage.
+Consequently
+\[
+ D(A)\cap\N=\{0\}\cup\{2j+1:j\ge0\}\cup\{2r^2:r\ge1\}.
+\]
+In particular $4$ never recurs. This proves the optimality assertion
+of Theorem~\ref{main}. In contrast, the integral-slope conclusions
+on pages 4 and 7 cover every integer.
+
+\field{The scale for errors.}
+The proof on page 2 also works if, for some sequence of inspections,
+$m\to\infty$, the horizon $T$ satisfies $T/m\to\infty$ and the total
+number of misses is $o(m)$, with the same slope separation. For each
+fixed $h$ restrict to $hm$ times. One cannot replace $o(m)$ by an
+arbitrarily small fixed positive multiple of $m$.
+
+Indeed fix $\eps>0$ and choose disjoint runs of forbidden positive
+integers $[a_i,a_i+i)$, $i\ge1$, so far apart that
+\[
+       \sum_i \big(\sqrt{a_i+i-1}-\sqrt{a_i-1}\big)<\eps/2.
+\]
+At stage $h$ use the same choice of $R_h$ as above. Always include $R_h t^2$.
+Include $R_h t^2+\up{t^2/m^2}$ unless its offset is forbidden. Here $m$ is chosen separately at each stage.
+The slopes are $R_h-1$ and $R_h-1+m^{-2}$. Up to time $hm$,
+the number of omissions is at most $m\eps/2$ plus the number of
+runs starting at or before $h^2$. Take $m\ge32h$ large enough to
+make the total at most $m\eps$. No forbidden distance recurs, since
+only the pairs at a single time can contribute in the limit.
+
+\sect{What the condition sees and misses}\label{scope}
+\field{It cannot be read from $D(A)$.}
+For the table on page 1 take $A=I_\alpha(2^n)$ with $\alpha$ satisfying
+condition 2 of Theorem~\ref{bits}. Thus $A$ passes and $\D=\Z$.
+Now let $B$ consist of pairs at $3\cdot 2^{n-1}$ and $3\cdot 2^{n-1}+j_n$,
+$n\ge1$, where $1\le j_n\le n$ and every positive value occurs
+infinitely often, for instance $j_n=1+\nu_2(n)$. Then $D(B)=\Z$ too.
+Both have zero upper Banach density. Yet $B$ fails~\eqref{test}.
+We do not claim to recognize all the islands in the review.
+
+To see this, each fixed column is strictly increasing. For $T/2<t\le T$
+and row $t$ or $t^2$, its values lie in an interval $[x,5x]$ with
+$x>0$ for large $T$, uniformly in the slope. Any such interval has only
+a bounded number of points of $B$. For row $2^{qt}$, every sufficiently
+large hit $a=2^{qt}+\up{ut^2}$ satisfies $a\ge(3/2)2^{qt}$ since
+the preceding island ends below $2^{qt}$. Thus $a\le3\up{ut^2}$
+and $a\ge\up{ut^2}$. A hit requires $u>0$ and the hits on this half
+lie within a factor of $12$ of one another. Again there are only
+boundedly many, uniformly in $q,u$. With $T=hm$ this contradicts
+the permitted losses. The predicate is therefore not a reformulation
+even of the width-one problem.
+
+\field{Where the earlier tests stop.}
+For geometric islands, the moving grids of~\cite{unions} cannot apply.
+At scale $P$ they need a pair of finite tiles whose differences hit at
+least $P/B$ residues, with $B$ fixed. The translated, bounded-error
+tiles each have $O(\log P)$ distinct positions, since one actual point
+can support only boundedly many integer positions. This gives
+$O((\log P)^2)$ possible residues.
+
+The translated scanner of~\cite{tail} also fails. Each strip of length
+$t$ uses at least $t$ points in a window of length $(4R^2+2)^3$, so
+$t=O(\log R)$ uniformly in the translate. From any previous failed
+length $s$ the next failure is at most $\max(M(s),C\log R)$ when
+this is at most $R$, with $M$ the polynomial bound of that paper.
+For any fixed number of rounds these bounds are polylogarithmic
+in $R$ and hence below $R$ eventually. Thus no fixed number suffices.
+
+\field{Relation to ORBIT.}
+By its exact width theorem~\cite{orbit}, every accepting set here passes
+the periodic graph test at every resolution with width two, and with
+width one under the integral hypothesis. This is a consequence.
+Our new input test uses two separate counts and no graph construction.
+The two-site simplification is a theorem about the family in Section~\ref{sites},
+not about arbitrary pairs of points.
+
+\sect{Verification and scope}
+\field{The exact formal claim.}
+The proposed answer for the main signature of~\cite{fc} is the fixed
+table on page 1. In Lean, a row is written $b(t)=B(r,t)+t$, with $r$
+its index. \file{RayAnswer.lean} uses row zero for $t^2$ and row $q+1$
+for $\max(t,2^{qt})$. At $q=0$ this is $t$ for positive times.
+The finite sets $E,F$ in \file{RayCheck.lean} are allowed to overestimate
+the two miss sets, which leaves acceptance unchanged.
+The optimality of the example and the logical rank of the unrestricted
+problem have different roles. Neither implies that the proposed
+condition is necessary.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.46\linewidth}p{.48\linewidth}@{}}
+\toprule
+Claim verified in Lean & Files in \file{rays/}\\
+\midrule
+Surviving time, ceilings, width two & \file{RayStep}, \file{RayCheck}, \file{RayExact}\\
+Countable intersection and strict drop & \file{RayOpen}, \file{RayStrict}\\
+Choice of scale, positive islands and squares &
+\file{RayScale}, \file{RayIslands}, \file{RaySquares}\\
+Equivalence of the two-site test and small nonzero errors, including the rational case &
+\file{RayShort}, \file{RayBurst}, \file{RaySites}\\
+Fixed answer and periodic model implication & \file{RayMenu}, \file{RayAnswer}, \file{RayRows}\\
+Independent statement checks & \file{RayAudit}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The variable exponent extension, arithmetic obstructions, rank count,
+rational witness argument, completeness lower bound in Section~\ref{logic},
+sharpness and comparisons are written proofs. In particular the
+negative direction for quadratic irrationals is not claimed as a Lean result.
+
+\field{Reproduction.}
+From the repository root, \file{python3 -uIBS rays/replay.py}
+checks both manifests of auxiliary work and the new sources,
+rebuilds the proof from pinned dependencies, checks 57 reports on axioms,
+rejects 24 altered targets and runs a fresh kernel replay.
+The finite checks use integer arithmetic. For instance take
+$\alpha=1+\sum_{i\ge1}3^{-i!}$, with $p=1054$, $q=729$
+from the terms through $i=3$. At $h=6$ the script verifies the two
+columns at $4{,}374$ times on the islands and $2{,}574$ times for
+the quadratic union. It bounds the remaining terms by
+a geometric tail and checks that both endpoints round alike.
+These finite computations illustrate the statements only.
+
+\field{Limits of the classification.}
+No decision for all badly approximable nonquadratic irrationals is
+asserted. The two sites on page 4 are tested for every height, not
+just once. There is no claim of an algorithm for arbitrary infinite
+inputs or of a verdict from the community database.
+
+\sect{Provenance and references}
+The distinction between an unrestricted sufficient condition and a
+class decision is central to this question. The geometric islands in
+the review~\cite{review} prompted our choice of centers. The offsets
+in~\eqref{IA} use Diophantine approximation. The small-error argument
+is related to scaling on the two power branches of~\cite{powers}.
+Normalized approximation spectra are studied in~\cite{dh,psz}.
+We use the elementary factorization of a quadratic norm to obtain
+long missing runs even after rounding.
+
+The two-progression conditions in~\cite{huff,yu} use arithmetic
+progressions. Here the two counts inspect quadratic columns which
+can be carried by a preassigned sequence of widely separated sites.
+Our contribution is the sufficient test with deletion tolerance, its
+sharp loss and width bounds, and the applications proved above.
+Whether this answers the open-ended question is a matter of judgment.
+
+\begingroup\small
+\setlength{\parskip}{1pt}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{eg} P.~Erd\H{o}s and R.~Graham, \emph{Old and New Problems and Results in Combinatorial Number Theory}, 1980, p.~50.
+\bibitem{fc} Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/dcfa7ca3db5d975578c930a07ceb4fe03eaa857f/FormalConjectures/ErdosProblems/332.lean}{Formal Conjectures, Erd\H{o}s 332}, pinned reference.
+\bibitem{barrier} J.~Lopez with Astra, \github{Borel.lean}{Borel reduction} and \github{Diagonal.lean}{diagonal separation}, 2026.
+\bibitem{review} Erd\H{o}s Problem a Day, \href{https://erdosproblemaday.com/report/332}{working report} and \href{https://erdosproblemaday.com/submission/sx98i4}{review of sx98i4}, update on UNIONS, January 2027.
+\bibitem{kg} V.~Beresnevich and S.~Velani, \href{https://arxiv.org/abs/0811.0809}{Classical metric Diophantine approximation revisited: the Khintchine--Groshev theorem}.
+\bibitem{unions} J.~Lopez with Astra, \github{unions/UNIONS.pdf}{When digital differences recur}, revision 2, Theorem 4, 2027.
+\bibitem{tail} J.~Lopez with Astra, \github{tail/TAIL.pdf}{A density threshold for recurring differences}, 2027.
+\bibitem{orbit} J.~Lopez with Astra, \github{orbit/ORBIT.pdf}{Periodic models for recurring differences}, revision 2, 2027.
+\bibitem{powers} J.~Lopez with Astra, \github{POWERS.pdf}{Recurring differences on two power branches}, 2026.
+\bibitem{dh} K.~Dhanda and A.~Haynes, \href{https://arxiv.org/abs/2310.00173}{Accumulation points of normalized approximations}.
+\bibitem{psz} E.~Pelantov\'a, \v{S}.~Starosta and M.~Znojil,
+\href{https://arxiv.org/abs/1510.02407}{Markov constant and quantum instabilities}.
+\bibitem{huff} W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/2611.00782v1}{Recurring differences from overlapping arithmetic progressions}, 2026.
+\bibitem{yu} Y.~Yu, \href{https://aixiv.online/abs/2612.00804}{Erd\H{o}s Problem 332, progression cross-differences and Bohr sets}, 2026.
+\end{thebibliography}
+Javi Lopez coordinated this work with support from Magnific.
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\endgroup
+\end{document}

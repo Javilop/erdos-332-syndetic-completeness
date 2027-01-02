@@ -1,5 +1,9 @@
 # Sufficient conditions for recurring differences · Erdős 332
 
+**2 January 2027 · Two counts suffice for recurring differences** · [Paper](rays/RAYS.pdf) · [Lean answer](rays/RayAnswer.lean) · [Expanded targets](rays/RayAudit.lean) · [Review map](rays/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/rays.yml)
+
+Two separate counts of missing sites give a sufficient condition of strictly lower logical complexity for arbitrary sets. It applies to sparse pairs with arbitrary well-separated centers and to unions of quadratic sequences. On the family on page 4, two membership queries per proposed witness force every integer to recur. Written proofs give the phase transition and sharpness. This is a proposed answer to the simpler-test question in [sx98i4](https://erdosproblemaday.com/submission/sx98i4).
+
 **1 January 2027 · When digital differences recur** · [Paper](unions/UNIONS.pdf) · [Lean targets](unions/MixAudit.lean) · [Review map](unions/README.md) · [Public replay](https://github.com/Javilop/erdos-332-syndetic-completeness/actions/workflows/unions.yml)
 
 An exact test for finite unions of digital sets under a top-omission condition. Every ordinary difference set between the two pieces of the octal example stays fixed, yet the recurring differences range from all of ℤ to a set of zero upper Banach density. A separate sufficient condition works for arbitrary sets containing moving finite grids with bounded errors. This supplements [sx98i4](https://erdosproblemaday.com/submission/sx98i4).
